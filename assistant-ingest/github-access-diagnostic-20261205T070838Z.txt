@@ -1,0 +1,213 @@
+============================================================
+PRIVATE GITHUB INVESTIGATION REPOSITORY ACCESS DIAGNOSTIC
+UTC: 20261205T065656Z
+Repository: mikethi/zuma-ldfw-investigation-logs-20261204
+Expected branch: analysis/ldfw-research-contributions
+Mode: read-only checks; publication of this diagnostic log only
+============================================================
+
+
+===== 1. LOCAL TOOLING =====
+gh           /usr/bin/gh
+git          /usr/bin/git
+grep         /usr/bin/grep
+sha256sum    /usr/bin/sha256sum
+
+
+===== 2. GITHUB CLI AUTHENTICATION =====
+github.com
+  X Timeout trying to log in to github.com account mikethi (/home/builder/.config/gh/hosts.yml)
+  - Active account: true
+gh auth status exit code: 0
+
+Authenticated account:
+login=mikethi id=214082051
+gh api user exit code: 0
+
+
+===== 3. PRIVATE REPOSITORY API ACCESS =====
+full_name=mikethi/zuma-ldfw-investigation-logs-20261204
+private=true
+default_branch=main
+visibility=private
+updated_at=2026-12-05T04:46:18Z
+Repository API exit code: 0
+
+Contribution branch lookup:
+branch=analysis/ldfw-research-contributions commit=a6bf694dfe4d5eabf50da17ceabbe48530ef9637 protected=false
+Branch-list API exit code: 0
+
+
+===== 4. PUBLISHED ASSISTANT-INGEST DIRECTORY =====
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "404"
+}gh: Not Found (HTTP 404)
+Contents API exit code: 1
+
+
+===== 5. RECENT COMMITS ON CONTRIBUTION BRANCH =====
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "404"
+}gh: Not Found (HTTP 404)
+Commit-list API exit code: 1
+
+
+===== 6. EXISTING LOCAL CLONE =====
+Local clone exists: /home/builder/zuma-ldfw-contributions
+origin	https://github.com/mikethi/zuma-ldfw-investigation-logs-20261204.git (fetch)
+origin	https://github.com/mikethi/zuma-ldfw-investigation-logs-20261204.git (push)
+
+Current local branch:
+analysis/ldfw-research-contributions
+
+Working tree status:
+
+Remote contribution branch:
+a6bf694dfe4d5eabf50da17ceabbe48530ef9637	refs/heads/analysis/ldfw-research-contributions
+git ls-remote exit code: 0
+
+
+===== 7. COMPARE LOCAL GIT ACCESS WITH GH API =====
+Fetching the contribution branch into the existing clone.
+This fetch does not modify the working tree.
+From https://github.com/mikethi/zuma-ldfw-investigation-logs-20261204
+ * branch            analysis/ldfw-research-contributions -> FETCH_HEAD
+Fetch exit code: 0
+
+Fetched branch commit:
+a6bf694dfe4d5eabf50da17ceabbe48530ef9637
+
+Latest local-tracking history:
+a6bf694dfe4d5eabf50da17ceabbe48530ef9637	2026-12-05T01:31:53-05:00	Publish LDFW evidence review log 20261205T063147Z
+e9ab0cd124cabf13237e215fe3617ebceb8e9cce	2026-12-05T01:24:58-05:00	Publish deduplicated original LDFW evidence
+8d8763c02185270ddcada5a856b06a239cd8ecbd	2026-12-05T01:21:26-05:00	Publish normalized original LDFW evidence extract
+60ed3330bf0eab4e5d1a65ea9cbebe9b048a4f56	2026-12-05T01:18:28-05:00	Add focused LDFW priority evidence extracts 20261205T061825Z
+95b5971a29430a76d1572bd9f3679d87563e6d80	2026-12-05T01:16:35-05:00	Add prior LDFW evidence review 20261205T061524Z
+
+
+===== 8. CHECK FOR LIKELY CREDENTIAL LEAKS =====
+Scanning this diagnostic log before publication.
+No configured credential markers detected.
+
+
+===== 9. PUBLISH DIAGNOSTIC TO CONTRIBUTION BRANCH =====
+Creating an isolated temporary clone for publication.
+Cloning into '/home/builder/.cache/github-access-check-20261205T065656Z'...
+Updating files:   8% (16/196)
+Updating files:   9% (18/196)
+Updating files:  10% (20/196)
+Updating files:  11% (22/196)
+Updating files:  12% (24/196)
+Updating files:  13% (26/196)
+Updating files:  14% (28/196)
+Updating files:  15% (30/196)
+Updating files:  16% (32/196)
+Updating files:  17% (34/196)
+Updating files:  18% (36/196)
+Updating files:  19% (38/196)
+Updating files:  20% (40/196)
+Updating files:  21% (42/196)
+Updating files:  22% (44/196)
+Updating files:  23% (46/196)
+Updating files:  24% (48/196)
+Updating files:  25% (49/196)
+Updating files:  26% (51/196)
+Updating files:  27% (53/196)
+Updating files:  28% (55/196)
+Updating files:  29% (57/196)
+Updating files:  30% (59/196)
+Updating files:  31% (61/196)
+Updating files:  32% (63/196)
+Updating files:  33% (65/196)
+Updating files:  34% (67/196)
+Updating files:  35% (69/196)
+Updating files:  36% (71/196)
+Updating files:  37% (73/196)
+Updating files:  38% (75/196)
+Updating files:  39% (77/196)
+Updating files:  40% (79/196)
+Updating files:  41% (81/196)
+Updating files:  42% (83/196)
+Updating files:  43% (85/196)
+Updating files:  44% (87/196)
+Updating files:  45% (89/196)
+Updating files:  46% (91/196)
+Updating files:  47% (93/196)
+Updating files:  48% (95/196)
+Updating files:  49% (97/196)
+Updating files:  50% (98/196)
+Updating files:  51% (100/196)
+Updating files:  52% (102/196)
+Updating files:  53% (104/196)
+Updating files:  54% (106/196)
+Updating files:  55% (108/196)
+Updating files:  56% (110/196)
+Updating files:  57% (112/196)
+Updating files:  58% (114/196)
+Updating files:  59% (116/196)
+Updating files:  60% (118/196)
+Updating files:  61% (120/196)
+Updating files:  62% (122/196)
+Updating files:  63% (124/196)
+Updating files:  64% (126/196)
+Updating files:  65% (128/196)
+Updating files:  66% (130/196)
+Updating files:  67% (132/196)
+Updating files:  68% (134/196)
+Updating files:  69% (136/196)
+Updating files:  70% (138/196)
+Updating files:  71% (140/196)
+Updating files:  72% (142/196)
+Updating files:  73% (144/196)
+Updating files:  74% (146/196)
+Updating files:  75% (147/196)
+Updating files:  76% (149/196)
+Updating files:  77% (151/196)
+Updating files:  78% (153/196)
+Updating files:  79% (155/196)
+Updating files:  80% (157/196)
+Updating files:  81% (159/196)
+Updating files:  82% (161/196)
+Updating files:  83% (163/196)
+Updating files:  84% (165/196)
+Updating files:  85% (167/196)
+Updating files:  86% (169/196)
+Updating files:  87% (171/196)
+Updating files:  88% (173/196)
+Updating files:  89% (175/196)
+Updating files:  90% (177/196)
+Updating files:  91% (179/196)
+Updating files:  92% (181/196)
+Updating files:  93% (183/196)
+Updating files:  94% (185/196)
+Updating files:  95% (187/196)
+Updating files:  96% (189/196)
+Updating files:  97% (191/196)
+Updating files:  98% (193/196)
+Updating files:  99% (195/196)
+Updating files: 100% (196/196)
+Updating files: 100% (196/196), done.
+From https://github.com/mikethi/zuma-ldfw-investigation-logs-20261204
+ * branch            analysis/ldfw-research-contributions -> FETCH_HEAD
+Switched to a new branch 'analysis/ldfw-research-contributions'
+assistant-ingest/github-access-diagnostic-20261205T065656Z.txt:42: trailing whitespace.
++{
+assistant-ingest/github-access-diagnostic-20261205T065656Z.txt:43: trailing whitespace.
++  "message": "Not Found",
+assistant-ingest/github-access-diagnostic-20261205T065656Z.txt:44: trailing whitespace.
++  "documentation_url": "https://docs.github.com/rest",
+assistant-ingest/github-access-diagnostic-20261205T065656Z.txt:45: trailing whitespace.
++  "status": "404"
+assistant-ingest/github-access-diagnostic-20261205T065656Z.txt:51: trailing whitespace.
++{
+assistant-ingest/github-access-diagnostic-20261205T065656Z.txt:52: trailing whitespace.
++  "message": "Not Found",
+assistant-ingest/github-access-diagnostic-20261205T065656Z.txt:53: trailing whitespace.
++  "documentation_url": "https://docs.github.com/rest",
+assistant-ingest/github-access-diagnostic-20261205T065656Z.txt:54: trailing whitespace.
++  "status": "404"
+PUBLICATION BLOCKED: staged log failed git diff --check.

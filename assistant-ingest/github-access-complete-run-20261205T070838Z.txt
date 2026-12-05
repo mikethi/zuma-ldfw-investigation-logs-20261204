@@ -1,0 +1,57 @@
+============================================================
+GITHUB DIAGNOSTIC LOG REPAIR AND PUBLICATION
+UTC: 20261205T070458Z
+Repository: mikethi/zuma-ldfw-investigation-logs-20261204
+Branch: analysis/ldfw-research-contributions
+Original logs are preserved.
+============================================================
+
+===== 1. LOCATE MOST RECENT DIAGNOSTIC LOG =====
+Selected original: /home/builder/zuma-re/audits/github-access-20261205T065656Z/github-access-diagnostic-20261205T065656Z.txt
+Original SHA-256:
+a07109072d72a8280d43a18325fbc198f564ff19789e0dab5e9824f3f8a8c6af  /home/builder/zuma-re/audits/github-access-20261205T065656Z/github-access-diagnostic-20261205T065656Z.txt
+
+===== 2. NORMALIZE PUBLICATION COPY =====
+Original preserved: /home/builder/zuma-re/audits/github-access-20261205T065656Z/github-access-diagnostic-20261205T065656Z.txt
+Clean publication copy: /home/builder/zuma-re/audits/github-access-republish-20261205T070458Z/github-access-diagnostic-clean-20261205T070458Z.txt
+Clean copy SHA-256:
+64d36d63d63618302eb83038ca5c0e8790be1d2b593383087a86a8b452509f40  /home/builder/zuma-re/audits/github-access-republish-20261205T070458Z/github-access-diagnostic-clean-20261205T070458Z.txt
+
+===== 3. CREDENTIAL / SECRET SCAN =====
+No configured credential markers detected.
+
+===== 4. PREPARE ISOLATED PUBLICATION CLONE =====
+Fetched contribution branch baseline: a6bf694dfe4d5eabf50da17ceabbe48530ef9637
+
+===== 5. STAGE NEW PUBLICATION FILES =====
+
+===== 6. CHECK STAGED WHITESPACE =====
+Staged whitespace check passed.
+
+===== 7. COMMIT AND PUSH CONTRIBUTION BRANCH =====
+ ...ub-access-diagnostic-clean-20261205T070458Z.txt | 213 +++++++++++++++++++++
+ ...ithub-access-republish-run-20261205T070458Z.txt |  26 +++
+ 2 files changed, 239 insertions(+)
+[analysis/ldfw-research-contributions 9bfc686] Publish repaired GitHub diagnostic log 20261205T070458Z
+ 2 files changed, 239 insertions(+)
+ create mode 100644 assistant-ingest/github-access-diagnostic-clean-20261205T070458Z.txt
+ create mode 100644 assistant-ingest/github-access-republish-run-20261205T070458Z.txt
+Local publication commit: 9bfc6864c1a5bfccd425a652d88e1ddf4cebf09a
+To https://github.com/mikethi/zuma-ldfw-investigation-logs-20261204.git
+   a6bf694..9bfc686  HEAD -> analysis/ldfw-research-contributions
+
+===== 8. VERIFY REMOTE COMMIT =====
+Local commit:  9bfc6864c1a5bfccd425a652d88e1ddf4cebf09a
+Remote commit: 9bfc6864c1a5bfccd425a652d88e1ddf4cebf09a
+
+===== 9. FINAL LOCAL EVIDENCE =====
+Original diagnostic log (unchanged): /home/builder/zuma-re/audits/github-access-20261205T065656Z/github-access-diagnostic-20261205T065656Z.txt
+Clean publication copy: /home/builder/zuma-re/audits/github-access-republish-20261205T070458Z/github-access-diagnostic-clean-20261205T070458Z.txt
+Complete local execution log: /home/builder/zuma-re/audits/github-access-republish-20261205T070458Z/republish-run.txt
+Published diagnostic: assistant-ingest/github-access-diagnostic-clean-20261205T070458Z.txt
+Published execution-log snapshot: assistant-ingest/github-access-republish-run-20261205T070458Z.txt
+Verified contribution branch: analysis/ldfw-research-contributions
+Verified commit: 9bfc6864c1a5bfccd425a652d88e1ddf4cebf09a
+
+SUCCESS: publication verified.
+No changes made to main or investigation source files.
