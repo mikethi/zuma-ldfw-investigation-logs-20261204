@@ -1,0 +1,1874 @@
+===== CLEAN TEMPORARY AUDIT FILES =====
+
+===== LDFW BINARY INVENTORY =====
+
+===== PRIMARY EVIDENCE DOSSIER =====
+
+====================================================================================================
+FILE: artifacts/home/mikethi/linux-omamobile/ALGORITHM.txt
+====================================================================================================
+00001: ╔══════════════════════════════════════════════════════════════════════════════╗
+00002: ║         FBPK v2  –  Pixel bootloader container  –  parse / extract          ║
+00003: ╠══════════════════════════════════════════════════════════════════════════════╣
+00004: ║                                                                              ║
+00005: ║  CONTAINER HEADER  (0x68 bytes, offset 0x00)                                 ║
+00006: ║  ┌──────────┬──────┬──────────────────────────────────────────────────────┐  ║
+00007: ║  │ offset   │ size │ field                                                │  ║
+00008: ║  ├──────────┼──────┼──────────────────────────────────────────────────────┤  ║
+00009: ║  │ 0x00     │  4   │ magic        – ASCII "FBPK"                          │  ║
+00010: ║  │ 0x04     │  4   │ version      – uint32 LE  (2 for this image)         │  ║
+00011: ║  │ 0x08     │  4   │ entry_count  – uint32 LE  (112 for this image)       │  ║
+00012: ║  │ 0x0C     │  4   │ (reserved / file-size hint)                          │  ║
+00013: ║  │ 0x10     │ 16   │ platform     – null-padded ASCII  ("zuma")           │  ║
+00014: ║  │ 0x20     │ 32   │ build_id     – null-padded ASCII  ("ripcurrent-…")   │  ║
+00015: ║  │ 0x40     │ 40   │ (reserved zeros)                                     │  ║
+00016: ║  └──────────┴──────┴──────────────────────────────────────────────────────┘  ║
+00017: ║                                                                              ║
+00018: ║  ENTRY TABLE  (entry_count × 0x68 bytes, starting at offset 0x68)           ║
+00019: ║  Each entry record is 0x68 bytes:                                            ║
+00020: ║  ┌──────────┬──────┬──────────────────────────────────────────────────────┐  ║
+00021: ║  │ +0x00    │  4   │ flags / index  (uint32 LE)                           │  ║
+00022: ║  │ +0x04    │  4   │ extra field    (uint32 LE, 0 in most entries)        │  ║
+00023: ║  │ +0x08    │  4   │ type           (uint32 LE:                           │  ║
+00024: ║  │          │      │   0 = raw / partition-table block                   │  ║
+00025: ║  │          │      │   1 = firmware blob (ELF / flat binary)             │  ║
+00026: ║  │          │      │   2 = UFS firmware update package)                  │  ║
+00027: ║  │ +0x0C    │ 76   │ name           (null-terminated ASCII string)        │  ║
+00028: ║  │ +0x58    │  8   │ data_offset    (uint64 LE – byte offset in file)     │  ║
+00029: ║  │ +0x60    │  8   │ data_size      (uint64 LE – payload length in bytes) │  ║
+00030: ║  └──────────┴──────┴──────────────────────────────────────────────────────┘  ║
+00031: ║                                                                              ║
+00032: ║  EXTRACTION ALGORITHM                                                        ║
+00033: ║  1. Read 4-byte magic at offset 0 → must be "FBPK".                         ║
+00034: ║  2. Read entry_count (uint32 LE) at offset 0x08.                            ║
+00035: ║  3. Read platform (bytes 0x10-0x1F) and build_id (bytes 0x20-0x3F).         ║
+00036: ║  4. For each entry i  in  range(entry_count):                                ║
+00037: ║       a. entry_base = 0x68  +  i × 0x68                                     ║
+00038: ║       b. name       = entry_base + 0x0C  (null-terminated string)           ║
+00039: ║       c. data_offset= uint64 LE at entry_base + 0x58                        ║
+00040: ║       d. data_size  = uint64 LE at entry_base + 0x60                        ║
+00041: ║       e. if data_size > 0 and data_offset > 0:                              ║
+00042: ║              output_file = <name>.bin                                        ║
+00043: ║              write file[data_offset : data_offset + data_size]              ║
+00044: ║                                                                              ║
+00045: ║  PARTITION MAP (this specific build)                                         ║
+00046: ║   ufs           – UFS device descriptor / partition-table metadata          ║
+00047: ║   partition:0‒3 – raw GPT partition-table blocks (one per UFS namespace)    ║
+00048: ║   bl1 / bl1_a/b – Boot ROM second-stage loader  (Samsung BL1)               ║
+00049: ║   pbl / pbl_a/b – Primary Boot Loader                                        ║
+00050: ║   bl2 / bl2_a/b – Secondary Boot Loader                                      ║
+00051: ║   abl / abl_a/b – Android Bootloader  (fastboot / recovery entry)           ║
+00052: ║   bl31          – ARM Trusted Firmware BL31  (EL3 runtime firmware)         ║
+00053: ║   tzsw          – TrustZone secure-world image                               ║
+00054: ║   gsa           – Google Security chip Application firmware                  ║
+00055: ║   gsa_bl1       – GSA first-stage loader                                     ║
+00056: ║   ldfw          – Late-dispatch firmware                                     ║
+00057: ║   gcf / gcf_a/b – Google Compute Firmware                                    ║
+00058: ║   ufsfwupdate   – UFS firmware update payload                                ║
+00059: ║   dpm_a/b       – Dynamic Power Manager                                      ║
+00060: ║   dram_train    – DRAM training blob                                         ║
+00061: ║   blenv         – Bootloader environment / variables partition               ║
+00062: ║   vbmeta_*      – Android Verified Boot metadata (AVB)                      ║
+00063: ║   boot_a/b      – Android boot partition placeholder                         ║
+00064: ║   (and more A/B slot mirrors of the above)                                   ║
+00065: ╚══════════════════════════════════════════════════════════════════════════════╝
+
+====================================================================================================
+FILE: artifacts/home/zuma-re/reports/ldfw-raw-analysis-20261204T102633Z.txt
+====================================================================================================
+00001: === LDFW RAW PAYLOAD / ARCHITECTURE ANALYSIS ===
+00002: Mode: READ ONLY
+00003: Input: /home/builder/mikethi/linux-omamobile/ldfw.bin
+00004: 
+00005: 298d59475ead31078d4286ab3429c95ae6dc9de13b7bdc700b04aad6884b9a2e  /home/builder/mikethi/linux-omamobile/ldfw.bin
+00006: Size: 2392064 bytes
+00007: 
+00008: === PAYLOAD BOUNDARY ===
+00009: File size:          0x248000
+00010: Payload start:      0x1000
+00011: Payload length:     0x247000
+00012: Payload SHA256:     0642b4240e05640e43e84833f661dfeee68b6daa2d8fc23e21c8406c965eb5ef
+00013: First 64 bytes:     8f 99 0d 1c 63 34 21 49 f7 42 b9 c3 4f b8 e8 fe 49 a1 4d e6 e2 6c e3 8b d9 36 e0 6d 67 77 e3 3f 16 65 f8 cb dd ba 03 39 ca 38 cb 9c 2c ab de 0a 90 bd 3d 9e f4 ff 7a 89 cb 12 32 f6 b2 34 08 d9
+00014: 
+00015: === COMMON COMPRESSION / CONTAINER SIGNATURES ===
+00016: gzip: 0x12E67, 0x1CE33, 0x2581C, 0x29C54, 0x78D0E, 0x8EF1E, 0x980C6, 0x98712, 0xA272C, 0xAD431, 0xB19FF, 0xC58E9, 0xC90D4, 0xCBA6D, 0xCF84D, 0xD12D8
+00017: PE: 0x9A35, 0x1B941, 0x23D3D, 0x25A3C, 0x3276B, 0x38398, 0x54D50, 0x6FDA2, 0x725D8, 0x7596F, 0x8ACF7, 0x93DF4, 0x947D0, 0x9635D, 0xA00F4, 0xB30D7
+00018: 
+00019: === SHANNON ENTROPY BY 4 KiB BLOCK ===
+00020: Absolute offset       entropy bits/byte
+00021: 0x00001000..0x00002000    7.95324
+00022: 0x00002000..0x00003000    7.95414
+00023: 0x00003000..0x00004000    7.95639
+00024: 0x00004000..0x00005000    7.95944
+00025: 0x00005000..0x00006000    7.95832
+00026: 0x00006000..0x00007000    7.95301
+00027: 0x00007000..0x00008000    7.95531
+00028: 0x00008000..0x00009000    7.95269
+00029: 0x00009000..0x0000A000    7.96074
+00030: 0x0000A000..0x0000B000    7.95130
+00031: 0x0000B000..0x0000C000    7.95424
+00032: 0x0000C000..0x0000D000    7.95663
+00033: 0x0000D000..0x0000E000    7.95888
+00034: 0x0000E000..0x0000F000    7.95396
+00035: 0x0000F000..0x00010000    7.95490
+00036: 0x00010000..0x00011000    7.95527
+00037: 0x00011000..0x00012000    7.95712
+00038: 0x00012000..0x00013000    7.95978
+00039: 0x00013000..0x00014000    7.95630
+00040: 0x00014000..0x00015000    7.95755
+00041: 0x00015000..0x00016000    7.94968
+00042: 0x00016000..0x00017000    7.94467
+00043: 0x00017000..0x00018000    7.95645
+00044: 0x00018000..0x00019000    7.95658
+00045: 0x00019000..0x0001A000    7.94752
+00046: 0x0001A000..0x0001B000    7.95819
+00047: 0x0001B000..0x0001C000    7.95295
+00048: 0x0001C000..0x0001D000    7.95450
+00049: 0x0001D000..0x0001E000    7.95812
+00050: 0x0001E000..0x0001F000    7.95118
+00051: 0x0001F000..0x00020000    7.95185
+00052: 0x00020000..0x00021000    7.95722
+00053: 0x00021000..0x00022000    7.95819
+00054: 0x00022000..0x00023000    7.95792
+00055: 0x00023000..0x00024000    7.95115
+00056: 0x00024000..0x00025000    7.95374
+00057: 0x00025000..0x00026000    7.95276
+00058: 0x00026000..0x00027000    7.95722
+00059: 0x00027000..0x00028000    7.95322
+00060: 0x00028000..0x00029000    7.95415
+00061: 0x00029000..0x0002A000    7.95037
+00062: 0x0002A000..0x0002B000    7.95665
+00063: 0x0002B000..0x0002C000    7.95264
+00064: 0x0002C000..0x0002D000    7.95406
+00065: 0x0002D000..0x0002E000    7.96005
+00066: 0x0002E000..0x0002F000    7.95113
+00067: 0x0002F000..0x00030000    7.95320
+00068: 0x00030000..0x00031000    7.95663
+00069: 0x00031000..0x00032000    7.95493
+00070: 0x00032000..0x00033000    7.95384
+00071: 0x00033000..0x00034000    7.94898
+00072: 0x00034000..0x00035000    7.95212
+00073: 0x00035000..0x00036000    7.95379
+00074: 0x00036000..0x00037000    7.95043
+00075: 0x00037000..0x00038000    7.95673
+00076: 0x00038000..0x00039000    7.96368
+00077: 0x00039000..0x0003A000    7.95299
+00078: 0x0003A000..0x0003B000    7.96447
+00079: 0x0003B000..0x0003C000    7.95549
+00080: 0x0003C000..0x0003D000    7.95269
+00081: 0x0003D000..0x0003E000    7.94971
+00082: 0x0003E000..0x0003F000    7.95289
+00083: 0x0003F000..0x00040000    7.95059
+00084: 0x00040000..0x00041000    7.95874
+00085: 0x00041000..0x00042000    7.95589
+00086: 0x00042000..0x00043000    7.95620
+00087: 0x00043000..0x00044000    7.95095
+00088: 0x00044000..0x00045000    7.95963
+00089: 0x00045000..0x00046000    7.95114
+00090: 0x00046000..0x00047000    7.95484
+00091: 0x00047000..0x00048000    7.95969
+00092: 0x00048000..0x00049000    7.94970
+00093: 0x00049000..0x0004A000    7.95217
+00094: 0x0004A000..0x0004B000    7.95732
+00095: 0x0004B000..0x0004C000    7.95810
+00096: 0x0004C000..0x0004D000    7.94334
+00097: 0x0004D000..0x0004E000    7.95115
+00098: 0x0004E000..0x0004F000    7.95177
+00099: 0x0004F000..0x00050000    7.95448
+00100: 0x00050000..0x00051000    7.95994
+00101: 0x00051000..0x00052000    7.95588
+00102: 0x00052000..0x00053000    7.94959
+00103: 0x00053000..0x00054000    7.95932
+00104: 0x00054000..0x00055000    7.95990
+00105: 0x00055000..0x00056000    7.95193
+00106: 0x00056000..0x00057000    7.95631
+00107: 0x00057000..0x00058000    7.95711
+00108: 0x00058000..0x00059000    7.95851
+00109: 0x00059000..0x0005A000    7.95200
+00110: 0x0005A000..0x0005B000    7.94639
+00111: 0x0005B000..0x0005C000    7.95918
+00112: 0x0005C000..0x0005D000    7.95635
+00113: 0x0005D000..0x0005E000    7.95524
+00114: 0x0005E000..0x0005F000    7.95363
+00115: 0x0005F000..0x00060000    7.95561
+00116: 0x00060000..0x00061000    7.95969
+00117: 0x00061000..0x00062000    7.95714
+00118: 0x00062000..0x00063000    7.95617
+00119: 0x00063000..0x00064000    7.95621
+00120: 0x00064000..0x00065000    7.95300
+00121: 0x00065000..0x00066000    7.95662
+00122: 0x00066000..0x00067000    7.95512
+00123: 0x00067000..0x00068000    7.95411
+00124: 0x00068000..0x00069000    7.95180
+00125: 0x00069000..0x0006A000    7.95608
+00126: 0x0006A000..0x0006B000    7.95634
+00127: 0x0006B000..0x0006C000    7.95845
+00128: 0x0006C000..0x0006D000    7.95235
+00129: 0x0006D000..0x0006E000    7.94901
+00130: 0x0006E000..0x0006F000    7.95870
+00131: 0x0006F000..0x00070000    7.95408
+00132: 0x00070000..0x00071000    7.95157
+00133: 0x00071000..0x00072000    7.94452
+00134: 0x00072000..0x00073000    7.95214
+00135: 0x00073000..0x00074000    7.95638
+00136: 0x00074000..0x00075000    7.95968
+00137: 0x00075000..0x00076000    7.95348
+00138: 0x00076000..0x00077000    7.95822
+00139: 0x00077000..0x00078000    7.95067
+00140: 0x00078000..0x00079000    7.96073
+00141: 0x00079000..0x0007A000    7.95204
+00142: 0x0007A000..0x0007B000    7.96185
+00143: 0x0007B000..0x0007C000    7.94973
+00144: 0x0007C000..0x0007D000    7.95671
+00145: 0x0007D000..0x0007E000    7.95372
+00146: 0x0007E000..0x0007F000    7.95276
+00147: 0x0007F000..0x00080000    7.95120
+00148: 0x00080000..0x00081000    7.95317
+00149: 0x00081000..0x00082000    7.95622
+00150: 0x00082000..0x00083000    7.95184
+00151: 0x00083000..0x00084000    7.95362
+00152: 0x00084000..0x00085000    7.95334
+00153: 0x00085000..0x00086000    7.95514
+00154: 0x00086000..0x00087000    7.95451
+00155: 0x00087000..0x00088000    7.95654
+00156: 0x00088000..0x00089000    7.95332
+00157: 0x00089000..0x0008A000    7.95853
+00158: 0x0008A000..0x0008B000    7.95195
+00159: 0x0008B000..0x0008C000    7.96068
+00160: 0x0008C000..0x0008D000    7.95694
+00161: 0x0008D000..0x0008E000    7.95768
+00162: 0x0008E000..0x0008F000    7.95322
+00163: 0x0008F000..0x00090000    7.95055
+00164: 0x00090000..0x00091000    7.95339
+00165: 0x00091000..0x00092000    7.96179
+00166: 0x00092000..0x00093000    7.95555
+00167: 0x00093000..0x00094000    7.95025
+00168: 0x00094000..0x00095000    7.95532
+00169: 0x00095000..0x00096000    7.95201
+00170: 0x00096000..0x00097000    7.95183
+00171: 0x00097000..0x00098000    7.95110
+00172: 0x00098000..0x00099000    7.95460
+00173: 0x00099000..0x0009A000    7.95953
+00174: 0x0009A000..0x0009B000    7.95362
+00175: 0x0009B000..0x0009C000    7.95697
+00176: 0x0009C000..0x0009D000    7.95525
+00177: 0x0009D000..0x0009E000    7.95225
+00178: 0x0009E000..0x0009F000    7.95780
+00179: 0x0009F000..0x000A0000    7.96056
+00180: 0x000A0000..0x000A1000    7.95333
+[TRUNCATED: 449 additional lines; original line count 629]
+
+====================================================================================================
+FILE: artifacts/home/zuma-re/reports/ldfw-payload-inspection-20261204T102509Z.txt
+====================================================================================================
+00001: === LDFW RAW PAYLOAD INSPECTION ===
+00002: Mode: READ ONLY
+00003: No source/firmware modifications, builds, commits, flashes, or device operations.
+00004: 
+00005: Searching exact filename under: /home/builder/mikethi/linux-omamobile
+00006: Searching exact filename under: /home/builder/derekross/omamobile
+00007: Searching exact filename under: /home/builder/zuma_emulation_project
+00008: Searching exact filename under: /mnt/c/husky_native_runtime/husky_native_runtime/firmware
+00009: 
+00010: Candidate count: 2
+00011: 
+00012: ############################################################
+00013: FILE: /home/builder/mikethi/linux-omamobile/ldfw.bin
+00014: ############################################################
+00015: Size: 2392064 bytes | Mode: 600 | Owner: builder:builder
+00016: 298d59475ead31078d4286ab3429c95ae6dc9de13b7bdc700b04aad6884b9a2e  /home/builder/mikethi/linux-omamobile/ldfw.bin
+00017: Read bytes: 2392064
+00018: SHA256: 298d59475ead31078d4286ab3429c95ae6dc9de13b7bdc700b04aad6884b9a2e
+00019: 
+00020: === LDFW PREFIX / HEADER ===
+00021: 
+00022: Offset 0x0..0x40 (64 bytes)
+00023: 00000000: 89 6f d0 17 7a 1a 32 e0 2c 75 a4 75 02 c8 b3 a8  .o..z.2.,u.u....
+00024: 00000010: 60 de 37 d1 4b a1 c5 85 36 c3 77 bd 29 ec 90 44  `.7.K...6.w.)..D
+00025: 00000020: c2 1c d3 55 c1 4c d7 c9 42 55 8a 68 80 8a ea 28  ...U.L..BU.h...(
+00026: 00000030: bc 79 3b cb 79 8a 2c 58 6d 86 16 42 c6 5c a8 03  .y;.y.,Xm..B.\..
+00027: 
+00028: Offset 0x3E0..0x520 (320 bytes)
+00029: 000003e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00030: 000003f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00031: 00000400: 4c 44 46 57 02 00 00 00 03 00 00 00 00 70 24 00  LDFW.........p$.
+00032: 00000410: 12 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00033: 00000420: d9 28 39 09 89 d2 c2 e7 12 24 2a fb 69 d6 f8 66  .(9......$*.i..f
+00034: 00000430: 71 54 03 69 96 0f 28 34 b7 9f 89 16 ff ee 6d eb  qT.i..(4......m.
+00035: 00000440: f4 3d 63 e6 92 e9 61 27 54 7c df 08 88 82 69 dc  .=c...a'T|....i.
+00036: 00000450: 5b 7f 10 ae cb 89 ed 26 23 9f 60 dc 11 55 fd 73  [......&#.`..U.s
+00037: 00000460: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00038: 00000470: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00039: 00000480: 1b ad 6b 6c ad 98 ae 95 ba 79 5f 98 9c 7c 9a fe  ..kl.....y_..|..
+00040: 00000490: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00041: 000004a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00042: 000004b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00043: 000004c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00044: 000004d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00045: 000004e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00046: 000004f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00047: 00000500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00048: 00000510: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00049: 
+00050: Offset 0x480..0x500 (128 bytes)
+00051: 00000480: 1b ad 6b 6c ad 98 ae 95 ba 79 5f 98 9c 7c 9a fe  ..kl.....y_..|..
+00052: 00000490: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00053: 000004a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00054: 000004b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00055: 000004c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00056: 000004d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00057: 000004e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00058: 000004f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00059: 
+00060: === KNOWN MAGIC SIGNATURES ===
+00061: b'LDFW': 0x400
+00062: 
+00063: === EMBEDDED ELF HEADER CANDIDATES ===
+00064: No ELF magic found.
+00065: 
+00066: === PAYLOAD BOUNDARY CHECK ===
+00067: File size: 0x248000
+00068: Bytes after 0x1000: 0x247000 (2387968 decimal)
+00069: Bytes at 0x1000: 8f 99 0d 1c 63 34 21 49 f7 42 b9 c3 4f b8 e8 fe
+00070: 
+00071: === EXECUTABLE-LIKE SIGNATURES IN FIRST 0x1000 ===
+00072: 0x400: b'LDFW'
+00073: 
+00074: ############################################################
+00075: FILE: /home/builder/zuma_emulation_project/zuma-husky-homebootloader/ldfw.bin
+00076: ############################################################
+00077: Size: 2392064 bytes | Mode: 644 | Owner: builder:builder
+00078: 298d59475ead31078d4286ab3429c95ae6dc9de13b7bdc700b04aad6884b9a2e  /home/builder/zuma_emulation_project/zuma-husky-homebootloader/ldfw.bin
+00079: Read bytes: 2392064
+00080: SHA256: 298d59475ead31078d4286ab3429c95ae6dc9de13b7bdc700b04aad6884b9a2e
+00081: 
+00082: === LDFW PREFIX / HEADER ===
+00083: 
+00084: Offset 0x0..0x40 (64 bytes)
+00085: 00000000: 89 6f d0 17 7a 1a 32 e0 2c 75 a4 75 02 c8 b3 a8  .o..z.2.,u.u....
+00086: 00000010: 60 de 37 d1 4b a1 c5 85 36 c3 77 bd 29 ec 90 44  `.7.K...6.w.)..D
+00087: 00000020: c2 1c d3 55 c1 4c d7 c9 42 55 8a 68 80 8a ea 28  ...U.L..BU.h...(
+00088: 00000030: bc 79 3b cb 79 8a 2c 58 6d 86 16 42 c6 5c a8 03  .y;.y.,Xm..B.\..
+00089: 
+00090: Offset 0x3E0..0x520 (320 bytes)
+00091: 000003e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00092: 000003f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00093: 00000400: 4c 44 46 57 02 00 00 00 03 00 00 00 00 70 24 00  LDFW.........p$.
+00094: 00000410: 12 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00095: 00000420: d9 28 39 09 89 d2 c2 e7 12 24 2a fb 69 d6 f8 66  .(9......$*.i..f
+00096: 00000430: 71 54 03 69 96 0f 28 34 b7 9f 89 16 ff ee 6d eb  qT.i..(4......m.
+00097: 00000440: f4 3d 63 e6 92 e9 61 27 54 7c df 08 88 82 69 dc  .=c...a'T|....i.
+00098: 00000450: 5b 7f 10 ae cb 89 ed 26 23 9f 60 dc 11 55 fd 73  [......&#.`..U.s
+00099: 00000460: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00100: 00000470: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00101: 00000480: 1b ad 6b 6c ad 98 ae 95 ba 79 5f 98 9c 7c 9a fe  ..kl.....y_..|..
+00102: 00000490: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00103: 000004a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00104: 000004b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00105: 000004c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00106: 000004d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00107: 000004e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00108: 000004f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00109: 00000500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00110: 00000510: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00111: 
+00112: Offset 0x480..0x500 (128 bytes)
+00113: 00000480: 1b ad 6b 6c ad 98 ae 95 ba 79 5f 98 9c 7c 9a fe  ..kl.....y_..|..
+00114: 00000490: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00115: 000004a0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00116: 000004b0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00117: 000004c0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00118: 000004d0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00119: 000004e0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00120: 000004f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+00121: 
+00122: === KNOWN MAGIC SIGNATURES ===
+00123: b'LDFW': 0x400
+00124: 
+00125: === EMBEDDED ELF HEADER CANDIDATES ===
+00126: No ELF magic found.
+00127: 
+00128: === PAYLOAD BOUNDARY CHECK ===
+00129: File size: 0x248000
+00130: Bytes after 0x1000: 0x247000 (2387968 decimal)
+00131: Bytes at 0x1000: 8f 99 0d 1c 63 34 21 49 f7 42 b9 c3 4f b8 e8 fe
+00132: 
+00133: === EXECUTABLE-LIKE SIGNATURES IN FIRST 0x1000 ===
+00134: 0x400: b'LDFW'
+00135: 
+00136: === COMPLETE ===
+00137: Report: /home/builder/zuma-re/reports/ldfw-payload-inspection-20261204T102509Z.txt
+
+====================================================================================================
+FILE: artifacts/home/zuma-re/reports/ldfw-toolchain-analysis-20261204T102815Z.txt
+====================================================================================================
+00001: === LDFW TOOLCHAIN ANALYSIS ===
+00002: Mode: READ ONLY
+00003: Input: /home/builder/mikethi/linux-omamobile/ldfw.bin
+00004: No source/firmware modifications, builds, commits, flashes, or device operations.
+00005: 
+00006: 298d59475ead31078d4286ab3429c95ae6dc9de13b7bdc700b04aad6884b9a2e  /home/builder/mikethi/linux-omamobile/ldfw.bin
+00007: Size: 2392064 bytes
+00008: 
+00009: === NATIVE TOOLCHAIN ===
+00010: llvm-objdump                     /usr/bin/llvm-objdump
+00011: llvm-readelf                     /usr/bin/llvm-readelf
+00012: riscv64-linux-gnu-objdump        /usr/bin/riscv64-linux-gnu-objdump
+00013: aarch64-linux-gnu-objdump        /usr/bin/aarch64-linux-gnu-objdump
+00014: readelf                          /usr/bin/readelf
+00015: 
+00016: === PROJECT PYTHON ENVIRONMENT ===
+00017: Python: /home/builder/zuma-re/.venv/bin/python
+00018: capstone: AVAILABLE 5.0.7
+00019: elftools: AVAILABLE 0.33
+00020: zstandard: AVAILABLE 0.25.0
+00021: lz4: AVAILABLE 4.4.5
+00022: 
+00023: === GNU RISC-V RAW-BINARY DISASSEMBLY ===
+00024: Attempting RV64 disassembly from payload offset 0x1000.
+00025: 
+00026: /home/builder/mikethi/linux-omamobile/ldfw.bin:     file format binary
+00027: 
+00028: 
+00029: Disassembly of section .data:
+00030: 
+00031: 0000000000001000 <.data>:
+00032:     1000:	6f89                	lui	t6,0x2
+00033:     1002:	17d0                	addi	a2,sp,996
+00034:     1004:	1a7a                	slli	s4,s4,0x3e
+00035:     1006:	e032                	sd	a2,0(sp)
+00036:     1008:	752c                	ld	a1,104(a0)
+00037:     100a:	75a4                	ld	s1,104(a1)
+00038:     100c:	c802                	sw	zero,16(sp)
+00039:     100e:	de60a8b3          	.insn	4, 0xde60a8b3
+00040:     1012:	a14bd137          	lui	sp,0xa14bd
+00041:     1016:	85c5                	srai	a1,a1,0x11
+00042:     1018:	c336                	sw	a3,132(sp)
+00043:     101a:	ec29bd77          	.insn	4, 0xec29bd77
+00044:     101e:	4490                	lw	a2,8(s1)
+00045:     1020:	1cc2                	slli	s9,s9,0x30
+00046:     1022:	4cc155d3          	.insn	4, 0x4cc155d3
+00047:     1026:	5542c9d7          	.insn	4, 0x5542c9d7
+00048:     102a:	688a                	ld	a7,128(sp)
+00049:     102c:	8a80                	.insn	2, 0x8a80
+00050:     102e:	28ea                	fld	fa7,152(sp)
+00051:     1030:	79bc                	ld	a5,112(a1)
+00052:     1032:	8a79cb3b          	.insn	4, 0x8a79cb3b
+00053:     1036:	582c                	lw	a1,112(s0)
+00054:     1038:	866d                	srai	a2,a2,0x1b
+00055:     103a:	4216                	lw	tp,68(sp)
+00056:     103c:	5cc6                	lw	s9,112(sp)
+00057:     103e:	03a8                	addi	a0,sp,456
+00058:     1040:	7476                	ld	s0,376(sp)
+00059:     1042:	689d                	lui	a7,0x7
+00060:     1044:	fe1d                	bnez	a2,0xf82
+00061:     1046:	48daa0eb          	.insn	4, 0x48daa0eb
+00062:     104a:	1e0e                	slli	t3,t3,0x23
+00063:     104c:	9e52                	add	t3,t3,s4
+00064:     104e:	09affb77          	.insn	4, 0x09affb77
+00065:     1052:	313c32eb          	.insn	4, 0x313c32eb
+00066:     1056:	c8e8                	sw	a0,84(s1)
+00067:     1058:	649eedaf          	.insn	4, 0x649eedaf
+00068:     105c:	51d8                	lw	a4,36(a1)
+00069:     105e:	a676                	fsd	ft9,264(sp)
+00070: 	...
+00071:     1200:	b8fc                	fsd	fa5,240(s1)
+00072:     1202:	b2ec                	fsd	fa1,224(a3)
+00073:     1204:	4daa                	lw	s11,136(sp)
+00074:     1206:	9c00                	.insn	2, 0x9c00
+00075:     1208:	8321                	srli	a4,a4,0x8
+00076:     120a:	96d6                	add	a3,a3,s5
+00077:     120c:	3c86                	fld	fs9,96(sp)
+00078:     120e:	94d8                	.insn	2, 0x94d8
+00079:     1210:	d816                	sw	t0,48(sp)
+00080:     1212:	8d7f 8e66 85f9 49c8 	.insn	10, 0xa9f949c885f98e668d7f
+00081:     121a:	a9f9 
+00082:     121c:	5ae6                	lw	s5,120(sp)
+00083:     121e:	7e15                	lui	t3,0xfffe5
+00084:     1220:	428838ff f65eea15 	.insn	16, 0xfd1236e81b13b5e3f65eea15428838ff
+00085:     1228:	1b13b5e3 fd1236e8 
+00086:     1230:	4046                	.insn	2, 0x4046
+00087:     1232:	0174                	addi	a3,sp,140
+00088:     1234:	26bc                	fld	fa5,72(a3)
+00089:     1236:	c7d4                	sw	a3,12(a5)
+00090:     1238:	b178                	fsd	fa4,224(a0)
+00091:     123a:	68d6                	ld	a7,336(sp)
+00092:     123c:	edfba54b          	.insn	4, 0xedfba54b
+00093:     1240:	92418047          	fmsub.d	ft0,ft3,ft4,fs2,rne
+00094:     1244:	b6935ff7          	.insn	4, 0xb6935ff7
+00095:     1248:	2eb4                	fld	fa3,88(a3)
+00096:     124a:	00691ecb          	fnmsub.s	ft9,fs2,ft6,ft0,rtz
+00097:     124e:	f43e                	sd	a5,40(sp)
+00098:     1250:	b399                	j	0xf96
+00099:     1252:	9dfc                	.insn	2, 0x9dfc
+00100:     1254:	0b4d                	addi	s6,s6,19
+00101:     1256:	0b56                	slli	s6,s6,0x15
+00102:     1258:	6c82adcb          	.insn	4, 0x6c82adcb
+00103:     125c:	1f576483          	lwu	s1,501(a4)
+00104: 	...
+00105:     1400:	444c                	lw	a1,12(s0)
+00106:     1402:	5746                	lw	a4,112(sp)
+00107:     1404:	0002                	c.slli	zero,0x0
+00108:     1406:	0000                	unimp
+00109:     1408:	00000003          	lb	zero,0(zero) # 0x0
+00110:     140c:	7000                	ld	s0,32(s0)
+00111:     140e:	0024                	addi	s1,sp,8
+00112:     1410:	0212                	slli	tp,tp,0x4
+00113: 	...
+00114:     141e:	0000                	unimp
+00115:     1420:	28d9                	addiw	a7,a7,22 # 0x7016
+00116:     1422:	0939                	addi	s2,s2,14
+00117:     1424:	d289                	beqz	a3,0x1326
+00118:     1426:	e7c2                	sd	a6,456(sp)
+00119:     1428:	2412                	fld	fs0,256(sp)
+00120:     142a:	fb2a                	sd	a0,432(sp)
+00121:     142c:	d669                	beqz	a2,0x13f6
+00122:     142e:	66f8                	ld	a4,200(a3)
+00123:     1430:	5471                	li	s0,-4
+00124:     1432:	0f966903          	lwu	s2,249(a2)
+00125: GNU objdump returned a non-zero status or unsupported target syntax.
+00126: 
+00127: === CAPSTONE RISC-V RAW-BINARY DISASSEMBLY ===
+00128: Capstone version: 5.0.7
+00129: Architecture: RISC-V 64-bit
+00130: Payload file offset: 0x1000
+00131: Payload bytes: 2387968
+00132: Decoded instructions in first 0x400 payload bytes: 0
+00133: Mnemonic frequency: []
+00134: 
+00135: First decoded instructions:
+00136: 
+00137: Alignment comparison:
+00138: Start +0: 0 decoded instructions
+00139: Start +2: 0 decoded instructions
+00140: 
+00141: === COMPLETE ===
+00142: Report: /home/builder/zuma-re/reports/ldfw-toolchain-analysis-20261204T102815Z.txt
+
+====================================================================================================
+FILE: artifacts/home/zuma-re/reports/riscv-targeted-20261204T102346Z.txt
+====================================================================================================
+00001: === TARGETED RISCV ELF DISCOVERY ===
+00002: Mode: READ ONLY
+00003: No source changes, firmware changes, builds, commits, or device operations.
+00004: Report: /home/builder/zuma-re/reports/riscv-targeted-20261204T102346Z.txt
+00005: 
+00006: readelf                      /usr/bin/readelf
+00007: llvm-readelf                 /usr/bin/llvm-readelf
+00008: llvm-objdump                 /usr/bin/llvm-objdump
+00009: riscv64-linux-gnu-objdump    /usr/bin/riscv64-linux-gnu-objdump
+00010: timeout                      /usr/bin/timeout
+00011: 
+00012: === SEARCH ROOTS ===
+00013: 
+00014: --- /home/builder/zuma_emulation_project ---
+00015: 
+00016: --- /home/builder/mikethi/linux-omamobile ---
+00017: 
+00018: --- /home/builder/derekross/omamobile ---
+00019: 
+00020: --- /mnt/c/husky_native_runtime/husky_native_runtime/firmware ---
+00021: 
+00022: === SUMMARY ===
+00023: ELF-like files examined: 1
+00024: RISC-V ELF files identified: 0
+00025: No standalone RISC-V ELF was identified in the bounded search.
+00026: This does not mean the firmware contains no RISC-V code.
+00027: Raw firmware containers and embedded ELF payloads need separate inspection.
+00028: 
+00029: Report saved: /home/builder/zuma-re/reports/riscv-targeted-20261204T102346Z.txt
+
+====================================================================================================
+FILE: artifacts/home/zuma-re/reports/riscv-decoder-validation-20261204T103028Z/report.txt
+====================================================================================================
+00001: === RISCV DECODER VALIDATION ===
+00002: Mode: READ ONLY
+00003: No toolchain integration or firmware modifications.
+00004: Input: /home/builder/mikethi/linux-omamobile/ldfw.bin
+00005: 298d59475ead31078d4286ab3429c95ae6dc9de13b7bdc700b04aad6884b9a2e  /home/builder/mikethi/linux-omamobile/ldfw.bin
+00006: 
+00007: === CAPSTONE API / KNOWN-INSTRUCTION CONTROL ===
+00008: Capstone: 5.0.7
+00009: Architecture constant: 15
+00010: CS_ARCH_RISCV = 15
+00011: CS_MODE_RISCV32 = 1
+00012: CS_MODE_RISCV64 = 2
+00013: CS_MODE_RISCVC = 4
+00014: 
+00015: CS_MODE_RISCV32=1
+00016: rv32_addi => [('0x1000', 'addi', 'a0, a0, 1')]
+00017: rv64_addi => [('0x1000', 'addi', 'a0, a0, 1')]
+00018: compressed_nop => []
+00019: 
+00020: CS_MODE_RISCV64=2
+00021: rv32_addi => [('0x1000', 'addi', 'a0, a0, 1')]
+00022: rv64_addi => [('0x1000', 'addi', 'a0, a0, 1')]
+00023: compressed_nop => []
+00024: 
+00025: RV64 + compressed mode:
+00026: [('0x1000', 'c.nop', '')]
+00027: [('0x1000', 'addi', 'a0, a0, 1')]
+00028: 
+00029: === GNU RISC-V CONTROL DISASSEMBLY ===
+00030: 
+00031: /home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z/known-riscv.bin:     file format binary
+00032: 
+00033: 
+00034: Disassembly of section .data:
+00035: 
+00036: 0000000000000000 <.data>:
+00037:    0:	00150513          	addi	a0,a0,1
+00038:    4:	0001                	c.addi	zero,0
+00039: 
+00040: === GNU LDFW SAMPLE ===
+00041: 
+00042: /home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z/ldfw-sample.bin:     file format binary
+00043: 
+00044: 
+00045: Disassembly of section .data:
+00046: 
+00047: 0000000000001000 <.data>:
+00048:     1000:	1c0d998f          	.insn	4, 0x1c0d998f
+00049:     1004:	49213463          	.insn	4, 0x49213463
+00050:     1008:	c3b942f7          	.insn	4, 0xc3b942f7
+00051:     100c:	fee8b84f          	.insn	4, 0xfee8b84f
+00052:     1010:	a149                	c.j	0x1492
+00053:     1012:	e64d                	c.bnez	a2,0x10bc
+00054:     1014:	6ce2                	c.ldsp	s9,24(sp)
+00055:     1016:	36d98be3          	beq	s3,a3,0x1b8c
+00056:     101a:	6de0                	c.ld	s0,216(a1)
+00057:     101c:	3fe37767          	.insn	4, 0x3fe37767
+00058:     1020:	6516                	c.ldsp	a0,320(sp)
+00059:     1022:	cbf8                	c.sw	a4,84(a5)
+00060:     1024:	badd                	c.j	0xa1a
+00061:     1026:	38ca3903          	ld	s2,908(s4)
+00062:     102a:	ab2c9ccb          	fnmsub.d	fs9,fs9,fs2,fs5,rtz
+00063:     102e:	0ade                	c.slli	s5,0x17
+00064:     1030:	bd90                	c.fsd	fa2,56(a1)
+00065:     1032:	9e3d                	c.addw	a2,a5
+00066:     1034:	fff4                	c.sd	a3,248(a5)
+00067:     1036:	897a                	c.mv	s2,t5
+00068:     1038:	f63212cb          	.insn	4, 0xf63212cb
+00069:     103c:	34b2                	c.fldsp	fs1,296(sp)
+00070:     103e:	d908                	c.sw	a0,48(a0)
+00071:     1040:	0eb0                	c.addi4spn	a2,sp,856
+00072:     1042:	4431e837          	lui	a6,0x4431e
+00073:     1046:	8eb938cb          	.insn	4, 0x8eb938cb
+00074:     104a:	085e                	c.slli	a6,0x17
+00075:     104c:	329f 4b9d 177f      	.insn	6, 0x177f4b9d329f
+00076:     1052:	f77658af          	.insn	4, 0xf77658af
+00077:     1056:	5dfa1917          	auipc	s2,0x5dfa1
+00078:     105a:	da39                	c.beqz	a2,0xfb0
+00079:     105c:	52b4                	c.lw	a3,96(a3)
+00080:     105e:	5f655a87          	.insn	4, 0x5f655a87
+00081:     1062:	15fa                	c.slli	a1,0x3e
+00082:     1064:	c9ca53fb          	.insn	4, 0xc9ca53fb
+00083:     1068:	e314                	c.sd	a3,0(a4)
+00084:     106a:	50e2                	c.lwsp	ra,56(sp)
+00085:     106c:	7996                	c.ldsp	s3,352(sp)
+00086:     106e:	b9ad                	c.j	0xce8
+00087:     1070:	151c                	c.addi4spn	a5,sp,672
+00088:     1072:	6df8                	c.ld	a4,216(a1)
+00089:     1074:	af71                	c.j	0x1810
+00090:     1076:	145c73bb          	.insn	4, 0x145c73bb
+00091:     107a:	1d20                	c.addi4spn	s0,sp,696
+00092:     107c:	85ed                	c.srai	a1,0x1b
+00093:     107e:	6b5a                	c.ldsp	s6,400(sp)
+00094:     1080:	7d8a                	c.ldsp	s11,160(sp)
+00095:     1082:	c4d82763          	.insn	4, 0xc4d82763
+00096:     1086:	6546                	c.ldsp	a0,80(sp)
+00097:     1088:	7309                	c.lui	t1,0xfffe2
+00098:     108a:	1efd                	c.addi	t4,-1
+00099:     108c:	2b9f ab45 e302      	.insn	6, 0xe302ab452b9f
+00100:     1092:	cb00                	c.sw	s0,16(a4)
+00101:     1094:	28b2                	c.fldsp	fa7,264(sp)
+00102:     1096:	09a5                	c.addi	s3,9
+00103:     1098:	a2a5                	c.j	0x1200
+00104:     109a:	46ee                	c.lwsp	a3,216(sp)
+00105:     109c:	0106                	c.slli	sp,0x1
+00106:     109e:	1394                	c.addi4spn	a3,sp,480
+00107:     10a0:	ec0c                	c.sd	a1,24(s0)
+00108:     10a2:	2d79                	c.addiw	s10,30
+00109:     10a4:	71e0                	c.ld	s0,224(a1)
+00110:     10a6:	3a19                	c.addiw	s4,-26
+00111:     10a8:	ef6c                	c.sd	a1,216(a4)
+00112:     10aa:	1c342c6b          	.insn	4, 0x1c342c6b
+00113:     10ae:	d691                	c.beqz	a3,0xfba
+00114:     10b0:	0bf7bac3          	fmadd.d	fs5,fa5,ft11,ft1,rup
+00115:     10b4:	709a                	c.ldsp	ra,416(sp)
+00116:     10b6:	b6066847          	.insn	4, 0xb6066847
+00117:     10ba:	0319dfaf          	.insn	4, 0x0319dfaf
+00118:     10be:	fbea9fb3          	.insn	4, 0xfbea9fb3
+00119:     10c2:	0b39                	c.addi	s6,14
+00120:     10c4:	b10fd7c3          	fmadd.s	fa5,ft11,fa6,fs6,unknown
+00121:     10c8:	169e                	c.slli	a3,0x27
+00122:     10ca:	0bc0                	c.addi4spn	s0,sp,468
+00123:     10cc:	a34e                	c.fsdsp	fs3,384(sp)
+00124:     10ce:	8c7e                	c.mv	s8,t6
+00125:     10d0:	68778efb          	.insn	4, 0x68778efb
+00126:     10d4:	00da                	c.slli	ra,0x16
+00127:     10d6:	8e8c                	.insn	2, 0x8e8c
+00128:     10d8:	9d49898b          	.insn	4, 0x9d49898b
+00129:     10dc:	94c6                	c.add	s1,a7
+00130:     10de:	9d30                	.insn	2, 0x9d30
+00131:     10e0:	304d                	.insn	2, 0x304d
+00132:     10e2:	d936af07          	flw	ft10,-621(a3)
+00133:     10e6:	a831                	c.j	0x1102
+00134:     10e8:	9a68de83          	lhu	t4,-1626(a7)
+00135:     10ec:	441a                	c.lwsp	s0,132(sp)
+00136:     10ee:	e8e8                	c.sd	a0,208(s1)
+00137:     10f0:	ce6cca4b          	.insn	4, 0xce6cca4b
+00138:     10f4:	a684                	c.fsd	fs1,8(a3)
+00139:     10f6:	a0e2                	c.fsdsp	fs8,64(sp)
+00140:     10f8:	99a0                	.insn	2, 0x99a0
+00141: 
+00142: === LLVM TARGET SUPPORT ===
+00143: Ubuntu LLVM version 21.1.8
+00144:   Optimized build.
+00145: 
+00146: 
+00147:   Registered Targets:
+00148:     aarch64     - AArch64 (little endian)
+00149:     aarch64_32  - AArch64 (little endian ILP32)
+00150:     aarch64_be  - AArch64 (big endian)
+00151:   Registered Targets:
+00152:     riscv32     - 32-bit RISC-V
+00153:     riscv64     - 64-bit RISC-V
+00154: 
+00155: === PAYLOAD BLOCK COMPARISON ===
+00156: Payload length: 2387968
+00157: SHA256: 0642b4240e05640e43e84833f661dfeee68b6daa2d8fc23e21c8406c965eb5ef
+00158: block=   16 bytes first32 mean=3.94141 min=3.75000 max=4.00000
+00159: block=   32 bytes first32 mean=4.86814 min=4.68750 max=5.00000
+00160: block=   64 bytes first32 mean=5.76192 min=5.57016 max=5.93750
+00161: block=  256 bytes first32 mean=7.17230 min=7.04116 max=7.24969
+00162: block=  512 bytes first32 mean=7.58325 min=7.47725 max=7.65313
+00163: block= 1024 bytes first32 mean=7.80655 min=7.76418 max=7.83710
+00164: block= 4096 bytes first32 mean=7.95494 min=7.94467 max=7.96074
+00165: block=16384 bytes first32 mean=7.98869 min=7.98738 max=7.99020
+00166: Distinct bytes: 256
+00167: First 32 bytes: 8f 99 0d 1c 63 34 21 49 f7 42 b9 c3 4f b8 e8 fe 49 a1 4d e6 e2 6c e3 8b d9 36 e0 6d 67 77 e3 3f
+00168: 
+00169: === COMPLETE ===
+00170: Report directory: /home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z
+00171: GNU control: /home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z/known-riscv-gnu.txt
+00172: GNU sample:  /home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z/ldfw-gnu-disassembly.txt
+
+====================================================================================================
+FILE: artifacts/home/zuma-re/reports/riscv-decoder-validation-20261204T103028Z/ldfw-gnu-disassembly.txt
+====================================================================================================
+00001: 
+00002: /home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z/ldfw-sample.bin:     file format binary
+00003: 
+00004: 
+00005: Disassembly of section .data:
+00006: 
+00007: 0000000000001000 <.data>:
+00008:     1000:	1c0d998f          	.insn	4, 0x1c0d998f
+00009:     1004:	49213463          	.insn	4, 0x49213463
+00010:     1008:	c3b942f7          	.insn	4, 0xc3b942f7
+00011:     100c:	fee8b84f          	.insn	4, 0xfee8b84f
+00012:     1010:	a149                	c.j	0x1492
+00013:     1012:	e64d                	c.bnez	a2,0x10bc
+00014:     1014:	6ce2                	c.ldsp	s9,24(sp)
+00015:     1016:	36d98be3          	beq	s3,a3,0x1b8c
+00016:     101a:	6de0                	c.ld	s0,216(a1)
+00017:     101c:	3fe37767          	.insn	4, 0x3fe37767
+00018:     1020:	6516                	c.ldsp	a0,320(sp)
+00019:     1022:	cbf8                	c.sw	a4,84(a5)
+00020:     1024:	badd                	c.j	0xa1a
+00021:     1026:	38ca3903          	ld	s2,908(s4)
+00022:     102a:	ab2c9ccb          	fnmsub.d	fs9,fs9,fs2,fs5,rtz
+00023:     102e:	0ade                	c.slli	s5,0x17
+00024:     1030:	bd90                	c.fsd	fa2,56(a1)
+00025:     1032:	9e3d                	c.addw	a2,a5
+00026:     1034:	fff4                	c.sd	a3,248(a5)
+00027:     1036:	897a                	c.mv	s2,t5
+00028:     1038:	f63212cb          	.insn	4, 0xf63212cb
+00029:     103c:	34b2                	c.fldsp	fs1,296(sp)
+00030:     103e:	d908                	c.sw	a0,48(a0)
+00031:     1040:	0eb0                	c.addi4spn	a2,sp,856
+00032:     1042:	4431e837          	lui	a6,0x4431e
+00033:     1046:	8eb938cb          	.insn	4, 0x8eb938cb
+00034:     104a:	085e                	c.slli	a6,0x17
+00035:     104c:	329f 4b9d 177f      	.insn	6, 0x177f4b9d329f
+00036:     1052:	f77658af          	.insn	4, 0xf77658af
+00037:     1056:	5dfa1917          	auipc	s2,0x5dfa1
+00038:     105a:	da39                	c.beqz	a2,0xfb0
+00039:     105c:	52b4                	c.lw	a3,96(a3)
+00040:     105e:	5f655a87          	.insn	4, 0x5f655a87
+00041:     1062:	15fa                	c.slli	a1,0x3e
+00042:     1064:	c9ca53fb          	.insn	4, 0xc9ca53fb
+00043:     1068:	e314                	c.sd	a3,0(a4)
+00044:     106a:	50e2                	c.lwsp	ra,56(sp)
+00045:     106c:	7996                	c.ldsp	s3,352(sp)
+00046:     106e:	b9ad                	c.j	0xce8
+00047:     1070:	151c                	c.addi4spn	a5,sp,672
+00048:     1072:	6df8                	c.ld	a4,216(a1)
+00049:     1074:	af71                	c.j	0x1810
+00050:     1076:	145c73bb          	.insn	4, 0x145c73bb
+00051:     107a:	1d20                	c.addi4spn	s0,sp,696
+00052:     107c:	85ed                	c.srai	a1,0x1b
+00053:     107e:	6b5a                	c.ldsp	s6,400(sp)
+00054:     1080:	7d8a                	c.ldsp	s11,160(sp)
+00055:     1082:	c4d82763          	.insn	4, 0xc4d82763
+00056:     1086:	6546                	c.ldsp	a0,80(sp)
+00057:     1088:	7309                	c.lui	t1,0xfffe2
+00058:     108a:	1efd                	c.addi	t4,-1
+00059:     108c:	2b9f ab45 e302      	.insn	6, 0xe302ab452b9f
+00060:     1092:	cb00                	c.sw	s0,16(a4)
+00061:     1094:	28b2                	c.fldsp	fa7,264(sp)
+00062:     1096:	09a5                	c.addi	s3,9
+00063:     1098:	a2a5                	c.j	0x1200
+00064:     109a:	46ee                	c.lwsp	a3,216(sp)
+00065:     109c:	0106                	c.slli	sp,0x1
+00066:     109e:	1394                	c.addi4spn	a3,sp,480
+00067:     10a0:	ec0c                	c.sd	a1,24(s0)
+00068:     10a2:	2d79                	c.addiw	s10,30
+00069:     10a4:	71e0                	c.ld	s0,224(a1)
+00070:     10a6:	3a19                	c.addiw	s4,-26
+00071:     10a8:	ef6c                	c.sd	a1,216(a4)
+00072:     10aa:	1c342c6b          	.insn	4, 0x1c342c6b
+00073:     10ae:	d691                	c.beqz	a3,0xfba
+00074:     10b0:	0bf7bac3          	fmadd.d	fs5,fa5,ft11,ft1,rup
+00075:     10b4:	709a                	c.ldsp	ra,416(sp)
+00076:     10b6:	b6066847          	.insn	4, 0xb6066847
+00077:     10ba:	0319dfaf          	.insn	4, 0x0319dfaf
+00078:     10be:	fbea9fb3          	.insn	4, 0xfbea9fb3
+00079:     10c2:	0b39                	c.addi	s6,14
+00080:     10c4:	b10fd7c3          	fmadd.s	fa5,ft11,fa6,fs6,unknown
+00081:     10c8:	169e                	c.slli	a3,0x27
+00082:     10ca:	0bc0                	c.addi4spn	s0,sp,468
+00083:     10cc:	a34e                	c.fsdsp	fs3,384(sp)
+00084:     10ce:	8c7e                	c.mv	s8,t6
+00085:     10d0:	68778efb          	.insn	4, 0x68778efb
+00086:     10d4:	00da                	c.slli	ra,0x16
+00087:     10d6:	8e8c                	.insn	2, 0x8e8c
+00088:     10d8:	9d49898b          	.insn	4, 0x9d49898b
+00089:     10dc:	94c6                	c.add	s1,a7
+00090:     10de:	9d30                	.insn	2, 0x9d30
+00091:     10e0:	304d                	.insn	2, 0x304d
+00092:     10e2:	d936af07          	flw	ft10,-621(a3)
+00093:     10e6:	a831                	c.j	0x1102
+00094:     10e8:	9a68de83          	lhu	t4,-1626(a7)
+00095:     10ec:	441a                	c.lwsp	s0,132(sp)
+00096:     10ee:	e8e8                	c.sd	a0,208(s1)
+00097:     10f0:	ce6cca4b          	.insn	4, 0xce6cca4b
+00098:     10f4:	a684                	c.fsd	fs1,8(a3)
+00099:     10f6:	a0e2                	c.fsdsp	fs8,64(sp)
+00100:     10f8:	99a0                	.insn	2, 0x99a0
+00101:     10fa:	dd90                	c.sw	a2,56(a1)
+00102:     10fc:	aa6a                	c.fsdsp	fs10,272(sp)
+00103:     10fe:	a2077e4b          	fnmsub.d	ft8,fa4,ft0,fs4
+00104:     1102:	4e15                	c.li	t3,5
+00105:     1104:	9e86                	c.add	t4,ra
+00106:     1106:	fe89                	c.bnez	a3,0x1020
+00107:     1108:	1c59                	c.addi	s8,-10
+00108:     110a:	3601                	c.addiw	a2,-32
+00109:     110c:	2a7d8cb7          	lui	s9,0x2a7d8
+00110:     1110:	53ba                	c.lwsp	t2,172(sp)
+00111:     1112:	b6f1bceb          	.insn	4, 0xb6f1bceb
+00112:     1116:	37a120af          	.insn	4, 0x37a120af
+00113:     111a:	9bec                	.insn	2, 0x9bec
+00114:     111c:	d835                	c.beqz	s0,0x1090
+00115:     111e:	ea34                	c.sd	a3,80(a2)
+00116:     1120:	7e5d                	c.lui	t3,0xffff7
+00117:     1122:	826e                	c.mv	tp,s11
+00118:     1124:	1be7b0d7          	.insn	4, 0x1be7b0d7
+00119:     1128:	ec6a                	c.sdsp	s10,24(sp)
+00120:     112a:	170cba73          	csrrc	s4,0x170,s9
+00121:     112e:	5c31                	c.li	s8,-20
+00122:     1130:	fdb0                	c.sd	a2,120(a1)
+00123:     1132:	1c90                	c.addi4spn	a2,sp,624
+00124:     1134:	a590                	c.fsd	fa2,8(a1)
+00125:     1136:	1514                	c.addi4spn	a3,sp,672
+00126:     1138:	57b2                	c.lwsp	a5,44(sp)
+00127:     113a:	2495b57b          	.insn	4, 0x2495b57b
+00128:     113e:	29ce                	c.fldsp	fs3,208(sp)
+00129:     1140:	8382                	c.jr	t2
+00130:     1142:	5660                	c.lw	s0,108(a2)
+00131:     1144:	a96c3357          	.insn	4, 0xa96c3357
+00132:     1148:	0444f133          	.insn	4, 0x0444f133
+00133:     114c:	c609                	c.beqz	a2,0x1156
+00134:     114e:	2d66                	c.fldsp	fs10,88(sp)
+00135:     1150:	844a                	c.mv	s0,s2
+00136:     1152:	95087d6b          	.insn	4, 0x95087d6b
+00137:     1156:	1425                	c.addi	s0,-23
+00138:     1158:	b4696313          	ori	t1,s2,-1210
+00139:     115c:	e5e2                	c.sdsp	s8,200(sp)
+00140:     115e:	ecc1                	c.bnez	s1,0x11f6
+00141:     1160:	0c80                	c.addi4spn	s0,sp,592
+00142:     1162:	11cc                	c.addi4spn	a1,sp,228
+00143:     1164:	261e                	c.fldsp	fa2,448(sp)
+00144:     1166:	8d69                	c.and	a0,a0
+00145:     1168:	825e                	c.mv	tp,s7
+00146:     116a:	e7908d3f 68d6be06 	.insn	8, 0x68d6be06e7908d3f
+00147:     1172:	8428                	.insn	2, 0x8428
+00148:     1174:	d7fd                	c.beqz	a5,0x1162
+00149:     1176:	dd44                	c.sw	s1,60(a0)
+00150:     1178:	9755                	c.srai	a4,0x35
+00151:     117a:	64e6                	c.ldsp	s1,88(sp)
+00152:     117c:	a974                	c.fsd	fa3,208(a0)
+00153:     117e:	924d                	c.srli	a2,0x33
+00154:     1180:	8588                	.insn	2, 0x8588
+00155:     1182:	ac50                	c.fsd	fa2,152(s0)
+00156:     1184:	efc057a7          	.insn	4, 0xefc057a7
+00157:     1188:	bb078303          	lb	t1,-1104(a5)
+00158:     118c:	24de                	c.fldsp	fs1,464(sp)
+00159:     118e:	9fe4                	.insn	2, 0x9fe4
+00160:     1190:	9ef5                	.insn	2, 0x9ef5
+00161:     1192:	18a1                	c.addi	a7,-24
+00162:     1194:	5939                	c.li	s2,-18
+00163:     1196:	4992                	c.lwsp	s3,4(sp)
+00164:     1198:	98b4                	.insn	2, 0x98b4
+00165:     119a:	25de                	c.fldsp	fa1,464(sp)
+00166:     119c:	bcd9                	c.j	0xc72
+00167:     119e:	b2902b77          	.insn	4, 0xb2902b77
+00168:     11a2:	35e8                	c.fld	fa0,232(a1)
+00169:     11a4:	1f3e                	c.slli	t5,0x2f
+00170:     11a6:	8345                	c.srli	a4,0x11
+00171:     11a8:	a4c9                	c.j	0x146a
+00172:     11aa:	095be763          	bltu	s7,s5,0x1238
+00173:     11ae:	ddbd23bb          	.insn	4, 0xddbd23bb
+00174:     11b2:	dfd5                	c.beqz	a5,0x116e
+00175:     11b4:	782e                	c.ldsp	a6,232(sp)
+00176:     11b6:	2395a6f7          	.insn	4, 0x2395a6f7
+00177:     11ba:	8a2d                	c.andi	a2,11
+00178:     11bc:	5614                	c.lw	a3,40(a2)
+00179:     11be:	8925                	c.andi	a0,9
+00180:     11c0:	cd7c14f3          	csrrw	s1,0xcd7,s8
+[TRUNCATED: 1396 additional lines; original line count 1576]
+
+====================================================================================================
+FILE: artifacts/home/zuma-re/reports/aoc-driver-framework-20261204-084418/aoc-driver-framework.txt
+====================================================================================================
+00001: AOC / USF / LDFW DRIVER FRAMEWORK EVIDENCE
+00002: Mode: READ ONLY
+00003: No firmware execution, build, flash, network, or source modifications.
+00004: Kernel: /home/builder/omamobile-kernel/linux
+00005: Firmware: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/aoc.bin
+00006: Date: 2026-12-04T08:44:19-05:00
+00007: 
+00008: === SOURCE TREE IDENTITY ===
+00009: 9450a2f14af3178b0ff65ff5e1117bf9696dea58
+00010: omamobile
+00011: 
+00012: === LINUX DRIVER FRAMEWORK SEARCH ===
+00013: 
+00014: --- DRIVER CANDIDATE: /home/builder/omamobile-kernel/linux/drivers/soc/imx/soc-imx8m.c
+00015: Subsystems: TRUSTY_SMC
+00016: 44: [TRUSTY_SMC] #ifdef CONFIG_HAVE_ARM_SMCCC
+00017: 47: [TRUSTY_SMC] 	struct arm_smccc_res res;
+00018: 49: [TRUSTY_SMC] 	arm_smccc_smc(IMX_SIP_GET_SOC_INFO, 0, 0, 0, 0, 0, 0, 0, &res);
+00019: 
+00020: --- DRIVER CANDIDATE: /home/builder/omamobile-kernel/linux/drivers/soc/imx/soc-imx9.c
+00021: Subsystems: TRUSTY_SMC
+00022: 23: [TRUSTY_SMC] 	struct arm_smccc_res res;
+00023: 48: [TRUSTY_SMC] 	arm_smccc_smc(IMX_SIP_GET_SOC_INFO, 0, 0, 0, 0, 0, 0, 0, &res);
+00024: 
+00025: --- DRIVER CANDIDATE: /home/builder/omamobile-kernel/linux/drivers/soc/qcom/smsm.c
+00026: Subsystems: SHARED_MEMORY
+00027: 19: [SHARED_MEMORY]  * This driver implements the Qualcomm Shared Memory State Machine, a mechanism
+00028: 22: [SHARED_MEMORY]  * The implementation is based on two sections of shared memory; the first
+00029: 40: [SHARED_MEMORY]  * A third, optional, shared memory region might contain information regarding
+00030: 46: [SHARED_MEMORY]  * Shared memory identifiers, used to acquire handles to respective memory
+00031: 599: [SHARED_MEMORY] 		dev_err(&pdev->dev, "unable to acquire shared memory interrupt mask\n");
+00032: 693: [SHARED_MEMORY] MODULE_DESCRIPTION("Qualcomm Shared Memory State Machine driver");
+00033: 
+00034: --- DRIVER CANDIDATE: /home/builder/omamobile-kernel/linux/drivers/soc/qcom/smp2p.c
+00035: Subsystems: SHARED_MEMORY
+00036: 25: [SHARED_MEMORY]  * The Shared Memory Point to Point (SMP2P) protocol facilitates communication
+00037: 801: [SHARED_MEMORY] MODULE_DESCRIPTION("Qualcomm Shared Memory Point to Point driver");
+00038: 
+00039: --- DRIVER CANDIDATE: /home/builder/omamobile-kernel/linux/drivers/soc/qcom/llcc-qcom.c
+00040: Subsystems: SHARED_MEMORY, WIN32T_WINDOW
+00041: 186: [SHARED_MEMORY]  * struct tcm_mem_info - SC TCM Shared memory details
+00042: 188: [SHARED_MEMORY]  * @offset: offset of TCM shared memory details
+00043: 216: [SHARED_MEMORY]  * struct slc_sct_mem - Shared memory structure
+00044: 219: [SHARED_MEMORY]  * @tcm_mem_info: TCM shared memory presence & offset info
+00045: 5437: [SHARED_MEMORY] 		dev_err(dev, "Unable to locate DT /reserved-memory resource\n");
+00046: 5443: [SHARED_MEMORY] 		dev_err(dev, "Failed to memremap SLC shared memory\n");
+00047: 
+00048: --- DRIVER CANDIDATE: /home/builder/omamobile-kernel/linux/drivers/soc/qcom/mdt_loader.c
+00049: Subsystems: FIRMWARE_LOADING, SHARED_MEMORY, WIN32T_WINDOW
+00050: 105: [SHARED_MEMORY]  * qcom_mdt_get_size() - acquire size of the memory region needed to load mdt
+00051: 329: [SHARED_MEMORY]  * @mem_region:	allocated memory region to load firmware into
+00052: 330: [SHARED_MEMORY]  * @mem_phys:	physical address of allocated memory region
+00053: 331: [SHARED_MEMORY]  * @mem_size:	size of the allocated memory region
+00054: 447: [SHARED_MEMORY]  * @mem_region:	allocated memory region to load firmware into
+00055: 448: [SHARED_MEMORY]  * @mem_phys:	physical address of allocated memory region
+00056: 449: [SHARED_MEMORY]  * @mem_size:	size of the allocated memory region
+00057: 
+00058: --- DRIVER CANDIDATE: /home/builder/omamobile-kernel/linux/drivers/soc/qcom/rmtfs_mem.c
+00059: Subsystems: DMA_FRAMEWORK, SHARED_MEMORY, WIN32T_WINDOW
+00060: 184: [SHARED_MEMORY] 		dev_err(&pdev->dev, "failed to acquire memory region\n");
+00061: 
+00062: --- DRIVER CANDIDATE: /home/builder/omamobile-kernel/linux/drivers/soc/qcom/smem.c
+00063: Subsystems: SHARED_MEMORY, WIN32T_WINDOW
+00064: 23: [SHARED_MEMORY]  * The Qualcomm shared memory system is a allocate only heap structure that
+00065: 29: [SHARED_MEMORY]  * the main shared memory block.
+00066: 33: [SHARED_MEMORY]  * parts of the shared memory space.
+00067: 43: [SHARED_MEMORY]  * (or hosts) and their location in the main shared memory region.
+00068: 46: [SHARED_MEMORY]  * the partition and holds properties for the two internal memory regions. The
+00069: 61: [SHARED_MEMORY]  * To synchronize allocations in the shared memory heaps a remote spinlock must
+00070: 108: [SHARED_MEMORY]  * @aux_base:	base address for the memory region used by this unit, or 0 for
+00071: 141: [SHARED_MEMORY]  * @offset:	offset, within the main shared memory region, of the partition
+00072: 256: [SHARED_MEMORY]  * @size:	size of the memory region
+00073: 275: [SHARED_MEMORY]  * @regions:	list of the memory regions defining the shared memory
+00074: 1170: [SHARED_MEMORY] 		 * Fall back to the memory-region reference, if we're not a
+00075: 1171: [SHARED_MEMORY] 		 * reserved-memory node.
+00076: 1173: [SHARED_MEMORY] 		ret = qcom_smem_resolve_mem(smem, "memory-region", &smem->regions[0]);
+00077: 1306: [SHARED_MEMORY] MODULE_DESCRIPTION("Qualcomm Shared Memory Manager");
+00078: 
+00079: --- DRIVER CANDIDATE: /home/builder/omamobile-kernel/linux/drivers/soc/qcom/cmd-db.c
+00080: Subsystems: SHARED_MEMORY
+00081: 70: [SHARED_MEMORY]  * @reserved: reserved memory
+00082: 348: [SHARED_MEMORY] 		dev_err(&pdev->dev, "failed to acquire memory region\n");
+00083: 
+00084: --- DRIVER CANDIDATE: /home/builder/omamobile-kernel/linux/drivers/soc/fsl/qbman/qman_ccsr.c
+00085: Subsystems: SHARED_MEMORY, WIN32T_WINDOW
+00086: 445: [SHARED_MEMORY]  * Both areas are reserved using the device tree reserved memory framework
+00087: 685: [SHARED_MEMORY] 	ret = gen_pool_add(qm_qpalloc, qm_channel_pool1 | DPAA_GENALLOC_OFF,
+00088: 692: [SHARED_MEMORY] 	ret = gen_pool_add(qm_cgralloc, DPAA_GENALLOC_OFF, cgrid_num, -1);
+00089: 702: [SHARED_MEMORY] 	ret = gen_pool_add(qm_fqalloc, QM_FQID_RANGE_START | DPAA_GENALLOC_OFF,
+00090: 778: [SHARED_MEMORY] 	* Order of memory regions is assumed as FQD followed by PFDR
+00091: 834: [SHARED_MEMORY] 	qm_fqalloc = devm_gen_pool_create(dev, 0, -1, "qman-fqalloc");
+00092: 841: [SHARED_MEMORY] 	qm_qpalloc = devm_gen_pool_create(dev, 0, -1, "qman-qpalloc");
+00093: 848: [SHARED_MEMORY] 	qm_cgralloc = devm_gen_pool_create(dev, 0, -1, "qman-cgralloc");
+00094: 
+00095: --- DRIVER CANDIDATE: /home/builder/omamobile-kernel/linux/drivers/soc/fsl/qbman/dpaa_sys.c
+00096: Subsystems: DMA_FRAMEWORK, SHARED_MEMORY, WIN32T_WINDOW
+00097: 35: [SHARED_MEMORY]  * Initialize a devices private memory region
+00098: 45: [SHARED_MEMORY] 	mem_node = of_parse_phandle(dev->of_node, "memory-region", idx);
+00099: 49: [SHARED_MEMORY] 			dev_err(dev, "No memory-region found for index %d or compatible '%s'\n",
+00100: 65: [SHARED_MEMORY] 	 * so upon kexec() the same memory region address will be preserved.
+00101: 
+00102: --- DRIVER CANDIDATE: /home/builder/omamobile-kernel/linux/drivers/soc/fsl/qbman/bman.c
+00103: Subsystems: SHARED_MEMORY
+00104: 666: [SHARED_MEMORY] struct gen_pool *bm_bpalloc;
+00105: 672: [SHARED_MEMORY] 	addr = gen_pool_alloc(bm_bpalloc, count);
+00106: 691: [SHARED_MEMORY] 	gen_pool_free(bm_bpalloc, bpid | DPAA_GENALLOC_OFF, 1);
+00107: 
+00108: --- DRIVER CANDIDATE: /home/builder/omamobile-kernel/linux/drivers/soc/fsl/qbman/bman_priv.h
+00109: Subsystems: SHARED_MEMORY
+00110: 46: [SHARED_MEMORY] extern struct gen_pool *bm_bpalloc;
+00111: 
+00112: --- DRIVER CANDIDATE: /home/builder/omamobile-kernel/linux/drivers/soc/fsl/qbman/qman.c
+00113: Subsystems: DMA_FRAMEWORK, SHARED_MEMORY, WIN32T_WINDOW
+00114: 1860: [SHARED_MEMORY] 			gen_pool_free(qm_fqalloc, fq->fqid | DPAA_GENALLOC_OFF, 1);
+00115: 2907: [SHARED_MEMORY] struct gen_pool *qm_fqalloc; /* FQID allocator */
+00116: 2908: [SHARED_MEMORY] struct gen_pool *qm_qpalloc; /* pool-channel allocator */
+00117: 2909: [SHARED_MEMORY] struct gen_pool *qm_cgralloc; /* CGR ID allocator */
+00118: 2911: [SHARED_MEMORY] static int qman_alloc_range(struct gen_pool *p, u32 *result, u32 cnt)
+00119: 2918: [SHARED_MEMORY] 	addr = gen_pool_alloc(p, cnt);
+00120: 2954: [SHARED_MEMORY] 	gen_pool_free(qm_fqalloc, fqid | DPAA_GENALLOC_OFF, 1);
+00121: 3014: [SHARED_MEMORY] 	gen_pool_free(qm_qpalloc, qp | DPAA_GENALLOC_OFF, 1);
+00122: 3068: [SHARED_MEMORY] 	gen_pool_free(qm_cgralloc, cgrid | DPAA_GENALLOC_OFF, 1);
+00123: 
+00124: --- DRIVER CANDIDATE: /home/builder/omamobile-kernel/linux/drivers/soc/fsl/qbman/qman_priv.h
+00125: Subsystems: DMA_FRAMEWORK, SHARED_MEMORY
+00126: 190: [SHARED_MEMORY] extern struct gen_pool *qm_fqalloc; /* FQID allocator */
+00127: 191: [SHARED_MEMORY] extern struct gen_pool *qm_qpalloc; /* pool-channel allocator */
+00128: 192: [SHARED_MEMORY] extern struct gen_pool *qm_cgralloc; /* CGR ID allocator */
+00129: 
+00130: --- DRIVER CANDIDATE: /home/builder/omamobile-kernel/linux/drivers/soc/fsl/qbman/dpaa_sys.h
+00131: Subsystems: SHARED_MEMORY, WIN32T_WINDOW
+00132: 103: [SHARED_MEMORY] /* Initialize the devices private memory region */
+00133: 
+00134: --- DRIVER CANDIDATE: /home/builder/omamobile-kernel/linux/drivers/soc/fsl/qbman/bman_ccsr.c
+00135: Subsystems: DMA_FRAMEWORK, SHARED_MEMORY, WIN32T_WINDOW
+00136: 267: [SHARED_MEMORY] 	bm_bpalloc = devm_gen_pool_create(dev, 0, -1, "bman-bpalloc");
+00137: 275: [SHARED_MEMORY] 	ret = gen_pool_add(bm_bpalloc, DPAA_GENALLOC_OFF, bm_pool_cnt, -1);
+00138: 
+00139: --- DRIVER CANDIDATE: /home/builder/omamobile-kernel/linux/drivers/soc/fsl/qe/qe_common.c
+00140: Subsystems: SHARED_MEMORY, WIN32T_WINDOW
+00141: 28: [SHARED_MEMORY] static struct gen_pool *muram_pool;
+00142: 68: [SHARED_MEMORY] 	muram_pool = gen_pool_create(0, -1);
+00143: 84: [SHARED_MEMORY] 		ret = gen_pool_add(muram_pool, r.start - muram_pbase +
+00144: 100: [SHARED_MEMORY] 	gen_pool_destroy(muram_pool);
+00145: 124: [SHARED_MEMORY] 	start = gen_pool_alloc_algo(muram_pool, size, algo, data);
+00146: 156: [SHARED_MEMORY] 	start = cpm_muram_alloc_common(size, gen_pool_first_fit_align,
+00147: 186: [SHARED_MEMORY] 	gen_pool_free(muram_pool, offset + GENPOOL_OFFSET, size);
+00148: 251: [SHARED_MEMORY] 	start = cpm_muram_alloc_common(size, gen_pool_fixed_alloc,
+00149: 
+00150: --- DRIVER CANDIDATE: /home/builder/omamobile-kernel/linux/drivers/soc/mediatek/mtk-dvfsrc.c
+00151: Subsystems: TRUSTY_SMC
+00152: 652: [TRUSTY_SMC] 	struct arm_smccc_res ares;
+00153: 672: [TRUSTY_SMC] 	arm_smccc_smc(MTK_SIP_DVFSRC_VCOREFS_CONTROL, MTK_SIP_DVFSRC_INIT,
+00154: 695: [TRUSTY_SMC] 	arm_smccc_smc(MTK_SIP_DVFSRC_VCOREFS_CONTROL, MTK_SIP_DVFSRC_START,
+00155: 
+00156: --- DRIVER CANDIDATE: /home/builder/omamobile-kernel/linux/drivers/soc/apple/mailbox.c
+00157: Subsystems: POWER_SLEEP, SHARED_MEMORY
+00158: 11: [SHARED_MEMORY]  * messages and shared memory buffers.
+00159: 30: [POWER_SLEEP] #include <linux/pm_runtime.h>
+00160: 250: [POWER_SLEEP] 	ret = pm_runtime_resume_and_get(mbox->dev);
+00161: 281: [POWER_SLEEP] 	pm_runtime_mark_last_busy(mbox->dev);
+00162: 282: [POWER_SLEEP] 	pm_runtime_put_autosuspend(mbox->dev);
+00163: 387: [POWER_SLEEP] 	ret = devm_pm_runtime_enable(dev);
+00164: 
+00165: --- DRIVER CANDIDATE: /home/builder/omamobile-kernel/linux/drivers/soc/tegra/pmc.c
+00166: Subsystems: PINCTRL_GPIO, POWER_SLEEP, SHARED_MEMORY, TRUSTY_SMC
+00167: 38: [PINCTRL_GPIO] #include <linux/pinctrl/pinconf-generic.h>
+00168: 39: [PINCTRL_GPIO] #include <linux/pinctrl/pinconf.h>
+00169: 52: [POWER_SLEEP] #include <linux/syscore_ops.h>
+00170: 163: [PINCTRL_GPIO] #define  PMC_SCRATCH55_PINMUX_SHIFT	24
+00171: 520: [POWER_SLEEP] 	.suspend_mode = TEGRA_SUSPEND_NOT_READY,
+00172: 532: [TRUSTY_SMC] 	struct arm_smccc_res res;
+00173: 535: [TRUSTY_SMC] 		arm_smccc_smc(TEGRA_SMC_PMC, TEGRA_SMC_PMC_READ, offset, 0, 0,
+00174: 555: [TRUSTY_SMC] 	struct arm_smccc_res res;
+00175: 558: [TRUSTY_SMC] 		arm_smccc_smc(TEGRA_SMC_PMC, TEGRA_SMC_PMC_WRITE, offset,
+00176: 2003: [PINCTRL_GPIO] 	u32 pmu_addr, ctrl_id, reg_addr, reg_data, pinmux;
+00177: 2037: [PINCTRL_GPIO] 	if (of_property_read_u32(np, "nvidia,pinmux-id", &pinmux))
+00178: 2038: [PINCTRL_GPIO] 		pinmux = 0;
+00179: 2050: [PINCTRL_GPIO] 	value |= pinmux << PMC_SCRATCH55_PINMUX_SHIFT;
+00180: 2108: [PINCTRL_GPIO] 	.dt_node_to_map = pinconf_generic_dt_node_to_map_pin,
+[TRUNCATED: 18916 additional lines; original line count 19096]
+
+====================================================================================================
+FILE: artifacts/home/zuma-re/reports/aoc-exynos-callchains-20261204-090438/aoc-lifecycle.txt
+====================================================================================================
+00001: === aoc-lifecycle ===
+00002: Pattern: platform_driver|of_match_table|MODULE_DEVICE_TABLE|probe[[:space:]]*=|remove[[:space:]]*=|devm_|aoc_channel|channel.*(create|open|send|read|write)
+00003: 
+00004: 166-   164	static int aoc_configure_iommu(struct aoc_prvdata *p, const struct firmware *fw);
+00005: 167-   165	
+00006: 168-   166	static struct bus_type aoc_bus_type = {
+00007: 169-   167		.name = "aoc",
+00008: 170-   168		.match = aoc_bus_match,
+00009: 171:   169		.probe = aoc_bus_probe,
+00010: 172:   170		.remove = aoc_bus_remove,
+00011: 173-   171	};
+00012: 174-   172	
+00013: 175-   173	struct aoc_client {
+00014: 176-   174		int client_id;
+00015: 177-   175		int endpoint;
+00016: --
+00017: 663-   661		}
+00018: 664-   662	
+00019: 665-   663		ipc_offset = _aoc_fw_ipc_offset(fw);
+00020: 666-   664		version = _aoc_fw_version(fw);
+00021: 667-   665	
+00022: 668:   666		prvdata->firmware_version = devm_kasprintf(dev, GFP_KERNEL, "%s", version);
+00023: 669-   667	
+00024: 670-   668		pr_notice("successfully loaded firmware version %s type %s",
+00025: 671-   669			  version ? version : "unknown",
+00026: 672-   670			  _aoc_fw_is_release(fw) ? "release" : "development");
+00027: 673-   671	
+00028: --
+00029: 1265-  1263			.data = &gs201_aoc_data,
+00030: 1266-  1264		},
+00031: 1267-  1265		{ .compatible = "google,zumapro-aoc", .data = &zumapro_aoc_data },
+00032: 1268-  1266		{},
+00033: 1269-  1267	};
+00034: 1270:  1268	MODULE_DEVICE_TABLE(of, aoc_match);
+00035: 1271-  1269	
+00036: 1272:  1270	static struct platform_driver aoc_driver = {
+00037: 1273:  1271		.probe = aoc_platform_probe,
+00038: 1274:  1272		.remove = aoc_platform_remove,
+00039: 1275-  1273		.shutdown = aoc_platform_shutdown,
+00040: 1276-  1274		.driver = {
+00041: 1277-  1275				.name = "aoc",
+00042: 1278-  1276				.pm = &aoc_core_pm_ops,
+00043: 1279:  1277				.of_match_table = of_match_ptr(aoc_match),
+00044: 1280-  1278			},
+00045: 1281-  1279	};
+00046: 1282-  1280	
+00047: 1283-  1281	static int aoc_bus_match(struct device *dev, const struct device_driver *drv)
+00048: 1284-  1282	{
+00049: --
+00050: 1522-  1520				pr_err("service %d invalid\n", i);
+00051: 1523-  1521				goto err;
+00052: 1524-  1522			}
+00053: 1525-  1523		}
+00054: 1526-  1524	
+00055: 1527:  1525		prvdata->services = devm_kcalloc(prvdata->dev, s, sizeof(struct aoc_service_dev *), GFP_KERNEL);
+00056: 1528-  1526		if (!prvdata->services) {
+00057: 1529-  1527			dev_err(prvdata->dev, "failed to allocate service array\n");
+00058: 1530-  1528			goto err;
+00059: 1531-  1529		}
+00060: 1532-  1530	
+00061: 1533-  1531		prvdata->total_services = s;
+00062: 1534-  1532	
+00063: 1535-  1533		if (prvdata->read_blocked_mask == NULL) {
+00064: 1536:  1534			prvdata->read_blocked_mask = devm_kcalloc(prvdata->dev, BITS_TO_LONGS(s),
+00065: 1537-  1535								  sizeof(unsigned long), GFP_KERNEL);
+00066: 1538-  1536			if (!prvdata->read_blocked_mask)
+00067: 1539-  1537				goto err;
+00068: 1540-  1538		}
+00069: 1541-  1539	
+00070: 1542-  1540		if (prvdata->write_blocked_mask == NULL) {
+00071: 1543:  1541			prvdata->write_blocked_mask = devm_kcalloc(prvdata->dev, BITS_TO_LONGS(s),
+00072: 1544-  1542								  sizeof(unsigned long), GFP_KERNEL);
+00073: 1545-  1543			if (!prvdata->write_blocked_mask)
+00074: 1546-  1544				goto err;
+00075: 1547-  1545		}
+00076: 1548-  1546	
+00077: --
+00078: 1664-  1662					(const char **)&prvdata->dmic_power_list,
+00079: 1665-  1663					prvdata->dmic_power_count);
+00080: 1666-  1664	
+00081: 1667-  1665		for (i = 0; i < prvdata->dmic_power_count; i++) {
+00082: 1668-  1666			prvdata->dmic_regulator[i] =
+00083: 1669:  1667				devm_regulator_get_exclusive(prvdata->dev, prvdata->dmic_power_list[i]);
+00084: 1670-  1668			if (IS_ERR_OR_NULL(prvdata->dmic_regulator[i])) {
+00085: 1671-  1669				prvdata->dmic_regulator[i] = NULL;
+00086: 1672-  1670				pr_err("failed to get %s regulator.", prvdata->dmic_power_list[i]);
+00087: 1673-  1671			}
+00088: 1674-  1672		}
+00089: --
+00090: 1752-  1750	
+00091: 1753-  1751			if (aoc_control)
+00092: 1754-  1752				aoc_control->magic = 0;
+00093: 1755-  1753	
+00094: 1756-  1754			if (prvdata->services) {
+00095: 1757:  1755				devm_kfree(prvdata->dev, prvdata->services);
+00096: 1758-  1756				prvdata->services = NULL;
+00097: 1759-  1757				prvdata->total_services = 0;
+00098: 1760-  1758			}
+00099: 1761-  1759	
+00100: 1762-  1760			/* wakeup AOC before calling GSA */
+00101: --
+00102: 2415-  2413		struct device *gsa = gsa_get_device(prvdata->dev);
+00103: 2416-  2414	
+00104: 2417-  2415		if (IS_ERR(gsa))
+00105: 2418-  2416			return PTR_ERR(gsa);
+00106: 2419-  2417		prvdata->gsa_dev = gsa;
+00107: 2420:  2418		return devm_add_action_or_reset(prvdata->dev, release_gsa_device, gsa);
+00108: 2421-  2419	}
+00109: 2422-  2420	
+00110: 2423-  2421	static void release_sysmmu(void *mmu)
+00111: 2424-  2422	{
+00112: 2425-  2423		aoc_sysmmu_put(mmu);
+00113: --
+00114: 2704-  2702			rc = -EEXIST;
+00115: 2705-  2703			goto err_platform_not_null;
+00116: 2706-  2704		}
+00117: 2707-  2705		aoc_node = dev->of_node;
+00118: 2708-  2706	
+00119: 2709:  2707		prvdata = devm_kzalloc(dev, sizeof(*prvdata), GFP_KERNEL);
+00120: 2710-  2708		if (!prvdata) {
+00121: 2711-  2709			rc = -ENOMEM;
+00122: 2712-  2710			goto err_failed_prvdata_alloc;
+00123: 2713-  2711		}
+00124: 2714-  2712		prvdata->soc = of_device_get_match_data(dev);
+00125: --
+00126: 2720-  2718		if (prvdata->soc->ordered_sensor_supplies) {
+00127: 2721-  2719			rc = aoc_sensor_power_init(dev, &prvdata->sensor_power);
+00128: 2722-  2720			if (rc)
+00129: 2723-  2721				return rc;
+00130: 2724-  2722		}
+00131: 2725:  2723		rc = devm_clk_bulk_get_all(dev, &prvdata->dvfs_clks);
+00132: 2726-  2724		if (rc < 0)
+00133: 2727-  2725			return dev_err_probe(dev, rc, "failed to get the DVFS clocks\n");
+00134: 2728-  2726		prvdata->num_dvfs_clks = rc;
+00135: 2729-  2727		aoc_platform_device = pdev;
+00136: 2730-  2728		mem_node = of_parse_phandle(aoc_node, "memory-region", 0);
+00137: --
+00138: 2733-  2731		if (platform_probe_parse_dt(dev, aoc_node) < 0) {
+00139: 2734-  2732			rc = -EINVAL;
+00140: 2735-  2733			goto err_invalid_dt;
+00141: 2736-  2734		}
+00142: 2737-  2735	
+00143: 2738:  2736		prvdata->mbox_channels = devm_kzalloc(dev,
+00144: 2739-  2737			sizeof(struct mbox_slot) * prvdata->aoc_mbox_channels, GFP_KERNEL);
+00145: 2740-  2738		if (!prvdata->mbox_channels) {
+00146: 2741-  2739			rc = -ENOMEM;
+00147: 2742-  2740			goto err_failed_prvdata_alloc;
+00148: 2743-  2741		}
+00149: --
+00150: 2824-  2822			prvdata->mmu = aoc_sysmmu_get(dev);
+00151: 2825-  2823			if (IS_ERR(prvdata->mmu)) {
+00152: 2826-  2824				rc = PTR_ERR(prvdata->mmu);
+00153: 2827-  2825				goto err_watchdog_iommu_irq;
+00154: 2828-  2826			}
+00155: 2829:  2827			ret = devm_add_action_or_reset(dev, release_sysmmu, prvdata->mmu);
+00156: 2830-  2828			if (ret) {
+00157: 2831-  2829				rc = ret;
+00158: 2832-  2830				goto err_watchdog_iommu_irq;
+00159: 2833-  2831			}
+00160: 2834-  2832		}
+00161: 2835-  2833		if (!prvdata->soc->firmware_managed_mmu) {
+00162: 2836-  2834			prvdata->s2mpu_virt =
+00163: 2837:  2835				devm_platform_ioremap_resource_byname(pdev, "s2mpu");
+00164: 2838-  2836			if (IS_ERR(prvdata->s2mpu_virt)) {
+00165: 2839-  2837				rc = PTR_ERR(prvdata->s2mpu_virt);
+00166: 2840-  2838				goto err_watchdog_iommu_irq;
+00167: 2841-  2839			}
+00168: 2842-  2840		}
+00169: 2843-  2841		prvdata->chipid_virt =
+00170: 2844:  2842			devm_platform_ioremap_resource_byname(pdev, "chipid");
+00171: 2845-  2843		if (IS_ERR(prvdata->chipid_virt)) {
+00172: 2846-  2844			rc = PTR_ERR(prvdata->chipid_virt);
+00173: 2847-  2845			goto err_watchdog_iommu_irq;
+00174: 2848-  2846		}
+00175: 2849-  2847		aoc_chipid_virt = prvdata->chipid_virt;
+00176: --
+00177: 2851-  2849	
+00178: 2852-  2850		pr_notice("found aoc with interrupt:%d dram:%pR\n", aoc_irq,
+00179: 2853-  2851			  &prvdata->dram_resource);
+00180: 2854-  2852	
+[TRUNCATED: 323 additional lines; original line count 503]
+
+====================================================================================================
+FILE: artifacts/home/zuma-re/reports/aoc-exynos-callchains-20261204-090438/aoc-transport-buffer.txt
+====================================================================================================
+00001: === aoc-transport-buffer ===
+00002: Pattern: mbox_|mailbox|doorbell|shared.memory|dma_(alloc|map|sync|buf)|iommu|ring.buffer|channel.*(send|recv|read|write)
+00003: 
+00004: 161-   159	
+00005: 162-   160	static int aoc_bus_match(struct device *dev, const struct device_driver *drv);
+00006: 163-   161	static int aoc_bus_probe(struct device *dev);
+00007: 164-   162	static void aoc_bus_remove(struct device *dev);
+00008: 165-   163	
+00009: 166:   164	static int aoc_configure_iommu(struct aoc_prvdata *p, const struct firmware *fw);
+00010: 167-   165	
+00011: 168-   166	static struct bus_type aoc_bus_type = {
+00012: 169-   167		.name = "aoc",
+00013: 170-   168		.match = aoc_bus_match,
+00014: 171-   169		.probe = aoc_bus_probe,
+00015: --
+00016: 365-   363		}
+00017: 366-   364	
+00018: 367-   365		return true;
+00019: 368-   366	}
+00020: 369-   367	
+00021: 370:   368	static void free_mailbox_channels(struct aoc_prvdata *prv);
+00022: 371-   369	
+00023: 372:   370	static int allocate_mailbox_channels(struct aoc_prvdata *prv)
+00024: 373-   371	{
+00025: 374-   372		struct device *dev = prv->dev;
+00026: 375:   373		struct mbox_slot *slot;
+00027: 376-   374		int i, rc = 0;
+00028: 377-   375	
+00029: 378:   376		for (i = 0; i < prv->aoc_mbox_channels; i++) {
+00030: 379:   377			slot = &prv->mbox_channels[i];
+00031: 380-   378			/* a freed channel drops its queue without tx_done */
+00032: 381:   379			atomic_set(&slot->doorbells, 0);
+00033: 382:   380			slot->channel = mbox_request_channel(&slot->client, i);
+00034: 383-   381			if (IS_ERR(slot->channel)) {
+00035: 384-   382				rc = PTR_ERR(slot->channel);
+00036: 385:   383				dev_err(dev, "failed to find mailbox interface %d : %d\n", i, rc);
+00037: 386-   384				slot->channel = NULL;
+00038: 387:   385				goto err_mbox_req;
+00039: 388-   386			}
+00040: 389-   387		}
+00041: 390-   388	
+00042: 391:   389	err_mbox_req:
+00043: 392-   390		if (rc != 0)
+00044: 393:   391			free_mailbox_channels(prv);
+00045: 394-   392	
+00046: 395-   393		return rc;
+00047: 396-   394	}
+00048: 397-   395	
+00049: 398:   396	static void free_mailbox_channels(struct aoc_prvdata *prv)
+00050: 399-   397	{
+00051: 400:   398		struct mbox_slot *slot;
+00052: 401-   399		int i;
+00053: 402-   400	
+00054: 403:   401		for (i = 0; i < prv->aoc_mbox_channels; i++) {
+00055: 404:   402			slot = &prv->mbox_channels[i];
+00056: 405-   403			if (slot->channel) {
+00057: 406:   404				mbox_free_channel(slot->channel);
+00058: 407-   405				slot->channel = NULL;
+00059: 408-   406			}
+00060: 409-   407		}
+00061: 410-   408	}
+00062: 411-   409	
+00063: 412:   410	static void aoc_mbox_rx_callback(struct mbox_client *cl, void *mssg)
+00064: 413-   411	{
+00065: 414:   412		struct mbox_slot *slot = container_of(cl, struct mbox_slot, client);
+00066: 415-   413		struct aoc_prvdata *prvdata = slot->prvdata;
+00067: 416-   414	
+00068: 417-   415		switch (aoc_state) {
+00069: 418-   416		case AOC_STATE_FIRMWARE_LOADED:
+00070: 419-   417			if (aoc_fw_ready()) {
+00071: --
+00072: 427-   425		default:
+00073: 428-   426			break;
+00074: 429-   427		}
+00075: 430-   428	}
+00076: 431-   429	
+00077: 432:   430	static void aoc_mbox_tx_prepare(struct mbox_client *cl, void *mssg)
+00078: 433-   431	{
+00079: 434-   432	}
+00080: 435-   433	
+00081: 436:   434	static void aoc_mbox_tx_done(struct mbox_client *cl, void *mssg, int r)
+00082: 437-   435	{
+00083: 438:   436		struct mbox_slot *slot = container_of(cl, struct mbox_slot, client);
+00084: 439-   437	
+00085: 440-   438		if (!mssg)
+00086: 441:   439			atomic_dec_if_positive(&slot->doorbells);
+00087: 442-   440	}
+00088: 443-   441	
+00089: 444-   442	
+00090: 445-   443	static inline bool aoc_sram_was_repaired(struct aoc_prvdata *prvdata) { return false; }
+00091: 446-   444	
+00092: --
+00093: 518-   516								   GFP_KERNEL);
+00094: 519-   517				prvdata->auth_header_virt = header_vaddr;
+00095: 520-   518			}
+00096: 521-   519			header_dma_addr = prvdata->auth_header_dma;
+00097: 522-   520		} else {
+00098: 523:   521			header_vaddr = dma_alloc_coherent(prvdata->gsa_dev,
+00099: 524-   522							  AOC_AUTH_HEADER_SIZE,
+00100: 525-   523							  &header_dma_addr, GFP_KERNEL);
+00101: 526-   524		}
+00102: 527-   525		if (!header_vaddr)
+00103: 528-   526			return -ENOMEM;
+00104: 529-   527	
+00105: 530-   528		memcpy(header_vaddr, fw->data, AOC_AUTH_HEADER_SIZE);
+00106: 531:   529		/* Publish the coherent authentication header before the mailbox request. */
+00107: 532-   530		dma_wmb();
+00108: 533-   531		prvdata->firmware_submitted = true;
+00109: 534-   532		rc = gsa_load_aoc_fw_image(prvdata->gsa_dev, header_dma_addr,
+00110: 535-   533					   prvdata->dram_resource.start + AOC_BINARY_DRAM_OFFSET);
+00111: 536-   534		if (rc)
+00112: --
+00113: 745-   743			}
+00114: 746-   744			if (!prvdata->soc->firmware_managed_mmu) {
+00115: 747-   745				dev_info(dev, "AoC S2MPU CTRL0 %#x, opening\n",
+00116: 748-   746					 readl(prvdata->s2mpu_virt + AOC_S2MPU_CTRL0));
+00117: 749-   747				writel(0, prvdata->s2mpu_virt + AOC_S2MPU_CTRL0);
+00118: 750:   748				rc = aoc_configure_iommu(prvdata, fw);
+00119: 751-   749				if (rc) {
+00120: 752-   750					dev_err(dev, "System MMU setup failed: %d\n", rc);
+00121: 753-   751					goto free_fw;
+00122: 754-   752				}
+00123: 755-   753			}
+00124: --
+00125: 1407-  1405		dev->dev.parent = parent;
+00126: 1408-  1406		dev->dev.bus = &aoc_bus_type;
+00127: 1409-  1407		dev->dev.release = aoc_device_release;
+00128: 1410-  1408	
+00129: 1411-  1409		dev->service_index = index;
+00130: 1412:  1410		dev->mbox_index = aoc_service_irq_index(s);
+00131: 1413-  1411		dev->service = s;
+00132: 1414-  1412		dev->ipc_base = prvdata->ipc_base;
+00133: 1415-  1413		dev->dead = false;
+00134: 1416-  1414	
+00135: 1417-  1415		if (aoc_service_is_queue(s))
+00136: --
+00137: 1426-  1424	/*
+00138: 1427-  1425	 * The AoC's System MMU: install the windows from the image header (the same
+00139: 1428-  1426	 * map Google's driver puts in the AoC's IOMMU domain), first-level sections
+00140: 1429-  1427	 * only (gs201-aoc-sysmmu). BLK_AOC must be on.
+00141: 1430-  1428	 */
+00142: 1431:  1429	static int aoc_configure_iommu(struct aoc_prvdata *p, const struct firmware *fw)
+00143: 1432-  1430	{
+00144: 1433-  1431		struct aoc_sysmmu_window win[16];
+00145: 1434:  1432		struct iommu_entry *iommu;
+00146: 1435-  1433		size_t i, cnt;
+00147: 1436:  1434		u16 iommu_offset, iommu_size;
+00148: 1437-  1435	
+00149: 1438:  1436		if (p->iommu_configured) {
+00150: 1439-  1437			aoc_sysmmu_disable(p->mmu);
+00151: 1440:  1438			p->iommu_configured = false;
+00152: 1441-  1439		}
+00153: 1442-  1440	
+00154: 1443:  1441		iommu_offset = _aoc_fw_iommu_offset(fw);
+00155: 1444:  1442		iommu_size = _aoc_fw_iommu_size(fw);
+00156: 1445:  1443		if (!_aoc_fw_is_valid_iommu_size(fw)) {
+00157: 1446:  1444			dev_warn(p->dev, "Invalid iommu table (0x%x @ 0x%x)\n", iommu_size, iommu_offset);
+00158: 1447-  1445			return -EINVAL;
+00159: 1448-  1446		}
+00160: 1449:  1447		cnt = iommu_size / sizeof(struct iommu_entry);
+00161: 1450-  1448		if (!cnt || cnt > ARRAY_SIZE(win))
+00162: 1451-  1449			return -EINVAL;
+00163: 1452:  1450		iommu = _aoc_fw_iommu_entry(fw);
+00164: 1453-  1451	
+00165: 1454-  1452		for (i = 0; i < cnt; i++) {
+00166: 1455:  1453			win[i].iova = IOMMU_VADDR(iommu[i].value);
+00167: 1456:  1454			win[i].pa = IOMMU_PADDR(iommu[i].value);
+00168: 1457:  1455			win[i].size = IOMMU_SIZE(iommu[i].value);
+00169: 1458-  1456		}
+00170: 1459-  1457	
+00171: 1460-  1458		if (aoc_sysmmu_enable(p->mmu, win, cnt))
+00172: 1461-  1459			return -EIO;
+00173: 1462:  1460		p->iommu_configured = true;
+00174: 1463-  1461		return 0;
+00175: 1464-  1462	}
+00176: 1465-  1463	
+00177: 1466:  1464	static void aoc_clear_iommu(struct aoc_prvdata *p)
+00178: 1467-  1465	{
+00179: 1468:  1466		if (p->iommu_configured) {
+00180: 1469-  1467			aoc_sysmmu_disable(p->mmu);
+[TRUNCATED: 423 additional lines; original line count 603]
+
+====================================================================================================
+FILE: artifacts/home/zuma-re/reports/aoc-exynos-callchains-20261204-090438/trusty-ipc-flow.txt
+====================================================================================================
+00001: === trusty-ipc-flow ===
+00002: Pattern: trusty_ipc|send_msg|recv_msg|send.*message|recv.*message|shm|shared.memory|dma|smc|notify|connect|accept|port|handle
+00003: 
+00004: 14-    12	#define pr_fmt(fmt) "aoc: " fmt
+00005: 15-    13	
+00006: 16-    14	#include "aoc.h"
+00007: 17-    15	
+00008: 18-    16	#include <linux/atomic.h>
+00009: 19:    17	#include <linux/dma-map-ops.h>
+00010: 20-    18	#include <linux/firmware.h>
+00011: 21-    19	#include <linux/fs.h>
+00012: 22-    20	#include <linux/glob.h>
+00013: 23-    21	#include <linux/init.h>
+00014: 24-    22	#include <linux/io.h>
+00015: --
+00016: 188-   186	static void aoc_watchdog(struct work_struct *work);
+00017: 189-   187	
+00018: 190-   188	/*
+00019: 191-   189	 * The AoC SRAM (BLK_AOC) is not mapped on gs201 here: its registers abort
+00020: 192-   190	 * while the A32 is held in reset, and only the restart and unsigned-image
+00021: 193:   191	 * paths, both unused, need it. Callers handle NULL.
+00022: 194-   192	 */
+00023: 195-   193	void *aoc_sram_translate(u32 offset)
+00024: 196-   194	{
+00025: 197-   195		if (!aoc_sram_virt_mapping)
+00026: 198-   196			return NULL;
+00027: --
+00028: 499-   497	}
+00029: 500-   498	
+00030: 501-   499	static int aoc_fw_authenticate(struct aoc_prvdata *prvdata,
+00031: 502-   500				       const struct firmware *fw)
+00032: 503-   501	{
+00033: 504:   502		dma_addr_t header_dma_addr;
+00034: 505-   503		void *header_vaddr;
+00035: 506-   504		int rc;
+00036: 507-   505	
+00037: 508-   506		if (prvdata->soc->firmware_managed_mmu && prvdata->firmware_submitted)
+00038: 509-   507			return -EALREADY;
+00039: 510-   508	
+00040: 511-   509		/* The managed path keeps DMA storage alive even after a timeout. */
+00041: 512-   510		if (prvdata->soc->firmware_managed_mmu) {
+00042: 513-   511			header_vaddr = prvdata->auth_header_virt;
+00043: 514-   512			if (!header_vaddr) {
+00044: 515:   513				header_vaddr = dmam_alloc_coherent(prvdata->gsa_dev,
+00045: 516-   514								   AOC_AUTH_HEADER_SIZE,
+00046: 517:   515								   &prvdata->auth_header_dma,
+00047: 518-   516								   GFP_KERNEL);
+00048: 519-   517				prvdata->auth_header_virt = header_vaddr;
+00049: 520-   518			}
+00050: 521:   519			header_dma_addr = prvdata->auth_header_dma;
+00051: 522-   520		} else {
+00052: 523:   521			header_vaddr = dma_alloc_coherent(prvdata->gsa_dev,
+00053: 524-   522							  AOC_AUTH_HEADER_SIZE,
+00054: 525:   523							  &header_dma_addr, GFP_KERNEL);
+00055: 526-   524		}
+00056: 527-   525		if (!header_vaddr)
+00057: 528-   526			return -ENOMEM;
+00058: 529-   527	
+00059: 530-   528		memcpy(header_vaddr, fw->data, AOC_AUTH_HEADER_SIZE);
+00060: 531-   529		/* Publish the coherent authentication header before the mailbox request. */
+00061: 532:   530		dma_wmb();
+00062: 533-   531		prvdata->firmware_submitted = true;
+00063: 534:   532		rc = gsa_load_aoc_fw_image(prvdata->gsa_dev, header_dma_addr,
+00064: 535-   533					   prvdata->dram_resource.start + AOC_BINARY_DRAM_OFFSET);
+00065: 536-   534		if (rc)
+00066: 537-   535			dev_err(prvdata->dev, "GSA authentication failed: %d\n", rc);
+00067: 538-   536	
+00068: 539-   537		if (!prvdata->soc->firmware_managed_mmu)
+00069: 540:   538			dma_free_coherent(prvdata->gsa_dev, AOC_AUTH_HEADER_SIZE,
+00070: 541:   539					  header_vaddr, header_dma_addr);
+00071: 542-   540		return rc;
+00072: 543-   541	}
+00073: 544-   542	
+00074: 545-   543	/*
+00075: 546-   544	 * Ask ACPM for the current rate of each DVFS domain in "clocks" (ACPM
+00076: --
+00077: 693-   691			goto free_fw;
+00078: 694-   692		}
+00079: 695-   693	
+00080: 696-   694		fw_signed = _aoc_fw_is_signed(fw);
+00081: 697-   695		if (!fw_signed) {
+00082: 698:   696			dev_err(dev, "Loading unsigned aoc image is unsupported\n");
+00083: 699-   697			goto free_fw;
+00084: 700-   698		}
+00085: 701-   699	
+00086: 702-   700		dev_info(dev, "Loading signed aoc image\n");
+00087: 703-   701	
+00088: --
+00089: 1098-  1096			return -EINVAL;
+00090: 1099-  1097		}
+00091: 1100-  1098	
+00092: 1101-  1099		/*
+00093: 1102-  1100		 * The GSA loads and authenticates the AoC image only while the AoC is
+00094: 1103:  1101		 * stopped, and this port cannot reset the AoC (no ACPM AoC reset), so a
+00095: 1104-  1102		 * second load would only take the running AoC down. Refuse it.
+00096: 1105-  1103		 */
+00097: 1106-  1104		if (aoc_state != AOC_STATE_OFFLINE) {
+00098: 1107-  1105			dev_err(dev, "AoC already started (state %d); reboot to load firmware again\n",
+00099: 1108-  1106				aoc_state);
+00100: --
+00101: 1202-  1200		return count;
+00102: 1203-  1201	}
+00103: 1204-  1202	
+00104: 1205-  1203	static DEVICE_ATTR_WO(sensor_power_enable);
+00105: 1206-  1204	
+00106: 1207:  1205	static ssize_t notify_timeout_aoc_status_show(struct device *dev, struct device_attribute *attr,
+00107: 1208-  1206				     char *buf)
+00108: 1209-  1207	{
+00109: 1210-  1208		return 0;
+00110: 1211-  1209	}
+00111: 1212-  1210	
+00112: 1213:  1211	static DEVICE_ATTR_RO(notify_timeout_aoc_status);
+00113: 1214-  1212	
+00114: 1215-  1213	static struct attribute *aoc_attrs[] = {
+00115: 1216-  1214		&dev_attr_firmware.attr,
+00116: 1217-  1215		&dev_attr_revision.attr,
+00117: 1218-  1216		&dev_attr_services.attr,
+00118: --
+00119: 1223-  1221		&dev_attr_aoc_clock_and_kernel_boottime.attr,
+00120: 1224-  1222		&dev_attr_reset.attr,
+00121: 1225-  1223		&dev_attr_sensor_power_enable.attr,
+00122: 1226-  1224		&dev_attr_force_reload.attr,
+00123: 1227-  1225		&dev_attr_dmic_power_enable.attr,
+00124: 1228:  1226		&dev_attr_notify_timeout_aoc_status.attr,
+00125: 1229-  1227		NULL
+00126: 1230-  1228	};
+00127: 1231-  1229	
+00128: 1232-  1230	ATTRIBUTE_GROUPS(aoc);
+00129: 1233-  1231	
+00130: --
+00131: 1506-  1504		pr_notice("firmware version %s did become online with %d services\n",
+00132: 1507-  1505			  prvdata->firmware_version ? prvdata->firmware_version : "0",
+00133: 1508-  1506			  aoc_num_services());
+00134: 1509-  1507	
+00135: 1510-  1508		if (s > AOC_MAX_ENDPOINTS) {
+00136: 1511:  1509			dev_err(dev, "Firmware supports too many (%d) services\n", s);
+00137: 1512-  1510			goto err;
+00138: 1513-  1511		}
+00139: 1514-  1512	
+00140: 1515-  1513		if (!service_names_are_valid(prvdata)) {
+00141: 1516-  1514			pr_err("invalid service names found.  Ignoring\n");
+00142: --
+00143: 1561-  1559				dev_err(dev, "failed to register service device %s err=%d\n",
+00144: 1562-  1560					dev_name(&prvdata->services[i]->dev), ret);
+00145: 1563-  1561		}
+00146: 1564-  1562	
+00147: 1565-  1563		if (!of_property_read_bool(prvdata->dev->of_node, "skip-mmap-offload"))
+00148: 1566:  1564			if ((!prvdata->audio_offload_heap_base) && (!aoc_set_dma_buf_as_ring(prvdata)))
+00149: 1567:  1565				dev_err(dev, "failed to set the dma-buf heap as ring buffer\n");
+00150: 1568-  1566	
+00151: 1569-  1567	err:
+00152: 1570-  1568		mutex_unlock(&aoc_service_lock);
+00153: 1571-  1569	}
+00154: 1572-  1570	
+00155: --
+00156: 1653-  1651		if (prvdata->dmic_power_count > MAX_DMIC_POWER_NUM) {
+00157: 1654-  1652			pr_warn("dmic power count %i is larger than available number.",
+00158: 1655-  1653				prvdata->dmic_power_count);
+00159: 1656-  1654			prvdata->dmic_power_count = MAX_DMIC_POWER_NUM;
+00160: 1657-  1655		} else if (prvdata->dmic_power_count < 0) {
+00161: 1658:  1656			pr_err("unsupported dmic power list, err = %i.", prvdata->dmic_power_count);
+00162: 1659-  1657			prvdata->dmic_power_count = 0;
+00163: 1660-  1658			return;
+00164: 1661-  1659		}
+00165: 1662-  1660	
+00166: 1663-  1661		of_property_read_string_array(node, "dmic_power_list",
+00167: --
+00168: 1764-  1762			rc = wait_for_aoc_status(prvdata, true);
+00169: 1765-  1763			if (rc) {
+00170: 1766-  1764				dev_err(prvdata->dev, "timed out waiting for aoc_ack\n");
+00171: 1767-  1765				if (prvdata->protected_by_gsa)
+00172: 1768-  1766					dev_err(prvdata->dev, "skipping GSA commands");
+00173: 1769:  1767				notify_timeout_aoc_status();
+00174: 1770-  1768				return;
+00175: 1771-  1769			}
+00176: 1772-  1770		}
+00177: 1773-  1771	
+00178: 1774-  1772		if(prvdata->protected_by_gsa) {
+00179: --
+00180: 1815-  1813	
+[TRUNCATED: 523 additional lines; original line count 703]
+
+====================================================================================================
+FILE: artifacts/home/zuma-re/reports/aoc-core-functions-20261204-085357/drivers_soc_google_aoc_aoc.c.txt
+====================================================================================================
+00001: ===== drivers/soc/google/aoc/aoc.c =====
+00002: FUNCTIONS / REGISTRATION / TRANSPORT / PM SYMBOLS
+00003: 79:static void sscd_release(struct device *dev);
+00004: 152:static int aoc_core_suspend(struct device *dev);
+00005: 153:static int aoc_core_resume(struct device *dev);
+00006: 160:static int aoc_bus_match(struct device *dev, const struct device_driver *drv);
+00007: 161:static int aoc_bus_probe(struct device *dev);
+00008: 162:static void aoc_bus_remove(struct device *dev);
+00009: 164:static int aoc_configure_iommu(struct aoc_prvdata *p, const struct firmware *fw);
+00010: 178:static bool write_reset_trampoline(const struct firmware *fw);
+00011: 179:static bool configure_dmic_regulator(struct aoc_prvdata *prvdata, bool enable);
+00012: 180:static bool configure_sensor_regulator(struct aoc_prvdata *prvdata, bool enable);
+00013: 182:static void aoc_take_offline(struct aoc_prvdata *prvdata);
+00014: 184:static void aoc_process_services(struct aoc_prvdata *prvdata, int offset);
+00015: 186:static void aoc_watchdog(struct work_struct *work);
+00016: 212:bool aoc_is_valid_dram_address(struct aoc_prvdata *prv, void *addr)
+00017: 237:bool aoc_fw_ready(void)
+00018: 242:static int driver_matches_service_by_name(struct device_driver *drv, void *name)
+00019: 258:static bool has_name_matching_driver(const char *service_name)
+00020: 300:static bool service_names_are_valid(struct aoc_prvdata *prv)
+00021: 368:static void free_mailbox_channels(struct aoc_prvdata *prv);
+00022: 370:static int allocate_mailbox_channels(struct aoc_prvdata *prv)
+00023: 396:static void free_mailbox_channels(struct aoc_prvdata *prv)
+00024: 410:static void aoc_mbox_rx_callback(struct mbox_client *cl, void *mssg)
+00025: 430:static void aoc_mbox_tx_prepare(struct mbox_client *cl, void *mssg)
+00026: 434:static void aoc_mbox_tx_done(struct mbox_client *cl, void *mssg, int r)
+00027: 461:static void aoc_pass_fw_information(void *base, const struct aoc_fw_data *fwd,
+00028: 499:static int aoc_fw_authenticate(struct aoc_prvdata *prvdata,
+00029: 548:static void aoc_read_dvfs_rates(struct aoc_prvdata *prvdata)
+00030: 559:static void aoc_fw_callback(const struct firmware *fw, void *ctx)
+00031: 863:static bool write_reset_trampoline(const struct firmware *fw)
+00032: 882:static ssize_t coredump_count_show(struct device *dev, struct device_attribute *attr, char *buf)
+00033: 891:static ssize_t restart_count_show(struct device *dev, struct device_attribute *attr, char *buf)
+00034: 900:static ssize_t revision_show(struct device *dev, struct device_attribute *attr,
+00035: 937:static ssize_t aoc_clock_show(struct device *dev, struct device_attribute *attr,
+00036: 953:static ssize_t aoc_clock_and_kernel_boottime_show(struct device *dev,
+00037: 972:static ssize_t clock_offset_show(struct device *dev,
+00038: 983:static ssize_t services_show(struct device *dev, struct device_attribute *attr,
+00039: 1031:static int aoc_services_dbg_show(struct seq_file *m, void *unused)
+00040: 1065:int start_firmware_load(struct device *dev)
+00041: 1076:static ssize_t firmware_show(struct device *dev, struct device_attribute *attr,
+00042: 1084:static ssize_t firmware_store(struct device *dev, struct device_attribute *attr,
+00043: 1122:static ssize_t reset_store(struct device *dev, struct device_attribute *attr,
+00044: 1146:static ssize_t force_reload_store(struct device *dev, struct device_attribute *attr,
+00045: 1162:static ssize_t dmic_power_enable_store(struct device *dev,
+00046: 1177:static ssize_t sensor_power_enable_store(struct device *dev,
+00047: 1205:static ssize_t notify_timeout_aoc_status_show(struct device *dev, struct device_attribute *attr,
+00048: 1232:static int aoc_platform_probe(struct platform_device *dev);
+00049: 1233:static void aoc_platform_remove(struct platform_device *dev);
+00050: 1234:static void aoc_platform_shutdown(struct platform_device *dev);
+00051: 1281:static int aoc_bus_match(struct device *dev, const struct device_driver *drv)
+00052: 1312:static int aoc_bus_probe(struct device *dev)
+00053: 1324:static void aoc_bus_remove(struct device *dev)
+00054: 1335:int aoc_driver_register(struct aoc_driver *driver)
+00055: 1342:void aoc_driver_unregister(struct aoc_driver *driver)
+00056: 1348:static int aoc_wakeup_queues(struct device *dev, void *ctx)
+00057: 1365:static int aoc_remove_device(struct device *dev, void *ctx)
+00058: 1372:static void aoc_device_release(struct device *dev)
+00059: 1429:static int aoc_configure_iommu(struct aoc_prvdata *p, const struct firmware *fw)
+00060: 1464:static void aoc_clear_iommu(struct aoc_prvdata *p)
+00061: 1472:static void aoc_monitor_online(struct work_struct *work)
+00062: 1489:static void aoc_did_become_online(struct work_struct *work)
+00063: 1571:static bool configure_sensor_regulator(struct aoc_prvdata *prvdata, bool enable)
+00064: 1609:static bool configure_dmic_regulator(struct aoc_prvdata *prvdata, bool enable)
+00065: 1647:static void aoc_parse_dmic_power(struct aoc_prvdata *prvdata, struct device_node *node)
+00066: 1675:void reset_sensor_power(struct aoc_prvdata *prvdata, bool is_init)
+00067: 1735:static void aoc_take_offline(struct aoc_prvdata *prvdata)
+00068: 1796:static void aoc_process_services(struct aoc_prvdata *prvdata, int offset)
+00069: 1834:void notify_timeout_aoc_status(void)
+00070: 1844:void aoc_set_map_handler(struct aoc_service_dev *dev, aoc_map_handler handler,
+00071: 1855:void aoc_remove_map_handler(struct aoc_service_dev *dev)
+00072: 1865:void trigger_aoc_ssr(bool ap_triggered_reset, char *reset_reason) {
+00073: 1886:static void prepend_fw_builder_to_crash_string(struct aoc_prvdata *prvdata, char *crash_info,
+00074: 1907:static void aoc_watchdog(struct work_struct *work)
+00075: 2143:void aoc_trigger_watchdog(const char *reason)
+00076: 2161:static int aoc_open(struct inode *inode, struct file *file)
+00077: 2170:static long aoc_unlocked_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+00078: 2305:static int aoc_release(struct inode *inode, struct file *file)
+00079: 2329:static int init_chardev(struct aoc_prvdata *prvdata)
+00080: 2379:static void deinit_chardev(struct aoc_prvdata *prvdata)
+00081: 2391:static void aoc_cleanup_resources(struct platform_device *pdev)
+00082: 2406:static void release_gsa_device(void *prv)
+00083: 2411:static int find_gsa_device(struct aoc_prvdata *prvdata)
+00084: 2421:static void release_sysmmu(void *mmu)
+00085: 2426:static int aoc_core_suspend(struct device *dev)
+00086: 2449:static int aoc_core_resume(struct device *dev)
+00087: 2477:static void aoc_pheap_map(struct samsung_dma_buffer *buffer, void *ctx, bool should_map)
+00088: 2503:static void aoc_pheap_alloc_cb(struct samsung_dma_buffer *buffer, void *ctx)
+00089: 2508:static void aoc_pheap_free_cb(struct samsung_dma_buffer *buffer, void *ctx)
+00090: 2534:bool aoc_create_dma_buf_heaps(struct aoc_prvdata *prvdata)
+00091: 2565:bool aoc_set_dma_buf_as_ring(struct aoc_prvdata *prvdata)
+00092: 2585:static bool is_aoc_dma_buf(struct aoc_prvdata *prvdata, phys_addr_t base) {
+00093: 2594:long aoc_unlocked_ioctl_handle_ion_fd(unsigned int cmd, unsigned long arg)
+00094: 2646:static int aoc_read_firmware_name(struct aoc_prvdata *p,
+00095: 2665:static int platform_probe_parse_dt(struct device *dev, struct device_node *aoc_node)
+00096: 2689:static int aoc_platform_probe(struct platform_device *pdev)
+00097: 2986:static void aoc_platform_remove(struct platform_device *pdev)
+00098: 3009:static void sscd_release(struct device *dev)
+00099: 3013:static void aoc_platform_shutdown(struct platform_device *pdev)
+00100: 
+00101: HIGH-SIGNAL REFERENCES
+00102: 137:/* Restart needs the ACPM reset-completion channel, not available yet */
+00103: 152:static int aoc_core_suspend(struct device *dev);
+00104: 153:static int aoc_core_resume(struct device *dev);
+00105: 155:const static struct dev_pm_ops aoc_core_pm_ops = {
+00106: 156:	.suspend = aoc_core_suspend,
+00107: 157:	.resume = aoc_core_resume,
+00108: 161:static int aoc_bus_probe(struct device *dev);
+00109: 162:static void aoc_bus_remove(struct device *dev);
+00110: 169:	.probe = aoc_bus_probe,
+00111: 170:	.remove = aoc_bus_remove,
+00112: 368:static void free_mailbox_channels(struct aoc_prvdata *prv);
+00113: 370:static int allocate_mailbox_channels(struct aoc_prvdata *prv)
+00114: 373:	struct mbox_slot *slot;
+00115: 376:	for (i = 0; i < prv->aoc_mbox_channels; i++) {
+00116: 377:		slot = &prv->mbox_channels[i];
+00117: 378:		/* a freed channel drops its queue without tx_done */
+00118: 379:		atomic_set(&slot->doorbells, 0);
+00119: 380:		slot->channel = mbox_request_channel(&slot->client, i);
+00120: 381:		if (IS_ERR(slot->channel)) {
+00121: 382:			rc = PTR_ERR(slot->channel);
+00122: 383:			dev_err(dev, "failed to find mailbox interface %d : %d\n", i, rc);
+00123: 384:			slot->channel = NULL;
+00124: 385:			goto err_mbox_req;
+00125: 389:err_mbox_req:
+00126: 391:		free_mailbox_channels(prv);
+00127: 396:static void free_mailbox_channels(struct aoc_prvdata *prv)
+00128: 398:	struct mbox_slot *slot;
+00129: 401:	for (i = 0; i < prv->aoc_mbox_channels; i++) {
+00130: 402:		slot = &prv->mbox_channels[i];
+00131: 403:		if (slot->channel) {
+00132: 404:			mbox_free_channel(slot->channel);
+00133: 405:			slot->channel = NULL;
+00134: 410:static void aoc_mbox_rx_callback(struct mbox_client *cl, void *mssg)
+00135: 412:	struct mbox_slot *slot = container_of(cl, struct mbox_slot, client);
+00136: 430:static void aoc_mbox_tx_prepare(struct mbox_client *cl, void *mssg)
+00137: 434:static void aoc_mbox_tx_done(struct mbox_client *cl, void *mssg, int r)
+00138: 436:	struct mbox_slot *slot = container_of(cl, struct mbox_slot, client);
+00139: 439:		atomic_dec_if_positive(&slot->doorbells);
+00140: 502:	dma_addr_t header_dma_addr;
+00141: 519:		header_dma_addr = prvdata->auth_header_dma;
+00142: 521:		header_vaddr = dma_alloc_coherent(prvdata->gsa_dev,
+00143: 523:						  &header_dma_addr, GFP_KERNEL);
+00144: 529:	/* Publish the coherent authentication header before the mailbox request. */
+00145: 530:	dma_wmb();
+00146: 532:	rc = gsa_load_aoc_fw_image(prvdata->gsa_dev, header_dma_addr,
+00147: 538:		dma_free_coherent(prvdata->gsa_dev, AOC_AUTH_HEADER_SIZE,
+00148: 539:				  header_vaddr, header_dma_addr);
+00149: 769:	/* AOC needs DRAM while booting, so prevent AP from sleep. */
+00150: 770:	dev_info(dev, "preventing AP from sleep for 2 sec for aoc boot\n");
+00151: 792:	msleep(2000);
+00152: 1232:static int aoc_platform_probe(struct platform_device *dev);
+00153: 1233:static void aoc_platform_remove(struct platform_device *dev);
+00154: 1270:static struct platform_driver aoc_driver = {
+00155: 1271:	.probe = aoc_platform_probe,
+00156: 1272:	.remove = aoc_platform_remove,
+00157: 1276:			.pm = &aoc_core_pm_ops,
+00158: 1277:			.of_match_table = of_match_ptr(aoc_match),
+00159: 1291:	 * If the driver matches by name, only call probe if the name matches.
+00160: 1312:static int aoc_bus_probe(struct device *dev)
+00161: 1317:	pr_debug("bus probe dev:%s\n", dev_name(dev));
+00162: 1318:	if (!driver->probe)
+00163: 1321:	return driver->probe(the_dev);
+00164: 1324:static void aoc_bus_remove(struct device *dev)
+00165: 1329:	pr_notice("bus remove %s\n", dev_name(dev));
+00166: 1331:	if (drv->remove)
+00167: 1332:		drv->remove(aoc_dev);
+00168: 1348:static int aoc_wakeup_queues(struct device *dev, void *ctx)
+00169: 1359:	wake_up(&the_dev->read_queue);
+00170: 1360:	wake_up(&the_dev->write_queue);
+00171: 1365:static int aoc_remove_device(struct device *dev, void *ctx)
+00172: 1410:	dev->mbox_index = aoc_service_irq_index(s);
+00173: 1416:		dev->wake_capable = true;
+00174: 1564:		if ((!prvdata->audio_offload_heap_base) && (!aoc_set_dma_buf_as_ring(prvdata)))
+00175: 1694:			msleep(150);
+[TRUNCATED: 80 additional lines; original line count 255]
+
+====================================================================================================
+FILE: artifacts/home/zuma-re/reports/aoc-core-functions-20261204-085357/drivers_soc_google_aoc_aoc_channel_dev.c.txt
+====================================================================================================
+[DOSSIER OUTPUT LIMIT REACHED]
+
+[DOSSIER TOTAL: 1800 lines]
+
+===== GIT STATUS =====
+## analysis/ldfw-research-contributions...origin/analysis/ldfw-research-contributions
+?? assistant-ingest/ldfw-evidence-collection-20261205T060637Z.txt
+
+Read-only evidence extraction complete.
+No build, flash, commit, push, or reboot performed.
