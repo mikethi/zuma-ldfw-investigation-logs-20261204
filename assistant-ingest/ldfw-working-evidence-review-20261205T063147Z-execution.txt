@@ -1,0 +1,940 @@
+
+===== COMPLETE WORKING REPORT =====
+LDFW LOCAL WORKING EVIDENCE REVIEW
+Generated UTC: 20261205T063147Z
+Mode: read-only local review.
+No build, flash, reboot, commit of source, or device operations.
+
+===== PRIOR-EVIDENCE-REVIEW =====
+Primary report: /home/builder/zuma-ldfw-contributions/assistant-ingest/ldfw-deduplicated-original-evidence-20261205T062421Z.txt
+46a718e84b6d2c10f3f0ddeffeb2f1f30f7fd9b6e0d1e9a9ccfb76035b3d3077  /home/builder/zuma-ldfw-contributions/assistant-ingest/ldfw-deduplicated-original-evidence-20261205T062421Z.txt
+The four original source reports were verified byte-identical
+across original, archive, and contribution-clone copies.
+Those copies are mirrors, not independent corroboration.
+
+===== DEDUPLICATED INVESTIGATION EVIDENCE =====
+
+--- CROSS-FIRMWARE WINDOW / DMA ---
+line 25: A. CROSS-FIRMWARE WINDOW / DMA — ORIGINAL 1
+line 27: ORIGINAL FILE: /home/builder/github-archives/zuma-ldfw-logs-20261204/artifacts/home/zuma-re/reports/cross-firmware-window-dma-20261204-082445/focused-evidence.txt
+line 32: 1-=== AOC ===
+line 35: 4:ROOT: OTHER FIRMWARES
+line 36: 5:FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/aoc.bin
+line 39: 8:7287:USF: Failed to create USF DMA manager instance.
+line 40: 9:7288:USF: Failed to create USF DMA manager mutex with error %d.
+line 41: 10:7289:USF: Failed to create a USF DMA server.
+line 42: 11:7290:USF: Failed to create USF DMA buffer object.
+line 43: 12:7291:USF: Failed to find DMA buffer with error %d.
+line 44: 13:7292:USF: Failed to find USF DMA buffer with handle %llu.
+line 45: 14:7293:USF: Invalid USF DMA write request message.
+line 46: 15:7294:USF: USF DMA write request destination out of range.
+line 58: 52-8224:USF: ipc_link: name=%s max_tx_pld=%lu max_rx_pld=%lu
+line 62: 56-8231:USF: Failed to create the ipc_link.
+line 63: 57-8232:USF: Failed to connect the ipc_link.
+line 67: 61-8255:USF: Unable to allocate IPC tx message from pool.
+line 68: 62:8256:USF: Unable to allocate IPC tx message of size %zu.
+line 71: 65:8291-USF: Failed to map AOC handle (0x%x) to buffer address.
+line 73: 67:8293-USF: Invalid memory range, offset = %d, size = %zu.
+line 76: 70:9258:USF: MMC56X3X%d: DeferredMagConfig failed with error %d
+line 77: 71-9259-USF: MMC56X3X%d: Failed to update charging current compensation factors.
+line 80: 74:23885:DMA/S
+line 84: 78-37808:usf_sh_mem_doorbell
+line 88: 82:42598:ipc_command_buffer_size_
+line 89: 83-42599:ring_buffer_ipc_
+line 90: 84-42600:i < ipc_notif_tot_
+line 94: 88-42605:doorbellCallbackList_
+line 98: 92:42632:  dma = %p
+line 100: 94-42634:IpcStats
+line 104: 98-42641:ipc_handle
+line 106: 100-42643:SpoolerOutputterIpc
+line 114: 108-42673:pipe_ipc.cc
+line 116: 110-42675:  Doorbells = %d - First fake = %d -  Max clients = %d (%d used)
+line 117: 111:42676-    %02zu: ptr: %p, bytes read: %u, read address: %u
+line 120: 114-42705:CmdOverIpc
+line 125: 119-42734:ipcs
+line 129: 123-42746:ring_buffer_ipc_[i]
+line 137: 131:3460:00049ca8 A dma_mrrs_tx_burstlen
+line 138: 132:3461:00049ca8 A dma_mrrs_tx_burstlen__bcmromfn
+line 139: 133:3462:00049d00 A dma_param_set
+line 140: 134:3463:00049d00 A dma_param_set__bcmromfn
+line 143: 137:ROOT: OTHER FIRMWARES
+line 144: 138:FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/google/edgetpu-rio.fw
+line 146: 140:7763-./third_party/darwinn/firmware/rio/context_manager.h
+line 147: 141:7764:./third_party/darwinn/firmware/driver/dma/dma330_programs.h
+line 148: 142:7765-./third_party/darwinn/firmware/datastruct/array.h
+line 150: 144:7775-./third_party/darwinn/firmware/common/statusor.h
+line 151: 145-7776:Mailbox interrupt does not exist.
+line 154: 148:7789-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::rio::GsocCmu]
+line 155: 149-7790:constexpr auto platforms::darwinn::GetTypename() [with T = silicon::common::driver::mailbox::IrqBasedGsocSyncClientMailbox]
+line 158: 152:7795-./third_party/darwinn/firmware/datastruct/create_array.h
+line 159: 153:7796:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::dma::Dma330::ChannelData]
+line 160: 154:7797:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::dma::Dma330]
+line 161: 155:7798-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::tpu::TileSram]
+line 164: 158:7827:EnterPowerSaving with core_idle/dma_idle information should not be called.
+line 167: 161:7834-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::tpu::DriverImpl*]
+line 168: 162:7835:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::HardwareContextManager]
+line 169: 163:7836-./third_party/darwinn/firmware/os/app_allocator.h
+line 172: 166-7850:Intercore response mailbox is full
+line 176: 170-7859:Reverse control mailbox full.
+line 179: 173:7869-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::scheduler::ScSchedulerInterface*]
+line 180: 174:7870:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::ClientMailboxManager]
+line 181: 175:7871-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::scheduler::McScheduler]
+line 184: 178:7884:./third_party/darwinn/firmware/driver/mailbox/generic_mailbox.h
+line 188: 182:7890:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::IccMailbox<firmware::scheduler::ScWorkCommand, firmware::scheduler::ScWorkResponse>]
+line 189: 183:7891:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::IccMailbox<firmware::scheduler::ScControlCommand, firmware::scheduler::ScControlResponse>]
+line 190: 184:7892:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::IccMailbox<firmware::scheduler::ScReverseClientResetCommand, firmware::common::error::Code>]
+line 191: 185:7893:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::IccMailbox<std::variant<firmware::common::multicore_cpu::command::Usage, firmware::common::multicore_cpu::command::Tracing>, std::variant<firmware::common::multicore_cpu::response::Usage, firmware::common::multicore_cpu::response::Tracing> >]
+line 192: 186:7894-./third_party/darwinn/firmware/common/mobile/app_context_data.h
+line 194: 188:7902-./third_party/darwinn/firmware/stats/usage_tracker_impl.h
+line 195: 189:7903:./third_party/darwinn/firmware/driver/mailbox/vii_handler_layer.h
+line 196: 190:7904-./third_party/darwinn/firmware/os/pipeline.h
+line 198: 192:7975-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::common::mobile::MobilePipeline<16>]
+line 199: 193:7976:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::dma::DmaManager]
+line 200: 194:7977:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::ViiHandlerLayer<3>]
+line 201: 195:7978-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::tpu::PreallocatedScalarCoreContextData<2>]
+line 203: 197:7994-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::common::PreAllocatedAllocator]
+line 204: 198:7995:Invalid DMA ID (%d)
+line 205: 199:7996:third_party/darwinn/firmware/driver/dma/dma_manager.cc
+line 206: 200:7997:Attempt to allocate crypto DMA channel on non-crypto-enabled design.
+line 207: 201:7998:Unable to allocate a channel for DMA.
+line 208: 202:7999:Buffer [%s, %s] is not accessible for DMA.
+line 212: 206:8005:DMA channel %d is not valid or already in use.
+line 215: 209:8008:third_party/darwinn/firmware/driver/mailbox/vii_handler_layer.cc
+line 218: 212:8021-Cannot create a valid buffer with address %s and size %u
+line 219: 213:8022:VII CopyData commands (DMA) are not supported on this platform
+line 220: 214:8023-Graph memory cannot be reached by firmware.
+line 222: 216:8057-third_party/darwinn/firmware/os/layers/tpu_driver_layer.cc
+line 226: 220:8113-third_party/darwinn/firmware/common/mobile/tpu_kci_handler_thread.cc
+line 227: 221-8114:Attempting to open NS mailbox with invalid VCID %d.
+line 228: 222-8115:Attempting to open NS mailbox with TZ VCID
+line 232: 226:8124:Invalid KCI DMA descriptor address.
+line 233: 227:8125:Invalid KCI DMA descriptor size %lu.
+line 234: 228:8126:DMA descriptor is invalid
+line 235: 229:8127:DMA Buffer is not large enough to receive metrics
+line 238: 232-8136-Suspending TPU due to severe thermal throttling event.
+line 239: 233:8137:Invalid KCI DMA descriptor address : %s
+line 240: 234:8138:Invalid KCI DMA descriptor size : %lu
+line 241: 235:8139-third_party/darwinn/firmware/common/multicore_cpu/intercore_controller.cc
+
+--- LWIZ NATIVE UPDATE ---
+line 1118: B. LWIZ NATIVE UPDATE — ORIGINAL 1
+line 1120: ORIGINAL FILE: /home/builder/github-archives/zuma-ldfw-logs-20261204/artifacts/home/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt
+line 1126: 2:LWIZ / NATIVE UPDATE ENGINE INTEGRATION AUDIT
+line 1131: 7:Output: /home/builder/zuma-re/audits/lwiz-native-update-20261204-094719
+line 1134: 10:commits, flashing, partition writes or firmware execution.
+line 1156: 40:?? analyze-ldfw-raw-payload.sh
+line 1157: 41:?? analyze-ldfw-with-toolchain.sh
+line 1158: 42-?? audit-aoc-host-and-sleep-paths.sh
+line 1159: 43:?? audit-cross-firmware-window-dma.sh
+line 1165: 49-?? audit-lwiz-birthtimes.sh
+line 1166: 50-?? audit-lwiz-dec1-session-trail.sh
+line 1167: 51-?? audit-lwiz-file-creation-sources.sh
+line 1168: 52:?? audit-lwiz-native-update-path.sh
+line 1169: 53-?? audit-lwiz-pipeline-history.sh
+line 1171: 55:?? audit-riscv-cross-firmware.sh
+line 1175: 59-?? build-aoc-driver-framework-evidence.sh
+line 1183: 67-?? extract-aoc-exynos-callchains.sh
+line 1187: 71-?? inspect-aoc-core-functions.sh
+line 1190: 74-?? inspect-dec1-lwiz-scripts.sh
+line 1193: 77:?? inspect-ldfw-payload.sh
+line 1200: 84-?? recover-dec1-lwiz-log-v2.sh
+line 1201: 85-?? recover-dec1-lwiz-log.sh
+line 1203: 87-?? show-aoc-source-shortlist.sh
+line 1206: 90-?? trace-aoc-exynos-implementation.sh
+line 1208: 92:?? trace-ldfw-sleep-pinctrl.sh
+line 1209: 93-?? triage-aoc-host-sleep-report.sh
+line 1213: 97-?? validate-riscv-decoder.sh
+line 1214: 98-?? validate-riscv-targeted.sh
+line 1220: 113- M device/cheetah/AOC-PLAN.md
+line 1230: 123: M device/cheetah/KERNEL-UPDATE-PLAN.md
+line 1234: 127- M device/cheetah/SUSPEND-PLAN.md
+line 1252: 194: M packages/omamobile-boot-update/README.md
+line 1274: 411:?? Documentation/firmware/
+line 1308: 479-?? ../android14-aoc-acpm-metadata-20261201-154833/
+line 1309: 480-?? ../android14-aoc-daemon-insmod-20261201-155017/
+line 1310: 481-?? ../android14-aoc-init-trace-20261201-154933/
+line 1311: 482-?? ../android14-aoc-loader-20261201-155138/
+line 1312: 483-?? ../android14-aoc-loader-layout-20261201-155413/
+line 1313: 484-?? ../android14-aoc-loader-tight-20261201-155319/
+line 1317: 488-?? ../aoc-acpm-transport-20261201-154733/
+line 1318: 489:?? ../aoc-firmware-request-inspect-20261201-160339/
+line 1319: 490:?? ../aoc-firmware-request-path-20261201-155450/
+line 1320: 491:?? ../aoc-firmware-request-trace-20261201-155752/
+line 1321: 492:?? ../aoc-firmware-trigger-20261201-160120/
+line 1330: 501-?? ../audit-android14-aoc-acpm-runtime-metadata.sh
+line 1331: 502-?? ../audit-android14-mailbox-aoc-modules.sh
+line 1349: 536-?? ../audit-husky-aoc-uwb-api.sh
+line 1356: 543:?? ../audit-husky-ipc-kernel-trace.sh
+line 1368: 555-?? ../audit-husky-ufs-pinctrl-inheritance.sh
+line 1369: 556-?? ../audit-husky-ufs-pinctrl-pm-final.sh
+line 1371: 558:?? ../audit-husky-ufs-updater.sh
+line 1391: 594-?? ../audit-sultan-aoc-mailbox-acpm-suspend.sh
+line 1401: 604-?? ../audit-zuma-acpm-mailbox-trace.sh
+line 1539: 945-?? ../extract-android14-mailbox-aoc-symbol-evidence.sh
+line 1548: 965-?? ../find-lwiz-dt-root.sh
+line 1593: 1043:?? ../husky-firmware-inspect-20261203-033002/
+line 1606: 1056:?? ../husky-ipc-kernel-trace-20261201-131909.log
+line 1620: 1070:?? ../husky-kernel-upstream-update-20261125-011331.log
+line 1624: 1074-?? ../husky-local-mailbox-trace-20261201-135928/
+line 1627: 1077-?? ../husky-mailbox-path-details-20261201-131741.log
+line 1654: 1105:?? ../husky-omamobile-update-build/
+line 1666: 1142-?? ../husky-secure-world-string-audit-20261201-145416/
+line 1676: 1152:?? ../husky-trusty-mailbox-review-20261201-135039/
+line 1704: 1180-?? ../husky-ufs-pinctrl-inheritance-audit-20261127-131646.log
+line 1718: 1194:?? ../identify-android14-aoc-firmware-loader.sh
+line 1719: 1195-?? ../identify-lwiz-source-on-d.sh
+line 1723: 1199:?? ../inspect-aoc-firmware-request-path.sh
+line 1730: 1206:?? ../inspect-husky-firmware.sh
+line 1733: 1209-?? ../inspect-husky-mailbox-paths.sh
+line 1739: 1215-?? ../inspect-husky-runtime-aoc-acpm.sh
+line 1751: 1227-?? ../inspect-sultan-aoc-acpm-provider-build.sh
+line 1780: 1256:?? ../ldfw-fetch-complete-set.sh
+line 1781: 1257:?? ../ldfw-fetch-sources.sh
+line 1782: 1258:?? ../ldfw-finalize-source-set.sh
+line 1783: 1259:?? ../ldfw-format-trace-20261201-151648/
+line 1784: 1260:?? ../ldfw-secure-camera-deep-dive.sh
+line 1785: 1261:?? ../ldfw-secure-camera-disassemble.sh
+line 1786: 1262:?? ../ldfw-secure-camera-xref.sh
+line 1787: 1263:?? ../ldfw-secure-camera-xref/
+line 1788: 1264:?? ../ldfw-smc-ipc-dispatch-audit.sh
+line 1789: 1265:?? ../ldfw-win32t-glue-audit.sh
+line 1790: 1266:?? ../ldfw-zuma-husky-source-compare.sh
+line 1795: 1271-?? ../live-dump-mailbox-search-20261201-131626.log
+line 1799: 1275-?? ../lwiz-device-tree-inventory-20261203-060532/
+line 1800: 1276-?? ../lwiz-device-tree-pipeline-d-20261201-170132.log
+line 1874: 1522-?? ../show-sultan-aoc-mailbox-chain.sh
+line 1894: 1542:?? ../smc.notif_irq
+line 1895: 1543:?? ../smc.sec_caps
+line 1905: 1553-?? ../sultan-aoc-acpm-provider-20261201-154051/
+line 1919: 1586:?? ../titan-documentation-update-2026-11-29-013521.log
+line 1920: 1587-?? ../trace-android14-aoc-daemon-and-insmod.sh
+line 1921: 1588-?? ../trace-android14-aoc-module-init.sh
+line 1922: 1589-?? ../trace-aoc-acpm-provider-transport.sh
+line 1923: 1590:?? ../trace-aoc-firmware-request-path.sh
+line 1924: 1591:?? ../trace-aoc-firmware-trigger.sh
+line 1926: 1593-?? ../trace-gsc-nos-secure-world.sh
+line 1928: 1595-?? ../trace-husky-local-mailbox-sources.sh
+line 1929: 1596-?? ../trace-husky-secure-world-strings.sh
+line 1931: 1598:?? ../trace-husky-trusty-mailbox-evidence.sh
+line 1932: 1599:?? ../trace-ldfw-container-format.sh
+
+--- AOC EXYNOS TRACE ---
+line 3331: C. AOC EXYNOS TRACE AND IMPLEMENTATION — ORIGINAL 1
+line 3333: ORIGINAL FILE: /home/builder/github-archives/zuma-ldfw-logs-20261204/artifacts/home/zuma-re/reports/aoc-exynos-trace-20261204-085218/implementation-files.txt
+line 3339: 2:===== drivers/soc/google/aoc/aoc.c =====
+line 3342: 5:     3	 * Google Whitechapel AoC Core Driver
+line 3351: 14:    12	#define pr_fmt(fmt) "aoc: " fmt
+line 3353: 16:    14	#include "aoc.h"
+line 3356: 19:    17	#include <linux/dma-map-ops.h>
+line 3357: 20:    18	#include <linux/firmware.h>
+line 3369: 32:    30	#include <linux/of_address.h>
+line 3382: 45:    43	#include <linux/soc/google/gs201-aoc-sysmmu.h>
+line 3383: 46:    44	#include <linux/soc/google/gsa.h>
+line 3387: 50:    48	#include "aoc_firmware.h"
+line 3388: 51:    49	#include "aoc_ramdump_regions.h"
+line 3390: 53:    51	#define AOC_MAX_MINOR (1U)
+line 3392: 55:    53	#define AOC_FWDATA_ENTRIES 10
+line 3393: 56:    54	#define AOC_FWDATA_BOARDID_DFL  0x20202
+line 3394: 57:    55	#define AOC_FWDATA_BOARDREV_DFL 0x10000
+line 3402: 65:    63	DEFINE_MUTEX(aoc_service_lock);
+line 3404: 67:    65	enum AOC_FW_STATE aoc_state;
+line 3406: 69:    67	struct platform_device *aoc_platform_device;
+line 3410: 73:    71	struct resource *aoc_sram_resource;
+line 3422: 85:    83	static struct platform_device sscd_dev = { .name = "aoc-sscd",
+line 3429: 92:    90	static void *aoc_sram_virt_mapping;
+line 3430: 93:    91	static void __iomem *aoc_chipid_virt;
+line 3431: 94:    92	static const struct aoc_soc_data *aoc_chipid_soc;
+line 3433: 96:    94	/* gs-chipid.c, gs201 variant: product, type, revision for the firmware */
+line 3436: 99:    97		return aoc_chipid_virt ? readl(aoc_chipid_virt) & 0xfffff000 : 0;
+line 3443: 106:   104		if (!aoc_chipid_virt)
+line 3445: 108:   106		r0 = readl(aoc_chipid_virt);
+line 3446: 109:   107		if (!aoc_chipid_soc->merge_subrevision_into_type)
+line 3448: 111:   109		r10 = readl(aoc_chipid_virt + 0x10);
+line 3456: 119:   117		if (!aoc_chipid_virt)
+line 3458: 121:   119		main = readl(aoc_chipid_virt + aoc_chipid_soc->chipid_main_reg);
+line 3459: 122:   120		r10 = readl(aoc_chipid_virt + 0x10);
+line 3460: 123:   121		return (((main >> aoc_chipid_soc->chipid_main_shift) & 0xf) << 4) |
+line 3463: 126:   124	static void *aoc_dram_virt_mapping;
+line 3465: 128:   126	static int aoc_irq;
+line 3467: 130:   128	struct aoc_control_block *aoc_control;
+line 3469: 132:   130	static int aoc_major;
+line 3471: 134:   132	static const char *default_firmware = "aoc.bin";
+line 3472: 135:   133	static bool aoc_autoload_firmware = false;
+line 3473: 136:   134	module_param(aoc_autoload_firmware, bool, 0644);
+line 3474: 137:   135	MODULE_PARM_DESC(aoc_autoload_firmware, "Automatically load firmware if true");
+line 3477: 140:   138	static bool aoc_disable_restart = true;
+line 3478: 141:   139	module_param(aoc_disable_restart, bool, 0644);
+line 3479: 142:   140	MODULE_PARM_DESC(aoc_disable_restart, "Prevent AoC from restarting after crashing.");
+line 3481: 144:   142	static bool aoc_panic_on_req_timeout;
+line 3482: 145:   143	module_param(aoc_panic_on_req_timeout, bool, 0644);
+line 3483: 146:   144	MODULE_PARM_DESC(aoc_panic_on_req_timeout, "Enable kernel panic when aoc_req times out.");
+line 3485: 148:   146	static struct aoc_module_parameters aoc_module_params = {
+line 3486: 149:   147		.aoc_autoload_firmware = &aoc_autoload_firmware,
+line 3487: 150:   148		.aoc_disable_restart = &aoc_disable_restart,
+line 3488: 151:   149		.aoc_panic_on_req_timeout = &aoc_panic_on_req_timeout,
+line 3491: 154:   152	static int aoc_core_suspend(struct device *dev);
+line 3492: 155:   153	static int aoc_core_resume(struct device *dev);
+line 3494: 157:   155	const static struct dev_pm_ops aoc_core_pm_ops = {
+line 3495: 158:   156		.suspend = aoc_core_suspend,
+line 3496: 159:   157		.resume = aoc_core_resume,
+line 3499: 162:   160	static int aoc_bus_match(struct device *dev, const struct device_driver *drv);
+line 3500: 163:   161	static int aoc_bus_probe(struct device *dev);
+line 3501: 164:   162	static void aoc_bus_remove(struct device *dev);
+line 3503: 166:   164	static int aoc_configure_iommu(struct aoc_prvdata *p, const struct firmware *fw);
+line 3505: 168:   166	static struct bus_type aoc_bus_type = {
+line 3506: 169:   167		.name = "aoc",
+line 3507: 170:   168		.match = aoc_bus_match,
+line 3508: 171:   169		.probe = aoc_bus_probe,
+line 3509: 172:   170		.remove = aoc_bus_remove,
+line 3512: 175:   173	struct aoc_client {
+line 3517: 180:   178	static bool write_reset_trampoline(const struct firmware *fw);
+line 3518: 181:   179	static bool configure_dmic_regulator(struct aoc_prvdata *prvdata, bool enable);
+line 3519: 182:   180	static bool configure_sensor_regulator(struct aoc_prvdata *prvdata, bool enable);
+line 3521: 184:   182	static void aoc_take_offline(struct aoc_prvdata *prvdata);
+line 3523: 186:   184	static void aoc_process_services(struct aoc_prvdata *prvdata, int offset);
+line 3525: 188:   186	static void aoc_watchdog(struct work_struct *work);
+line 3528: 191:   189	 * The AoC SRAM (BLK_AOC) is not mapped on gs201 here: its registers abort
+line 3532: 195:   193	void *aoc_sram_translate(u32 offset)
+line 3534: 197:   195		if (!aoc_sram_virt_mapping)
+line 3536: 199:   197		if (offset > resource_size(aoc_sram_resource))
+line 3539: 202:   200		return aoc_sram_virt_mapping + offset;
+line 3542: 205:   203	static inline void *aoc_dram_translate(struct aoc_prvdata *p, u32 offset)
+line 3545: 208:   206		if (offset > p->dram_size)
+line 3548: 211:   209		return p->dram_virt + offset;
+line 3551: 214:   212	bool aoc_is_valid_dram_address(struct aoc_prvdata *prv, void *addr)
+line 3553: 216-   214		ptrdiff_t offset;
+line 3558: 221:   219		offset = addr - prv->dram_virt;
+line 3559: 222:   220		return (offset < prv->dram_size);
+line 3562: 225:   223	phys_addr_t aoc_dram_translate_to_aoc(struct aoc_prvdata *p,
+line 3567: 230-   228		u32 offset;
+line 3572: 235-   233		offset = addr - phys_start;
+line 3573: 236:   234		return AOC_BINARY_DRAM_BASE + offset;
+line 3576: 239:   237	bool aoc_fw_ready(void)
+line 3578: 241:   239		return aoc_control != NULL && aoc_control->magic == AOC_MAGIC;
+line 3583: 246:   244		struct aoc_driver *aoc_drv = AOC_DRIVER(drv);
+line 3585: 248:   246		const char *const *driver_names = aoc_drv->service_names;
+line 3599: 262:   260		return bus_for_each_drv(&aoc_bus_type, NULL, (char *)service_name,
+line 3603: 266:   264	static struct aoc_service_dev *service_dev_by_name(struct aoc_prvdata *prv,const char *service_name)
+line 3608: 271:   269		services = aoc_num_services();
+line 3616: 279:   277			name = aoc_service_name(service_at_index(prv, i));
+line 3624: 287:   285			name_len = strnlen(name, AOC_SERVICE_NAME_LENGTH);
+line 3625: 288:   286			if (name_len == 0 || name_len == AOC_SERVICE_NAME_LENGTH) {
+
+--- LDFW SLEEP / PINCTRL ---
+line 5744: D. LDFW SLEEP / PINCTRL — ORIGINAL 1
+line 5746: ORIGINAL FILE: /home/builder/github-archives/zuma-ldfw-logs-20261204/artifacts/home/zuma-re/reports/ldfw-sleep-pinctrl-20261204-083638/sleep-pinctrl-correlation.txt
+line 5751: 1:LDFW / SLEEP / PINCTRL CORRELATION
+line 5753: 3-No builds, flashing, firmware execution, network, or source modifications.
+line 5756: 6-Firmware root: /mnt/c/husky_native_runtime/husky_native_runtime/firmware
+line 5766: 16:/home/builder/omamobile-kernel/linux/arch/arm64/boot/dts/exynos/google/zuma-pinctrl.dtsi
+line 5777: 27-[TRUSTY_AND_IPC]
+line 5780: 30-    19: #include <linux/firmware/xlnx-zynqmp.h>
+line 5781: 31-    20: #include <linux/firmware/xlnx-event-manager.h>
+line 5782: 32:    21: #include <linux/mailbox/zynqmp-ipi-message.h>
+line 5787: 37-[TRUSTY_AND_IPC]
+line 5792: 42:   304: 	 * then use ipi-mailbox or interrupt method.
+line 5794: 44:   306: 	zynqmp_pm_init_suspend_work = devm_kzalloc(&pdev->dev,
+line 5797: 47-[TRUSTY_AND_IPC]
+line 5800: 50-    48: 	arm_smccc_smc(IMX_SIP_GET_SOC_INFO, 0, 0, 0, 0, 0, 0, 0, &res);
+line 5801: 51-    49: 	if (res.a0 != SMCCC_RET_SUCCESS)
+line 5802: 52-    50: 		return dev_err_probe(dev, -EINVAL, "%s: SMC failed: 0x%lx\n", __func__, res.a0);
+line 5811: 127-[TRUSTY_AND_IPC]
+line 5816: 132:    75:  * @mbox_client: mailbox client handle
+line 5821: 137-[TRUSTY_AND_IPC]
+line 5824: 140-   125:  * @ipc_offset:	offset in @ipc_regmap for outgoing interrupt
+line 5825: 141-   126:  * @ipc_bit:	bit in @ipc_regmap + @ipc_offset for outgoing interrupt
+line 5826: 142:   127:  * @mbox_chan:	apcs ipc mailbox channel handle
+line 5829: 145-   130: 	struct regmap *ipc_regmap;
+line 5839: 237-[TRUSTY_AND_IPC]
+line 5848: 246:### SLEEP + PINCTRL FILE: /home/builder/omamobile-kernel/linux/drivers/soc/qcom/qcom-geni-se.c
+line 5853: 251:    25: #include <linux/pinctrl/consumer.h>
+line 5866: 264:[WINDOWS_AND_DMA]
+line 5869: 267-    18: #include <linux/firmware.h>
+line 5871: 269:    20: #include <linux/dma-mapping.h>
+line 5876: 274:[WINDOWS_AND_DMA]
+line 5880: 278-    48:  * determined by the firmware loaded to the serial engine. Each SE consists
+line 5881: 279:    49:  * of a DMA Engine and GENI sub modules which enable serial engines to
+line 5882: 280:    50:  * support FIFO and DMA modes of operation.
+line 5886: 284:[WINDOWS_AND_DMA]
+line 5889: 287-    48:  * determined by the firmware loaded to the serial engine. Each SE consists
+line 5890: 288:    49:  * of a DMA Engine and GENI sub modules which enable serial engines to
+line 5891: 289:    50:  * support FIFO and DMA modes of operation.
+line 5896: 294:[WINDOWS_AND_DMA]
+line 5901: 299:    91:  * engine, select between FIFO and DMA mode of operation etc.) that are
+line 5909: 307:   283: #define DMA_IF_EN			BIT(0)
+line 5943: 341:   440: 	writel(GENI_DMA_MODE_EN, se->base + SE_GENI_DMA_MODE_EN);
+line 5951: 349:   440: 	writel(GENI_DMA_MODE_EN, se->base + SE_GENI_DMA_MODE_EN);
+line 5954: 352:   443: 	val |= (DMA_RX_EVENT_EN | DMA_TX_EVENT_EN | GENI_M_EVENT_EN | GENI_S_EVENT_EN);
+line 5960: 358:   443: 	val |= (DMA_RX_EVENT_EN | DMA_TX_EVENT_EN | GENI_M_EVENT_EN | GENI_S_EVENT_EN);
+line 5966: 364:[WINDOWS_AND_DMA]
+line 5971: 369:   787:  * geni_se_tx_init_dma() - Initiate TX DMA transfer on the serial engine
+line 5973: 371:   789:  * @iova:		Mapped DMA address.
+line 5976: 374:[WINDOWS_AND_DMA]
+line 5979: 377:   787:  * geni_se_tx_init_dma() - Initiate TX DMA transfer on the serial engine
+line 5981: 379:   789:  * @iova:		Mapped DMA address.
+line 5984: 382:   792:  * This function is used to initiate DMA TX transfer.
+line 5986: 384:[WINDOWS_AND_DMA]
+line 5991: 389:   792:  * This function is used to initiate DMA TX transfer.
+line 5993: 391:   794: void geni_se_tx_init_dma(struct geni_se *se, dma_addr_t iova, size_t len)
+line 5999: 397:   803: 	writel_relaxed(upper_32_bits(iova), se->base + SE_DMA_TX_PTR_H);
+line 6000: 398:   804: 	writel_relaxed(GENI_SE_DMA_EOT_BUF, se->base + SE_DMA_TX_ATTR);
+line 6001: 399:   805: 	writel(len, se->base + SE_DMA_TX_LEN);
+line 6003: 401:   807: EXPORT_SYMBOL_GPL(geni_se_tx_init_dma);
+line 6006: 404:[WINDOWS_AND_DMA]
+line 6011: 409:   810:  * geni_se_tx_dma_prep() - Prepare the serial engine for TX DMA transfer
+line 6016: 414:[WINDOWS_AND_DMA]
+line 6021: 419:   814:  * @iova:		Pointer to store the mapped DMA address.
+line 6023: 421:   816:  * This function is used to prepare the buffers for DMA TX.
+line 6026: 424:[WINDOWS_AND_DMA]
+line 6029: 427:   814:  * @iova:		Pointer to store the mapped DMA address.
+line 6031: 429:   816:  * This function is used to prepare the buffers for DMA TX.
+line 6036: 434:[WINDOWS_AND_DMA]
+line 6041: 439:   838:  * geni_se_rx_init_dma() - Initiate RX DMA transfer on the serial engine
+line 6043: 441:   840:  * @iova:		Mapped DMA address.
+line 6046: 444:[WINDOWS_AND_DMA]
+line 6049: 447:   838:  * geni_se_rx_init_dma() - Initiate RX DMA transfer on the serial engine
+line 6051: 449:   840:  * @iova:		Mapped DMA address.
+line 6054: 452:   843:  * This function is used to initiate DMA RX transfer.
+line 6056: 454:[WINDOWS_AND_DMA]
+line 6061: 459:   843:  * This function is used to initiate DMA RX transfer.
+line 6063: 461:   845: void geni_se_rx_init_dma(struct geni_se *se, dma_addr_t iova, size_t len)
+line 6070: 468:   856: 	writel_relaxed(0, se->base + SE_DMA_RX_ATTR);
+line 6071: 469:   857: 	writel(len, se->base + SE_DMA_RX_LEN);
+line 6073: 471:   859: EXPORT_SYMBOL_GPL(geni_se_rx_init_dma);
+line 6076: 474:[WINDOWS_AND_DMA]
+line 6081: 479:   862:  * geni_se_rx_dma_prep() - Prepare the serial engine for RX DMA transfer
+line 6086: 484:[WINDOWS_AND_DMA]
+line 6091: 489:   866:  * @iova:		Pointer to store the mapped DMA address.
+line 6093: 491:   868:  * This function is used to prepare the buffers for DMA RX.
+line 6096: 494:[WINDOWS_AND_DMA]
+line 6099: 497:   866:  * @iova:		Pointer to store the mapped DMA address.
+line 6101: 499:   868:  * This function is used to prepare the buffers for DMA RX.
+line 6106: 504:[WINDOWS_AND_DMA]
+line 6111: 509:   890:  * geni_se_tx_dma_unprep() - Unprepare the serial engine after TX DMA transfer
+line 6113: 511:   892:  * @iova:		DMA address of the TX buffer.
+line 6116: 514:[WINDOWS_AND_DMA]
+line 6119: 517:   890:  * geni_se_tx_dma_unprep() - Unprepare the serial engine after TX DMA transfer
+line 6121: 519:   892:  * @iova:		DMA address of the TX buffer.
+line 6124: 522:   895:  * This function is used to unprepare the DMA buffers after DMA TX.
+line 6126: 524:[WINDOWS_AND_DMA]
+line 6131: 529:   895:  * This function is used to unprepare the DMA buffers after DMA TX.
+line 6133: 531:   897: void geni_se_tx_dma_unprep(struct geni_se *se, dma_addr_t iova, size_t len)
+line 6136: 534:[WINDOWS_AND_DMA]
+line 6141: 539:   907:  * geni_se_rx_dma_unprep() - Unprepare the serial engine after RX DMA transfer
+
+===== PRIOR REPORT INVENTORY =====
+
+--- PRIOR FILE: /home/builder/zuma-re/reports/ldfw-payload-inspection-20261204T102509Z.txt ---
+475a8a8aecd7a8fabf2f965838f18a61b8fec7546d49b8f692099bfbe1e87e90  /home/builder/zuma-re/reports/ldfw-payload-inspection-20261204T102509Z.txt
+line 1: === LDFW RAW PAYLOAD INSPECTION ===
+line 3: No source/firmware modifications, builds, commits, flashes, or device operations.
+line 8: Searching exact filename under: /mnt/c/husky_native_runtime/husky_native_runtime/firmware
+line 13: FILE: /home/builder/mikethi/linux-omamobile/ldfw.bin
+line 16: 298d59475ead31078d4286ab3429c95ae6dc9de13b7bdc700b04aad6884b9a2e  /home/builder/mikethi/linux-omamobile/ldfw.bin
+line 20: === LDFW PREFIX / HEADER ===
+line 22: Offset 0x0..0x40 (64 bytes)
+line 28: Offset 0x3E0..0x520 (320 bytes)
+line 31: 00000400: 4c 44 46 57 02 00 00 00 03 00 00 00 00 70 24 00  LDFW.........p$.
+line 50: Offset 0x480..0x500 (128 bytes)
+line 61: b'LDFW': 0x400
+line 72: 0x400: b'LDFW'
+line 75: FILE: /home/builder/zuma_emulation_project/zuma-husky-homebootloader/ldfw.bin
+line 78: 298d59475ead31078d4286ab3429c95ae6dc9de13b7bdc700b04aad6884b9a2e  /home/builder/zuma_emulation_project/zuma-husky-homebootloader/ldfw.bin
+line 82: === LDFW PREFIX / HEADER ===
+line 84: Offset 0x0..0x40 (64 bytes)
+line 90: Offset 0x3E0..0x520 (320 bytes)
+line 93: 00000400: 4c 44 46 57 02 00 00 00 03 00 00 00 00 70 24 00  LDFW.........p$.
+line 112: Offset 0x480..0x500 (128 bytes)
+line 123: b'LDFW': 0x400
+line 134: 0x400: b'LDFW'
+line 137: Report: /home/builder/zuma-re/reports/ldfw-payload-inspection-20261204T102509Z.txt
+(Displayed 22 matching lines.)
+
+--- PRIOR FILE: /home/builder/zuma-re/reports/ldfw-raw-analysis-20261204T102633Z.txt ---
+0a4f79efc55941e484c2d4b76816a90049e544429762c338f3b1d8c74131fb3f  /home/builder/zuma-re/reports/ldfw-raw-analysis-20261204T102633Z.txt
+line 1: === LDFW RAW PAYLOAD / ARCHITECTURE ANALYSIS ===
+line 3: Input: /home/builder/mikethi/linux-omamobile/ldfw.bin
+line 5: 298d59475ead31078d4286ab3429c95ae6dc9de13b7bdc700b04aad6884b9a2e  /home/builder/mikethi/linux-omamobile/ldfw.bin
+line 20: Absolute offset       entropy bits/byte
+line 625: === CAPSTONE RISCV DECODING ===
+line 626: Capstone RISC-V unavailable: No module named 'capstone'
+line 629: Report: /home/builder/zuma-re/reports/ldfw-raw-analysis-20261204T102633Z.txt
+(Displayed 7 matching lines.)
+
+--- PRIOR FILE: /home/builder/zuma-re/reports/ldfw-toolchain-analysis-20261204T102815Z.txt ---
+060b741117f52caee2b831e098215356ce66c5b4bf7f5d7ef2c4894ed6073563  /home/builder/zuma-re/reports/ldfw-toolchain-analysis-20261204T102815Z.txt
+line 1: === LDFW TOOLCHAIN ANALYSIS ===
+line 3: Input: /home/builder/mikethi/linux-omamobile/ldfw.bin
+line 4: No source/firmware modifications, builds, commits, flashes, or device operations.
+line 6: 298d59475ead31078d4286ab3429c95ae6dc9de13b7bdc700b04aad6884b9a2e  /home/builder/mikethi/linux-omamobile/ldfw.bin
+line 12: riscv64-linux-gnu-objdump        /usr/bin/riscv64-linux-gnu-objdump
+line 23: === GNU RISC-V RAW-BINARY DISASSEMBLY ===
+line 24: Attempting RV64 disassembly from payload offset 0x1000.
+line 26: /home/builder/mikethi/linux-omamobile/ldfw.bin:     file format binary
+line 127: === CAPSTONE RISC-V RAW-BINARY DISASSEMBLY ===
+line 129: Architecture: RISC-V 64-bit
+line 130: Payload file offset: 0x1000
+line 142: Report: /home/builder/zuma-re/reports/ldfw-toolchain-analysis-20261204T102815Z.txt
+(Displayed 12 matching lines.)
+
+--- PRIOR FILE: /home/builder/zuma-re/reports/riscv-targeted-20261204T102346Z.txt ---
+baa50454dea69fbc579f7b25b052495dd1adc4e851e6910072d5f2ed10487ee0  /home/builder/zuma-re/reports/riscv-targeted-20261204T102346Z.txt
+line 1: === TARGETED RISCV ELF DISCOVERY ===
+line 3: No source changes, firmware changes, builds, commits, or device operations.
+line 4: Report: /home/builder/zuma-re/reports/riscv-targeted-20261204T102346Z.txt
+line 9: riscv64-linux-gnu-objdump    /usr/bin/riscv64-linux-gnu-objdump
+line 20: --- /mnt/c/husky_native_runtime/husky_native_runtime/firmware ---
+line 24: RISC-V ELF files identified: 0
+line 25: No standalone RISC-V ELF was identified in the bounded search.
+line 26: This does not mean the firmware contains no RISC-V code.
+line 27: Raw firmware containers and embedded ELF payloads need separate inspection.
+line 29: Report saved: /home/builder/zuma-re/reports/riscv-targeted-20261204T102346Z.txt
+(Displayed 10 matching lines.)
+
+--- PRIOR FILE: /home/builder/zuma-re/reports/lwiz-ldfw-update-20261205T003348Z.txt ---
+76e15ba50611fabfce971a43568c4816fecf69e07ce82cd6a6bc939a9be5ccdf  /home/builder/zuma-re/reports/lwiz-ldfw-update-20261205T003348Z.txt
+line 1: ===== LDFW / LWIZ INCREMENTAL UPDATE TRACE =====
+line 2: READ ONLY: no source changes, builds, firmware execution or flashing.
+line 9:      5	OUT="${LDFW_FRAMEWORK_OUT:-$HOME/zuma-re/ldfw-framework}"
+line 12:      8	# Locate the extracted firmware, unless explicitly supplied.
+line 13:      9	if [[ -z "${LDFW_BIN:-}" ]]; then
+line 14:     10	    LDFW_BIN="$(find "$HOME" -type f -name ldfw.bin \
+line 15:     11	        -not -path '*/ldfw-framework/*' -print -quit 2>/dev/null || true)"
+line 18:     14	if [[ -z "$LDFW_BIN" || ! -f "$LDFW_BIN" ]]; then
+line 19:     15	    echo "ERROR: ldfw.bin not found."
+line 20:     16	    echo "Set LDFW_BIN=/absolute/path/to/ldfw.bin and rerun."
+line 29:     25	echo "LDFW framework bootstrap"
+line 30:     26	echo "Input: $LDFW_BIN"
+line 34:     30	export LDFW_BIN OUT
+line 43:     39	src = Path(os.environ["LDFW_BIN"]).resolve()
+line 50:     46	def observe(offset, length=0x10):
+line 51:     47	    available = max(0, min(length, len(data) - offset))
+line 52:     48	    raw = data[offset:offset + available]
+line 54:     50	        "absolute_offset": f"0x{offset:X}",
+line 67:     63	    "schema": "omamobile.ldfw.abi-observations.v1",
+line 79:     75	        "offset_convention": "absolute file offsets",
+line 83:     79	            "Header fields describe RISC-V communication windows",
+line 88:     84	    "update_path": {
+line 89:     85	        "lwiz_integration": "unverified",
+line 90:     86	        "incremental_update_semantics": "unverified",
+line 96:     92	        "window_discovery": "not implemented",
+line 97:     93	        "riscv_transport": "not implemented",
+line 98:     94	        "trusty_integration": "not implemented",
+line 99:     95	        "firmware_update": "not implemented",
+line 107:    103	header = r"""/* Generated LDFW ABI observation interface.
+line 108:    104	 * Do not treat candidate offsets as confirmed structure definitions.
+line 110:    106	#ifndef OMAMOBILE_LDFW_ABI_H
+line 111:    107	#define OMAMOBILE_LDFW_ABI_H
+line 116:    112	#define LDFW_RETAINED_HEADER_SIZE  0x20U
+line 117:    113	#define LDFW_PAYLOAD_START         0x20U
+line 119:    115	#define LDFW_CANDIDATE_0410        0x410U
+line 120:    116	#define LDFW_CANDIDATE_0480        0x480U
+line 121:    117	#define LDFW_CANDIDATE_LENGTH      0x10U
+line 124:    120	 * These are observation locations, not confirmed register addresses,
+line 125:    121	 * field widths, or RISC-V virtual/physical addresses.
+line 127:    123	struct ldfw_raw_observation {
+line 128:    124	    uint32_t absolute_file_offset;
+line 130:    126	    uint8_t bytes[LDFW_CANDIDATE_LENGTH];
+line 133:    129	int ldfw_copy_observation(
+line 136:    132	    uint32_t absolute_offset,
+line 144:    140	(out / "include/ldfw_abi.h").write_text(header)
+line 146:    142	source = r"""#include "ldfw_abi.h"
+line 153:    149	 * No address translation, firmware execution, or writes.
+line 155:    151	int ldfw_copy_observation(
+line 158:    154	    uint32_t absolute_offset,
+line 168:    164	    if ((size_t)absolute_offset > image_size)
+line 169:    165	        return -ERANGE;
+line 171:    167	    if (length > image_size - (size_t)absolute_offset)
+line 172:    168	        return -ERANGE;
+line 174:    170	    memcpy(destination, image + absolute_offset, length);
+line 179:    175	(out / "src/ldfw_probe.c").write_text(source)
+line 181:    177	readme = """# Omamobile LDFW implementation framework
+line 188:    184	from payload interpretation. All offsets are absolute file offsets.
+line 197:    193	- include/ldfw_abi.h: C interface and observation offsets.
+line 198:    194	- src/ldfw_probe.c: bounds-checked raw observation helper.
+line 202:    198	- RISC-V window address translation.
+line 203:    199	- Trusty LDFW service protocol.
+line 204:    200	- DMA ownership and synchronization.
+line 205:    201	- AoC/GSA hand-off.
+line 206:    202	- LWIZ incremental update application.
+line 207:    203	- A/B update and recovery integration.
+line 209:    205	Do not use candidate offsets as hardware addresses.
+line 213:    209	Validate each descriptor against the source ELF/binary, the Trusty
+line 228:    224	        "include/ldfw_abi.h",
+line 229:    225	        "src/ldfw_probe.c",
+line 249:    245	        "offset =", item["absolute_offset"],
+line 255:    251	print("No firmware execution, build, flash, commit or push performed.")
+line 263: ===== 2. LWIZ REFERENCES =====
+line 266: /home/builder/zuma-re/audit-lwiz-native-update-path.sh:14:OUT="$BASE/audits/lwiz-native-update-$STAMP"
+line 267: /home/builder/zuma-re/audit-lwiz-native-update-path.sh:80:PATTERN='lwiz|LWIZ|firmware.build|firmware_build|incremental.build|incremental_build|build.artifact|artifact.manifest|vendor.firmware|firmware.package'
+line 268: /home/builder/zuma-re/audit-lwiz-native-update-path.sh:149:PATTERN='update_engine|updateengine|UpdateEngine|lwiz|trusty_apploader|storageproxyd|Binder|IUpdateEngine|applyPayload|installOperation|payloadProperties|ldfw|tzsw'
+line 269: /home/builder/zuma-re/audit-lwiz-native-update-path.sh:209:PATTERN='trusty_transfer_mapped_memory|trusty_reclaim_mapped_memory|trusty_get_api_version|trusty_ipc|trusty.*handle|ldfw_service|ldfw_get_mem_handle|ldfw_handle_port_ready|ldfw_service_loop|LDFW|SMC_CALL|arm_smccc|smc_call|GSA_AOC_START|GSA.*AUTH|secure.camera|secure_camera'
+line 270: /home/builder/zuma-re/audit-lwiz-native-update-path.sh:247:            -iname '*lwiz*' -o \
+line 271: /home/builder/zuma-re/audit-lwiz-native-update-path.sh:248:            -iname '*ldfw*' -o \
+line 272: /home/builder/zuma-re/audit-lwiz-native-update-path.sh:272:                'lwiz|ldfw|update.?engine|incremental|trusty|secure.?camera|dma.?buf|firmware.?update|GSA_AOC_START|mem.?handle' |
+line 273: /home/builder/zuma-re/audit-lwiz-native-update-path.sh:280:                    -iname '*lwiz*' -o \
+(Displayed 80 matching lines.)
+
+--- PRIOR FILE: /home/builder/zuma-re/reports/september-results-inspection-20261204-073851.txt ---
+bea8ab4e153ac2f2f5edec102b0a78ec3d2f0022910367098a8ddbe9856109ba  /home/builder/zuma-re/reports/september-results-inspection-20261204-073851.txt
+(No matching keyword lines.)
+
+--- PRIOR FILE: /home/builder/zuma-re/reports/september-script-outcomes-20261204-074243.txt ---
+0804beb5c2b0f2fb09dfd016f6bcbf73031e6fa6c8df18b17a0b696df956190f  /home/builder/zuma-re/reports/september-script-outcomes-20261204-074243.txt
+(No matching keyword lines.)
+
+--- PRIOR FILE: /home/builder/zuma-re/reports/aoc-exynos-trace-20261204-085218/implementation-files.txt ---
+2d3af606c3e2abe47d7ba8826e62a114c017fe02e7771f2a0562b1bc32eb896c  /home/builder/zuma-re/reports/aoc-exynos-trace-20261204-085218/implementation-files.txt
+line 2: ===== drivers/soc/google/aoc/aoc.c =====
+line 5:      3	 * Google Whitechapel AoC Core Driver
+line 14:     12	#define pr_fmt(fmt) "aoc: " fmt
+line 16:     14	#include "aoc.h"
+line 19:     17	#include <linux/dma-map-ops.h>
+line 20:     18	#include <linux/firmware.h>
+line 32:     30	#include <linux/of_address.h>
+line 45:     43	#include <linux/soc/google/gs201-aoc-sysmmu.h>
+line 46:     44	#include <linux/soc/google/gsa.h>
+line 50:     48	#include "aoc_firmware.h"
+line 51:     49	#include "aoc_ramdump_regions.h"
+line 53:     51	#define AOC_MAX_MINOR (1U)
+line 55:     53	#define AOC_FWDATA_ENTRIES 10
+line 56:     54	#define AOC_FWDATA_BOARDID_DFL  0x20202
+line 57:     55	#define AOC_FWDATA_BOARDREV_DFL 0x10000
+line 65:     63	DEFINE_MUTEX(aoc_service_lock);
+line 67:     65	enum AOC_FW_STATE aoc_state;
+line 69:     67	struct platform_device *aoc_platform_device;
+line 73:     71	struct resource *aoc_sram_resource;
+line 85:     83	static struct platform_device sscd_dev = { .name = "aoc-sscd",
+line 92:     90	static void *aoc_sram_virt_mapping;
+line 93:     91	static void __iomem *aoc_chipid_virt;
+line 94:     92	static const struct aoc_soc_data *aoc_chipid_soc;
+line 96:     94	/* gs-chipid.c, gs201 variant: product, type, revision for the firmware */
+line 99:     97		return aoc_chipid_virt ? readl(aoc_chipid_virt) & 0xfffff000 : 0;
+line 106:    104		if (!aoc_chipid_virt)
+line 108:    106		r0 = readl(aoc_chipid_virt);
+line 109:    107		if (!aoc_chipid_soc->merge_subrevision_into_type)
+line 111:    109		r10 = readl(aoc_chipid_virt + 0x10);
+line 119:    117		if (!aoc_chipid_virt)
+line 121:    119		main = readl(aoc_chipid_virt + aoc_chipid_soc->chipid_main_reg);
+line 122:    120		r10 = readl(aoc_chipid_virt + 0x10);
+line 123:    121		return (((main >> aoc_chipid_soc->chipid_main_shift) & 0xf) << 4) |
+line 126:    124	static void *aoc_dram_virt_mapping;
+line 128:    126	static int aoc_irq;
+line 130:    128	struct aoc_control_block *aoc_control;
+line 132:    130	static int aoc_major;
+line 134:    132	static const char *default_firmware = "aoc.bin";
+line 135:    133	static bool aoc_autoload_firmware = false;
+line 136:    134	module_param(aoc_autoload_firmware, bool, 0644);
+line 137:    135	MODULE_PARM_DESC(aoc_autoload_firmware, "Automatically load firmware if true");
+line 140:    138	static bool aoc_disable_restart = true;
+line 141:    139	module_param(aoc_disable_restart, bool, 0644);
+line 142:    140	MODULE_PARM_DESC(aoc_disable_restart, "Prevent AoC from restarting after crashing.");
+line 144:    142	static bool aoc_panic_on_req_timeout;
+line 145:    143	module_param(aoc_panic_on_req_timeout, bool, 0644);
+line 146:    144	MODULE_PARM_DESC(aoc_panic_on_req_timeout, "Enable kernel panic when aoc_req times out.");
+line 148:    146	static struct aoc_module_parameters aoc_module_params = {
+line 149:    147		.aoc_autoload_firmware = &aoc_autoload_firmware,
+line 150:    148		.aoc_disable_restart = &aoc_disable_restart,
+line 151:    149		.aoc_panic_on_req_timeout = &aoc_panic_on_req_timeout,
+line 154:    152	static int aoc_core_suspend(struct device *dev);
+line 155:    153	static int aoc_core_resume(struct device *dev);
+line 157:    155	const static struct dev_pm_ops aoc_core_pm_ops = {
+line 158:    156		.suspend = aoc_core_suspend,
+line 159:    157		.resume = aoc_core_resume,
+line 162:    160	static int aoc_bus_match(struct device *dev, const struct device_driver *drv);
+line 163:    161	static int aoc_bus_probe(struct device *dev);
+line 164:    162	static void aoc_bus_remove(struct device *dev);
+line 166:    164	static int aoc_configure_iommu(struct aoc_prvdata *p, const struct firmware *fw);
+line 168:    166	static struct bus_type aoc_bus_type = {
+line 169:    167		.name = "aoc",
+line 170:    168		.match = aoc_bus_match,
+line 171:    169		.probe = aoc_bus_probe,
+line 172:    170		.remove = aoc_bus_remove,
+line 175:    173	struct aoc_client {
+line 180:    178	static bool write_reset_trampoline(const struct firmware *fw);
+line 181:    179	static bool configure_dmic_regulator(struct aoc_prvdata *prvdata, bool enable);
+line 182:    180	static bool configure_sensor_regulator(struct aoc_prvdata *prvdata, bool enable);
+line 184:    182	static void aoc_take_offline(struct aoc_prvdata *prvdata);
+line 186:    184	static void aoc_process_services(struct aoc_prvdata *prvdata, int offset);
+line 188:    186	static void aoc_watchdog(struct work_struct *work);
+line 191:    189	 * The AoC SRAM (BLK_AOC) is not mapped on gs201 here: its registers abort
+line 195:    193	void *aoc_sram_translate(u32 offset)
+line 197:    195		if (!aoc_sram_virt_mapping)
+line 199:    197		if (offset > resource_size(aoc_sram_resource))
+line 202:    200		return aoc_sram_virt_mapping + offset;
+line 205:    203	static inline void *aoc_dram_translate(struct aoc_prvdata *p, u32 offset)
+line 208:    206		if (offset > p->dram_size)
+line 211:    209		return p->dram_virt + offset;
+(Displayed 80 matching lines.)
+
+--- PRIOR FILE: /home/builder/zuma-re/reports/cross-firmware-window-dma-20261204-082445/focused-evidence.txt ---
+6e7281dc91de4c934ed3f6fb771155868ab3a574c5a6552d9d4045c701f181d0  /home/builder/zuma-re/reports/cross-firmware-window-dma-20261204-082445/focused-evidence.txt
+line 1: === AOC ===
+line 4: ROOT: OTHER FIRMWARES
+line 5: FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/aoc.bin
+line 8: 7287:USF: Failed to create USF DMA manager instance.
+line 9: 7288:USF: Failed to create USF DMA manager mutex with error %d.
+line 10: 7289:USF: Failed to create a USF DMA server.
+line 11: 7290:USF: Failed to create USF DMA buffer object.
+line 12: 7291:USF: Failed to find DMA buffer with error %d.
+line 13: 7292:USF: Failed to find USF DMA buffer with handle %llu.
+line 14: 7293:USF: Invalid USF DMA write request message.
+line 15: 7294:USF: USF DMA write request destination out of range.
+line 31: 7877-gti: Failed to register ap2aoc interrupt, error = %d.
+line 32: 7878:gti: Skip sending response because tbn_ipc_link_ is nullptr
+line 36: 7882:gti: Skip sending response because tbn_ipc_link_ is nullptr
+line 39: 7885:gti: Failed to create the TBN ipc_link.
+line 40: 7886:gti: Failed to connect the TBN ipc_link.
+line 44: 8211:USF: IPC service returned %d.
+line 45: 8212:USF: Failed to create IPC operation mutex with error %d.
+line 49: 8221:USF: Creating IpcLink for: %s, %s
+line 50: 8222:USF: Could not create IpcLink.
+line 51: 8223:USF: Not enough slots to add a new ipc_link.
+line 52: 8224:USF: ipc_link: name=%s max_tx_pld=%lu max_rx_pld=%lu
+line 56: 8231:USF: Failed to create the ipc_link.
+line 57: 8232:USF: Failed to connect the ipc_link.
+line 61: 8255:USF: Unable to allocate IPC tx message from pool.
+line 62: 8256:USF: Unable to allocate IPC tx message of size %zu.
+line 65: 8291-USF: Failed to map AOC handle (0x%x) to buffer address.
+line 67: 8293-USF: Invalid memory range, offset = %d, size = %zu.
+line 70: 9258:USF: MMC56X3X%d: DeferredMagConfig failed with error %d
+line 71: 9259-USF: MMC56X3X%d: Failed to update charging current compensation factors.
+line 74: 23885:DMA/S
+line 78: 37808:usf_sh_mem_doorbell
+line 82: 42598:ipc_command_buffer_size_
+line 83: 42599:ring_buffer_ipc_
+line 84: 42600:i < ipc_notif_tot_
+line 88: 42605:doorbellCallbackList_
+line 92: 42632:  dma = %p
+line 94: 42634:IpcStats
+line 98: 42641:ipc_handle
+line 100: 42643:SpoolerOutputterIpc
+line 108: 42673:pipe_ipc.cc
+line 110: 42675:  Doorbells = %d - First fake = %d -  Max clients = %d (%d used)
+line 111: 42676-    %02zu: ptr: %p, bytes read: %u, read address: %u
+line 114: 42705:CmdOverIpc
+line 119: 42734:ipcs
+line 123: 42746:ring_buffer_ipc_[i]
+line 131: 3460:00049ca8 A dma_mrrs_tx_burstlen
+line 132: 3461:00049ca8 A dma_mrrs_tx_burstlen__bcmromfn
+line 133: 3462:00049d00 A dma_param_set
+line 134: 3463:00049d00 A dma_param_set__bcmromfn
+line 137: ROOT: OTHER FIRMWARES
+line 138: FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/google/edgetpu-rio.fw
+line 140: 7763-./third_party/darwinn/firmware/rio/context_manager.h
+line 141: 7764:./third_party/darwinn/firmware/driver/dma/dma330_programs.h
+line 142: 7765-./third_party/darwinn/firmware/datastruct/array.h
+line 144: 7775-./third_party/darwinn/firmware/common/statusor.h
+line 145: 7776:Mailbox interrupt does not exist.
+line 148: 7789-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::rio::GsocCmu]
+line 149: 7790:constexpr auto platforms::darwinn::GetTypename() [with T = silicon::common::driver::mailbox::IrqBasedGsocSyncClientMailbox]
+line 152: 7795-./third_party/darwinn/firmware/datastruct/create_array.h
+line 153: 7796:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::dma::Dma330::ChannelData]
+line 154: 7797:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::dma::Dma330]
+line 155: 7798-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::tpu::TileSram]
+line 158: 7827:EnterPowerSaving with core_idle/dma_idle information should not be called.
+line 161: 7834-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::tpu::DriverImpl*]
+line 162: 7835:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::HardwareContextManager]
+line 163: 7836-./third_party/darwinn/firmware/os/app_allocator.h
+line 166: 7850:Intercore response mailbox is full
+line 170: 7859:Reverse control mailbox full.
+line 173: 7869-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::scheduler::ScSchedulerInterface*]
+line 174: 7870:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::ClientMailboxManager]
+line 175: 7871-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::scheduler::McScheduler]
+line 178: 7884:./third_party/darwinn/firmware/driver/mailbox/generic_mailbox.h
+line 182: 7890:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::IccMailbox<firmware::scheduler::ScWorkCommand, firmware::scheduler::ScWorkResponse>]
+line 183: 7891:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::IccMailbox<firmware::scheduler::ScControlCommand, firmware::scheduler::ScControlResponse>]
+line 184: 7892:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::IccMailbox<firmware::scheduler::ScReverseClientResetCommand, firmware::common::error::Code>]
+line 185: 7893:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::IccMailbox<std::variant<firmware::common::multicore_cpu::command::Usage, firmware::common::multicore_cpu::command::Tracing>, std::variant<firmware::common::multicore_cpu::response::Usage, firmware::common::multicore_cpu::response::Tracing> >]
+line 186: 7894-./third_party/darwinn/firmware/common/mobile/app_context_data.h
+line 188: 7902-./third_party/darwinn/firmware/stats/usage_tracker_impl.h
+line 189: 7903:./third_party/darwinn/firmware/driver/mailbox/vii_handler_layer.h
+(Displayed 80 matching lines.)
+
+--- PRIOR FILE: /home/builder/zuma-re/reports/ldfw-sleep-pinctrl-20261204-083638/sleep-pinctrl-correlation.txt ---
+e8fe67da81243cb4cf88b295992bf8c6d017d68a7f3d8d7277f274a5ead3c13b  /home/builder/zuma-re/reports/ldfw-sleep-pinctrl-20261204-083638/sleep-pinctrl-correlation.txt
+line 1: LDFW / SLEEP / PINCTRL CORRELATION
+line 3: No builds, flashing, firmware execution, network, or source modifications.
+line 6: Firmware root: /mnt/c/husky_native_runtime/husky_native_runtime/firmware
+line 16: /home/builder/omamobile-kernel/linux/arch/arm64/boot/dts/exynos/google/zuma-pinctrl.dtsi
+line 27: [TRUSTY_AND_IPC]
+line 30:     19: #include <linux/firmware/xlnx-zynqmp.h>
+line 31:     20: #include <linux/firmware/xlnx-event-manager.h>
+line 32:     21: #include <linux/mailbox/zynqmp-ipi-message.h>
+line 37: [TRUSTY_AND_IPC]
+line 42:    304: 	 * then use ipi-mailbox or interrupt method.
+line 44:    306: 	zynqmp_pm_init_suspend_work = devm_kzalloc(&pdev->dev,
+line 47: [TRUSTY_AND_IPC]
+line 50:     48: 	arm_smccc_smc(IMX_SIP_GET_SOC_INFO, 0, 0, 0, 0, 0, 0, 0, &res);
+line 51:     49: 	if (res.a0 != SMCCC_RET_SUCCESS)
+line 52:     50: 		return dev_err_probe(dev, -EINVAL, "%s: SMC failed: 0x%lx\n", __func__, res.a0);
+line 72:     53: 	if (!state->ops.update_bits)
+line 75:     56: 	return state->ops.update_bits(state->priv, mask, value);
+line 82:     56: 	return state->ops.update_bits(state->priv, mask, value);
+line 84:     58: EXPORT_SYMBOL_GPL(qcom_smem_state_update_bits);
+line 87: [TRUSTY_AND_IPC]
+line 97: [TRUSTY_AND_IPC]
+line 107: [TRUSTY_AND_IPC]
+line 117: [TRUSTY_AND_IPC]
+line 127: [TRUSTY_AND_IPC]
+line 132:     75:  * @mbox_client: mailbox client handle
+line 137: [TRUSTY_AND_IPC]
+line 140:    125:  * @ipc_offset:	offset in @ipc_regmap for outgoing interrupt
+line 141:    126:  * @ipc_bit:	bit in @ipc_regmap + @ipc_offset for outgoing interrupt
+line 142:    127:  * @mbox_chan:	apcs ipc mailbox channel handle
+line 145:    130: 	struct regmap *ipc_regmap;
+line 155:    174: 	/* Make sure the value update is ordered before any kicks */
+line 161:    188: 		} else if (hostp->ipc_regmap) {
+line 162:    189: 			regmap_write(hostp->ipc_regmap,
+line 163:    190: 				     hostp->ipc_offset,
+line 164:    191: 				     BIT(hostp->ipc_bit));
+line 172:    200: 	.update_bits = smsm_update_bits,
+line 197: [TRUSTY_AND_IPC]
+line 202:    391:  * smsm_parse_ipc() - parses a qcom,ipc-%d device tree property
+line 207: [TRUSTY_AND_IPC]
+line 212:    406: 	snprintf(key, sizeof(key), "qcom,ipc-%d", host_id);
+line 217: [TRUSTY_AND_IPC]
+line 237: [TRUSTY_AND_IPC]
+line 246: ### SLEEP + PINCTRL FILE: /home/builder/omamobile-kernel/linux/drivers/soc/qcom/qcom-geni-se.c
+line 251:     25: #include <linux/pinctrl/consumer.h>
+line 264: [WINDOWS_AND_DMA]
+line 267:     18: #include <linux/firmware.h>
+line 269:     20: #include <linux/dma-mapping.h>
+line 274: [WINDOWS_AND_DMA]
+line 278:     48:  * determined by the firmware loaded to the serial engine. Each SE consists
+line 279:     49:  * of a DMA Engine and GENI sub modules which enable serial engines to
+line 280:     50:  * support FIFO and DMA modes of operation.
+line 284: [WINDOWS_AND_DMA]
+line 287:     48:  * determined by the firmware loaded to the serial engine. Each SE consists
+line 288:     49:  * of a DMA Engine and GENI sub modules which enable serial engines to
+line 289:     50:  * support FIFO and DMA modes of operation.
+line 294: [WINDOWS_AND_DMA]
+line 299:     91:  * engine, select between FIFO and DMA mode of operation etc.) that are
+line 307:    283: #define DMA_IF_EN			BIT(0)
+line 341:    440: 	writel(GENI_DMA_MODE_EN, se->base + SE_GENI_DMA_MODE_EN);
+line 349:    440: 	writel(GENI_DMA_MODE_EN, se->base + SE_GENI_DMA_MODE_EN);
+line 352:    443: 	val |= (DMA_RX_EVENT_EN | DMA_TX_EVENT_EN | GENI_M_EVENT_EN | GENI_S_EVENT_EN);
+line 358:    443: 	val |= (DMA_RX_EVENT_EN | DMA_TX_EVENT_EN | GENI_M_EVENT_EN | GENI_S_EVENT_EN);
+line 364: [WINDOWS_AND_DMA]
+line 369:    787:  * geni_se_tx_init_dma() - Initiate TX DMA transfer on the serial engine
+line 371:    789:  * @iova:		Mapped DMA address.
+line 374: [WINDOWS_AND_DMA]
+line 377:    787:  * geni_se_tx_init_dma() - Initiate TX DMA transfer on the serial engine
+line 379:    789:  * @iova:		Mapped DMA address.
+line 382:    792:  * This function is used to initiate DMA TX transfer.
+line 384: [WINDOWS_AND_DMA]
+line 389:    792:  * This function is used to initiate DMA TX transfer.
+line 391:    794: void geni_se_tx_init_dma(struct geni_se *se, dma_addr_t iova, size_t len)
+line 397:    803: 	writel_relaxed(upper_32_bits(iova), se->base + SE_DMA_TX_PTR_H);
+line 398:    804: 	writel_relaxed(GENI_SE_DMA_EOT_BUF, se->base + SE_DMA_TX_ATTR);
+line 399:    805: 	writel(len, se->base + SE_DMA_TX_LEN);
+line 401:    807: EXPORT_SYMBOL_GPL(geni_se_tx_init_dma);
+line 404: [WINDOWS_AND_DMA]
+line 409:    810:  * geni_se_tx_dma_prep() - Prepare the serial engine for TX DMA transfer
+line 414: [WINDOWS_AND_DMA]
+line 419:    814:  * @iova:		Pointer to store the mapped DMA address.
+(Displayed 80 matching lines.)
+
+--- PRIOR FILE: /home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt ---
+4d93cda20075f469343779aa0b74e1c688696767239bf3cf778ab44e3182be18  /home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt
+line 2: LWIZ / NATIVE UPDATE ENGINE INTEGRATION AUDIT
+line 7: Output: /home/builder/zuma-re/audits/lwiz-native-update-20261204-094719
+line 10: commits, flashing, partition writes or firmware execution.
+line 40: ?? analyze-ldfw-raw-payload.sh
+line 41: ?? analyze-ldfw-with-toolchain.sh
+line 42: ?? audit-aoc-host-and-sleep-paths.sh
+line 43: ?? audit-cross-firmware-window-dma.sh
+line 49: ?? audit-lwiz-birthtimes.sh
+line 50: ?? audit-lwiz-dec1-session-trail.sh
+line 51: ?? audit-lwiz-file-creation-sources.sh
+line 52: ?? audit-lwiz-native-update-path.sh
+line 53: ?? audit-lwiz-pipeline-history.sh
+line 55: ?? audit-riscv-cross-firmware.sh
+line 59: ?? build-aoc-driver-framework-evidence.sh
+line 67: ?? extract-aoc-exynos-callchains.sh
+line 71: ?? inspect-aoc-core-functions.sh
+line 74: ?? inspect-dec1-lwiz-scripts.sh
+line 77: ?? inspect-ldfw-payload.sh
+line 84: ?? recover-dec1-lwiz-log-v2.sh
+line 85: ?? recover-dec1-lwiz-log.sh
+line 87: ?? show-aoc-source-shortlist.sh
+line 90: ?? trace-aoc-exynos-implementation.sh
+line 92: ?? trace-ldfw-sleep-pinctrl.sh
+line 93: ?? triage-aoc-host-sleep-report.sh
+line 97: ?? validate-riscv-decoder.sh
+line 98: ?? validate-riscv-targeted.sh
+line 113:  M device/cheetah/AOC-PLAN.md
+line 123:  M device/cheetah/KERNEL-UPDATE-PLAN.md
+line 127:  M device/cheetah/SUSPEND-PLAN.md
+line 140:  M device/husky/AOC-PLAN.md
+line 143:  M device/husky/ROADMAP.md
+line 145:  M device/husky/SUSPEND-PLAN.md
+line 147:  M device/lynx/AOC-WIFI-PLAN.md
+line 153:  M device/panther/SUSPEND-PLAN.md
+line 163:  M device/raven/SUSPEND-PLAN.md
+line 179:  M docs/ROADMAP.md
+line 194:  M packages/omamobile-boot-update/README.md
+line 400:  M tools/testing/selftests/riscv/README
+line 411: ?? Documentation/firmware/
+line 479: ?? ../android14-aoc-acpm-metadata-20261201-154833/
+line 480: ?? ../android14-aoc-daemon-insmod-20261201-155017/
+line 481: ?? ../android14-aoc-init-trace-20261201-154933/
+line 482: ?? ../android14-aoc-loader-20261201-155138/
+line 483: ?? ../android14-aoc-loader-layout-20261201-155413/
+line 484: ?? ../android14-aoc-loader-tight-20261201-155319/
+line 488: ?? ../aoc-acpm-transport-20261201-154733/
+line 489: ?? ../aoc-firmware-request-inspect-20261201-160339/
+line 490: ?? ../aoc-firmware-request-path-20261201-155450/
+line 491: ?? ../aoc-firmware-request-trace-20261201-155752/
+line 492: ?? ../aoc-firmware-trigger-20261201-160120/
+line 501: ?? ../audit-android14-aoc-acpm-runtime-metadata.sh
+line 502: ?? ../audit-android14-mailbox-aoc-modules.sh
+line 536: ?? ../audit-husky-aoc-uwb-api.sh
+line 543: ?? ../audit-husky-ipc-kernel-trace.sh
+line 555: ?? ../audit-husky-ufs-pinctrl-inheritance.sh
+line 556: ?? ../audit-husky-ufs-pinctrl-pm-final.sh
+line 558: ?? ../audit-husky-ufs-updater.sh
+line 594: ?? ../audit-sultan-aoc-mailbox-acpm-suspend.sh
+line 604: ?? ../audit-zuma-acpm-mailbox-trace.sh
+line 945: ?? ../extract-android14-mailbox-aoc-symbol-evidence.sh
+line 959: ?? ../find-android14-aoc-acpm-provider-source.sh
+line 965: ?? ../find-lwiz-dt-root.sh
+line 1000: ?? ../gsc-nos-secure-world-20261201-151212/
+line 1006: ?? ../husky-aoc-uwb-api-20261203-081248/
+line 1043: ?? ../husky-firmware-inspect-20261203-033002/
+line 1056: ?? ../husky-ipc-kernel-trace-20261201-131909.log
+line 1070: ?? ../husky-kernel-upstream-update-20261125-011331.log
+line 1074: ?? ../husky-local-mailbox-trace-20261201-135928/
+line 1077: ?? ../husky-mailbox-path-details-20261201-131741.log
+line 1105: ?? ../husky-omamobile-update-build/
+line 1141: ?? ../husky-runtime-aoc-acpm-20261201-154431/
+line 1142: ?? ../husky-secure-world-string-audit-20261201-145416/
+line 1152: ?? ../husky-trusty-mailbox-review-20261201-135039/
+line 1180: ?? ../husky-ufs-pinctrl-inheritance-audit-20261127-131646.log
+line 1194: ?? ../identify-android14-aoc-firmware-loader.sh
+line 1195: ?? ../identify-lwiz-source-on-d.sh
+line 1199: ?? ../inspect-aoc-firmware-request-path.sh
+line 1206: ?? ../inspect-husky-firmware.sh
+line 1209: ?? ../inspect-husky-mailbox-paths.sh
+line 1215: ?? ../inspect-husky-runtime-aoc-acpm.sh
+(Displayed 80 matching lines.)
+
+===== ANALYSIS BOUNDARIES =====
+1. Keep LDFW header interpretation separate from payload decoding.
+2. Distinguish physical, IOVA, DMA, and secure-world addresses.
+3. Separate AoC authentication/loading from runtime mailbox/DMA.
+4. Separate Trusty LDFW IPC from LWIZ update handling.
+5. Treat address/window matches as hypotheses until mapping and
+   ownership are established by source or trace evidence.
+6. Raw disassembly alone does not prove executable RISC-V payload.
+
+END OF LOCAL REVIEW
+
+===== LOCAL REVIEW SUMMARY =====
+Report: /home/builder/zuma-re/reports/ldfw-working-evidence-review-20261205T063147Z.txt
+Bytes: 60019
+Lines: 929
+94d29a3f00c7120c95c8277b9784156a0f5f4857a668434accc4fa85b3dd7fee  /home/builder/zuma-re/reports/ldfw-working-evidence-review-20261205T063147Z.txt
+
+Execution log will be published by the outer invocation.
+No original evidence files were modified.
