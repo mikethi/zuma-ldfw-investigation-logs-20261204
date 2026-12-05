@@ -1,0 +1,26 @@
+============================================================
+GITHUB DIAGNOSTIC LOG REPAIR AND PUBLICATION
+UTC: 20261205T070458Z
+Repository: mikethi/zuma-ldfw-investigation-logs-20261204
+Branch: analysis/ldfw-research-contributions
+Original logs are preserved.
+============================================================
+
+===== 1. LOCATE MOST RECENT DIAGNOSTIC LOG =====
+Selected original: /home/builder/zuma-re/audits/github-access-20261205T065656Z/github-access-diagnostic-20261205T065656Z.txt
+Original SHA-256:
+a07109072d72a8280d43a18325fbc198f564ff19789e0dab5e9824f3f8a8c6af  /home/builder/zuma-re/audits/github-access-20261205T065656Z/github-access-diagnostic-20261205T065656Z.txt
+
+===== 2. NORMALIZE PUBLICATION COPY =====
+Original preserved: /home/builder/zuma-re/audits/github-access-20261205T065656Z/github-access-diagnostic-20261205T065656Z.txt
+Clean publication copy: /home/builder/zuma-re/audits/github-access-republish-20261205T070458Z/github-access-diagnostic-clean-20261205T070458Z.txt
+Clean copy SHA-256:
+64d36d63d63618302eb83038ca5c0e8790be1d2b593383087a86a8b452509f40  /home/builder/zuma-re/audits/github-access-republish-20261205T070458Z/github-access-diagnostic-clean-20261205T070458Z.txt
+
+===== 3. CREDENTIAL / SECRET SCAN =====
+No configured credential markers detected.
+
+===== 4. PREPARE ISOLATED PUBLICATION CLONE =====
+Fetched contribution branch baseline: a6bf694dfe4d5eabf50da17ceabbe48530ef9637
+
+===== 5. STAGE NEW PUBLICATION FILES =====
