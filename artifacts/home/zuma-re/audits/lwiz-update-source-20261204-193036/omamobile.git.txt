@@ -1,0 +1,50 @@
+origin	https://github.com/derekross/omamobile.git (fetch)
+origin	https://github.com/derekross/omamobile.git (push)
+* main                                                   a40fced5 [origin/main] release: refuse an initramfs the identifiers stage can't unpack (#1085)
++ review/pr-1107-20261127-103910                         9e909eba (/home/builder/omamobile-pr1107-review-20261127-103910/worktree) Merge PR #1107: finalize Husky device integration
+  remotes/origin/HEAD                                    -> origin/main
+  remotes/origin/active-slot-modem                       72e92ac2 Merge main (omamobile-modem 0.1.27, #863) into active-slot-modem: both new profile functions kept, version 0.1.28
+  remotes/origin/bootctl-husky-tegu                      1cdc3145 device-husky, device-tegu tests: no pipe into grep -q
+  remotes/origin/c9-settle                               69cdb1cb AOC-PLAN: the firmware's thermal limits, offline findings and the next music test
+  remotes/origin/ci-website-dispatch                     cf9741cb CI: ask omamobile.org to rebuild when DEVICES.md changes on main
+  remotes/origin/devices-audit-2026-11-03                504928bc DEVICES: the matrix re-read against the records on 2026-11-03
+  remotes/origin/fingerprint-pam-timeout                 5d62d8b1 omamobile-fingerprint: the upgrade message's version check tolerates a missing old version
+  remotes/origin/guard-boot-luns                         34328ecf Merge main: the boot-LUN guard with the running-slot allowlist
+  remotes/origin/install-docs                            579fe292 INSTALL, README: the three ways to install a release
+  remotes/origin/install-screen                          2dd490b1 omamobile-install-link: test/all uses the sanitized screen only where it runs
+  remotes/origin/install-screen-main                     01d9e8c7 checks: a font for the install screen's render test
+  remotes/origin/installer-m0-g4                         3020d357 install-phone: the slot round trip is off by default, and proves its restart
+  remotes/origin/kernel-config-raven-panel-touch-haptics cb3d5f1e kernel/configs: the Pixel 6 Pro's panel, touch and haptics as modules
+  remotes/origin/keyboard-theme                          05774056 Merge remote-tracking branch 'origin/main' into keyboard-theme
+  remotes/origin/low-battery-poweroff                    685b973c device-cheetah 0.1.36, omamobile-shell 0.2.37: renumber the low-battery work
+  remotes/origin/main                                    a40fced5 release: refuse an initramfs the identifiers stage can't unpack (#1085)
+  remotes/origin/modem-offline                           7745bf07 MODEM-PLAN: status line and the gated SIM runbook for 0.4.0
+  remotes/origin/pr555-page-fixes                        b0696541 omamobile-shell: the Mobile network page with the modem off, from the 7 Pro test of #555
+  remotes/origin/provision-package                       aace70e6 Merge main
+  remotes/origin/release-notes-2026.11.06b               90414a05 release notes 2026.11.06: the respin of 2026.11.03, with Omarchy held at 4.0.6
+  remotes/origin/release-notes-2026.11.14                32aeabd1 release-notes: 2026.11.14, sleep on by default and power off fixed
+  remotes/origin/release-subkey-rotate                   86057aa2 tools/release-subkey-rotate: rotate the release signing subkey from the offline primary
+  remotes/origin/speaker-earpiece                        dbb6228a omamobile-audio 0.5.5: the speaker filter never falls back to the earpiece
+  remotes/origin/speakers-offline                        aa1b4bd7 AOC-PLAN: C9i status and session runbooks, C9j stock capture runbook
+  remotes/origin/touch-batch-5                           a65750d1 omamobile-shell 0.2.38: renumber touch batch 5
+  remotes/pr-audit/1028                                  10ee2a73 device/husky: the MFC is in kernel-2026.11.24, the pool isn't in a tag yet
+  remotes/pr-audit/1068                                  28bdaeee omamobile-device-husky: tie the charge limit unit's note to the boot it came from
+  remotes/pr-audit/1106                                  8e943653 omamobile-sensors 0.2.3: the panel's real refresh rate where a phone asks
+  remotes/pr-audit/1107                                  2227f07b omamobile-device-akita 0.1.6: the USB rescue in step with husky's
+  remotes/pr-audit/1110                                  a98093d7 omamobile-audio 0.5.20: husky records the bottom and top mics
+  remotes/pr-audit/1111                                  354ee14a device/husky: GNSS bring-up overlays for the plan's stages 2 to 4
+  remotes/pr-audit/1112                                  539657e0 omamobile-device-husky: no head in the splash-wait test (pipefail lint)
+  remotes/pr-audit/1115                                  b6c316a6 Merge main into refresh-60hz-1126
+  remotes/pr-audit/997                                   b129ae4b Merge remote-tracking branch 'origin/main' into husky-upower-critical-merge
+9e909eba Merge PR #1107: finalize Husky device integration
+2227f07b omamobile-device-akita 0.1.6: the USB rescue in step with husky's
+b6c316a6 Merge main into refresh-60hz-1126
+539657e0 omamobile-device-husky: no head in the splash-wait test (pipefail lint)
+28bdaeee omamobile-device-husky: tie the charge limit unit's note to the boot it came from
+0c801c18 omamobile-device-husky: say in the charge limit unit what a failed first run does
+a40fced5 release: refuse an initramfs the identifiers stage can't unpack (#1085)
+9c8ebe00 factory-index: sign checks the bytes it signs (#1083)
+3dffb946 phone-provision: validate Raven NV SHA256SUMS per image like cheetah (#1082)
+0d545056 nv-backup: refuse a backup when a partition changes size during copy (#1077)
+286f0fb3 docs: POWER-BASELINES, one table of the power baselines and full discharges (#1029)
+6bdc237a docs: ROADMAP's modem rows match DEVICES.md (#940) (#1088)

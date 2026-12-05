@@ -1,0 +1,500 @@
+2:PATTERN: (^|[^[:alnum:]_])(aoc|AOC|usf|USF)([^[:alnum:]_]|$)|mailbox|mbox_|doorbell|shared.memory|shared_memory|ipc_link|IpcLink
+5:drivers/firmware/Kconfig:203:	  Client might use shared memory to exchange information with ADSP.
+7:drivers/firmware/arm_scmi/common.h:371: * @toio: Copy data to the shared memory area
+8:drivers/firmware/arm_scmi/common.h:372: * @fromio: Copy data from the shared memory area
+9:drivers/firmware/arm_scmi/common.h:394: * @setup_iomap: Setup IO shared memory for channel @cinfo
+10:drivers/firmware/arm_scmi/common.h:456: * @shmem: Datagram operations for shared memory based transports
+11:drivers/firmware/arm_scmi/protocols.h:275: * @fastchannel_db_ring: A common helper to ring a FC doorbell.
+12:drivers/firmware/arm_scmi/shmem.c:98:	 * until it releases the shared memory, otherwise we may endup
+13:drivers/firmware/arm_scmi/shmem.c:222:		dev_err(cdev, "failed to get SCMI %s shared memory\n", desc);
+14:drivers/firmware/arm_scmi/shmem.c:228:		dev_err(dev, "misconfigured SCMI shared memory\n");
+15:drivers/firmware/arm_scmi/shmem.c:234:		dev_err(dev, "failed to ioremap SCMI %s shared memory\n", desc);
+16:drivers/firmware/arm_scmi/transports/Kconfig:14:	  This declares whether a shared memory based transport for SCMI is
+28:drivers/firmware/arm_scmi/transports/mailbox.c:27: * @shmem: Transmit/Receive shared memory area
+60:drivers/firmware/arm_scmi/transports/mailbox.c:282:static int mailbox_send_message(struct scmi_chan_info *cinfo,
+64:drivers/firmware/arm_scmi/transports/mailbox.c:297:	ret = mbox_send_message(smbox->chan, xfer);
+65:drivers/firmware/arm_scmi/transports/mailbox.c:298:	/* mbox_send_message returns non-negative value on success */
+76:drivers/firmware/arm_scmi/transports/mailbox.c:353:	ret = mbox_send_message(intr_chan, NULL);
+77:drivers/firmware/arm_scmi/transports/mailbox.c:354:	/* mbox_send_message returns non-negative value on success, so reset */
+85:drivers/firmware/arm_scmi/transports/mailbox.c:373:	.send_message = mailbox_send_message,
+95:drivers/firmware/arm_scmi/transports/mailbox.c:396:module_platform_driver(scmi_mailbox_driver);
+96:drivers/firmware/arm_scmi/transports/optee.c:89: * shared memory buffers to carry SCMI protocol synchronisation information.
+97:drivers/firmware/arm_scmi/transports/optee.c:93: * shared memory to carry SCMI protocol synchronisation information and SCMI
+98:drivers/firmware/arm_scmi/transports/optee.c:112: * @req.shmem: Virtual base address of the shared memory
+99:drivers/firmware/arm_scmi/transports/optee.c:116: * @tee_shm: TEE shared memory handle @req or NULL if using IOMEM shmem
+100:drivers/firmware/arm_scmi/transports/smc.c:47: * @shmem: Transmit/Receive shared memory area
+101:drivers/firmware/arm_scmi/transports/smc.c:49: * @shmem_lock: Lock to protect access to Tx/Rx shared memory area.
+102:drivers/firmware/arm_scmi/transports/smc.c:51: * @inflight: Atomic flag to protect access to Tx/Rx shared memory area.
+103:drivers/firmware/arm_scmi/transports/smc.c:56: * @cap_id: smc/hvc doorbell's capability id to be used on Qualcomm virtual
+104:drivers/firmware/arm_scmi/transports/smc.c:295:	 * from the shared memory area.
+110:drivers/firmware/arm_scpi.c:512:	ret = mbox_send_message(scpi_chan->chan, msg);
+115:drivers/firmware/efi/stmm/tee_stmm_efi.c:71:		dev_err(pvt_data.dev, "Unable to register shared memory\n");
+116:drivers/firmware/imx/Kconfig:10:	  It acts like a doorbell. Client might use shared memory to
+118:drivers/firmware/imx/imx-dsp.c:17: * imx_dsp_ring_doorbell - triggers an interrupt on the other side (DSP)
+119:drivers/firmware/imx/imx-dsp.c:24:int imx_dsp_ring_doorbell(struct imx_dsp_ipc *ipc, unsigned int idx)
+120:drivers/firmware/imx/imx-dsp.c:33:	ret = mbox_send_message(dsp_chan->ch, NULL);
+121:drivers/firmware/imx/imx-dsp.c:39:EXPORT_SYMBOL(imx_dsp_ring_doorbell);
+124:drivers/firmware/imx/imx-dsp.c:58:		imx_dsp_ring_doorbell(chan->ipc, 1);
+146:drivers/firmware/imx/imx-scu.c:204:		ret = mbox_send_message(sc_chan->ch, &data[i]);
+157:drivers/firmware/mtk-adsp-ipc.c:23: * Returns zero for success from mbox_send_message
+158:drivers/firmware/mtk-adsp-ipc.c:35:	ret = mbox_send_message(adsp_chan->ch, &msg);
+166:drivers/firmware/qcom/qcom_pas.c:115: * firmware binary and dynamic resources, such as shared memory in DDR etc.,
+173:drivers/firmware/raspberrypi.c:59:	ret = mbox_send_message(fw->chan, &message);
+174:drivers/firmware/raspberrypi.c:67:		dev_err(fw->cl.dev, "mbox_send_message returned %d\n", ret);
+184:drivers/firmware/samsung/exynos-acpm.c:56: * struct acpm_shmem - shared memory configuration information.
+185:drivers/firmware/samsung/exynos-acpm.c:70: * struct acpm_chan_shmem - descriptor of a shared memory channel.
+192:drivers/firmware/samsung/exynos-acpm.c:525:		ret = mbox_send_message(achan->chan, (void *)&msg);
+195:drivers/firmware/samsung/exynos-acpm.c:565: * @chan_shmem:	__iomem pointer to a channel described in shared memory.
+199:drivers/firmware/samsung/exynos-acpm.c:676: * the shared memory.
+206:drivers/firmware/samsung/exynos-acpm.c:812:				     "Failed to get shared memory.\n");
+207:drivers/firmware/samsung/exynos-acpm.c:818:				     "Failed to ioremap shared memory.\n");
+214:drivers/firmware/stratix10-svc.c:117: * struct stratix10_svc_sh_memory - service shared memory structure
+215:drivers/firmware/stratix10-svc.c:119: * @addr: physical address of shared memory block
+216:drivers/firmware/stratix10-svc.c:120: * @size: size of shared memory block
+217:drivers/firmware/stratix10-svc.c:123: * This struct is used to save physical address and size of shared memory
+218:drivers/firmware/stratix10-svc.c:124: * block. The shared memory blocked is allocated by secure monitor software
+219:drivers/firmware/stratix10-svc.c:918:	/* SMC or HVC call to get shared memory info from secure world */
+220:drivers/firmware/stratix10-svc.c:938: * @sh_memory: pointer to service shared memory structure
+221:drivers/firmware/stratix10-svc.c:972:			"failed to get shared memory info from secure world\n");
+222:drivers/firmware/stratix10-svc.c:986: * @sh_memory: pointer to service shared memory structure
+223:drivers/firmware/stratix10-svc.c:1012:		dev_err(dev, "fail to remap shared memory\n");
+225:drivers/firmware/tegra/bpmp-private.h:22:	int (*ring_doorbell)(struct tegra_bpmp *bpmp);
+230:drivers/firmware/tegra/bpmp-tegra186.c:82:static int tegra186_bpmp_ring_doorbell(struct tegra_bpmp *bpmp)
+231:drivers/firmware/tegra/bpmp-tegra186.c:87:	err = mbox_send_message(priv->mbox.channel, NULL);
+233:drivers/firmware/tegra/bpmp-tegra186.c:104:	tegra186_bpmp_ring_doorbell(bpmp);
+240:drivers/firmware/tegra/bpmp-tegra186.c:385:	.ring_doorbell = tegra186_bpmp_ring_doorbell,
+241:drivers/firmware/tegra/bpmp-tegra210.c:111:static int tegra210_bpmp_ring_doorbell(struct tegra_bpmp *bpmp)
+242:drivers/firmware/tegra/bpmp-tegra210.c:236:	.ring_doorbell = tegra210_bpmp_ring_doorbell,
+244:drivers/firmware/tegra/bpmp.c:220:static int tegra_bpmp_ring_doorbell(struct tegra_bpmp *bpmp)
+245:drivers/firmware/tegra/bpmp.c:222:	return bpmp->soc->ops->ring_doorbell(bpmp);
+246:drivers/firmware/tegra/bpmp.c:379:	err = tegra_bpmp_ring_doorbell(bpmp);
+247:drivers/firmware/tegra/bpmp.c:418:	err = tegra_bpmp_ring_doorbell(bpmp);
+248:drivers/firmware/tegra/bpmp.c:475:		err = tegra_bpmp_ring_doorbell(bpmp);
+249:drivers/firmware/tegra/ivc.c:433:	/* Copy the receiver's state out of shared memory. */
+257:drivers/firmware/thead,th1520-aon.c:123:	ret = mbox_send_message(aon_chan->ch, msg);
+281:drivers/firmware/ti_sci.c:426:	ret = mbox_send_message(info->chan_tx, &xfer->tx_message);
+303:drivers/firmware/turris-mox-rwtm.c:181:	ret = mbox_send_message(rwtm->mbox, msg);
+318:drivers/mailbox/Kconfig:66:	  is ignored and the mailbox controller acts as a doorbell that raises
+392:drivers/mailbox/arm_mhu_db.c:49: * @pchan: Physical channel within which this doorbell resides in
+393:drivers/mailbox/arm_mhu_db.c:50: * @doorbell: doorbell number pertaining to this channel
+394:drivers/mailbox/arm_mhu_db.c:55:	unsigned int doorbell;
+397:drivers/mailbox/arm_mhu_db.c:60:		       unsigned int doorbell)
+398:drivers/mailbox/arm_mhu_db.c:68:		    chan_info->doorbell == doorbell)
+400:drivers/mailbox/arm_mhu_db.c:80:	writel_relaxed(BIT(chan_info->doorbell), base + INTR_CLR_OFS);
+404:drivers/mailbox/arm_mhu_db.c:97:	unsigned int doorbell;
+407:drivers/mailbox/arm_mhu_db.c:108:	for (doorbell = 0; bits; doorbell++) {
+408:drivers/mailbox/arm_mhu_db.c:109:		if (!test_and_clear_bit(doorbell, &bits))
+409:drivers/mailbox/arm_mhu_db.c:112:		chan = mhu_db_mbox_to_channel(mbox, pchan, doorbell);
+410:drivers/mailbox/arm_mhu_db.c:116:			"Channel not registered: pchan: %d doorbell: %d\n",
+411:drivers/mailbox/arm_mhu_db.c:117:			pchan, doorbell);
+419:drivers/mailbox/arm_mhu_db.c:142:	if (readl_relaxed(base + INTR_STAT_OFS) & BIT(chan_info->doorbell))
+421:drivers/mailbox/arm_mhu_db.c:154:	writel_relaxed(BIT(chan_info->doorbell), base + INTR_SET_OFS);
+429:drivers/mailbox/arm_mhu_db.c:193:	unsigned int doorbell = spec->args[1];
+430:drivers/mailbox/arm_mhu_db.c:197:	if (pchan >= MHU_CHANS || doorbell >= MHU_NUM_DOORBELLS) {
+431:drivers/mailbox/arm_mhu_db.c:199:			"Invalid channel requested pchan: %d doorbell: %d\n",
+432:drivers/mailbox/arm_mhu_db.c:200:			pchan, doorbell);
+433:drivers/mailbox/arm_mhu_db.c:205:	chan = mhu_db_mbox_to_channel(mbox, pchan, doorbell);
+434:drivers/mailbox/arm_mhu_db.c:207:		dev_err(mbox->dev, "Channel in use: pchan: %d doorbell: %d\n",
+435:drivers/mailbox/arm_mhu_db.c:208:			pchan, doorbell);
+436:drivers/mailbox/arm_mhu_db.c:230:	chan_info->doorbell = doorbell;
+437:drivers/mailbox/arm_mhu_db.c:234:	dev_dbg(mbox->dev, "mbox: created channel phys: %d doorbell: %d\n",
+438:drivers/mailbox/arm_mhu_db.c:235:		pchan, doorbell);
+441:drivers/mailbox/arm_mhu_db.c:259:	if (!of_device_is_compatible(np, "arm,mhu-doorbell"))
+447:drivers/mailbox/arm_mhu_db.c:326:	dev_info(dev, "ARM MHU Doorbell mailbox registered\n");
+448:drivers/mailbox/arm_mhu_db.c:341:		.name	= "mhu-doorbell",
+450:drivers/mailbox/arm_mhuv2.c:10: * protocol modes: data-transfer and doorbell, to be used on those channel
+456:drivers/mailbox/arm_mhuv2.c:171: * @doorbell_pending_lock: spinlock required for correct operation of Tx
+457:drivers/mailbox/arm_mhuv2.c:172: *		interrupt for doorbells.
+459:drivers/mailbox/arm_mhuv2.c:187:	spinlock_t doorbell_pending_lock;
+468:drivers/mailbox/arm_mhuv2.c:224: * @doorbell:	Doorbell bit number within the ch_wn_idx window, only relevant
+469:drivers/mailbox/arm_mhuv2.c:226: * @pending:	Flag indicating pending doorbell interrupt, only relevant in
+471:drivers/mailbox/arm_mhuv2.c:235:			u32 doorbell;
+472:drivers/mailbox/arm_mhuv2.c:261:static int mhuv2_doorbell_rx_startup(struct mhuv2 *mhu, struct mbox_chan *chan)
+474:drivers/mailbox/arm_mhuv2.c:265:	writel_relaxed(BIT(priv->doorbell),
+475:drivers/mailbox/arm_mhuv2.c:270:static void mhuv2_doorbell_rx_shutdown(struct mhuv2 *mhu,
+478:drivers/mailbox/arm_mhuv2.c:275:	writel_relaxed(BIT(priv->doorbell),
+479:drivers/mailbox/arm_mhuv2.c:279:static void *mhuv2_doorbell_read_data(struct mhuv2 *mhu, struct mbox_chan *chan)
+481:drivers/mailbox/arm_mhuv2.c:283:	writel_relaxed(BIT(priv->doorbell),
+482:drivers/mailbox/arm_mhuv2.c:288:static int mhuv2_doorbell_last_tx_done(struct mhuv2 *mhu,
+485:drivers/mailbox/arm_mhuv2.c:294:		 BIT(priv->doorbell));
+486:drivers/mailbox/arm_mhuv2.c:297:static int mhuv2_doorbell_send_data(struct mhuv2 *mhu, struct mbox_chan *chan,
+488:drivers/mailbox/arm_mhuv2.c:303:	spin_lock_irqsave(&mhu->doorbell_pending_lock, flags);
+489:drivers/mailbox/arm_mhuv2.c:306:	writel_relaxed(BIT(priv->doorbell),
+490:drivers/mailbox/arm_mhuv2.c:309:	spin_unlock_irqrestore(&mhu->doorbell_pending_lock, flags);
+491:drivers/mailbox/arm_mhuv2.c:314:static const struct mhuv2_protocol_ops mhuv2_doorbell_ops = {
+492:drivers/mailbox/arm_mhuv2.c:315:	.rx_startup = mhuv2_doorbell_rx_startup,
+493:drivers/mailbox/arm_mhuv2.c:316:	.rx_shutdown = mhuv2_doorbell_rx_shutdown,
+494:drivers/mailbox/arm_mhuv2.c:317:	.read_data = mhuv2_doorbell_read_data,
+495:drivers/mailbox/arm_mhuv2.c:318:	.last_tx_done = mhuv2_doorbell_last_tx_done,
+496:drivers/mailbox/arm_mhuv2.c:319:	.send_data = mhuv2_doorbell_send_data,
+497:drivers/mailbox/arm_mhuv2.c:321:#define IS_PROTOCOL_DOORBELL(_priv) (_priv->ops == &mhuv2_doorbell_ops)
+516:drivers/mailbox/arm_mhuv2.c:527:			/* Return first chan of the window in doorbell mode */
+521:drivers/mailbox/arm_mhuv2.c:569:	/* Clear the interrupt first, so we don't miss any doorbell later */
+522:drivers/mailbox/arm_mhuv2.c:574:	 * interrupt handler is trying to find the finished doorbell tx
+523:drivers/mailbox/arm_mhuv2.c:578:	spin_lock_irqsave(&mhu->doorbell_pending_lock, flags);
+524:drivers/mailbox/arm_mhuv2.c:581:	 * In case of doorbell mode, the first channel of the window is returned
+525:drivers/mailbox/arm_mhuv2.c:594:				dev_warn(dev, "Tx interrupt received on doorbell (%u : %u) channel not currently attached to a mailbox client\n",
+527:drivers/mailbox/arm_mhuv2.c:605:	spin_unlock_irqrestore(&mhu->doorbell_pending_lock, flags);
+528:drivers/mailbox/arm_mhuv2.c:609:		 * We may have already processed the doorbell in the previous
+529:drivers/mailbox/arm_mhuv2.c:613:		dev_dbg(dev, "Couldn't find the doorbell (%u) for the Tx interrupt interrupt\n",
+533:drivers/mailbox/arm_mhuv2.c:636:	 * In case of doorbell mode, the first channel of the window is returned
+560:drivers/mailbox/arm_mhuv2.c:797:	int channel = 0, i, offset, doorbell, protocol, windows;
+561:drivers/mailbox/arm_mhuv2.c:803:	doorbell = pa->args[1];
+562:drivers/mailbox/arm_mhuv2.c:804:	if (doorbell >= MHUV2_STAT_BITS)
+563:drivers/mailbox/arm_mhuv2.c:813:				return &chans[channel + MHUV2_STAT_BITS * offset + doorbell];
+564:drivers/mailbox/arm_mhuv2.c:819:				if (doorbell)
+565:drivers/mailbox/arm_mhuv2.c:832:		pa->args[0], doorbell);
+569:drivers/mailbox/arm_mhuv2.c:911:				priv->ops = &mhuv2_doorbell_ops;
+570:drivers/mailbox/arm_mhuv2.c:912:				priv->doorbell = k;
+571:drivers/mailbox/arm_mhuv2.c:918:			 * control it per doorbell.
+572:drivers/mailbox/arm_mhuv2.c:978:	spin_lock_init(&mhu->doorbell_pending_lock);
+586:drivers/mailbox/arm_mhuv3.c:282: * @doorbell: Doorbell bit number within the @ch_idx window.
+589:drivers/mailbox/arm_mhuv3.c:290:	u32 doorbell;
+592:drivers/mailbox/arm_mhuv3.c:307: * @pending_db: Array of per-channel pending doorbells.
+597:drivers/mailbox/arm_mhuv3.c:370:static void mhuv3_doorbell_tx_startup(struct mhuv3 *mhu, struct mbox_chan *chan)
+599:drivers/mailbox/arm_mhuv3.c:378:static void mhuv3_doorbell_tx_shutdown(struct mhuv3 *mhu, struct mbox_chan *chan)
+601:drivers/mailbox/arm_mhuv3.c:387:	/* Clear Channel Transfer Ack and pending doorbells */
+602:drivers/mailbox/arm_mhuv3.c:394:static int mhuv3_doorbell_rx_startup(struct mhuv3 *mhu, struct mbox_chan *chan)
+604:drivers/mailbox/arm_mhuv3.c:399:	writel_relaxed(BIT(priv->doorbell), &mhu->mbx->dbcw[priv->ch_idx].msk_clr);
+605:drivers/mailbox/arm_mhuv3.c:404:static void mhuv3_doorbell_rx_shutdown(struct mhuv3 *mhu,
+608:drivers/mailbox/arm_mhuv3.c:410:	writel_relaxed(BIT(priv->doorbell), &mhu->mbx->dbcw[priv->ch_idx].msk_set);
+609:drivers/mailbox/arm_mhuv3.c:413:static void mhuv3_doorbell_rx_complete(struct mhuv3 *mhu, struct mbox_chan *chan)
+611:drivers/mailbox/arm_mhuv3.c:418:	writel_relaxed(BIT(priv->doorbell), &mhu->mbx->dbcw[priv->ch_idx].clr);
+612:drivers/mailbox/arm_mhuv3.c:421:static int mhuv3_doorbell_last_tx_done(struct mhuv3 *mhu,
+615:drivers/mailbox/arm_mhuv3.c:428:		 BIT(priv->doorbell));
+616:drivers/mailbox/arm_mhuv3.c:433:		/* Take care to clear the pending doorbell also when polling */
+617:drivers/mailbox/arm_mhuv3.c:435:		e->pending_db[priv->ch_idx] &= ~BIT(priv->doorbell);
+618:drivers/mailbox/arm_mhuv3.c:442:static int mhuv3_doorbell_send_data(struct mhuv3 *mhu, struct mbox_chan *chan,
+620:drivers/mailbox/arm_mhuv3.c:449:		/* Only one in-flight Transfer is allowed per-doorbell */
+621:drivers/mailbox/arm_mhuv3.c:450:		if (e->pending_db[priv->ch_idx] & BIT(priv->doorbell))
+622:drivers/mailbox/arm_mhuv3.c:453:		e->pending_db[priv->ch_idx] |= BIT(priv->doorbell);
+623:drivers/mailbox/arm_mhuv3.c:456:	writel_relaxed(BIT(priv->doorbell), &mhu->pbx->dbcw[priv->ch_idx].set);
+624:drivers/mailbox/arm_mhuv3.c:461:static const struct mhuv3_protocol_ops mhuv3_doorbell_ops = {
+625:drivers/mailbox/arm_mhuv3.c:462:	.tx_startup = mhuv3_doorbell_tx_startup,
+626:drivers/mailbox/arm_mhuv3.c:463:	.tx_shutdown = mhuv3_doorbell_tx_shutdown,
+627:drivers/mailbox/arm_mhuv3.c:464:	.rx_startup = mhuv3_doorbell_rx_startup,
+628:drivers/mailbox/arm_mhuv3.c:465:	.rx_shutdown = mhuv3_doorbell_rx_shutdown,
+629:drivers/mailbox/arm_mhuv3.c:466:	.rx_complete = mhuv3_doorbell_rx_complete,
+630:drivers/mailbox/arm_mhuv3.c:467:	.last_tx_done = mhuv3_doorbell_last_tx_done,
+631:drivers/mailbox/arm_mhuv3.c:468:	.send_data = mhuv3_doorbell_send_data,
+650:drivers/mailbox/arm_mhuv3.c:556:						 unsigned int doorbell)
+653:drivers/mailbox/arm_mhuv3.c:562:	if (channel >= e->num_chans || doorbell >= MHUV3_FLAG_BITS) {
+654:drivers/mailbox/arm_mhuv3.c:564:			channel, doorbell);
+655:drivers/mailbox/arm_mhuv3.c:568:	return &chans[e->base_ch_idx + channel * MHUV3_FLAG_BITS + doorbell];
+659:drivers/mailbox/arm_mhuv3.c:614:			priv->ops = &mhuv3_doorbell_ops;
+660:drivers/mailbox/arm_mhuv3.c:615:			priv->doorbell = k;
+661:drivers/mailbox/arm_mhuv3.c:626:static bool mhuv3_dbe_doorbell_lookup(struct mhuv3 *mhu, unsigned int channel,
+662:drivers/mailbox/arm_mhuv3.c:651:		/* Clear TFR Ack if no more doorbells pending */
+664:drivers/mailbox/arm_mhuv3.c:694:		if (!mhuv3_dbe_doorbell_lookup(mhu, channel, &db))
+705:drivers/mailbox/armada-37xx-rwtm-mailbox.c:192:static struct platform_driver armada_37xx_mbox_driver = {
+706:drivers/mailbox/armada-37xx-rwtm-mailbox.c:193:	.probe	= armada_37xx_mbox_probe,
+707:drivers/mailbox/armada-37xx-rwtm-mailbox.c:196:		.of_match_table	= armada_37xx_mbox_match,
+708:drivers/mailbox/armada-37xx-rwtm-mailbox.c:200:module_platform_driver(armada_37xx_mbox_driver);
+737:drivers/mailbox/ast2700-mailbox.c:224:static struct platform_driver ast2700_mbox_driver = {
+739:drivers/mailbox/ast2700-mailbox.c:227:		.of_match_table = ast2700_mbox_of_match,
+740:drivers/mailbox/ast2700-mailbox.c:229:	.probe = ast2700_mbox_probe,
+741:drivers/mailbox/ast2700-mailbox.c:231:module_platform_driver(ast2700_mbox_driver);
+784:drivers/mailbox/axiado-mailbox.c:384:static struct platform_driver axiado_mbox_driver = {
+786:drivers/mailbox/axiado-mailbox.c:387:		.of_match_table = axiado_mbox_of_match,
+787:drivers/mailbox/axiado-mailbox.c:389:	.probe = axiado_mbox_probe,
+788:drivers/mailbox/axiado-mailbox.c:391:module_platform_driver(axiado_mbox_driver);
+821:drivers/mailbox/bcm-flexrm-mailbox.c:1661:static struct platform_driver flexrm_mbox_driver = {
+822:drivers/mailbox/bcm-flexrm-mailbox.c:1664:		.of_match_table = flexrm_mbox_of_match,
+823:drivers/mailbox/bcm-flexrm-mailbox.c:1666:	.probe		= flexrm_mbox_probe,
+824:drivers/mailbox/bcm-flexrm-mailbox.c:1667:	.remove		= flexrm_mbox_remove,
+825:drivers/mailbox/bcm-flexrm-mailbox.c:1669:module_platform_driver(flexrm_mbox_driver);
+869:drivers/mailbox/bcm-pdc-mailbox.c:1616:static struct platform_driver pdc_mbox_driver = {
+870:drivers/mailbox/bcm-pdc-mailbox.c:1621:		   .of_match_table = pdc_mbox_of_match,
+871:drivers/mailbox/bcm-pdc-mailbox.c:1624:module_platform_driver(pdc_mbox_driver);
+896:drivers/mailbox/bcm2835-mailbox.c:184:static struct platform_driver bcm2835_mbox_driver = {
+897:drivers/mailbox/bcm2835-mailbox.c:187:		.of_match_table = bcm2835_mbox_of_match,
+898:drivers/mailbox/bcm2835-mailbox.c:189:	.probe		= bcm2835_mbox_probe,
+899:drivers/mailbox/bcm2835-mailbox.c:191:module_platform_driver(bcm2835_mbox_driver);
+952:drivers/mailbox/bcm74110-mailbox.c:553:			dev_err(dev, "Not enough shared memory\n");
+967:drivers/mailbox/bcm74110-mailbox.c:644:static struct platform_driver bcm74110_mbox_driver = {
+968:drivers/mailbox/bcm74110-mailbox.c:647:		.of_match_table = bcm74110_mbox_of_match,
+969:drivers/mailbox/bcm74110-mailbox.c:649:	.probe = bcm74110_mbox_probe,
+971:drivers/mailbox/bcm74110-mailbox.c:652:module_platform_driver(bcm74110_mbox_driver);
+974:drivers/mailbox/cix-mailbox.c:22: * [8] doorbell base channel
+997:drivers/mailbox/cix-mailbox.c:154:	/* trigger doorbell irq */
+1004:drivers/mailbox/cix-mailbox.c:173:	/* trigger doorbell irq */
+1077:drivers/mailbox/cix-mailbox.c:406:	ret = request_irq(priv->irq, cix_mbox_isr, IRQF_NO_SUSPEND,
+1114:drivers/mailbox/cix-mailbox.c:576:	 * can be used as shared memory for clients. When this shared memory is in
+1124:drivers/mailbox/cix-mailbox.c:623:static struct platform_driver cix_mbox_driver = {
+1125:drivers/mailbox/cix-mailbox.c:624:	.probe = cix_mbox_probe,
+1126:drivers/mailbox/cix-mailbox.c:627:		.of_match_table = cix_mbox_dt_ids,
+1128:drivers/mailbox/cix-mailbox.c:633:	return platform_driver_register(&cix_mbox_driver);
+1174:drivers/mailbox/cv1800-mailbox.c:208:static struct platform_driver cv1800_mbox_driver = {
+1175:drivers/mailbox/cv1800-mailbox.c:211:		.of_match_table = cv1800_mbox_of_match,
+1176:drivers/mailbox/cv1800-mailbox.c:213:	.probe	= cv1800_mbox_probe,
+1177:drivers/mailbox/cv1800-mailbox.c:216:module_platform_driver(cv1800_mbox_driver);
+1182:drivers/mailbox/exynos-mailbox.c:37: * @intgr:		offset to the IRQ generation register, doorbell
+1193:drivers/mailbox/exynos-mailbox.c:99:	/* Ring the doorbell */
+1208:drivers/mailbox/exynos-mailbox.c:194:static struct platform_driver exynos_mbox_driver = {
+1209:drivers/mailbox/exynos-mailbox.c:195:	.probe	= exynos_mbox_probe,
+1210:drivers/mailbox/exynos-mailbox.c:198:		.of_match_table	= exynos_mbox_match,
+1211:drivers/mailbox/exynos-mailbox.c:201:module_platform_driver(exynos_mbox_driver);
+1243:drivers/mailbox/hi3660-mailbox.c:274:static struct platform_driver hi3660_mbox_driver = {
+1244:drivers/mailbox/hi3660-mailbox.c:275:	.probe  = hi3660_mbox_probe,
+1245:drivers/mailbox/hi3660-mailbox.c:278:		.of_match_table = hi3660_mbox_of_match,
+1247:drivers/mailbox/hi3660-mailbox.c:284:	return platform_driver_register(&hi3660_mbox_driver);
+1250:drivers/mailbox/hi3660-mailbox.c:290:	platform_driver_unregister(&hi3660_mbox_driver);
+1294:drivers/mailbox/hi6220-mailbox.c:342:static struct platform_driver hi6220_mbox_driver = {
+1295:drivers/mailbox/hi6220-mailbox.c:345:		.of_match_table = hi6220_mbox_of_match,
+1296:drivers/mailbox/hi6220-mailbox.c:347:	.probe	= hi6220_mbox_probe,
+1298:drivers/mailbox/hi6220-mailbox.c:352:	return platform_driver_register(&hi6220_mbox_driver);
+1301:drivers/mailbox/hi6220-mailbox.c:358:	platform_driver_unregister(&hi6220_mbox_driver);
+1305:drivers/mailbox/imx-mailbox.c:44:	IMX_MU_TYPE_TXDB	= 2, /* Tx doorbell */
+1306:drivers/mailbox/imx-mailbox.c:45:	IMX_MU_TYPE_RXDB	= 3, /* Rx doorbell */
+1307:drivers/mailbox/imx-mailbox.c:47:	IMX_MU_TYPE_TXDB_V2	= 5, /* Tx doorbell with S/W ACK */
+1324:drivers/mailbox/imx-mailbox.c:646:		/* Tx doorbell don't have ACK support */
+1422:drivers/mailbox/mailbox-altera.c:348:static struct platform_driver altera_mbox_driver = {
+1423:drivers/mailbox/mailbox-altera.c:349:	.probe	= altera_mbox_probe,
+1424:drivers/mailbox/mailbox-altera.c:352:		.of_match_table	= altera_mbox_match,
+1425:drivers/mailbox/mailbox-altera.c:356:module_platform_driver(altera_mbox_driver);
+1497:drivers/mailbox/mailbox-mpfs.c:326:static struct platform_driver mpfs_mbox_driver = {
+1499:drivers/mailbox/mailbox-mpfs.c:329:		.of_match_table = mpfs_mbox_of_match,
+1500:drivers/mailbox/mailbox-mpfs.c:331:	.probe = mpfs_mbox_probe,
+1501:drivers/mailbox/mailbox-mpfs.c:333:module_platform_driver(mpfs_mbox_driver);
+1574:drivers/mailbox/mailbox-sti.c:479:static struct platform_driver sti_mbox_driver = {
+1575:drivers/mailbox/mailbox-sti.c:480:	.probe = sti_mbox_probe,
+1577:drivers/mailbox/mailbox-sti.c:483:		.of_match_table = sti_mailbox_match,
+1578:drivers/mailbox/mailbox-sti.c:486:module_platform_driver(sti_mbox_driver);
+1592:drivers/mailbox/mailbox-test.c:144:	ret = mbox_send_message(tdev->tx_channel, data);
+1640:drivers/mailbox/mailbox-test.c:451:static struct platform_driver mbox_test_driver = {
+1642:drivers/mailbox/mailbox-test.c:454:		.of_match_table = mbox_test_match,
+1643:drivers/mailbox/mailbox-test.c:456:	.probe = mbox_test_probe,
+1644:drivers/mailbox/mailbox-test.c:457:	.remove = mbox_test_remove,
+1645:drivers/mailbox/mailbox-test.c:459:module_platform_driver(mbox_test_driver);
+1746:drivers/mailbox/mailbox-th1520.c:525:static int __maybe_unused th1520_mbox_suspend_noirq(struct device *dev)
+1749:drivers/mailbox/mailbox-th1520.c:541:static int __maybe_unused th1520_mbox_resume_noirq(struct device *dev)
+1752:drivers/mailbox/mailbox-th1520.c:556:static int  __maybe_unused th1520_mbox_runtime_suspend(struct device *dev)
+1754:drivers/mailbox/mailbox-th1520.c:565:static int __maybe_unused th1520_mbox_runtime_resume(struct device *dev)
+1757:drivers/mailbox/mailbox-th1520.c:579:	SET_NOIRQ_SYSTEM_SLEEP_PM_OPS(th1520_mbox_suspend_noirq,
+1758:drivers/mailbox/mailbox-th1520.c:580:				      th1520_mbox_resume_noirq)
+1759:drivers/mailbox/mailbox-th1520.c:582:	SET_RUNTIME_PM_OPS(th1520_mbox_runtime_suspend,
+1760:drivers/mailbox/mailbox-th1520.c:583:			   th1520_mbox_runtime_resume, NULL)
+1761:drivers/mailbox/mailbox-th1520.c:586:static struct platform_driver th1520_mbox_driver = {
+1762:drivers/mailbox/mailbox-th1520.c:587:	.probe		= th1520_mbox_probe,
+1763:drivers/mailbox/mailbox-th1520.c:590:		.of_match_table = th1520_mbox_dt_ids,
+1765:drivers/mailbox/mailbox-th1520.c:594:module_platform_driver(th1520_mbox_driver);
+1791:drivers/mailbox/mailbox-xgene-slimpro.c:143:	/* Unmask doorbell status interrupt */
+1794:drivers/mailbox/mailbox-xgene-slimpro.c:156:	/* Mask doorbell status interrupt */
+1804:drivers/mailbox/mailbox-xgene-slimpro.c:237:static struct platform_driver slimpro_mbox_driver = {
+1805:drivers/mailbox/mailbox-xgene-slimpro.c:238:	.probe	= slimpro_mbox_probe,
+1807:drivers/mailbox/mailbox-xgene-slimpro.c:248:	return platform_driver_register(&slimpro_mbox_driver);
+1809:drivers/mailbox/mailbox-xgene-slimpro.c:253:	platform_driver_unregister(&slimpro_mbox_driver);
+1838:drivers/mailbox/mailbox.c:228: * mbox_send_message() before the channel's TX queue is full. This helps
+1841:drivers/mailbox/mailbox.c:247: * mbox_send_message -	For client to submit a message to be
+1842:drivers/mailbox/mailbox.c:274:int mbox_send_message(struct mbox_chan *chan, void *mssg)
+1843:drivers/mailbox/mailbox.c:309:EXPORT_SYMBOL_GPL(mbox_send_message);
+1847:drivers/mailbox/mailbox.c:319: * call the mbox_flush() function at any time after mbox_send_message() to
+1969:drivers/mailbox/mtk-adsp-mailbox.c:181:static struct platform_driver mtk_adsp_mbox_driver = {
+1970:drivers/mailbox/mtk-adsp-mailbox.c:182:	.probe		= mtk_adsp_mbox_probe,
+1971:drivers/mailbox/mtk-adsp-mailbox.c:185:		.of_match_table = mtk_adsp_mbox_of_match,
+1972:drivers/mailbox/mtk-adsp-mailbox.c:188:module_platform_driver(mtk_adsp_mbox_driver);
+2060:drivers/mailbox/mtk-gpueb-mailbox.c:308:static struct platform_driver mtk_gpueb_mbox_drv = {
+2061:drivers/mailbox/mtk-gpueb-mailbox.c:309:	.probe = mtk_gpueb_mbox_probe,
+2062:drivers/mailbox/mtk-gpueb-mailbox.c:312:		.of_match_table = mtk_gpueb_mbox_of_ids,
+2063:drivers/mailbox/mtk-gpueb-mailbox.c:315:module_platform_driver(mtk_gpueb_mbox_drv);
+2089:drivers/mailbox/mtk-vcp-mailbox.c:159:static struct platform_driver mtk_vcp_mbox_driver = {
+2090:drivers/mailbox/mtk-vcp-mailbox.c:160:	.probe		= mtk_vcp_mbox_probe,
+2091:drivers/mailbox/mtk-vcp-mailbox.c:163:		.of_match_table = mtk_vcp_mbox_of_match,
+2092:drivers/mailbox/mtk-vcp-mailbox.c:166:module_platform_driver(mtk_vcp_mbox_driver);
+2182:drivers/mailbox/omap-mailbox.c:335:static int omap_mbox_suspend(struct device *dev)
+2187:drivers/mailbox/omap-mailbox.c:361:static int omap_mbox_resume(struct device *dev)
+2191:drivers/mailbox/omap-mailbox.c:379:	SET_SYSTEM_SLEEP_PM_OPS(omap_mbox_suspend, omap_mbox_resume)
+2220:drivers/mailbox/omap-mailbox.c:604:static struct platform_driver omap_mbox_driver = {
+2221:drivers/mailbox/omap-mailbox.c:605:	.probe	= omap_mbox_probe,
+2224:drivers/mailbox/omap-mailbox.c:609:		.of_match_table = omap_mailbox_of_match,
+2225:drivers/mailbox/omap-mailbox.c:612:module_platform_driver(omap_mbox_driver);
+2228:drivers/mailbox/pcc.c:11: *  shared memory regions as defined in the PCC table entries. The PCC
+2229:drivers/mailbox/pcc.c:22: *  * Client issues mbox_send_message() which rings the PCC doorbell
+2230:drivers/mailbox/pcc.c:33: *  * Client issues mbox_send_message() which rings the PCC doorbell
+2233:drivers/mailbox/pcc.c:85: * @db: PCC register bundle for the doorbell register
+2235:drivers/mailbox/pcc.c:120: * use it to read/write to PCC registers such as doorbell register
+2236:drivers/mailbox/pcc.c:123: * write from perf critical registers such as PCC doorbell register
+2239:drivers/mailbox/pcc.c:287:	struct acpi_pcct_ext_pcc_shared_memory __iomem *pcc_hdr;
+2240:drivers/mailbox/pcc.c:299:	 * is set, it should also ring the doorbell.
+2250:drivers/mailbox/pcc.c:359:		pr_err("PCC subspace %d shared memory is too small\n",
+2271:drivers/mailbox/pcc.c:452: *		here only to ring the channel doorbell. The PCC client
+2273:drivers/mailbox/pcc.c:472:	 * Set chan_in_use before ringing the doorbell so a fast completion
+2274:drivers/mailbox/pcc.c:475:	 * ordered I/O accessor used to ring the doorbell orders this store
+2282:drivers/mailbox/pcc.c:664: * pcc_parse_subspace_db_reg - Parse the PCC doorbell register
+2283:drivers/mailbox/pcc.c:682:					&pcct_ss->doorbell_register,
+2284:drivers/mailbox/pcc.c:692:					&pcct_ext->doorbell_register,
+2307:drivers/mailbox/pcc.c:904:static struct platform_driver pcc_mbox_driver = {
+2308:drivers/mailbox/pcc.c:905:	.probe = pcc_mbox_probe,
+2350:drivers/mailbox/qcom-cpucp-mbox.c:74:		 * can call back into mbox_send_message() via scmi_rx_callback()
+2356:drivers/mailbox/qcom-cpucp-mbox.c:121:	 * mailbox_clear_channel() calls mbox_send_message() with NULL data to
+2374:drivers/mailbox/qcom-cpucp-mbox.c:210:static struct platform_driver qcom_cpucp_mbox_driver = {
+2375:drivers/mailbox/qcom-cpucp-mbox.c:211:	.probe = qcom_cpucp_mbox_probe,
+2376:drivers/mailbox/qcom-cpucp-mbox.c:214:		.of_match_table = qcom_cpucp_mbox_of_match,
+2378:drivers/mailbox/qcom-cpucp-mbox.c:220:	return platform_driver_register(&qcom_cpucp_mbox_driver);
+2381:drivers/mailbox/qcom-cpucp-mbox.c:226:	platform_driver_unregister(&qcom_cpucp_mbox_driver);
+2410:drivers/mailbox/riscv-sbi-mpxy-mbox.c:88:/* SBI MPXY channel IDs data in shared memory */
+2411:drivers/mailbox/riscv-sbi-mpxy-mbox.c:98:/* SBI MPXY notification data in shared memory */
+2412:drivers/mailbox/riscv-sbi-mpxy-mbox.c:120:	/* Flag representing whether shared memory is active or not */
+2467:drivers/mailbox/riscv-sbi-mpxy-mbox.c:851:	 * Initialize MPXY shared memory only once. This also ensures
+2470:drivers/mailbox/riscv-sbi-mpxy-mbox.c:866:	/* Find-out shared memory size */
+2471:drivers/mailbox/riscv-sbi-mpxy-mbox.c:869:		return dev_err_probe(dev, rc, "failed to get MPXY shared memory size\n");
+2472:drivers/mailbox/riscv-sbi-mpxy-mbox.c:872:	 * Setup MPXY shared memory on each CPU
+2473:drivers/mailbox/riscv-sbi-mpxy-mbox.c:874:	 * Note: Don't cleanup MPXY shared memory upon CPU power-down
+2474:drivers/mailbox/riscv-sbi-mpxy-mbox.c:881:	/* Mark as MPXY shared memory initialization done */
+2492:drivers/mailbox/riscv-sbi-mpxy-mbox.c:1014:static struct platform_driver mpxy_mbox_driver = {
+2493:drivers/mailbox/riscv-sbi-mpxy-mbox.c:1017:		.of_match_table = mpxy_mbox_of_match,
+2495:drivers/mailbox/riscv-sbi-mpxy-mbox.c:1020:	.probe = mpxy_mbox_probe,
+2496:drivers/mailbox/riscv-sbi-mpxy-mbox.c:1021:	.remove = mpxy_mbox_remove,
+2497:drivers/mailbox/riscv-sbi-mpxy-mbox.c:1023:module_platform_driver(mpxy_mbox_driver);
+2544:drivers/mailbox/rockchip-mailbox.c:229:static struct platform_driver rockchip_mbox_driver = {
+2545:drivers/mailbox/rockchip-mailbox.c:230:	.probe	= rockchip_mbox_probe,
+2547:drivers/mailbox/rockchip-mailbox.c:233:		.of_match_table = rockchip_mbox_of_match,
+2548:drivers/mailbox/rockchip-mailbox.c:237:module_platform_driver(rockchip_mbox_driver);
+2607:drivers/mailbox/sprd-mailbox.c:455:static struct platform_driver sprd_mbox_driver = {
+2609:drivers/mailbox/sprd-mailbox.c:458:		.of_match_table = sprd_mbox_of_match,
+2610:drivers/mailbox/sprd-mailbox.c:460:	.probe	= sprd_mbox_probe,
+2611:drivers/mailbox/sprd-mailbox.c:462:module_platform_driver(sprd_mbox_driver);
+2648:drivers/mailbox/tegra-hsp.c:61:struct tegra_hsp_doorbell {
+2652:drivers/mailbox/tegra-hsp.c:114:	unsigned int doorbell_irq;
+2653:drivers/mailbox/tegra-hsp.c:126:	struct list_head doorbells;
+2655:drivers/mailbox/tegra-hsp.c:155:static bool tegra_hsp_doorbell_can_ring(struct tegra_hsp_doorbell *db)
+2656:drivers/mailbox/tegra-hsp.c:164:static struct tegra_hsp_doorbell *
+2657:drivers/mailbox/tegra-hsp.c:165:__tegra_hsp_doorbell_get(struct tegra_hsp *hsp, unsigned int master)
+2658:drivers/mailbox/tegra-hsp.c:167:	struct tegra_hsp_doorbell *entry;
+2659:drivers/mailbox/tegra-hsp.c:169:	list_for_each_entry(entry, &hsp->doorbells, list)
+2660:drivers/mailbox/tegra-hsp.c:176:static struct tegra_hsp_doorbell *
+2661:drivers/mailbox/tegra-hsp.c:177:tegra_hsp_doorbell_get(struct tegra_hsp *hsp, unsigned int master)
+2662:drivers/mailbox/tegra-hsp.c:179:	struct tegra_hsp_doorbell *db;
+2663:drivers/mailbox/tegra-hsp.c:183:	db = __tegra_hsp_doorbell_get(hsp, master);
+2664:drivers/mailbox/tegra-hsp.c:189:static irqreturn_t tegra_hsp_doorbell_irq(int irq, void *data)
+2665:drivers/mailbox/tegra-hsp.c:192:	struct tegra_hsp_doorbell *db;
+2666:drivers/mailbox/tegra-hsp.c:195:	db = tegra_hsp_doorbell_get(hsp, TEGRA_HSP_DB_MASTER_CCPLEX);
+2668:drivers/mailbox/tegra-hsp.c:205:		struct tegra_hsp_doorbell *db;
+2669:drivers/mailbox/tegra-hsp.c:207:		db = __tegra_hsp_doorbell_get(hsp, master);
+2670:drivers/mailbox/tegra-hsp.c:209:		 * Depending on the bootloader chain, the CCPLEX doorbell will
+2671:drivers/mailbox/tegra-hsp.c:210:		 * have some doorbells enabled, which means that requesting an
+2672:drivers/mailbox/tegra-hsp.c:216:		 * It remains to be seen if ignoring the doorbell in that case
+2677:drivers/mailbox/tegra-hsp.c:276:tegra_hsp_doorbell_create(struct tegra_hsp *hsp, const char *name,
+2678:drivers/mailbox/tegra-hsp.c:279:	struct tegra_hsp_doorbell *db;
+2679:drivers/mailbox/tegra-hsp.c:298:	list_add_tail(&db->list, &hsp->doorbells);
+2680:drivers/mailbox/tegra-hsp.c:304:static int tegra_hsp_doorbell_send_data(struct mbox_chan *chan, void *data)
+2681:drivers/mailbox/tegra-hsp.c:306:	struct tegra_hsp_doorbell *db = chan->con_priv;
+2682:drivers/mailbox/tegra-hsp.c:313:static int tegra_hsp_doorbell_startup(struct mbox_chan *chan)
+2683:drivers/mailbox/tegra-hsp.c:315:	struct tegra_hsp_doorbell *db = chan->con_priv;
+2684:drivers/mailbox/tegra-hsp.c:317:	struct tegra_hsp_doorbell *ccplex;
+2685:drivers/mailbox/tegra-hsp.c:328:	ccplex = tegra_hsp_doorbell_get(hsp, TEGRA_HSP_DB_MASTER_CCPLEX);
+2686:drivers/mailbox/tegra-hsp.c:334:	 * the doorbell as ringable by the CCPLEX, so we want to skip extra
+2687:drivers/mailbox/tegra-hsp.c:337:	if (tegra_is_silicon() && !tegra_hsp_doorbell_can_ring(db))
+2688:drivers/mailbox/tegra-hsp.c:351:static void tegra_hsp_doorbell_shutdown(struct mbox_chan *chan)
+2689:drivers/mailbox/tegra-hsp.c:353:	struct tegra_hsp_doorbell *db = chan->con_priv;
+2690:drivers/mailbox/tegra-hsp.c:355:	struct tegra_hsp_doorbell *ccplex;
+2691:drivers/mailbox/tegra-hsp.c:359:	ccplex = tegra_hsp_doorbell_get(hsp, TEGRA_HSP_DB_MASTER_CCPLEX);
+2693:drivers/mailbox/tegra-hsp.c:373:	.send_data = tegra_hsp_doorbell_send_data,
+2694:drivers/mailbox/tegra-hsp.c:374:	.startup = tegra_hsp_doorbell_startup,
+2695:drivers/mailbox/tegra-hsp.c:375:	.shutdown = tegra_hsp_doorbell_shutdown,
+2721:drivers/mailbox/tegra-hsp.c:594:	struct tegra_hsp_doorbell *db;
+2723:drivers/mailbox/tegra-hsp.c:599:	if (type != TEGRA_HSP_MBOX_TYPE_DB || !hsp->doorbell_irq)
+2724:drivers/mailbox/tegra-hsp.c:602:	db = tegra_hsp_doorbell_get(hsp, master);
+2729:drivers/mailbox/tegra-hsp.c:659:static int tegra_hsp_add_doorbells(struct tegra_hsp *hsp)
+2730:drivers/mailbox/tegra-hsp.c:665:		channel = tegra_hsp_doorbell_create(hsp, map->name,
+2736:drivers/mailbox/tegra-hsp.c:745:	INIT_LIST_HEAD(&hsp->doorbells);
+2737:drivers/mailbox/tegra-hsp.c:759:	err = platform_get_irq_byname_optional(pdev, "doorbell");
+2738:drivers/mailbox/tegra-hsp.c:761:		hsp->doorbell_irq = err;
+2739:drivers/mailbox/tegra-hsp.c:794:	/* setup the doorbell controller */
+2747:drivers/mailbox/tegra-hsp.c:806:	if (hsp->doorbell_irq) {
+2748:drivers/mailbox/tegra-hsp.c:807:		err = tegra_hsp_add_doorbells(hsp);
+2749:drivers/mailbox/tegra-hsp.c:809:			dev_err(&pdev->dev, "failed to add doorbells: %d\n",
+2751:drivers/mailbox/tegra-hsp.c:817:		dev_err(&pdev->dev, "failed to register doorbell mailbox: %d\n",
+2764:drivers/mailbox/tegra-hsp.c:852:	if (hsp->doorbell_irq) {
+2765:drivers/mailbox/tegra-hsp.c:853:		err = devm_request_irq(&pdev->dev, hsp->doorbell_irq,
+2766:drivers/mailbox/tegra-hsp.c:854:				       tegra_hsp_doorbell_irq, IRQF_NO_SUSPEND,
+2767:drivers/mailbox/tegra-hsp.c:883:	struct tegra_hsp_doorbell *db;
+2768:drivers/mailbox/tegra-hsp.c:885:	list_for_each_entry(db, &hsp->doorbells, list) {
+2769:drivers/mailbox/tegra-hsp.c:887:			tegra_hsp_doorbell_startup(db->channel.chan);
+2881:drivers/remoteproc/imx_dsp_rproc.c:117: * @cl_rxdb: mailbox client to request the mailbox channel for doorbell
+2884:drivers/remoteproc/imx_dsp_rproc.c:120: * @rxdb_ch: mailbox rx doorbell channel handle
+2892:drivers/remoteproc/imx_dsp_rproc.c:367: * will send a doorbell message to this driver, then the
+2902:drivers/remoteproc/imx_dsp_rproc.c:551: * For doorbell, there is no message specified, just set REMOTE_IS_READY
+2922:drivers/remoteproc/imx_dsp_rproc.c:767:	err = mbox_send_message(priv->tx_ch, (void *)&mmsg);
+2928:drivers/remoteproc/imx_dsp_rproc.c:1175:	 * So move setup of mailbox to runtime resume.
+2931:drivers/remoteproc/imx_dsp_rproc.c:1240:	 * indicates no mailboxes present, so trigger PM runtime suspend
+2932:drivers/remoteproc/imx_dsp_rproc.c:1256:	ret = mbox_send_message(priv->tx_ch, (void *)&mmsg);
+2933:drivers/remoteproc/imx_dsp_rproc.c:1258:		dev_err(dev, "PM mbox_send_message failed: %d\n", ret);
+2940:drivers/remoteproc/imx_rproc.c:707:	err = mbox_send_message(priv->tx_ch, (void *)&mmsg);
+2970:drivers/remoteproc/omap_remoteproc.c:553:	ret = mbox_send_message(oproc->mbox, (void *)vqid);
+2977:drivers/remoteproc/omap_remoteproc.c:631:	ret = mbox_send_message(oproc->mbox, (void *)RP_MBOX_ECHO_REQUEST);
+2978:drivers/remoteproc/omap_remoteproc.c:633:		dev_err(dev, "mbox_send_message failed: %d\n", ret);
+2981:drivers/remoteproc/omap_remoteproc.c:786:	ret = mbox_send_message(oproc->mbox, (void *)suspend_msg);
+2982:drivers/remoteproc/omap_remoteproc.c:788:		dev_err(dev, "PM mbox_send_message failed: %d\n", ret);
+2983:drivers/remoteproc/omap_remoteproc.c:802:	 * context save through a shared memory variable can never be the
+2987:drivers/remoteproc/qcom_q6v5_pas.c:488:	 * shared memory pools). Both are managed by a Qualcomm hypervisor (such as QHEE
+2998:drivers/remoteproc/st_remoteproc.c:85:	ret = mbox_send_message(ddata->mbox_chan[vqid * MBOX_MAX + MBOX_TX],
+3034:drivers/remoteproc/stm32_rproc.c:472:		err = mbox_send_message(ddata->mb[idx].chan, "stop");
+3036:drivers/remoteproc/stm32_rproc.c:490:			err = mbox_send_message(ddata->mb[idx].chan, "detach");
+3037:drivers/remoteproc/stm32_rproc.c:545:		err = mbox_send_message(ddata->mb[i].chan, "kick");
+3049:drivers/remoteproc/ti_k3_common.c:105:	ret = mbox_send_message(kproc->mbox, (void *)(uintptr_t)msg);
+3091:drivers/remoteproc/xlnx_r5_remoteproc.c:293:	if (mbox_send_message(ipi->rx_chan, NULL) < 0)
+3113:drivers/remoteproc/xlnx_r5_remoteproc.c:390:	ret = mbox_send_message(ipi->tx_chan, mb_msg);
+3121:drivers/rpmsg/qcom_glink_rpm.c:200:	mbox_send_message(rpm->mbox_chan, NULL);
+3133:drivers/rpmsg/qcom_glink_smem.c:207:	mbox_send_message(smem->mbox_chan, NULL);
+3148:drivers/rpmsg/qcom_smd.c:376:		 * We can ignore a failing mbox_send_message() as the only
+3149:drivers/rpmsg/qcom_smd.c:380:		mbox_send_message(edge->mbox_chan, NULL);
+3164:drivers/soc/google/Kconfig:25:	  hwmgr.aoc service in Trusty, as Google's kernels do. Without it,
+3167:drivers/soc/google/Kconfig:67:	  The doorbell and shared-register mailboxes between the AP and the
+3244:drivers/soc/google/aoc/alsa/aoc_alsa_hw.c:2001:	pr_debug("Flush aoc ring buffer\n");
+3313:drivers/soc/google/aoc/alsa/aoc_alsa_voip.c:403:	pr_debug("Flush aoc ring buffer\n");
+3335:drivers/soc/google/aoc/aoc.c:379:		atomic_set(&slot->doorbells, 0);
+3351:drivers/soc/google/aoc/aoc.c:439:		atomic_dec_if_positive(&slot->doorbells);
+3422:drivers/soc/google/aoc/aoc.h:69:	/* doorbells sent or queued and not yet taken by the AoC */
+3423:drivers/soc/google/aoc/aoc.h:70:	atomic_t doorbells;
+3429:drivers/soc/google/aoc/aoc_channel_dev.c:48:	int sh_mem_doorbell_count;
+3430:drivers/soc/google/aoc/aoc_channel_dev.c:49:	bool sh_mem_doorbell_available;
+3431:drivers/soc/google/aoc/aoc_channel_dev.c:50:	struct work_struct sh_mem_doorbell_work;
+3434:drivers/soc/google/aoc/aoc_channel_dev.c:76:	"usf_sh_mem_doorbell",
+3435:drivers/soc/google/aoc/aoc_channel_dev.c:137:	int prev_sh_mem_doorbell_count;
+3436:drivers/soc/google/aoc/aoc_channel_dev.c:138:	bool sh_mem_doorbell_enabled;
+3437:drivers/soc/google/aoc/aoc_channel_dev.c:145:/* Shared memory transport doorbell globals. */
+3438:drivers/soc/google/aoc/aoc_channel_dev.c:146:/* TODO (b/184637825): Use mailbox device for AoC shared memory transport. */
+3439:drivers/soc/google/aoc/aoc_channel_dev.c:147:static struct aoc_service_dev *sh_mem_doorbell_service_dev;
+3440:drivers/soc/google/aoc/aoc_channel_dev.c:148:static struct aocc_device_entry* sh_mem_doorbell_channel_device;
+3443:drivers/soc/google/aoc/aoc_channel_dev.c:272:static void sh_mem_doorbell_service_handler(struct aoc_service_dev *dev)
+3444:drivers/soc/google/aoc/aoc_channel_dev.c:276:	schedule_work(&(aocc_device->sh_mem_doorbell_work));
+3445:drivers/soc/google/aoc/aoc_channel_dev.c:279:static void aocc_sh_mem_handle_doorbell(struct work_struct *work)
+3446:drivers/soc/google/aoc/aoc_channel_dev.c:283:		container_of(work, struct aocc_device_entry, sh_mem_doorbell_work);
+3447:drivers/soc/google/aoc/aoc_channel_dev.c:285:	/* One more doorbell. */
+3448:drivers/soc/google/aoc/aoc_channel_dev.c:286:	aocc_device->sh_mem_doorbell_count++;
+3449:drivers/soc/google/aoc/aoc_channel_dev.c:289:	 * Wake up all read queue waiters that have the shared memory transport
+3450:drivers/soc/google/aoc/aoc_channel_dev.c:290:	 * doorbell enabled.
+3451:drivers/soc/google/aoc/aoc_channel_dev.c:294:		if (entry->sh_mem_doorbell_enabled) {
+3452:drivers/soc/google/aoc/aoc_channel_dev.c:421:	prvdata->prev_sh_mem_doorbell_count = 0;
+3453:drivers/soc/google/aoc/aoc_channel_dev.c:422:	prvdata->sh_mem_doorbell_enabled = false;
+3456:drivers/soc/google/aoc/aoc_channel_dev.c:692:	 * If the shared memory doorbell is enabled and the doorbell has been
+3457:drivers/soc/google/aoc/aoc_channel_dev.c:695:	if (private->sh_mem_doorbell_enabled &&
+3458:drivers/soc/google/aoc/aoc_channel_dev.c:696:	    (private->prev_sh_mem_doorbell_count != private->aocc_device_entry->sh_mem_doorbell_count)) {
+3459:drivers/soc/google/aoc/aoc_channel_dev.c:698:		private->prev_sh_mem_doorbell_count = private->aocc_device_entry->sh_mem_doorbell_count;
+3460:drivers/soc/google/aoc/aoc_channel_dev.c:712:		if (!private->aocc_device_entry->sh_mem_doorbell_available) {
+3461:drivers/soc/google/aoc/aoc_channel_dev.c:716:		private->sh_mem_doorbell_enabled = true;
+3462:drivers/soc/google/aoc/aoc_channel_dev.c:733:static void aocc_sh_mem_doorbell_probe(struct aoc_service_dev *dev)
+3463:drivers/soc/google/aoc/aoc_channel_dev.c:735:	/* Get the shared memory doorbell service device. */
+3464:drivers/soc/google/aoc/aoc_channel_dev.c:736:	if (strcmp(dev_name(&dev->dev), "usf_sh_mem_doorbell") == 0) {
+3465:drivers/soc/google/aoc/aoc_channel_dev.c:737:		sh_mem_doorbell_service_dev = dev;
+3466:drivers/soc/google/aoc/aoc_channel_dev.c:740:	/* Use the first channel device with the shared memory doorbell. */
+3467:drivers/soc/google/aoc/aoc_channel_dev.c:741:	sh_mem_doorbell_channel_device =
+3468:drivers/soc/google/aoc/aoc_channel_dev.c:745:	 * If both a shared memory doorbell service device and a channel device
+3469:drivers/soc/google/aoc/aoc_channel_dev.c:746:	 * are available, initialize the shared memory doorbell.
+3470:drivers/soc/google/aoc/aoc_channel_dev.c:748:	if ((sh_mem_doorbell_channel_device != NULL) &&
+3471:drivers/soc/google/aoc/aoc_channel_dev.c:749:	    (sh_mem_doorbell_service_dev != NULL)) {
+3472:drivers/soc/google/aoc/aoc_channel_dev.c:750:		/* Install the shared memory doorbell service handler. */
+3473:drivers/soc/google/aoc/aoc_channel_dev.c:751:		sh_mem_doorbell_service_dev->handler =
+3474:drivers/soc/google/aoc/aoc_channel_dev.c:752:			sh_mem_doorbell_service_handler;
+3475:drivers/soc/google/aoc/aoc_channel_dev.c:753:		sh_mem_doorbell_service_dev->prvdata = sh_mem_doorbell_channel_device;
+3476:drivers/soc/google/aoc/aoc_channel_dev.c:755:		/* Initialize the shared memory transport doorbell work task. */
+3477:drivers/soc/google/aoc/aoc_channel_dev.c:756:		INIT_WORK(&(sh_mem_doorbell_channel_device->sh_mem_doorbell_work),
+3478:drivers/soc/google/aoc/aoc_channel_dev.c:757:			  aocc_sh_mem_handle_doorbell);
+3479:drivers/soc/google/aoc/aoc_channel_dev.c:760:		 * Initialize the shared memory doorbell count and mark the
+3480:drivers/soc/google/aoc/aoc_channel_dev.c:761:		 * doorbell as available.
+3481:drivers/soc/google/aoc/aoc_channel_dev.c:763:		sh_mem_doorbell_channel_device->sh_mem_doorbell_count = 0;
+3482:drivers/soc/google/aoc/aoc_channel_dev.c:764:		sh_mem_doorbell_channel_device->sh_mem_doorbell_available = true;
+3483:drivers/soc/google/aoc/aoc_channel_dev.c:782:	if (strcmp(dev_name(&dev->dev), "usf_sh_mem_doorbell") != 0) {
+3484:drivers/soc/google/aoc/aoc_channel_dev.c:795:	aocc_sh_mem_doorbell_probe(dev);
+3485:drivers/soc/google/aoc/aoc_channel_dev.c:806:	/* Uninstall the shared memory doorbell service. */

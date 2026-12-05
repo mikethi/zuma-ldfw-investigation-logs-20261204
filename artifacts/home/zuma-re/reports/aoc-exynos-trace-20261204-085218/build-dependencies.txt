@@ -1,0 +1,154 @@
+drivers/pinctrl/samsung/Kconfig:11:config PINCTRL_EXYNOS
+drivers/pinctrl/samsung/Kconfig:15:	select PINCTRL_EXYNOS_ARM if ARM && (ARCH_EXYNOS || ARCH_S5PV210)
+drivers/pinctrl/samsung/Kconfig:16:	select PINCTRL_EXYNOS_ARM64 if ARM64 && ARCH_EXYNOS
+drivers/pinctrl/samsung/Kconfig:18:config PINCTRL_EXYNOS_ARM
+drivers/pinctrl/samsung/Kconfig:20:	depends on PINCTRL_EXYNOS
+drivers/pinctrl/samsung/Kconfig:22:config PINCTRL_EXYNOS_ARM64
+drivers/pinctrl/samsung/Kconfig:24:	depends on PINCTRL_EXYNOS
+drivers/pinctrl/samsung/Makefile:5:obj-$(CONFIG_PINCTRL_EXYNOS)	+= pinctrl-exynos.o
+drivers/pinctrl/samsung/Makefile:6:obj-$(CONFIG_PINCTRL_EXYNOS_ARM)	+= pinctrl-exynos-arm.o
+drivers/pinctrl/samsung/Makefile:7:obj-$(CONFIG_PINCTRL_EXYNOS_ARM64)	+= pinctrl-exynos-arm64.o
+drivers/pinctrl/samsung/pinctrl-samsung.c:1466:#ifdef CONFIG_PINCTRL_EXYNOS_ARM
+drivers/pinctrl/samsung/pinctrl-samsung.c:1484:#ifdef CONFIG_PINCTRL_EXYNOS_ARM64
+drivers/soc/google/Kconfig:7:config GOOGLE_GSA
+drivers/soc/google/Kconfig:19:config GOOGLE_GSA_TRUSTY
+drivers/soc/google/Kconfig:21:	depends on GOOGLE_GSA && TRUSTY_VIRTIO_IPC
+drivers/soc/google/Kconfig:22:	depends on TRUSTY_VIRTIO_IPC=y || GOOGLE_GSA=m
+drivers/soc/google/Kconfig:38:	depends on GOOGLE_GSA && GS201_AOC_SYSMMU && DEBUG_FS
+drivers/soc/google/Kconfig:72:	depends on GOOGLE_GSA && GS201_AOC_SYSMMU && GS201_AOC_MBOX
+drivers/soc/google/Makefile:2:obj-$(CONFIG_GOOGLE_GSA)	+= gsa.o
+drivers/soc/google/Makefile:7:obj-y				+= aoc/
+drivers/soc/google/aoc/alsa/google-aoc-enum.h:14:#ifndef __GOOGLE_AOC_ENUM_H__
+drivers/soc/google/aoc/alsa/google-aoc-enum.h:15:#define __GOOGLE_AOC_ENUM_H__
+drivers/soc/google/aoc/alsa/google-aoc-enum.h:157:#endif /* __GOOGLE_AOC_ENUM_H__ */
+drivers/soc/google/aoc/aoc.c:1029: * overflow. debugfs aoc/services has the same listing, complete.
+drivers/soc/google/gs201-aoc-boot.c:6: * (google-modules/aoc/aoc.c aoc_fw_callback(), aoc_v1.c), one debugfs step
+drivers/soc/google/gs201-aoc-boot.c:50: * carve-out (google-modules/aoc/aoc_firmware.c).
+drivers/soc/google/gsa.c:16: * driver is built with CONFIG_GOOGLE_GSA_TRUSTY.
+drivers/soc/google/gsa.c:32: *   aoc_state_tz  GSA_AOC_GET_STATE through Trusty (CONFIG_GOOGLE_GSA_TRUSTY)
+drivers/soc/google/gsa.c:62:#if IS_ENABLED(CONFIG_GOOGLE_GSA_TRUSTY)
+drivers/soc/google/gsa.c:115:#if IS_ENABLED(CONFIG_GOOGLE_GSA_TRUSTY)
+drivers/soc/google/gsa.c:148:#if IS_ENABLED(CONFIG_GOOGLE_GSA_TRUSTY)
+drivers/soc/google/gsa.c:405:#if IS_ENABLED(CONFIG_GOOGLE_GSA_TRUSTY)
+drivers/soc/google/gsa.c:787:#if IS_ENABLED(CONFIG_GOOGLE_GSA_TRUSTY)
+drivers/soc/google/gsa.c:828:	if (IS_ENABLED(CONFIG_GOOGLE_GSA_TRUSTY))
+drivers/soc/google/gsa.c:840:		 IS_ENABLED(CONFIG_GOOGLE_GSA_TRUSTY) ? ", Trusty" : "",
+drivers/soc/google/gsa.c:850:#if IS_ENABLED(CONFIG_GOOGLE_GSA_TRUSTY)
+drivers/trusty/Kconfig:8:config TRUSTY
+drivers/trusty/Kconfig:23:if TRUSTY
+drivers/trusty/Kconfig:25:config TRUSTY_IRQ
+drivers/trusty/Kconfig:38:config TRUSTY_LOG
+drivers/trusty/Kconfig:49:config TRUSTY_VIRTIO
+drivers/trusty/Kconfig:61:config TRUSTY_VIRTIO_IPC
+drivers/trusty/Kconfig:63:	depends on TRUSTY_VIRTIO
+drivers/trusty/Kconfig:70:config TRUSTY_DMA_BUF_FFA_TAG
+drivers/trusty/Kconfig:82:config TRUSTY_DMA_BUF_SHARED_MEM_ID
+drivers/trusty/Kconfig:95:config TRUSTY_CRASH_IS_PANIC
+drivers/trusty/Kconfig:105:endif # TRUSTY
+drivers/trusty/Makefile:9:obj-$(CONFIG_TRUSTY)		+= trusty-core.o
+drivers/trusty/Makefile:12:trusty-core-$(CONFIG_TRUSTY_IRQ)+= trusty-irq.o
+drivers/trusty/Makefile:13:obj-$(CONFIG_TRUSTY_LOG)	+= trusty-log.o
+drivers/trusty/Makefile:14:obj-$(CONFIG_TRUSTY_VIRTIO)	+= trusty-virtio.o
+drivers/trusty/Makefile:15:obj-$(CONFIG_TRUSTY_VIRTIO_IPC)	+= trusty-ipc.o
+drivers/trusty/trusty-ipc-trace.h:9:#if !defined(_TRUSTY_IPC_TRACE_H) || defined(TRACE_HEADER_MULTI_READ)
+drivers/trusty/trusty-ipc-trace.h:10:#define _TRUSTY_IPC_TRACE_H
+drivers/trusty/trusty-ipc-trace.h:239:#endif /* _TRUSTY_IPC_TRACE_H */
+drivers/trusty/trusty-ipc.c:1223:	 * using TRUSTY_SEND_SECURE. And conversely, TRUSTY_SEND_SECURE should
+drivers/trusty/trusty-ipc.c:1228:		if (transfer_kind != TRUSTY_SEND_SECURE) {
+drivers/trusty/trusty-ipc.c:1229:			dev_err(dev, "transfer_kind: %d, must be TRUSTY_SEND_SECURE\n",
+drivers/trusty/trusty-ipc.c:1242:	if (transfer_kind == TRUSTY_SEND_SECURE) {
+drivers/trusty/trusty-ipc.c:1243:		dev_err(dev, "No mem ID for TRUSTY_SEND_SECURE\n");
+drivers/trusty/trusty-ipc.c:1246:	lend = (transfer_kind == TRUSTY_LEND);
+drivers/trusty/trusty-ipc.c:1392:		case TRUSTY_SHARE:
+drivers/trusty/trusty-ipc.c:1393:		case TRUSTY_LEND:
+drivers/trusty/trusty-ipc.c:1394:		case TRUSTY_SEND_SECURE:
+drivers/trusty/trusty-ipc.c:2247:#define VIRTIO_ID_TRUSTY_IPC 13 /* virtio trusty ipc */
+drivers/trusty/trusty-ipc.c:2249:	{ VIRTIO_ID_TRUSTY_IPC, VIRTIO_DEV_ANY_ID },
+drivers/trusty/trusty-irq-trace.h:9:#if !defined(_TRUSTY_IRQ_TRACE_H) || defined(TRACE_HEADER_MULTI_READ)
+drivers/trusty/trusty-irq-trace.h:10:#define _TRUSTY_IRQ_TRACE_H
+drivers/trusty/trusty-irq-trace.h:26:#endif /* _TRUSTY_IRQ_TRACE_H */
+drivers/trusty/trusty-irq.c:137:	if (action != TRUSTY_CALL_PREPARE)
+drivers/trusty/trusty-irq.c:420:		trusty_irq->doorbell = type == TRUSTY_IRQ_TYPE_DOORBELL;
+drivers/trusty/trusty-irq.c:461:	if (type != TRUSTY_IRQ_TYPE_NORMAL)
+drivers/trusty/trusty-irq.c:539:		irq = trusty_irq_init_one(is, irq, TRUSTY_IRQ_TYPE_PER_CPU);
+drivers/trusty/trusty-irq.c:541:		irq = trusty_irq_init_one(is, irq, TRUSTY_IRQ_TYPE_NORMAL);
+drivers/trusty/trusty-irq.c:543:		irq = trusty_irq_init_one(is, irq, TRUSTY_IRQ_TYPE_DOORBELL);
+drivers/trusty/trusty-irq.h:6:#if !defined(_TRUSTY_IRQ_H)
+drivers/trusty/trusty-irq.h:7:#define _TRUSTY_IRQ_H
+drivers/trusty/trusty-irq.h:9:#ifdef CONFIG_TRUSTY_IRQ
+drivers/trusty/trusty-irq.h:17:#endif /* _TRUSTY_IRQ_H */
+drivers/trusty/trusty-log.c:39:#define TRUSTY_LOG_DEFAULT_SIZE (32768)
+drivers/trusty/trusty-log.c:40:#define TRUSTY_LOG_MIN_SIZE (PAGE_SIZE / 2)
+drivers/trusty/trusty-log.c:41:#define TRUSTY_LOG_MAX_SIZE (1 * 1024 * 1024 * 1024)
+drivers/trusty/trusty-log.c:42:#define TRUSTY_LINE_BUFFER_SIZE (256)
+drivers/trusty/trusty-log.c:44:static size_t log_size_param = TRUSTY_LOG_DEFAULT_SIZE;
+drivers/trusty/trusty-log.c:50:	if (requested < TRUSTY_LOG_MIN_SIZE)
+drivers/trusty/trusty-log.c:51:		requested = TRUSTY_LOG_MIN_SIZE;
+drivers/trusty/trusty-log.c:52:	if (requested > TRUSTY_LOG_MAX_SIZE)
+drivers/trusty/trusty-log.c:53:		requested = TRUSTY_LOG_MAX_SIZE;
+drivers/trusty/trusty-log.c:210:	char line_buffer[TRUSTY_LINE_BUFFER_SIZE];
+drivers/trusty/trusty-log.c:549:	if (action != TRUSTY_CALL_RETURNED)
+drivers/trusty/trusty-log.c:766:				   TRUSTY_LOG_API_VERSION, 0, 0);
+drivers/trusty/trusty-log.c:777:	if (result != TRUSTY_LOG_API_VERSION) {
+drivers/trusty/trusty-log.c:779:			 result, TRUSTY_LOG_API_VERSION);
+drivers/trusty/trusty-log.c:833:	 * This will fail for Trusty api version < TRUSTY_API_VERSION_MEM_OBJ
+drivers/trusty/trusty-log.c:836:	 * s->log_num_pages == 1 and api version < TRUSTY_API_VERSION_MEM_OBJ,
+drivers/trusty/trusty-log.c:928:	if (rc && log_size_param > TRUSTY_LOG_MIN_SIZE) {
+drivers/trusty/trusty-log.c:930:		log_size_param = TRUSTY_LOG_MIN_SIZE;
+drivers/trusty/trusty-log.h:7:#ifndef _TRUSTY_LOG_H_
+drivers/trusty/trusty-log.h:8:#define _TRUSTY_LOG_H_
+drivers/trusty/trusty-log.h:25:#define TRUSTY_LOG_API_VERSION	1
+drivers/trusty/trusty-sched-share-api.h:9:#ifndef _TRUSTY_SCHED_SHARE_API_H_
+drivers/trusty/trusty-sched-share-api.h:10:#define _TRUSTY_SCHED_SHARE_API_H_
+drivers/trusty/trusty-sched-share-api.h:27:#endif /* _TRUSTY_SCHED_SHARE_API_H_ */
+drivers/trusty/trusty-sched-share.c:126:				= TRUSTY_SHADOW_PRIORITY_NORMAL;
+drivers/trusty/trusty-sched-share.c:257:	case TRUSTY_SHADOW_PRIORITY_HIGH:
+drivers/trusty/trusty-sched-share.c:258:		new_nice = LINUX_NICE_FOR_TRUSTY_PRIORITY_HIGH;
+drivers/trusty/trusty-sched-share.c:260:	case TRUSTY_SHADOW_PRIORITY_LOW:
+drivers/trusty/trusty-sched-share.c:261:		new_nice = LINUX_NICE_FOR_TRUSTY_PRIORITY_LOW;
+drivers/trusty/trusty-sched-share.c:263:	case TRUSTY_SHADOW_PRIORITY_NORMAL:
+drivers/trusty/trusty-sched-share.c:265:		new_nice = LINUX_NICE_FOR_TRUSTY_PRIORITY_NORMAL;
+drivers/trusty/trusty-sched-share.c:286:	if (act_nice >= map_trusty_prio_to_linux_nice(TRUSTY_SHADOW_PRIORITY_LOW))
+drivers/trusty/trusty-sched-share.c:287:		new_prio = TRUSTY_SHADOW_PRIORITY_LOW;
+drivers/trusty/trusty-sched-share.c:288:	else if (act_nice <= map_trusty_prio_to_linux_nice(TRUSTY_SHADOW_PRIORITY_HIGH))
+drivers/trusty/trusty-sched-share.c:289:		new_prio = TRUSTY_SHADOW_PRIORITY_HIGH;
+drivers/trusty/trusty-sched-share.c:291:		new_prio = TRUSTY_SHADOW_PRIORITY_NORMAL;
+drivers/trusty/trusty-sched-share.h:13:#ifndef _TRUSTY_SCHED_SHARE_H_
+drivers/trusty/trusty-sched-share.h:14:#define _TRUSTY_SCHED_SHARE_H_
+drivers/trusty/trusty-sched-share.h:21:#define TRUSTY_SHADOW_PRIORITY_LOW 1
+drivers/trusty/trusty-sched-share.h:22:#define TRUSTY_SHADOW_PRIORITY_NORMAL 2
+drivers/trusty/trusty-sched-share.h:23:#define TRUSTY_SHADOW_PRIORITY_HIGH 3
+drivers/trusty/trusty-sched-share.h:58:#endif /* _TRUSTY_SCHED_SHARE_H_ */
+drivers/trusty/trusty-smc.h:5:#ifndef _TRUSTY_SMC_H
+drivers/trusty/trusty-smc.h:6:#define _TRUSTY_SMC_H
+drivers/trusty/trusty-smc.h:26:#endif /* _TRUSTY_SMC_H */
+drivers/trusty/trusty-trace.h:9:#if !defined(_TRUSTY_TRACE_H) || defined(TRACE_HEADER_MULTI_READ)
+drivers/trusty/trusty-trace.h:10:#define _TRUSTY_TRACE_H
+drivers/trusty/trusty-trace.h:90:#define DEFINE_TRUSTY_SMC4_EVENT(name)	\
+drivers/trusty/trusty-trace.h:96:DEFINE_TRUSTY_SMC4_EVENT(trusty_std_call32);
+drivers/trusty/trusty-trace.h:97:DEFINE_TRUSTY_SMC4_EVENT(trusty_smc);
+drivers/trusty/trusty-trace.h:112:#define DEFINE_TRUSTY_SMC_RETURN_EVENT(name)	\
+drivers/trusty/trusty-trace.h:117:DEFINE_TRUSTY_SMC_RETURN_EVENT(trusty_std_call32_done);
+drivers/trusty/trusty-trace.h:118:DEFINE_TRUSTY_SMC_RETURN_EVENT(trusty_smc_done);
+drivers/trusty/trusty-trace.h:196:	cpu_nice(CAUSE_TRUSTY_REQ)	\
+drivers/trusty/trusty-trace.h:262:#endif /* _TRUSTY_TRACE_H */
+drivers/trusty/trusty-virtio.c:100:	if (action != TRUSTY_CALL_RETURNED)
+drivers/trusty/trusty-virtio.c:151:	if (api_ver < TRUSTY_API_VERSION_SMP_NOP) {
+drivers/trusty/trusty.c:197:		atomic_notifier_call_chain(&s->notifier, TRUSTY_CALL_PREPARE,
+drivers/trusty/trusty.c:203:			if (IS_ENABLED(CONFIG_TRUSTY_CRASH_IS_PANIC))
+drivers/trusty/trusty.c:209:		atomic_notifier_call_chain(&s->notifier, TRUSTY_CALL_RETURNED,
+drivers/trusty/trusty.c:347:	if (nents != 1 && s->api_version < TRUSTY_API_VERSION_MEM_OBJ) {
+drivers/trusty/trusty.c:363:	if (s->api_version < TRUSTY_API_VERSION_MEM_OBJ) {
+drivers/trusty/trusty.c:563:	if (!ret && s->api_version < TRUSTY_API_VERSION_PHYS_MEM_OBJ)
+drivers/trusty/trusty.c:608:	if (s->api_version < TRUSTY_API_VERSION_MEM_OBJ) {
+drivers/trusty/trusty.c:648:	if (s->api_version < TRUSTY_API_VERSION_MEM_OBJ)
+drivers/trusty/trusty.c:709:	if (s->api_version < TRUSTY_API_VERSION_MEM_OBJ)
+drivers/trusty/trusty.c:875:					 TRUSTY_API_VERSION_CURRENT, 0, 0);
+drivers/trusty/trusty.c:879:	if (api_version > TRUSTY_API_VERSION_CURRENT) {
+drivers/trusty/trusty.c:881:			api_version, TRUSTY_API_VERSION_CURRENT);
+drivers/trusty/trusty.c:886:		 api_version, TRUSTY_API_VERSION_CURRENT);
+drivers/trusty/trusty.c:951:	CPUNICE_CAUSE_TRUSTY_REQ,
+drivers/trusty/trusty.c:973:		req_nice = LINUX_NICE_FOR_TRUSTY_PRIORITY_HIGH;
+drivers/trusty/trusty.c:979:		cause_id = CPUNICE_CAUSE_TRUSTY_REQ;
+drivers/trusty/trusty.c:1071:		WARN_ON(s->api_version < TRUSTY_API_VERSION_SMP_NOP);
+drivers/trusty/trusty.c:1119:	if (s->api_version < TRUSTY_API_VERSION_SMP)

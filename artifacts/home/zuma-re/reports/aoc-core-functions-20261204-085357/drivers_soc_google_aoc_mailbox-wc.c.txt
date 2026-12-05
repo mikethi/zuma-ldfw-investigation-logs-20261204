@@ -1,0 +1,136 @@
+===== drivers/soc/google/aoc/mailbox-wc.c =====
+FUNCTIONS / REGISTRATION / TRANSPORT / PM SYMBOLS
+41:static int wc_mbox_probe(struct platform_device *dev);
+42:static void wc_mbox_remove(struct platform_device *dev);
+43:static int wc_mbox_suspend(struct platform_device *dev, pm_message_t state);
+44:static int wc_mbox_resume(struct platform_device *dev);
+47:static int wc_mbox_send_data(struct mbox_chan *chan, void *data);
+48:static int wc_mbox_startup(struct mbox_chan *chan);
+49:static void wc_mbox_shutdown(struct mbox_chan *chan);
+50:static bool wc_mbox_last_tx_done(struct mbox_chan *chan);
+51:static bool wc_mbox_peek_data(struct mbox_chan *chan);
+93:static int wc_mbox_int_generate(void *base, u8 i)
+102:static int wc_mbox_int_clear(void *base, u8 i)
+111:static int wc_mbox_get_interrupt_mask(void *base)
+116:static int wc_mbox_set_interrupt_mask(void *base, u16 mask)
+124:static int wc_mbox_enable_interrupt(void *base, u16 index)
+138:static int wc_mbox_disable_interrupt(void *base, u16 index)
+152:static irqreturn_t wc_int_handler(int irq, void *dev)
+179:static int wc_mbox_channel_index(struct mbox_chan *chan)
+192:static int wc_mbox_send_data(struct mbox_chan *chan, void *data)
+220:static int wc_mbox_startup(struct mbox_chan *chan)
+232:static void wc_mbox_shutdown(struct mbox_chan *chan)
+243:static bool wc_mbox_last_tx_done(struct mbox_chan *chan)
+264:static bool wc_mbox_peek_data(struct mbox_chan *chan)
+279:static int wc_mbox_suspend(struct platform_device *pdev, pm_message_t state)
+291:static int wc_mbox_resume(struct platform_device *pdev)
+300:static int wc_mbox_probe(struct platform_device *pdev)
+384:static void wc_mbox_remove(struct platform_device *pdev)
+
+HIGH-SIGNAL REFERENCES
+17:#include <linux/mailbox_controller.h>
+39:#define DT_NON_WAKE_CHANNEL_KEY "wc-mbox-non-wake-channels"
+41:static int wc_mbox_probe(struct platform_device *dev);
+42:static void wc_mbox_remove(struct platform_device *dev);
+43:static int wc_mbox_suspend(struct platform_device *dev, pm_message_t state);
+44:static int wc_mbox_resume(struct platform_device *dev);
+47:static int wc_mbox_send_data(struct mbox_chan *chan, void *data);
+48:static int wc_mbox_startup(struct mbox_chan *chan);
+49:static void wc_mbox_shutdown(struct mbox_chan *chan);
+50:static bool wc_mbox_last_tx_done(struct mbox_chan *chan);
+51:static bool wc_mbox_peek_data(struct mbox_chan *chan);
+53:struct wc_mbox_prvdata {
+55:	struct mbox_controller *mbox;
+56:	u32 sleep_mask;
+59:	int shared_registers;
+62:static const struct of_device_id wc_mbox_match[] = {
+71:MODULE_DEVICE_TABLE(of, wc_mbox_match);
+73:static struct platform_driver wc_mbox_driver = {
+74:	.probe = wc_mbox_probe,
+75:	.remove = wc_mbox_remove,
+76:	.suspend = wc_mbox_suspend,
+77:	.resume = wc_mbox_resume,
+80:		.of_match_table = of_match_ptr(wc_mbox_match),
+84:static struct mbox_chan_ops wc_mbox_chan_ops = {
+85:	.send_data = wc_mbox_send_data,
+86:	.startup = wc_mbox_startup,
+87:	.shutdown = wc_mbox_shutdown,
+88:	.last_tx_done = wc_mbox_last_tx_done,
+89:	.peek_data = wc_mbox_peek_data,
+93:static int wc_mbox_int_generate(void *base, u8 i)
+102:static int wc_mbox_int_clear(void *base, u8 i)
+111:static int wc_mbox_get_interrupt_mask(void *base)
+116:static int wc_mbox_set_interrupt_mask(void *base, u16 mask)
+124:static int wc_mbox_enable_interrupt(void *base, u16 index)
+131:	mask = wc_mbox_get_interrupt_mask(base);
+133:	wc_mbox_set_interrupt_mask(base, mask);
+138:static int wc_mbox_disable_interrupt(void *base, u16 index)
+145:	mask = wc_mbox_get_interrupt_mask(base);
+147:	wc_mbox_set_interrupt_mask(base, mask);
+154:	struct wc_mbox_prvdata *prvdata = dev_get_drvdata(dev);
+155:	struct mbox_controller *mbox = prvdata->mbox;
+156:	struct mbox_chan *chans = mbox->chans;
+161:	for (i = 0; i < min(prvdata->shared_registers, 8); i++)
+168:			wc_mbox_int_clear(prvdata->base, i);
+171:				mbox_chan_received_data(&chans[i], &data);
+179:static int wc_mbox_channel_index(struct mbox_chan *chan)
+181:	struct mbox_controller *mbox = chan->mbox;
+192:static int wc_mbox_send_data(struct mbox_chan *chan, void *data)
+194:	struct wc_mbox_prvdata *prvdata = dev_get_drvdata(chan->mbox->dev);
+199:	index = wc_mbox_channel_index(chan);
+211:		for (i = 0; i < prvdata->shared_registers; i++)
+215:	wc_mbox_int_generate(prvdata->base, index);
+220:static int wc_mbox_startup(struct mbox_chan *chan)
+222:	struct wc_mbox_prvdata *prvdata = dev_get_drvdata(chan->mbox->dev);
+223:	int index = wc_mbox_channel_index(chan);
+228:	wc_mbox_enable_interrupt(prvdata->base, index);
+232:static void wc_mbox_shutdown(struct mbox_chan *chan)
+234:	struct wc_mbox_prvdata *prvdata = dev_get_drvdata(chan->mbox->dev);
+235:	int index = wc_mbox_channel_index(chan);
+240:	wc_mbox_disable_interrupt(prvdata->base, index);
+243:static bool wc_mbox_last_tx_done(struct mbox_chan *chan)
+245:	struct wc_mbox_prvdata *prvdata = dev_get_drvdata(chan->mbox->dev);
+246:	int index = wc_mbox_channel_index(chan);
+253:	 * Only this channel's request bit says whether the remote has taken
+254:	 * our last interrupt; a request pending on another channel must not
+264:static bool wc_mbox_peek_data(struct mbox_chan *chan)
+266:	struct mbox_controller *mbox = chan->mbox;
+267:	struct wc_mbox_prvdata *prvdata = dev_get_drvdata(mbox->dev);
+271:	index = wc_mbox_channel_index(chan);
+279:static int wc_mbox_suspend(struct platform_device *pdev, pm_message_t state)
+282:	struct wc_mbox_prvdata *prvdata = platform_get_drvdata(pdev);
+284:	prvdata->sleep_mask = wc_mbox_get_interrupt_mask(prvdata->base);
+285:	waking_mask = prvdata->sleep_mask & ~(prvdata->non_waking_services);
+286:	wc_mbox_set_interrupt_mask(prvdata->base, waking_mask);
+287:	enable_irq_wake(prvdata->interrupt);
+291:static int wc_mbox_resume(struct platform_device *pdev)
+293:	struct wc_mbox_prvdata *prvdata = platform_get_drvdata(pdev);
+295:	disable_irq_wake(prvdata->interrupt);
+296:	wc_mbox_set_interrupt_mask(prvdata->base, prvdata->sleep_mask);
+300:static int wc_mbox_probe(struct platform_device *pdev)
+302:	struct mbox_controller *mbox;
+303:	struct mbox_chan *channels;
+304:	struct wc_mbox_prvdata *prvdata;
+309:	u32 non_wake_mask;
+328:	channels = devm_kcalloc(dev, MBOX_WC_INTERRUPTS, sizeof(struct mbox_chan), GFP_KERNEL);
+331:	if (!mbox || !channels || !prvdata)
+337:	prvdata->shared_registers = 8;
+340:	ret = of_property_read_u32(dev->of_node, DT_NON_WAKE_CHANNEL_KEY, &non_wake_mask);
+346:		prvdata->non_waking_services = non_wake_mask;
+353:	mbox->ops = &wc_mbox_chan_ops;
+356:		channels[i].mbox = mbox;
+358:	mbox->chans = channels;
+363:	wc_mbox_set_interrupt_mask(prvdata->base, 0xffff);
+372:	ret = mbox_controller_register(mbox);
+374:		dev_err(dev, "failed to register mailbox controller: %d\n",
+379:	dev_info(dev, "probe completed successfully\n");
+384:static void wc_mbox_remove(struct platform_device *pdev)
+386:	struct wc_mbox_prvdata *prvdata = platform_get_drvdata(pdev);
+392:	dev_dbg(dev, "removing mailbox\n");
+394:	mbox_controller_unregister(prvdata->mbox);
+402:static int __init mbox_wc_init(void)
+405:	platform_driver_register(&wc_mbox_driver);
+410:static void __exit mbox_wc_exit(void)
+413:	platform_driver_unregister(&wc_mbox_driver);
+416:module_init(mbox_wc_init);
+417:module_exit(mbox_wc_exit);

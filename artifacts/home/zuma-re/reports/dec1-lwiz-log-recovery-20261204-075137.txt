@@ -1,0 +1,7 @@
+=== DECEMBER 1 LWIZ LOG RECOVERY ===
+Mode: READ ONLY
+No scripts executed; no network; no source modifications.
+Target inode: 5858044
+
+=== EXACT INODE SEARCH ===
+find: warning: unrecognized format directive `%W'

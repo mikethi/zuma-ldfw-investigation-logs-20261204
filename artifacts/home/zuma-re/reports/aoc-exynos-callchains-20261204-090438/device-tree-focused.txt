@@ -1,0 +1,920 @@
+=== DEVICE TREE FILENAMES ===
+arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts
+arch/arm64/boot/dts/exynos/google/gs201-felix.dts
+arch/arm64/boot/dts/exynos/google/gs201-lynx.dts
+arch/arm64/boot/dts/exynos/google/gs201-panther.dts
+arch/arm64/boot/dts/exynos/google/gs201-pinctrl.dtsi
+arch/arm64/boot/dts/exynos/google/gs201.dtsi
+arch/arm64/boot/dts/exynos/google/zuma-akita.dts
+arch/arm64/boot/dts/exynos/google/zuma-husky.dts
+arch/arm64/boot/dts/exynos/google/zuma-pinctrl.dtsi
+arch/arm64/boot/dts/exynos/google/zuma.dtsi
+arch/arm64/boot/dts/exynos/google/zumapro-reserved-memory.dtsi
+arch/arm64/boot/dts/exynos/google/zumapro-tegu.dts
+arch/arm64/boot/dts/exynos/google/zumapro.dtsi
+
+=== HUSKY / ZUMA / GS301 COMPATIBLES ===
+3007-arch/arm64/boot/dts/exynos/google/gs101.dtsi:1838:			pinctrl-names = "default";
+3008-arch/arm64/boot/dts/exynos/google/gs101.dtsi:2075:				pinctrl-0 = <&uart16_bus>;
+3009-arch/arm64/boot/dts/exynos/google/gs101.dtsi:2076:				pinctrl-names = "default";
+3010:arch/arm64/boot/dts/exynos/google/gs101.dtsi:2133:			compatible = "google,gs101-decon", "google,gs201-decon";
+3011:arch/arm64/boot/dts/exynos/google/gs101.dtsi:2153:			compatible = "google,gs101-dsim", "google,gs201-dsim";
+3012:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:17:	compatible = "google,gs201-cheetah", "google,gs201";
+3013:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:33:		 * mem_sleep_default=s2idle: the firmware offers PSCI system
+3014:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:34:		 * suspend, so "mem" would otherwise mean "deep", which needs a
+3015:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:35:		 * PMU sleep sequence the kernel doesn't have yet.
+3016:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:37:		bootargs = "console=tty0 fbcon=font:TER16x32 quiet splash plymouth.force-scale=1 vt.global_cursor_default=0 panic=10 clk_ignore_unused pd_ignore_unused rdinit=/init omamobile.ufs-probe mem_sleep_default=s2idle";
+3017:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:44:			memory-region = <&cont_splash_mem>;
+3018:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:87:		pinctrl-0 = <&fp_irq &fp_reset>;
+3019:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:88:		pinctrl-names = "default";
+3020:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:94:		pinctrl-0 = <&key_voldown>, <&key_volup>, <&key_power>;
+3021:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:95:		pinctrl-names = "default";
+3022:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:166:		pinctrl-0 = <&wlan_reg_on>;
+3023:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:167:		pinctrl-names = "default";
+3024:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:170:	reserved-memory {
+3025:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:243:	 * Main PMIC, for its RTC (the wake-up timer for suspend tests). The
+3026:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:356:	memory-region = <&display_pool>, <&cont_splash_mem>;
+3027:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:357:	memory-region-names = "pool", "boot-framebuffer";
+3028:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:382:	pinctrl-0 = <&spi0_bus &spi0_miso &spi0_cs_gpio>;
+3029:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:399:		pinctrl-0 = <&ts_irq &ts_reset>;
+3030:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:400:		pinctrl-names = "default";
+3031:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:446:	pinctrl-0 = <&spi7_bus &spi7_miso &amp_top_cs &amp_bottom_cs>;
+3032:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:457:		pinctrl-0 = <&amp_top_irq &amp_top_rst>;
+3033:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:458:		pinctrl-names = "default";
+3034:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:483:		pinctrl-0 = <&amp_bottom_irq &amp_bottom_rst>;
+3035:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:484:		pinctrl-names = "default";
+3036:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:588:		pinctrl-0 = <&typec_int>;
+3037:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:589:		pinctrl-names = "default";
+3038:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:624:		pinctrl-0 = <&if_pmic_fg_int>;
+3039:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:625:		pinctrl-names = "default";
+3040:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:682:		pinctrl-0 = <&if_pmic_int>;
+3041:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:683:		pinctrl-names = "default";
+3042:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:749:		pinctrl-0 = <&hapt_amp_irq &hapt_amp_rst>;
+3043:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:750:		pinctrl-names = "default";
+3044:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:770:		pinctrl-0 = <&nfc_rst>;
+3045:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:771:		pinctrl-names = "default";
+3046:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:860:	pinctrl-0 = <&pcie1_clkreq>, <&pcie1_perst>, <&wlan_dev_wake>,
+3047:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:862:	pinctrl-names = "default";
+3048:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:877:			brcm,board-type = "google,gs201-cheetah";
+3049:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:878:			memory-region = <&wifi_dma_pool>;
+3050:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:907:		pinctrl-0 = <&bt_reg_on &bt_dev_wake &bt_host_wake>;
+3051:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:908:		pinctrl-names = "default";
+3052:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:994:	pinctrl-0 = <&spi5_bus &spi5_cs_gpio>;
+3053:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:1013:		pinctrl-0 = <&gnss_nstandby &gnss_mcu_resp &gnss_mcu_req
+3054:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:1015:		pinctrl-names = "default";
+3055:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:1077:		memory-region = <&{/reserved-memory/cp-rmem@ea400000}>,
+3056:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:1079:				<&{/reserved-memory/cp-rmem1@e8000000}>;
+3057:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:1256:		pinctrl-names = "default";
+3058:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:1257:		pinctrl-0 = <&cam_uw_mclk_on>;
+3059:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:1283:	memory-region = <&camera_pool>;
+3060:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:1346:		pinctrl-names = "default";
+3061:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:1347:		pinctrl-0 = <&cam_main_mclk_on>;
+3062:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:1385:	memory-region = <&camera_pool>;
+3063:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:1417:		pinctrl-names = "default";
+3064:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:1418:		pinctrl-0 = <&cam_front_mclk_on>;
+3065:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:1443:	memory-region = <&camera_pool>;
+3066:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:1482:		pinctrl-names = "default";
+3067:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:1483:		pinctrl-0 = <&cam_tele_mclk_on>;
+3068:arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts:1520:	memory-region = <&camera_pool>;
+3069:arch/arm64/boot/dts/exynos/google/gs201-felix.dts:22:	compatible = "google,gs201-felix", "google,gs201";
+3070:arch/arm64/boot/dts/exynos/google/gs201-felix.dts:47:			memory-region = <&cont_splash_mem>;
+3071:arch/arm64/boot/dts/exynos/google/gs201-felix.dts:57:			memory-region = <&inner_splash_mem>;
+3072:arch/arm64/boot/dts/exynos/google/gs201-felix.dts:65:	reserved-memory {
+3073:arch/arm64/boot/dts/exynos/google/gs201-felix.dts:106:		pinctrl-names = "default";
+3074:arch/arm64/boot/dts/exynos/google/gs201-felix.dts:107:		pinctrl-0 = <&key_voldown>, <&key_volup>, <&key_power>, <&hall_lid>;
+3075:arch/arm64/boot/dts/exynos/google/gs201-felix.dts:244:	pinctrl-0 = <&spi6_bus &cover_ts_spi_cs>;
+3076:arch/arm64/boot/dts/exynos/google/gs201-felix.dts:261:		pinctrl-names = "default";
+3077:arch/arm64/boot/dts/exynos/google/gs201-felix.dts:262:		pinctrl-0 = <&cover_ts_irq &cover_ts_reset>;
+3078:arch/arm64/boot/dts/exynos/google/gs201-lynx.dts:16:	compatible = "google,gs201-lynx", "google,gs201";
+3079:arch/arm64/boot/dts/exynos/google/gs201-lynx.dts:50:			memory-region = <&cont_splash_mem>;
+3080:arch/arm64/boot/dts/exynos/google/gs201-lynx.dts:77:	reserved-memory {
+3081:arch/arm64/boot/dts/exynos/google/gs201-lynx.dts:128:	pinctrl-0 = <&spi0_bus &spi0_miso &spi0_cs_gpio>;
+3082:arch/arm64/boot/dts/exynos/google/gs201-lynx.dts:140:		pinctrl-0 = <&ts_irq &ts_reset>;
+3083:arch/arm64/boot/dts/exynos/google/gs201-lynx.dts:141:		pinctrl-names = "default";
+3084:arch/arm64/boot/dts/exynos/google/gs201-lynx.dts:205:		pinctrl-0 = <&bt_reg_on>;
+3085:arch/arm64/boot/dts/exynos/google/gs201-lynx.dts:206:		pinctrl-names = "default";
+3086:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:22:	compatible = "google,gs201-panther", "google,gs201";
+3087:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:37:		compatible = "google,gs201-bcl";
+3088:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:46:		bootargs = "console=tty0 panic=10 reboot=warm clk_ignore_unused pd_ignore_unused rdinit=/init omamobile.ufs-probe mem_sleep_default=s2idle";
+3089:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:60:			memory-region = <&cont_splash_mem>;
+3090:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:80:		pinctrl-0 = <&key_voldown>, <&key_volup>, <&key_power>;
+3091:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:81:		pinctrl-names = "default";
+3092:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:136:		pinctrl-0 = <&wlan_reg_on>;
+3093:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:137:		pinctrl-names = "default";
+3094:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:140:	reserved-memory {
+3095:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:300:		pinctrl-0 = <&bt_reg_on &bt_dev_wake &bt_host_wake>;
+3096:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:301:		pinctrl-names = "default";
+3097:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:346:	memory-region = <&mfc_pool>;
+3098:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:390:		pinctrl-0 = <&if_pmic_fg_int>;
+3099:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:391:		pinctrl-names = "default";
+3100:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:525:		pinctrl-0 = <&hapt_amp_irq &hapt_amp_rst>;
+3101:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:526:		pinctrl-names = "default";
+3102:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:576:	pinctrl-0 = <&spi7_bus &spi7_miso &amp_top_cs &amp_bottom_cs>;
+3103:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:587:		pinctrl-0 = <&amp_top_irq &amp_top_rst>;
+3104:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:588:		pinctrl-names = "default";
+3105:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:613:		pinctrl-0 = <&amp_bottom_irq &amp_bottom_rst>;
+3106:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:614:		pinctrl-names = "default";
+3107:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:690:	pinctrl-0 = <&spi0_bus &spi0_miso &spi0_cs_gpio>;
+3108:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:706:		pinctrl-0 = <&ts_irq &ts_reset>;
+3109:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:707:		pinctrl-names = "default";
+3110:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:759:	pinctrl-0 = <&spi5_bus &spi5_cs_gpio>;
+3111:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:778:		pinctrl-0 = <&gnss_nstandby &gnss_mcu_resp &gnss_mcu_req
+3112:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:780:		pinctrl-names = "default";
+3113:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:835:		pinctrl-0 = <&fp_irq &fp_reset>;
+3114:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:836:		pinctrl-names = "default";
+3115:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:865:	pinctrl-0 = <&pcie1_clkreq>, <&pcie1_perst>, <&wlan_dev_wake>,
+3116:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:867:	pinctrl-names = "default";
+3117:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:882:			brcm,board-type = "google,gs201-panther";
+3118:arch/arm64/boot/dts/exynos/google/gs201-panther.dts:883:			memory-region = <&wifi_dma_pool>;
+3119:arch/arm64/boot/dts/exynos/google/gs201.dtsi:6:#include <dt-bindings/clock/google,gs201.h>
+3120:arch/arm64/boot/dts/exynos/google/gs201.dtsi:7:#include <dt-bindings/clock/google,gs201-acpm.h>
+3121:arch/arm64/boot/dts/exynos/google/gs201.dtsi:15:	compatible = "google,gs201";
+3122:arch/arm64/boot/dts/exynos/google/gs201.dtsi:58:			cpu-idle-states = <&ananke_cpu_sleep>;
+3123:arch/arm64/boot/dts/exynos/google/gs201.dtsi:69:			cpu-idle-states = <&ananke_cpu_sleep>;
+3124:arch/arm64/boot/dts/exynos/google/gs201.dtsi:80:			cpu-idle-states = <&ananke_cpu_sleep>;
+3125:arch/arm64/boot/dts/exynos/google/gs201.dtsi:91:			cpu-idle-states = <&ananke_cpu_sleep>;
+3126:arch/arm64/boot/dts/exynos/google/gs201.dtsi:102:			cpu-idle-states = <&hercules_cpu_sleep>;
+3127:arch/arm64/boot/dts/exynos/google/gs201.dtsi:113:			cpu-idle-states = <&hercules_cpu_sleep>;
+3128:arch/arm64/boot/dts/exynos/google/gs201.dtsi:124:			cpu-idle-states = <&hera_cpu_sleep>;
+3129:arch/arm64/boot/dts/exynos/google/gs201.dtsi:135:			cpu-idle-states = <&hera_cpu_sleep>;
+3130:arch/arm64/boot/dts/exynos/google/gs201.dtsi:151:			ananke_cpu_sleep: cpu-ananke-sleep {
+3131:arch/arm64/boot/dts/exynos/google/gs201.dtsi:154:				arm,psci-suspend-param = <0x0010000>;
+3132:arch/arm64/boot/dts/exynos/google/gs201.dtsi:161:			hercules_cpu_sleep: cpu-hercules-sleep {
+3133:arch/arm64/boot/dts/exynos/google/gs201.dtsi:164:				arm,psci-suspend-param = <0x0010000>;
+3134:arch/arm64/boot/dts/exynos/google/gs201.dtsi:171:			hera_cpu_sleep: cpu-hera-sleep {
+3135:arch/arm64/boot/dts/exynos/google/gs201.dtsi:174:				arm,psci-suspend-param = <0x0010000>;
+3136:arch/arm64/boot/dts/exynos/google/gs201.dtsi:203:	 * (/sys/devices/system/cpu/cpufreq/boost). opp-suspend is stock's
+3137:arch/arm64/boot/dts/exynos/google/gs201.dtsi:204:	 * resume-freq, the level stock holds through suspend.
+3138:arch/arm64/boot/dts/exynos/google/gs201.dtsi:244:			opp-suspend;
+3139:arch/arm64/boot/dts/exynos/google/gs201.dtsi:336:			opp-suspend;
+3140:arch/arm64/boot/dts/exynos/google/gs201.dtsi:437:			opp-suspend;
+3141:arch/arm64/boot/dts/exynos/google/gs201.dtsi:766:			compatible = "google,gs201-acpm-ipc";
+3142:arch/arm64/boot/dts/exynos/google/gs201.dtsi:773:				compatible = "google,gs201-acpm-tmu";
+3143:arch/arm64/boot/dts/exynos/google/gs201.dtsi:864:		compatible = "google,gs201-mif";
+3144:arch/arm64/boot/dts/exynos/google/gs201.dtsi:873:	reserved-memory {
+3145:arch/arm64/boot/dts/exynos/google/gs201.dtsi:889:		aoc@94000000 { reg = <0x0 0x94000000 0x3000000>; no-map; };
+3146:arch/arm64/boot/dts/exynos/google/gs201.dtsi:902:		suspend-diag@fd90c000 { reg = <0x0 0xfd90c000 0x1000>; no-map; };
+3147:arch/arm64/boot/dts/exynos/google/gs201.dtsi:958:			compatible = "google,gs201-cmu-misc";
+3148:arch/arm64/boot/dts/exynos/google/gs201.dtsi:967:			compatible = "google,gs201-cmu-peric0";
+3149:arch/arm64/boot/dts/exynos/google/gs201.dtsi:977:			compatible = "google,gs201-peric0-sysreg", "syscon";
+3150:arch/arm64/boot/dts/exynos/google/gs201.dtsi:989:			compatible = "google,gs201-pinctrl";
+3151:arch/arm64/boot/dts/exynos/google/gs201.dtsi:998:			compatible = "google,gs201-usi", "samsung,exynos850-usi";
+3152:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1010:				compatible = "google,gs201-hsi2c",
+3153:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1019:				pinctrl-0 = <&hsi2c1_bus>;
+3154:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1020:				pinctrl-names = "default";
+3155:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1026:			compatible = "google,gs201-usi", "samsung,exynos850-usi";
+3156:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1038:				compatible = "google,gs201-hsi2c",
+3157:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1047:				pinctrl-0 = <&hsi2c2_bus>;
+3158:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1048:				pinctrl-names = "default";
+3159:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1054:			compatible = "google,gs201-usi", "samsung,exynos850-usi";
+3160:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1066:				compatible = "google,gs201-hsi2c",
+3161:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1075:				pinctrl-0 = <&hsi2c3_bus>;
+3162:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1076:				pinctrl-names = "default";
+3163:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1082:			compatible = "google,gs201-usi", "samsung,exynos850-usi";
+3164:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1094:				compatible = "google,gs201-hsi2c",
+3165:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1103:				pinctrl-0 = <&hsi2c4_bus>;
+3166:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1104:				pinctrl-names = "default";
+3167:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1110:			compatible = "google,gs201-usi", "samsung,exynos850-usi";
+3168:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1122:				compatible = "google,gs201-spi", "google,gs101-spi";
+3169:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1130:				pinctrl-0 = <&spi5_bus>;
+3170:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1131:				pinctrl-names = "default";
+3171:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1137:			compatible = "google,gs201-usi", "samsung,exynos850-usi";
+3172:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1149:				compatible = "google,gs201-spi", "google,gs101-spi";
+3173:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1157:				pinctrl-0 = <&spi6_bus>;
+3174:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1158:				pinctrl-names = "default";
+3175:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1164:			compatible = "google,gs201-usi", "samsung,exynos850-usi";
+3176:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1176:				compatible = "google,gs201-spi", "google,gs101-spi";
+3177:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1184:				pinctrl-0 = <&spi7_bus &spi7_miso>;
+3178:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1185:				pinctrl-names = "default";
+3179:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1191:			compatible = "google,gs201-usi", "samsung,exynos850-usi";
+3180:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1203:				compatible = "google,gs201-hsi2c",
+3181:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1212:				pinctrl-0 = <&hsi2c8_bus>;
+3182:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1213:				pinctrl-names = "default";
+3183:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1219:			compatible = "google,gs201-cmu-peric1";
+3184:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1229:			compatible = "google,gs201-peric1-sysreg", "syscon";
+3185:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1235:			compatible = "google,gs201-pinctrl";
+3186:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1243:			compatible = "google,gs201-usi", "samsung,exynos850-usi";
+3187:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1255:				compatible = "google,gs201-spi", "google,gs101-spi";
+3188:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1263:				pinctrl-0 = <&spi0_bus &spi0_miso>;
+3189:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1264:				pinctrl-names = "default";
+3190:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1270:			compatible = "google,gs201-usi", "samsung,exynos850-usi";
+3191:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1282:				compatible = "google,gs201-hsi2c",
+3192:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1291:				pinctrl-0 = <&hsi2c13_bus>;
+3193:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1292:				pinctrl-names = "default";
+3194:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1298:			compatible = "google,gs201-usi", "samsung,exynos850-usi";
+3195:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1310:				compatible = "google,gs201-hsi2c",
+3196:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1319:				pinctrl-0 = <&hsi2c15_bus>;
+3197:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1320:				pinctrl-names = "default";
+3198:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1326:			compatible = "google,gs201-cmu-hsi0";
+3199:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1339:			compatible = "google,gs201-cmu-hsi2";
+3200:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1357:			compatible = "google,gs201-cmu-dpu";
+3201:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1366:			compatible = "google,gs201-cmu-disp";
+3202:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1376:			compatible = "google,gs201-csis-sysreg", "syscon";
+3203:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1386:			compatible = "google,gs201-csis";
+3204:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1409:			compatible = "google,gs201-csis";
+3205:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1437:			compatible = "google,gs201-csis";
+3206:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1465:			compatible = "google,gs201-csis";
+3207:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1488:			compatible = "google,gs201-mipi-dcphy-rx";
+3208:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1497:			compatible = "google,gs201-cmu-top";
+3209:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1515:			compatible = "google,gs201-usb31drd-phy";
+3210:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1539:			clock-names = "ref", "bus_early", "suspend";
+3211:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1555:			compatible = "google,gs201-pinctrl";
+3212:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1566:			compatible = "google,gs201-hsi1-sysreg", "syscon";
+3213:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1576:			compatible = "google,gs201-pcie-cp";
+3214:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1597:			memory-region = <&cp_msi_mem>;
+3215:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1598:			pinctrl-0 = <&pcie0_clkreq>, <&pcie0_perst>;
+3216:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1599:			pinctrl-names = "active";
+3217:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1609:			compatible = "google,gs201-pcie-phy";
+3218:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1621:			compatible = "google,gs201-hsi2-sysreg", "syscon";
+3219:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1627:			compatible = "google,gs201-pinctrl";
+3220:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1644:			compatible = "google,gs201-pcie";
+3221:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1671:			pinctrl-0 = <&pcie1_clkreq>, <&pcie1_perst>;
+3222:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1672:			pinctrl-names = "default";
+3223:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1690:			compatible = "google,gs201-pcie-sysmmu";
+3224:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1700:			compatible = "google,gs201-pcie-phy";
+3225:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1722:			compatible = "google,gs201-ufs";
+3226:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1746:			compatible = "google,gs201-ufs-phy";
+3227:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1757:			compatible = "google,gs201-gsa";
+3228:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1764:		aoc_sysmmu: sysmmu@1a090000 {
+3229:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1765:			compatible = "google,gs201-aoc-sysmmu";
+3230:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1771:		aoc: aoc@181d0000 {
+3231:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1772:			compatible = "google,gs201-aoc";
+3232:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1775:			reg-names = "aoc_req", "s2mpu", "chipid", "pcu";
+3233:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1778:			memory-region = <&{/reserved-memory/aoc@94000000}>;
+3234:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1780:			google,sysmmu = <&aoc_sysmmu>;
+3235:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1781:			mboxes = <&aoc_mbox_a32 0>, <&aoc_mbox_a32 1>, <&aoc_mbox_a32 2>, <&aoc_mbox_a32 3>,
+3236:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1782:				 <&aoc_mbox_a32 4>, <&aoc_mbox_a32 5>, <&aoc_mbox_a32 6>, <&aoc_mbox_a32 7>,
+3237:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1783:				 <&aoc_mbox_a32 8>, <&aoc_mbox_a32 9>, <&aoc_mbox_a32 10>, <&aoc_mbox_a32 11>,
+3238:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1784:				 <&aoc_mbox_a32 12>, <&aoc_mbox_a32 13>, <&aoc_mbox_a32 14>, <&aoc_mbox_a32 15>,
+3239:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1785:				 <&aoc_mbox_f1 0>, <&aoc_mbox_f1 1>, <&aoc_mbox_f1 2>, <&aoc_mbox_f1 3>,
+3240:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1786:				 <&aoc_mbox_f1 4>, <&aoc_mbox_f1 5>, <&aoc_mbox_f1 6>, <&aoc_mbox_f1 7>,
+3241:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1787:				 <&aoc_mbox_f1 8>, <&aoc_mbox_f1 9>, <&aoc_mbox_f1 10>, <&aoc_mbox_f1 11>,
+3242:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1788:				 <&aoc_mbox_f1 12>, <&aoc_mbox_f1 13>, <&aoc_mbox_f1 14>, <&aoc_mbox_f1 15>,
+3243:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1789:				 <&aoc_mbox_p6 0>, <&aoc_mbox_p6 1>, <&aoc_mbox_p6 2>, <&aoc_mbox_p6 3>,
+3244:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1790:				 <&aoc_mbox_p6 4>, <&aoc_mbox_p6 5>, <&aoc_mbox_p6 6>, <&aoc_mbox_p6 7>,
+3245:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1791:				 <&aoc_mbox_p6 8>, <&aoc_mbox_p6 9>, <&aoc_mbox_p6 10>, <&aoc_mbox_p6 11>,
+3246:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1792:				 <&aoc_mbox_p6 12>, <&aoc_mbox_p6 13>, <&aoc_mbox_p6 14>, <&aoc_mbox_p6 15>;
+3247:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1796:		aoc_mbox_a32: mailbox@18300000 {
+3248:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1797:			compatible = "google,gs201-aoc-mbox";
+3249:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1804:		aoc_mbox_f1: mailbox@18320000 {
+3250:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1805:			compatible = "google,gs201-aoc-mbox";
+3251:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1812:		aoc_mbox_p6: mailbox@18340000 {
+3252:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1813:			compatible = "google,gs201-aoc-mbox";
+3253:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1825:			compatible = "google,gs201-mct", "samsung,exynos4210-mct";
+3254:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1848:			compatible = "google,gs201-wdt", "google,gs101-wdt";
+3255:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1859:			compatible = "google,gs201-wdt", "google,gs101-wdt";
+3256:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1874:			compatible = "google,gs201-cmu-apm";
+3257:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1883:			compatible = "google,gs201-apm-sysreg", "syscon";
+3258:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1888:			compatible = "google,gs201-pmu", "google,gs101-pmu";
+3259:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1913:			compatible = "google,gs201-pmu-intr-gen", "google,gs101-pmu-intr-gen",
+3260:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1919:			compatible = "google,gs201-pinctrl";
+3261:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1926:				compatible = "google,gs201-wakeup-eint",
+3262:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1934:			compatible = "google,gs201-pinctrl";
+3263:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1941:				compatible = "google,gs201-wakeup-eint",
+3264:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1950:			compatible = "google,gs201-usi", "samsung,exynos850-usi";
+3265:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1965:				compatible = "google,gs201-uart", "google,gs101-uart";
+3266:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1971:				pinctrl-0 = <&uart_apm1_bus>;
+3267:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1972:				pinctrl-names = "default";
+3268:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1979:			compatible = "google,gs201-mbox", "google,gs101-mbox";
+3269:arch/arm64/boot/dts/exynos/google/gs201.dtsi:1989:			compatible = "google,gs201-vgpio2ap-sysreg", "syscon";
+3270:arch/arm64/boot/dts/exynos/google/gs201.dtsi:2013:			compatible = "google,gs201-decon";
+3271:arch/arm64/boot/dts/exynos/google/gs201.dtsi:2034:			compatible = "google,gs201-dsim";
+3272:arch/arm64/boot/dts/exynos/google/gs201.dtsi:2055:		 * from the board's memory-region, and the block runs on the
+3273:arch/arm64/boot/dts/exynos/google/gs201.dtsi:2063:			compatible = "google,gs201-mfc";
+3274:arch/arm64/boot/dts/exynos/google/gs201.dtsi:2072:			compatible = "google,gs201-mali", "arm,mali-valhall-csf";
+3275:arch/arm64/boot/dts/exynos/google/zuma-akita.dts:15:	compatible = "google,zuma-akita", "google,zuma";
+3276:arch/arm64/boot/dts/exynos/google/zuma-akita.dts:77:		 * mem_sleep_default=s2idle: the firmware offers PSCI system
+3277:arch/arm64/boot/dts/exynos/google/zuma-akita.dts:78:		 * suspend, so "mem" would otherwise mean "deep", which needs a
+3278:arch/arm64/boot/dts/exynos/google/zuma-akita.dts:79:		 * PMU sleep sequence the kernel doesn't have yet.
+3279:arch/arm64/boot/dts/exynos/google/zuma-akita.dts:81:		bootargs = "console=tty0 fbcon=font:TER16x32 reboot=warm panic=10 softlockup_panic=1 nmi_watchdog=panic sysctl.kernel.panic_on_rcu_stall=1 clk_ignore_unused pd_ignore_unused rdinit=/init mem_sleep_default=s2idle";
+3280:arch/arm64/boot/dts/exynos/google/zuma-akita.dts:94:			memory-region = <&cont_splash_mem>;
+3281:arch/arm64/boot/dts/exynos/google/zuma-akita.dts:105:		pinctrl-0 = <&key_voldown>, <&key_volup>, <&key_power>;
+3282:arch/arm64/boot/dts/exynos/google/zuma-akita.dts:106:		pinctrl-names = "default";
+3283:arch/arm64/boot/dts/exynos/google/zuma-akita.dts:149:	reserved-memory {
+3284:arch/arm64/boot/dts/exynos/google/zuma-akita.dts:329:		pinctrl-0 = <&if_pmic_fg_int>;
+3285:arch/arm64/boot/dts/exynos/google/zuma-akita.dts:330:		pinctrl-names = "default";
+3286:arch/arm64/boot/dts/exynos/google/zuma-akita.dts:339:		pinctrl-0 = <&if_pmic_int>;
+3287:arch/arm64/boot/dts/exynos/google/zuma-akita.dts:340:		pinctrl-names = "default";
+3288:arch/arm64/boot/dts/exynos/google/zuma-akita.dts:377:		pinctrl-names = "default";
+3289:arch/arm64/boot/dts/exynos/google/zuma-akita.dts:378:		pinctrl-0 = <&ts_irq &ts_reset>;
+3290:arch/arm64/boot/dts/exynos/google/zuma-husky.dts:17:	compatible = "google,zuma-husky", "google,zuma";
+3291:arch/arm64/boot/dts/exynos/google/zuma-husky.dts:82:		pinctrl-0 = <&wlan_reg_on>;
+3292:arch/arm64/boot/dts/exynos/google/zuma-husky.dts:83:		pinctrl-names = "default";
+3293:arch/arm64/boot/dts/exynos/google/zuma-husky.dts:96:		 * mem_sleep_default=s2idle: the firmware offers PSCI system
+3294:arch/arm64/boot/dts/exynos/google/zuma-husky.dts:97:		 * suspend, so "mem" would otherwise mean "deep", which needs a
+3295:arch/arm64/boot/dts/exynos/google/zuma-husky.dts:98:		 * PMU sleep sequence the kernel doesn't have yet.
+3296:arch/arm64/boot/dts/exynos/google/zuma-husky.dts:100:		bootargs = "console=tty0 fbcon=font:TER16x32 reboot=warm panic=10 softlockup_panic=1 nmi_watchdog=panic sysctl.kernel.panic_on_rcu_stall=1 clk_ignore_unused pd_ignore_unused rdinit=/init mem_sleep_default=s2idle";
+3297:arch/arm64/boot/dts/exynos/google/zuma-husky.dts:114:			memory-region = <&cont_splash_mem>;
+3298:arch/arm64/boot/dts/exynos/google/zuma-husky.dts:124:		pinctrl-0 = <&key_voldown>, <&key_volup>, <&key_power>;
+3299:arch/arm64/boot/dts/exynos/google/zuma-husky.dts:125:		pinctrl-names = "default";
+3300:arch/arm64/boot/dts/exynos/google/zuma-husky.dts:164:	reserved-memory {
+3301:arch/arm64/boot/dts/exynos/google/zuma-husky.dts:322:	memory-region = <&display_pool>, <&cont_splash_mem>;
+3302:arch/arm64/boot/dts/exynos/google/zuma-husky.dts:323:	memory-region-names = "pool", "boot-framebuffer";
+3303:arch/arm64/boot/dts/exynos/google/zuma-husky.dts:354:	pinctrl-0 = <&pcie1_clkreq>, <&pcie1_perst>, <&wlan_dev_wake>,
+3304:arch/arm64/boot/dts/exynos/google/zuma-husky.dts:371:			brcm,board-type = "google,zuma-husky";
+3305:arch/arm64/boot/dts/exynos/google/zuma-husky.dts:372:			memory-region = <&wifi_dma_pool>;
+3306:arch/arm64/boot/dts/exynos/google/zuma-husky.dts:465:		pinctrl-names = "default";
+
+=== PINCTRL STATE DECLARATIONS ===
+1:arch/arm64/boot/dts/actions/s700-cubieboard7.dts:35:	pinctrl-names = "default";
+2:arch/arm64/boot/dts/actions/s700-cubieboard7.dts:36:	pinctrl-0 = <&i2c0_default>;
+3:arch/arm64/boot/dts/actions/s700-cubieboard7.dts:41:	pinctrl-names = "default";
+4:arch/arm64/boot/dts/actions/s700-cubieboard7.dts:42:	pinctrl-0 = <&i2c1_default>;
+5:arch/arm64/boot/dts/actions/s700-cubieboard7.dts:47:	pinctrl-names = "default";
+6:arch/arm64/boot/dts/actions/s700-cubieboard7.dts:48:	pinctrl-0 = <&i2c2_default>;
+7-arch/arm64/boot/dts/actions/s700.dtsi:50:	reserved-memory {
+8:arch/arm64/boot/dts/actions/s900-bubblegum-96.dts:51:	pinctrl-names = "default";
+9:arch/arm64/boot/dts/actions/s900-bubblegum-96.dts:52:	pinctrl-0 = <&i2c0_default>;
+10:arch/arm64/boot/dts/actions/s900-bubblegum-96.dts:57:	pinctrl-names = "default";
+11:arch/arm64/boot/dts/actions/s900-bubblegum-96.dts:58:	pinctrl-0 = <&i2c1_default>;
+12:arch/arm64/boot/dts/actions/s900-bubblegum-96.dts:63:	pinctrl-names = "default";
+13:arch/arm64/boot/dts/actions/s900-bubblegum-96.dts:64:	pinctrl-0 = <&i2c2_default>;
+14:arch/arm64/boot/dts/actions/s900-bubblegum-96.dts:285:	pinctrl-names = "default";
+15:arch/arm64/boot/dts/actions/s900-bubblegum-96.dts:286:	pinctrl-0 = <&mmc0_default>;
+16:arch/arm64/boot/dts/actions/s900-bubblegum-96.dts:299:	pinctrl-names = "default";
+17:arch/arm64/boot/dts/actions/s900-bubblegum-96.dts:300:	pinctrl-0 = <&mmc2_default>;
+18-arch/arm64/boot/dts/actions/s900.dtsi:50:	reserved-memory {
+19:arch/arm64/boot/dts/airoha/en7581-evb.dts:87:	pinctrl-names = "default";
+20:arch/arm64/boot/dts/airoha/en7581-evb.dts:88:	pinctrl-0 = <&pcie0_rst_pins>;
+21:arch/arm64/boot/dts/airoha/en7581-evb.dts:93:	pinctrl-names = "default";
+22:arch/arm64/boot/dts/airoha/en7581-evb.dts:94:	pinctrl-0 = <&pcie1_rst_pins>;
+23-arch/arm64/boot/dts/airoha/en7581.dtsi:13:	reserved-memory {
+24:arch/arm64/boot/dts/allwinner/sun50i-a100-allwinner-perf1.dts:200:	pinctrl-names = "default";
+25:arch/arm64/boot/dts/allwinner/sun50i-a100-allwinner-perf1.dts:201:	pinctrl-0 = <&uart0_pb_pins>;
+26:arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi:268:			pinctrl-names = "default";
+27:arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi:269:			pinctrl-0 = <&mmc0_pins>;
+28:arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi:284:			pinctrl-names = "default";
+29:arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi:285:			pinctrl-0 = <&mmc1_pins>;
+30:arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi:300:			pinctrl-names = "default";
+31:arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi:301:			pinctrl-0 = <&mmc2_pins>;
+32:arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi:632:			pinctrl-names = "default";
+33:arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi:633:			pinctrl-0 = <&r_i2c0_pins>;
+34:arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi:649:			pinctrl-names = "default";
+35:arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi:650:			pinctrl-0 = <&r_i2c1_pins>;
+36:arch/arm64/boot/dts/allwinner/sun50i-a133-helperboard.dts:54:	pinctrl-names = "default";
+37:arch/arm64/boot/dts/allwinner/sun50i-a133-helperboard.dts:55:	pinctrl-0 = <&rgmii0_pins>;
+38:arch/arm64/boot/dts/allwinner/sun50i-a133-helperboard.dts:131:	pinctrl-names = "default";
+39:arch/arm64/boot/dts/allwinner/sun50i-a133-helperboard.dts:132:	pinctrl-0 = <&uart0_pb_pins>;
+40:arch/arm64/boot/dts/allwinner/sun50i-a133-liontron-h-a133l.dts:69:	pinctrl-names = "default";
+41:arch/arm64/boot/dts/allwinner/sun50i-a133-liontron-h-a133l.dts:70:	pinctrl-0 = <&rmii0_pins>;
+42:arch/arm64/boot/dts/allwinner/sun50i-a133-liontron-h-a133l.dts:217:	pinctrl-names = "default";
+43:arch/arm64/boot/dts/allwinner/sun50i-a133-liontron-h-a133l.dts:218:	pinctrl-0 = <&uart0_pb_pins>;
+44:arch/arm64/boot/dts/allwinner/sun50i-a64-amarula-relic.dts:35:			pinctrl-names = "default";
+45:arch/arm64/boot/dts/allwinner/sun50i-a64-amarula-relic.dts:36:			pinctrl-0 = <&csi_mclk_pin>;
+46:arch/arm64/boot/dts/allwinner/sun50i-a64-amarula-relic.dts:132:	pinctrl-names = "default";
+47:arch/arm64/boot/dts/allwinner/sun50i-a64-amarula-relic.dts:133:	pinctrl-0 = <&mmc1_pins>;
+48:arch/arm64/boot/dts/allwinner/sun50i-a64-amarula-relic.dts:156:	pinctrl-names = "default";
+49:arch/arm64/boot/dts/allwinner/sun50i-a64-amarula-relic.dts:157:	pinctrl-0 = <&mmc2_pins>;
+50:arch/arm64/boot/dts/allwinner/sun50i-a64-amarula-relic.dts:306:	pinctrl-names = "default";
+51:arch/arm64/boot/dts/allwinner/sun50i-a64-amarula-relic.dts:307:	pinctrl-0 = <&uart0_pb_pins>;
+52:arch/arm64/boot/dts/allwinner/sun50i-a64-bananapi-m64.dts:106:	pinctrl-names = "default";
+53:arch/arm64/boot/dts/allwinner/sun50i-a64-bananapi-m64.dts:107:	pinctrl-0 = <&rgmii_pins>;
+54:arch/arm64/boot/dts/allwinner/sun50i-a64-bananapi-m64.dts:141:	pinctrl-names = "default";
+55:arch/arm64/boot/dts/allwinner/sun50i-a64-bananapi-m64.dts:142:	pinctrl-0 = <&mmc0_pins>;
+56:arch/arm64/boot/dts/allwinner/sun50i-a64-bananapi-m64.dts:151:	pinctrl-names = "default";
+57:arch/arm64/boot/dts/allwinner/sun50i-a64-bananapi-m64.dts:152:	pinctrl-0 = <&mmc1_pins>;
+58:arch/arm64/boot/dts/allwinner/sun50i-a64-bananapi-m64.dts:170:	pinctrl-names = "default";
+59:arch/arm64/boot/dts/allwinner/sun50i-a64-bananapi-m64.dts:171:	pinctrl-0 = <&mmc2_pins>, <&mmc2_ds_pin>;
+60:arch/arm64/boot/dts/allwinner/sun50i-a64-bananapi-m64.dts:345:	pinctrl-names = "default";
+61:arch/arm64/boot/dts/allwinner/sun50i-a64-bananapi-m64.dts:346:	pinctrl-0 = <&uart0_pb_pins>;
+62:arch/arm64/boot/dts/allwinner/sun50i-a64-bananapi-m64.dts:351:	pinctrl-names = "default";
+63:arch/arm64/boot/dts/allwinner/sun50i-a64-bananapi-m64.dts:352:	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
+64:arch/arm64/boot/dts/allwinner/sun50i-a64-nanopi-a64.dts:81:	pinctrl-names = "default";
+65:arch/arm64/boot/dts/allwinner/sun50i-a64-nanopi-a64.dts:82:	pinctrl-0 = <&rgmii_pins>;
+66:arch/arm64/boot/dts/allwinner/sun50i-a64-nanopi-a64.dts:113:	pinctrl-names = "default";
+67:arch/arm64/boot/dts/allwinner/sun50i-a64-nanopi-a64.dts:114:	pinctrl-0 = <&mmc0_pins>;
+68:arch/arm64/boot/dts/allwinner/sun50i-a64-nanopi-a64.dts:123:	pinctrl-names = "default";
+69:arch/arm64/boot/dts/allwinner/sun50i-a64-nanopi-a64.dts:124:	pinctrl-0 = <&mmc1_pins>;
+70:arch/arm64/boot/dts/allwinner/sun50i-a64-nanopi-a64.dts:256:	pinctrl-names = "default";
+71:arch/arm64/boot/dts/allwinner/sun50i-a64-nanopi-a64.dts:257:	pinctrl-0 = <&uart0_pb_pins>;
+72:arch/arm64/boot/dts/allwinner/sun50i-a64-oceanic-5205-5inmfd.dts:29:	pinctrl-names = "default";
+73:arch/arm64/boot/dts/allwinner/sun50i-a64-oceanic-5205-5inmfd.dts:30:	pinctrl-0 = <&rgmii_pins>;
+74:arch/arm64/boot/dts/allwinner/sun50i-a64-oceanic-5205-5inmfd.dts:77:	pinctrl-names = "default";
+75:arch/arm64/boot/dts/allwinner/sun50i-a64-oceanic-5205-5inmfd.dts:78:	pinctrl-0 = <&uart0_pb_pins>;
+76:arch/arm64/boot/dts/allwinner/sun50i-a64-olinuxino-emmc.dts:13:	pinctrl-names = "default";
+77:arch/arm64/boot/dts/allwinner/sun50i-a64-olinuxino-emmc.dts:14:	pinctrl-0 = <&mmc2_pins>;
+78:arch/arm64/boot/dts/allwinner/sun50i-a64-olinuxino.dts:103:	pinctrl-names = "default";
+79:arch/arm64/boot/dts/allwinner/sun50i-a64-olinuxino.dts:104:	pinctrl-0 = <&rgmii_pins>;
+80:arch/arm64/boot/dts/allwinner/sun50i-a64-olinuxino.dts:131:	pinctrl-names = "default";
+81:arch/arm64/boot/dts/allwinner/sun50i-a64-olinuxino.dts:132:	pinctrl-0 = <&mmc0_pins>;
+82:arch/arm64/boot/dts/allwinner/sun50i-a64-olinuxino.dts:141:	pinctrl-names = "default";
+83:arch/arm64/boot/dts/allwinner/sun50i-a64-olinuxino.dts:142:	pinctrl-0 = <&mmc1_pins>;
+84:arch/arm64/boot/dts/allwinner/sun50i-a64-olinuxino.dts:362:	pinctrl-names = "default";
+85:arch/arm64/boot/dts/allwinner/sun50i-a64-olinuxino.dts:363:	pinctrl-0 = <&uart0_pb_pins>;
+86:arch/arm64/boot/dts/allwinner/sun50i-a64-orangepi-win.dts:121:	pinctrl-names = "default";
+87:arch/arm64/boot/dts/allwinner/sun50i-a64-orangepi-win.dts:122:	pinctrl-0 = <&rgmii_pins>;
+88:arch/arm64/boot/dts/allwinner/sun50i-a64-orangepi-win.dts:148:	pinctrl-names = "default";
+89:arch/arm64/boot/dts/allwinner/sun50i-a64-orangepi-win.dts:149:	pinctrl-0 = <&mmc0_pins>;
+90:arch/arm64/boot/dts/allwinner/sun50i-a64-orangepi-win.dts:158:	pinctrl-names = "default";
+91:arch/arm64/boot/dts/allwinner/sun50i-a64-orangepi-win.dts:159:	pinctrl-0 = <&mmc1_pins>;
+92:arch/arm64/boot/dts/allwinner/sun50i-a64-orangepi-win.dts:357:	pinctrl-names = "default";
+93:arch/arm64/boot/dts/allwinner/sun50i-a64-orangepi-win.dts:358:	pinctrl-0 = <&uart0_pb_pins>;
+94:arch/arm64/boot/dts/allwinner/sun50i-a64-orangepi-win.dts:364:	pinctrl-names = "default";
+95:arch/arm64/boot/dts/allwinner/sun50i-a64-orangepi-win.dts:365:	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
+96:arch/arm64/boot/dts/allwinner/sun50i-a64-orangepi-win.dts:384:	pinctrl-names = "default";
+97:arch/arm64/boot/dts/allwinner/sun50i-a64-orangepi-win.dts:385:	pinctrl-0 = <&uart2_pins>;
+98:arch/arm64/boot/dts/allwinner/sun50i-a64-orangepi-win.dts:391:	pinctrl-names = "default";
+99:arch/arm64/boot/dts/allwinner/sun50i-a64-orangepi-win.dts:392:	pinctrl-0 = <&uart3_pins>;
+100:arch/arm64/boot/dts/allwinner/sun50i-a64-orangepi-win.dts:398:	pinctrl-names = "default";
+101:arch/arm64/boot/dts/allwinner/sun50i-a64-orangepi-win.dts:399:	pinctrl-0 = <&uart4_pins>;
+102:arch/arm64/boot/dts/allwinner/sun50i-a64-pine64-plus.dts:14:	pinctrl-names = "default";
+103:arch/arm64/boot/dts/allwinner/sun50i-a64-pine64-plus.dts:15:	pinctrl-0 = <&rgmii_pins>;
+104:arch/arm64/boot/dts/allwinner/sun50i-a64-pine64.dts:82:	pinctrl-names = "default";
+105:arch/arm64/boot/dts/allwinner/sun50i-a64-pine64.dts:83:	pinctrl-0 = <&rmii_pins>;
+106:arch/arm64/boot/dts/allwinner/sun50i-a64-pine64.dts:118:	pinctrl-names = "default";
+107:arch/arm64/boot/dts/allwinner/sun50i-a64-pine64.dts:119:	pinctrl-0 = <&mmc0_pins>;
+108:arch/arm64/boot/dts/allwinner/sun50i-a64-pine64.dts:129:	pinctrl-names = "default";
+109:arch/arm64/boot/dts/allwinner/sun50i-a64-pine64.dts:130:	pinctrl-0 = <&mmc1_pins>;
+110:arch/arm64/boot/dts/allwinner/sun50i-a64-pine64.dts:291:	pinctrl-names = "default";
+111:arch/arm64/boot/dts/allwinner/sun50i-a64-pine64.dts:292:	pinctrl-0 = <&uart0_pb_pins>;
+112:arch/arm64/boot/dts/allwinner/sun50i-a64-pine64.dts:298:	pinctrl-names = "default";
+113:arch/arm64/boot/dts/allwinner/sun50i-a64-pine64.dts:299:	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
+114:arch/arm64/boot/dts/allwinner/sun50i-a64-pine64.dts:306:	pinctrl-names = "default";
+115:arch/arm64/boot/dts/allwinner/sun50i-a64-pine64.dts:307:	pinctrl-0 = <&uart2_pins>;
+116:arch/arm64/boot/dts/allwinner/sun50i-a64-pine64.dts:313:	pinctrl-names = "default";
+117:arch/arm64/boot/dts/allwinner/sun50i-a64-pine64.dts:314:	pinctrl-0 = <&uart3_pins>;
+118:arch/arm64/boot/dts/allwinner/sun50i-a64-pine64.dts:320:	pinctrl-names = "default";
+119:arch/arm64/boot/dts/allwinner/sun50i-a64-pine64.dts:321:	pinctrl-0 = <&uart4_pins>;
+120:arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts:142:	pinctrl-names = "default";
+121:arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts:143:	pinctrl-0 = <&mmc0_pins>;
+122:arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts:152:	pinctrl-names = "default";
+123:arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts:153:	pinctrl-0 = <&mmc1_pins>;
+124:arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts:167:	pinctrl-names = "default";
+125:arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts:168:	pinctrl-0 = <&mmc2_pins>, <&mmc2_ds_pin>;
+126:arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts:200:	pinctrl-names = "default";
+127:arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts:201:	pinctrl-0 = <&r_i2c_pl89_pins>;
+128:arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts:391:	pinctrl-names = "default";
+129:arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts:392:	pinctrl-0 = <&lcd_rgb666_pins>;
+130:arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts:406:	pinctrl-names = "default";
+131:arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts:407:	pinctrl-0 = <&uart0_pb_pins>;
+132:arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts:412:	pinctrl-names = "default";
+133:arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts:413:	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
+134-arch/arm64/boot/dts/allwinner/sun50i-a64-pinephone.dtsi:46:			retain-state-suspended;
+135-arch/arm64/boot/dts/allwinner/sun50i-a64-pinephone.dtsi:53:			retain-state-suspended;
+136-arch/arm64/boot/dts/allwinner/sun50i-a64-pinephone.dtsi:60:			retain-state-suspended;
+137:arch/arm64/boot/dts/allwinner/sun50i-a64-pinephone.dtsi:111:	pinctrl-names = "default";
+138:arch/arm64/boot/dts/allwinner/sun50i-a64-pinephone.dtsi:112:	pinctrl-0 = <&aif3_pins>;
+139:arch/arm64/boot/dts/allwinner/sun50i-a64-pinephone.dtsi:265:	pinctrl-names = "default";
+140:arch/arm64/boot/dts/allwinner/sun50i-a64-pinephone.dtsi:266:	pinctrl-0 = <&mmc0_pins>;
+141:arch/arm64/boot/dts/allwinner/sun50i-a64-pinephone.dtsi:276:	pinctrl-names = "default";
+142:arch/arm64/boot/dts/allwinner/sun50i-a64-pinephone.dtsi:277:	pinctrl-0 = <&mmc1_pins>;
+143:arch/arm64/boot/dts/allwinner/sun50i-a64-pinephone.dtsi:290:	pinctrl-names = "default";
+144:arch/arm64/boot/dts/allwinner/sun50i-a64-pinephone.dtsi:291:	pinctrl-0 = <&mmc2_pins>;
+145:arch/arm64/boot/dts/allwinner/sun50i-a64-pinephone.dtsi:511:	pinctrl-names = "default";
+146:arch/arm64/boot/dts/allwinner/sun50i-a64-pinephone.dtsi:512:	pinctrl-0 = <&uart0_pb_pins>;
+147:arch/arm64/boot/dts/allwinner/sun50i-a64-pinephone.dtsi:517:	pinctrl-names = "default";
+148:arch/arm64/boot/dts/allwinner/sun50i-a64-pinephone.dtsi:518:	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
+149:arch/arm64/boot/dts/allwinner/sun50i-a64-pinephone.dtsi:531:	pinctrl-names = "default";
+150:arch/arm64/boot/dts/allwinner/sun50i-a64-pinephone.dtsi:532:	pinctrl-0 = <&uart3_pins>;
+151:arch/arm64/boot/dts/allwinner/sun50i-a64-pinetab.dts:62:			pinctrl-names = "default";
+152:arch/arm64/boot/dts/allwinner/sun50i-a64-pinetab.dts:63:			pinctrl-0 = <&csi_mclk_pin>;
+153:arch/arm64/boot/dts/allwinner/sun50i-a64-pinetab.dts:231:	pinctrl-names = "default";
+154:arch/arm64/boot/dts/allwinner/sun50i-a64-pinetab.dts:232:	pinctrl-0 = <&mmc0_pins>;
+155:arch/arm64/boot/dts/allwinner/sun50i-a64-pinetab.dts:241:	pinctrl-names = "default";
+156:arch/arm64/boot/dts/allwinner/sun50i-a64-pinetab.dts:242:	pinctrl-0 = <&mmc1_pins>;
+157:arch/arm64/boot/dts/allwinner/sun50i-a64-pinetab.dts:256:	pinctrl-names = "default";
+158:arch/arm64/boot/dts/allwinner/sun50i-a64-pinetab.dts:257:	pinctrl-0 = <&mmc2_pins>;
+159:arch/arm64/boot/dts/allwinner/sun50i-a64-pinetab.dts:464:	pinctrl-names = "default";
+160:arch/arm64/boot/dts/allwinner/sun50i-a64-pinetab.dts:465:	pinctrl-0 = <&uart0_pb_pins>;
+161:arch/arm64/boot/dts/allwinner/sun50i-a64-sopine-baseboard.dts:80:	pinctrl-names = "default";
+162:arch/arm64/boot/dts/allwinner/sun50i-a64-sopine-baseboard.dts:81:	pinctrl-0 = <&rgmii_pins>;
+163:arch/arm64/boot/dts/allwinner/sun50i-a64-sopine-baseboard.dts:108:	pinctrl-names = "default";
+164:arch/arm64/boot/dts/allwinner/sun50i-a64-sopine-baseboard.dts:109:	pinctrl-0 = <&mmc1_pins>;
+165:arch/arm64/boot/dts/allwinner/sun50i-a64-sopine-baseboard.dts:118:	pinctrl-names = "default";
+166:arch/arm64/boot/dts/allwinner/sun50i-a64-sopine-baseboard.dts:119:	pinctrl-0 = <&mmc2_pins>;
+167:arch/arm64/boot/dts/allwinner/sun50i-a64-sopine-baseboard.dts:184:	pinctrl-names = "default";
+168:arch/arm64/boot/dts/allwinner/sun50i-a64-sopine-baseboard.dts:185:	pinctrl-0 = <&uart0_pb_pins>;
+169:arch/arm64/boot/dts/allwinner/sun50i-a64-sopine-baseboard.dts:191:	pinctrl-names = "default";
+170:arch/arm64/boot/dts/allwinner/sun50i-a64-sopine-baseboard.dts:192:	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
+171:arch/arm64/boot/dts/allwinner/sun50i-a64-sopine-baseboard.dts:199:	pinctrl-names = "default";
+172:arch/arm64/boot/dts/allwinner/sun50i-a64-sopine-baseboard.dts:200:	pinctrl-0 = <&uart2_pins>;
+173:arch/arm64/boot/dts/allwinner/sun50i-a64-sopine-baseboard.dts:206:	pinctrl-names = "default";
+174:arch/arm64/boot/dts/allwinner/sun50i-a64-sopine-baseboard.dts:207:	pinctrl-0 = <&uart3_pins>;
+175:arch/arm64/boot/dts/allwinner/sun50i-a64-sopine-baseboard.dts:213:	pinctrl-names = "default";
+176:arch/arm64/boot/dts/allwinner/sun50i-a64-sopine-baseboard.dts:214:	pinctrl-0 = <&uart4_pins>;
+177:arch/arm64/boot/dts/allwinner/sun50i-a64-sopine.dtsi:32:	pinctrl-names = "default";
+178:arch/arm64/boot/dts/allwinner/sun50i-a64-sopine.dtsi:33:	pinctrl-0 = <&mmc0_pins>;
+179:arch/arm64/boot/dts/allwinner/sun50i-a64-teres-i.dts:158:	pinctrl-names = "default";
+180:arch/arm64/boot/dts/allwinner/sun50i-a64-teres-i.dts:159:	pinctrl-0 = <&mmc0_pins>;
+181:arch/arm64/boot/dts/allwinner/sun50i-a64-teres-i.dts:168:	pinctrl-names = "default";
+182:arch/arm64/boot/dts/allwinner/sun50i-a64-teres-i.dts:169:	pinctrl-0 = <&mmc1_pins>;
+183:arch/arm64/boot/dts/allwinner/sun50i-a64-teres-i.dts:186:	pinctrl-names = "default";
+184:arch/arm64/boot/dts/allwinner/sun50i-a64-teres-i.dts:187:	pinctrl-0 = <&mmc2_pins>;
+185:arch/arm64/boot/dts/allwinner/sun50i-a64-teres-i.dts:370:	pinctrl-names = "default";
+186:arch/arm64/boot/dts/allwinner/sun50i-a64-teres-i.dts:371:	pinctrl-0 = <&lcd_rgb666_pins>;
+187:arch/arm64/boot/dts/allwinner/sun50i-a64-teres-i.dts:386:	pinctrl-names = "default";
+188:arch/arm64/boot/dts/allwinner/sun50i-a64-teres-i.dts:387:	pinctrl-0 = <&uart0_pb_pins>;
+189-arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:202:		arm,no-tick-in-suspend;
+190:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:903:			pinctrl-names = "default";
+191:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:904:			pinctrl-0 = <&spdif_tx_pin>;
+192:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:1066:			pinctrl-names = "default";
+193:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:1067:			pinctrl-0 = <&i2c0_pins>;
+194:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:1079:			pinctrl-names = "default";
+195:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:1080:			pinctrl-0 = <&i2c1_pins>;
+196:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:1092:			pinctrl-names = "default";
+197:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:1093:			pinctrl-0 = <&i2c2_pins>;
+198:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:1107:			pinctrl-names = "default";
+199:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:1108:			pinctrl-0 = <&spi0_pins>;
+200:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:1124:			pinctrl-names = "default";
+201:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:1125:			pinctrl-0 = <&spi1_pins>;
+202:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:1191:			pinctrl-names = "default";
+203:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:1192:			pinctrl-0 = <&pwm_pin>;
+204:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:1222:			pinctrl-names = "default";
+205:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:1223:			pinctrl-0 = <&csi_pins>;
+206:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:1374:			pinctrl-names = "default";
+207:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:1375:			pinctrl-0 = <&r_ir_rx_pin>;
+208:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:1384:			pinctrl-names = "default";
+209:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:1385:			pinctrl-0 = <&r_pwm_pin>;
+210:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:1430:			pinctrl-names = "default";
+211:arch/arm64/boot/dts/allwinner/sun50i-a64.dtsi:1431:			pinctrl-0 = <&r_rsb_pins>;
+212:arch/arm64/boot/dts/allwinner/sun50i-h313-tanix-tx1.dts:54:		pinctrl-0 = <&x32clk_fanout_pin>;
+213:arch/arm64/boot/dts/allwinner/sun50i-h313-tanix-tx1.dts:55:		pinctrl-names = "default";
+214:arch/arm64/boot/dts/allwinner/sun50i-h313-tanix-tx1.dts:182:	pinctrl-names = "default";
+215:arch/arm64/boot/dts/allwinner/sun50i-h313-tanix-tx1.dts:183:	pinctrl-0 = <&uart0_ph_pins>;
+216:arch/arm64/boot/dts/allwinner/sun50i-h313-x96q.dts:218:	pinctrl-names = "default";
+217:arch/arm64/boot/dts/allwinner/sun50i-h313-x96q.dts:219:	pinctrl-0 = <&uart0_ph_pins>;
+218:arch/arm64/boot/dts/allwinner/sun50i-h5-libretech-all-h5-cc.dts:35:	pinctrl-names = "default";
+219:arch/arm64/boot/dts/allwinner/sun50i-h5-libretech-all-h5-cc.dts:36:	pinctrl-0 = <&emac_rgmii_pins>;
+220:arch/arm64/boot/dts/allwinner/sun50i-h5-nanopi-neo-plus2.dts:120:	pinctrl-names = "default";
+221:arch/arm64/boot/dts/allwinner/sun50i-h5-nanopi-neo-plus2.dts:121:	pinctrl-0 = <&emac_rgmii_pins>;
+222:arch/arm64/boot/dts/allwinner/sun50i-h5-nanopi-neo-plus2.dts:158:	pinctrl-names = "default";
+223:arch/arm64/boot/dts/allwinner/sun50i-h5-nanopi-neo-plus2.dts:159:	pinctrl-0 = <&mmc2_8bit_pins>;
+224:arch/arm64/boot/dts/allwinner/sun50i-h5-nanopi-neo-plus2.dts:188:	pinctrl-names = "default";
+225:arch/arm64/boot/dts/allwinner/sun50i-h5-nanopi-neo-plus2.dts:189:	pinctrl-0 = <&uart0_pa_pins>;
+226:arch/arm64/boot/dts/allwinner/sun50i-h5-nanopi-neo2.dts:74:	pinctrl-names = "default";
+227:arch/arm64/boot/dts/allwinner/sun50i-h5-nanopi-neo2.dts:75:	pinctrl-0 = <&emac_rgmii_pins>;
+228:arch/arm64/boot/dts/allwinner/sun50i-h5-nanopi-neo2.dts:106:	pinctrl-names = "default";
+229:arch/arm64/boot/dts/allwinner/sun50i-h5-nanopi-neo2.dts:107:	pinctrl-0 = <&uart0_pa_pins>;
+230:arch/arm64/boot/dts/allwinner/sun50i-h5-nanopi-r1s-h5.dts:126:	pinctrl-names = "default";
+231:arch/arm64/boot/dts/allwinner/sun50i-h5-nanopi-r1s-h5.dts:127:	pinctrl-0 = <&emac_rgmii_pins>;
+232:arch/arm64/boot/dts/allwinner/sun50i-h5-nanopi-r1s-h5.dts:188:	pinctrl-names = "default";
+233:arch/arm64/boot/dts/allwinner/sun50i-h5-nanopi-r1s-h5.dts:189:	pinctrl-0 = <&uart0_pa_pins>;
+234:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-pc2.dts:123:	pinctrl-names = "default";
+235:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-pc2.dts:124:	pinctrl-0 = <&emac_rgmii_pins>;
+236:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-pc2.dts:149:	pinctrl-names = "default";
+237:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-pc2.dts:150:	pinctrl-0 = <&r_ir_rx_pin>;
+238:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-pc2.dts:207:	pinctrl-names = "default";
+239:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-pc2.dts:208:	pinctrl-0 = <&uart0_pa_pins>;
+240:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-pc2.dts:213:	pinctrl-names = "default";
+241:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-pc2.dts:214:	pinctrl-0 = <&uart1_pins>;
+242:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-pc2.dts:219:	pinctrl-names = "default";
+243:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-pc2.dts:220:	pinctrl-0 = <&uart2_pins>;
+244:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-prime.dts:123:	pinctrl-names = "default";
+245:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-prime.dts:124:	pinctrl-0 = <&emac_rgmii_pins>;
+246:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-prime.dts:149:	pinctrl-names = "default";
+247:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-prime.dts:150:	pinctrl-0 = <&r_ir_rx_pin>;
+248:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-prime.dts:187:	pinctrl-names = "default";
+249:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-prime.dts:188:	pinctrl-0 = <&uart0_pa_pins>;
+250:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-prime.dts:193:	pinctrl-names = "default";
+251:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-prime.dts:194:	pinctrl-0 = <&uart1_pins>;
+252:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-prime.dts:199:	pinctrl-names = "default";
+253:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-prime.dts:200:	pinctrl-0 = <&uart2_pins>;
+254:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus.dts:68:	pinctrl-names = "default";
+255:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus.dts:69:	pinctrl-0 = <&emac_rgmii_pins>;
+256:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus.dts:127:	pinctrl-names = "default";
+257:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus.dts:128:	pinctrl-0 = <&uart0_pa_pins>;
+258:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus2.dts:106:	pinctrl-names = "default";
+259:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus2.dts:107:	pinctrl-0 = <&mmc2_8bit_pins>;
+260:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus2.dts:120:	pinctrl-names = "default";
+261:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus2.dts:121:	pinctrl-0 = <&uart0_pa_pins>;
+262:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus2.dts:126:	pinctrl-names = "default";
+263:arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus2.dts:127:	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
+264-arch/arm64/boot/dts/allwinner/sun50i-h5.dtsi:66:		arm,no-tick-in-suspend;
+265:arch/arm64/boot/dts/allwinner/sun50i-h6-beelink-gs1.dts:99:	pinctrl-names = "default";
+266:arch/arm64/boot/dts/allwinner/sun50i-h6-beelink-gs1.dts:100:	pinctrl-0 = <&ext_rgmii_pins>;
+267:arch/arm64/boot/dts/allwinner/sun50i-h6-beelink-gs1.dts:295:	pinctrl-names = "default";
+268:arch/arm64/boot/dts/allwinner/sun50i-h6-beelink-gs1.dts:296:	pinctrl-0 = <&spdif_tx_pin>;
+269:arch/arm64/boot/dts/allwinner/sun50i-h6-beelink-gs1.dts:301:	pinctrl-names = "default";
+270:arch/arm64/boot/dts/allwinner/sun50i-h6-beelink-gs1.dts:302:	pinctrl-0 = <&uart0_ph_pins>;
+271:arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts:304:	pinctrl-names = "default";
+272:arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts:305:	pinctrl-0 = <&uart0_ph_pins>;
+273:arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts:311:	pinctrl-names = "default";
+274:arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts:312:	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
+275:arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-lite2.dts:60:	pinctrl-names = "default";
+276:arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-lite2.dts:61:	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
+277:arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-one-plus.dts:28:	pinctrl-names = "default";
+278:arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-one-plus.dts:29:	pinctrl-0 = <&ext_rgmii_pins>;
+279:arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi:249:	pinctrl-names = "default";
+280:arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi:250:	pinctrl-0 = <&uart0_ph_pins>;
+281:arch/arm64/boot/dts/allwinner/sun50i-h6-pine-h64-model-b.dts:39:	pinctrl-names = "default";
+282:arch/arm64/boot/dts/allwinner/sun50i-h6-pine-h64-model-b.dts:40:	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
+283:arch/arm64/boot/dts/allwinner/sun50i-h6-pine-h64.dts:101:	pinctrl-names = "default";
+284:arch/arm64/boot/dts/allwinner/sun50i-h6-pine-h64.dts:102:	pinctrl-0 = <&ext_rgmii_pins>;
+285:arch/arm64/boot/dts/allwinner/sun50i-h6-pine-h64.dts:309:	pinctrl-0 = <&spi0_pins>, <&spi0_cs_pin>;
+286:arch/arm64/boot/dts/allwinner/sun50i-h6-pine-h64.dts:310:	pinctrl-names = "default";
+287:arch/arm64/boot/dts/allwinner/sun50i-h6-pine-h64.dts:321:	pinctrl-names = "default";
+288:arch/arm64/boot/dts/allwinner/sun50i-h6-pine-h64.dts:322:	pinctrl-0 = <&uart0_ph_pins>;
+289-arch/arm64/boot/dts/allwinner/sun50i-h6-taiqicat-a01.dts:140:	keep-power-in-suspend;
+290:arch/arm64/boot/dts/allwinner/sun50i-h6-taiqicat-a01.dts:318:	pinctrl-names = "default";
+291:arch/arm64/boot/dts/allwinner/sun50i-h6-taiqicat-a01.dts:319:	pinctrl-0 = <&spdif_tx_pin>;
+292:arch/arm64/boot/dts/allwinner/sun50i-h6-taiqicat-a01.dts:324:	pinctrl-names = "default";
+293:arch/arm64/boot/dts/allwinner/sun50i-h6-taiqicat-a01.dts:325:	pinctrl-0 = <&uart0_ph_pins>;
+294:arch/arm64/boot/dts/allwinner/sun50i-h6-taiqicat-a01.dts:330:	pinctrl-names = "default";
+295:arch/arm64/boot/dts/allwinner/sun50i-h6-taiqicat-a01.dts:331:	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
+296:arch/arm64/boot/dts/allwinner/sun50i-h6-tanix-tx6.dts:18:	pinctrl-names = "default";
+297:arch/arm64/boot/dts/allwinner/sun50i-h6-tanix-tx6.dts:19:	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
+298:arch/arm64/boot/dts/allwinner/sun50i-h6-tanix.dtsi:123:	pinctrl-names = "default";
+299:arch/arm64/boot/dts/allwinner/sun50i-h6-tanix.dtsi:124:	pinctrl-0 = <&mmc0_pins>;
+300:arch/arm64/boot/dts/allwinner/sun50i-h6-tanix.dtsi:170:	pinctrl-names = "default";
+
+=== RESERVED MEMORY / FIRMWARE WINDOWS ===
+4-arch/arm64/boot/dts/actions/s700-cubieboard7.dts:42:	pinctrl-0 = <&i2c1_default>;
+5-arch/arm64/boot/dts/actions/s700-cubieboard7.dts:47:	pinctrl-names = "default";
+6-arch/arm64/boot/dts/actions/s700-cubieboard7.dts:48:	pinctrl-0 = <&i2c2_default>;
+7:arch/arm64/boot/dts/actions/s700.dtsi:50:	reserved-memory {
+8-arch/arm64/boot/dts/actions/s900-bubblegum-96.dts:51:	pinctrl-names = "default";
+9-arch/arm64/boot/dts/actions/s900-bubblegum-96.dts:52:	pinctrl-0 = <&i2c0_default>;
+10-arch/arm64/boot/dts/actions/s900-bubblegum-96.dts:57:	pinctrl-names = "default";
+--
+15-arch/arm64/boot/dts/actions/s900-bubblegum-96.dts:286:	pinctrl-0 = <&mmc0_default>;
+16-arch/arm64/boot/dts/actions/s900-bubblegum-96.dts:299:	pinctrl-names = "default";
+17-arch/arm64/boot/dts/actions/s900-bubblegum-96.dts:300:	pinctrl-0 = <&mmc2_default>;
+18:arch/arm64/boot/dts/actions/s900.dtsi:50:	reserved-memory {
+19-arch/arm64/boot/dts/airoha/en7581-evb.dts:87:	pinctrl-names = "default";
+20-arch/arm64/boot/dts/airoha/en7581-evb.dts:88:	pinctrl-0 = <&pcie0_rst_pins>;
+21-arch/arm64/boot/dts/airoha/en7581-evb.dts:93:	pinctrl-names = "default";
+22-arch/arm64/boot/dts/airoha/en7581-evb.dts:94:	pinctrl-0 = <&pcie1_rst_pins>;
+23:arch/arm64/boot/dts/airoha/en7581.dtsi:13:	reserved-memory {
+24-arch/arm64/boot/dts/allwinner/sun50i-a100-allwinner-perf1.dts:200:	pinctrl-names = "default";
+25-arch/arm64/boot/dts/allwinner/sun50i-a100-allwinner-perf1.dts:201:	pinctrl-0 = <&uart0_pb_pins>;
+26-arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi:268:			pinctrl-names = "default";
+--
+335-arch/arm64/boot/dts/allwinner/sun50i-h616-orangepi-zero.dtsi:118:	pinctrl-0 = <&uart0_ph_pins>;
+336-arch/arm64/boot/dts/allwinner/sun50i-h616-x96-mate.dts:206:	pinctrl-names = "default";
+337-arch/arm64/boot/dts/allwinner/sun50i-h616-x96-mate.dts:207:	pinctrl-0 = <&uart0_ph_pins>;
+338:arch/arm64/boot/dts/allwinner/sun50i-h616.dtsi:97:	reserved-memory {
+339-arch/arm64/boot/dts/allwinner/sun50i-h616.dtsi:136:		arm,no-tick-in-suspend;
+340-arch/arm64/boot/dts/allwinner/sun50i-h616.dtsi:486:			pinctrl-names = "default";
+341-arch/arm64/boot/dts/allwinner/sun50i-h616.dtsi:487:			pinctrl-0 = <&mmc0_pins>;
+--
+428-arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dts:420:	pinctrl-0 = <&uart0_pb_pins>;
+429-arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dts:425:	pinctrl-names = "default";
+430-arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dts:426:	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
+431:arch/arm64/boot/dts/altera/socfpga_stratix10.dtsi:16:	reserved-memory {
+432:arch/arm64/boot/dts/altera/socfpga_stratix10.dtsi:76:			memory-region = <&service_reserved>;
+433-arch/arm64/boot/dts/altera/socfpga_stratix10_socdk.dts:74:	pinctrl-names = "default", "gpio";
+434-arch/arm64/boot/dts/altera/socfpga_stratix10_socdk.dts:75:	pinctrl-0 = <&i2c1_pmx_func>;
+435-arch/arm64/boot/dts/altera/socfpga_stratix10_socdk.dts:76:	pinctrl-1 = <&i2c1_pmx_func_gpio>;
+436-arch/arm64/boot/dts/amazon/alpine-v2.dtsi:82:		cpu_suspend = <0x84000001>;
+437:arch/arm64/boot/dts/amazon/alpine-v3.dtsi:285:	reserved-memory {
+438:arch/arm64/boot/dts/amlogic/amlogic-a4-a113l2-ba400.dts:26:	reserved-memory {
+439:arch/arm64/boot/dts/amlogic/amlogic-a5-a113x2-av400.dts:26:	reserved-memory {
+440:arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts:24:	reserved-memory {
+441:arch/arm64/boot/dts/amlogic/amlogic-c3-c302x-aw409.dts:27:	reserved-memory {
+442-arch/arm64/boot/dts/amlogic/amlogic-c3-c302x-aw409.dts:160:	pinctrl-0 = <&nand_pins>;
+443-arch/arm64/boot/dts/amlogic/amlogic-c3-c302x-aw409.dts:161:	pinctrl-names = "default";
+444-arch/arm64/boot/dts/amlogic/amlogic-c3-c302x-aw409.dts:202:	pinctrl-0 = <&spifc_pins>;
+--
+446-arch/arm64/boot/dts/amlogic/amlogic-c3-c302x-aw409.dts:248:	pinctrl-0 = <&sdcard_pins>;
+447-arch/arm64/boot/dts/amlogic/amlogic-c3-c302x-aw409.dts:249:	pinctrl-1 = <&sdcard_clk_gate_pins>;
+448-arch/arm64/boot/dts/amlogic/amlogic-c3-c302x-aw409.dts:250:	pinctrl-names = "default","clk-gate";
+449:arch/arm64/boot/dts/amlogic/amlogic-c3-c308l-aw419.dts:28:	reserved-memory {
+450-arch/arm64/boot/dts/amlogic/amlogic-c3-c308l-aw419.dts:191:	pinctrl-0 = <&nand_pins>;
+451-arch/arm64/boot/dts/amlogic/amlogic-c3-c308l-aw419.dts:192:	pinctrl-names = "default";
+452-arch/arm64/boot/dts/amlogic/amlogic-c3-c308l-aw419.dts:233:	pinctrl-0 = <&spifc_pins>;
+--
+456-arch/arm64/boot/dts/amlogic/amlogic-c3-c308l-aw419.dts:281:	pinctrl-names = "default","clk-gate";
+457-arch/arm64/boot/dts/amlogic/amlogic-c3-c308l-aw419.dts:295:	pinctrl-names = "default";
+458-arch/arm64/boot/dts/amlogic/amlogic-c3-c308l-aw419.dts:296:	pinctrl-0 = <&i2c2_pins1>;
+459:arch/arm64/boot/dts/amlogic/amlogic-s6-s905x5-bl209.dts:26:	reserved-memory {
+460:arch/arm64/boot/dts/amlogic/amlogic-s7-s805x3-bp201.dts:25:	reserved-memory {
+461:arch/arm64/boot/dts/amlogic/amlogic-s7d-s905x5m-bm202.dts:25:	reserved-memory {
+462:arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts:30:	reserved-memory {
+463-arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts:261:	pinctrl-0 = <&pwm_a_pins>;
+464-arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts:262:	pinctrl-names = "default";
+465-arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts:267:	pinctrl-0 = <&pwm_ao_a_pins>, <&pwm_ao_b_pins>;
+--
+480-arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts:354:	pinctrl-0 = <&emmc_ctrl_pins>, <&emmc_data_8b_pins>, <&emmc_ds_pins>;
+481-arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts:355:	pinctrl-1 = <&emmc_clk_gate_pins>;
+482-arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts:356:	pinctrl-names = "default", "clk-gate";
+483:arch/arm64/boot/dts/amlogic/meson-a1-ad402.dts:29:	reserved-memory {
+484-arch/arm64/boot/dts/amlogic/meson-a1-ad402.dts:136:	pinctrl-0 = <&uart_a_pins>, <&uart_a_cts_rts_pins>;
+485-arch/arm64/boot/dts/amlogic/meson-a1-ad402.dts:137:	pinctrl-names = "default";
+486-arch/arm64/boot/dts/amlogic/meson-a1-ad402.dts:151:	pinctrl-0 = <&spifc_pins>;
+--
+488-arch/arm64/boot/dts/amlogic/meson-a1-ad402.dts:179:	pinctrl-0 = <&sdio_pins>;
+489-arch/arm64/boot/dts/amlogic/meson-a1-ad402.dts:180:	pinctrl-1 = <&sdio_clk_gate_pins>;
+490-arch/arm64/boot/dts/amlogic/meson-a1-ad402.dts:181:	pinctrl-names = "default", "clk-gate";
+491:arch/arm64/boot/dts/amlogic/meson-a1.dtsi:79:	reserved-memory {
+492:arch/arm64/boot/dts/amlogic/meson-axg-jethome-jethub-j1xx.dtsi:27:	reserved-memory {
+493-arch/arm64/boot/dts/amlogic/meson-axg-jethome-jethub-j1xx.dtsi:189:	pinctrl-0 = <&eth_rmii_x_pins>;
+494-arch/arm64/boot/dts/amlogic/meson-axg-jethome-jethub-j1xx.dtsi:190:	pinctrl-names = "default";
+495-arch/arm64/boot/dts/amlogic/meson-axg-jethome-jethub-j1xx.dtsi:215:	pinctrl-0 = <&i2c1_z_pins>;
+--
+545-arch/arm64/boot/dts/amlogic/meson-axg-s400.dts:599:	pinctrl-0 = <&uart_ao_a_pins>;
+546-arch/arm64/boot/dts/amlogic/meson-axg-s400.dts:600:	pinctrl-names = "default";
+547-arch/arm64/boot/dts/amlogic/meson-axg.dtsi:6:#include <dt-bindings/clock/axg-aoclkc.h>
+548:arch/arm64/boot/dts/amlogic/meson-axg.dtsi:166:	reserved-memory {
+549-arch/arm64/boot/dts/amlogic/meson-axg.dtsi:1601:					compatible = "amlogic,meson-axg-aoclkc";
+550-arch/arm64/boot/dts/amlogic/meson-axg.dtsi:1996:				pinctrl-0 = <&nand_all_pins>;
+551-arch/arm64/boot/dts/amlogic/meson-axg.dtsi:1997:				pinctrl-names = "default";
+552-arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:9:#include <dt-bindings/clock/g12a-aoclkc.h>
+553:arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:100:	reserved-memory {
+554-arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:1751:					compatible = "amlogic,meson-g12a-aoclkc";
+555-arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi:2592:		arm,no-tick-in-suspend;
+556-arch/arm64/boot/dts/amlogic/meson-g12a-fbx8am.dts:255:	pinctrl-0 = <&cec_ao_b_h_pins>;
+--
+983-arch/arm64/boot/dts/amlogic/meson-gx-p23x-q20x.dtsi:297:	pinctrl-names = "default", "clk-gate";
+984-arch/arm64/boot/dts/amlogic/meson-gx-p23x-q20x.dtsi:315:	pinctrl-0 = <&uart_ao_a_pins>;
+985-arch/arm64/boot/dts/amlogic/meson-gx-p23x-q20x.dtsi:316:	pinctrl-names = "default";
+986:arch/arm64/boot/dts/amlogic/meson-gx.dtsi:29:	reserved-memory {
+987-arch/arm64/boot/dts/amlogic/meson-gx.dtsi:485:					compatible = "amlogic,meson-gx-aoclkc";
+988-arch/arm64/boot/dts/amlogic/meson-gxbb-kii-pro.dts:97:	pinctrl-0 = <&spdif_out_y_pins>;
+989-arch/arm64/boot/dts/amlogic/meson-gxbb-kii-pro.dts:98:	pinctrl-names = "default";
+--
+1227-arch/arm64/boot/dts/amlogic/meson-gxl-s905d-vero4k-plus.dts:55:		pinctrl-names = "default";
+1228-arch/arm64/boot/dts/amlogic/meson-gxl-s905d-vero4k-plus.dts:90:	pinctrl-0 = <&uart_a_pins>, <&uart_a_cts_rts_pins>;
+1229-arch/arm64/boot/dts/amlogic/meson-gxl-s905d-vero4k-plus.dts:91:	pinctrl-names = "default";
+1230:arch/arm64/boot/dts/amlogic/meson-gxl-s905w-jethome-jethub-j80.dts:22:	reserved-memory {
+1231-arch/arm64/boot/dts/amlogic/meson-gxl-s905w-jethome-jethub-j80.dts:117:	pinctrl-0 = <&pwm_e_pins>;
+1232-arch/arm64/boot/dts/amlogic/meson-gxl-s905w-jethome-jethub-j80.dts:118:	pinctrl-names = "default";
+1233-arch/arm64/boot/dts/amlogic/meson-gxl-s905w-jethome-jethub-j80.dts:129:	pinctrl-0 = <&sdio_pins>;
+--
+1356-arch/arm64/boot/dts/amlogic/meson-gxl-s905x-p212.dtsi:182:	pinctrl-names = "default";
+1357-arch/arm64/boot/dts/amlogic/meson-gxl-s905x-p212.dtsi:196:	pinctrl-0 = <&uart_ao_a_pins>;
+1358-arch/arm64/boot/dts/amlogic/meson-gxl-s905x-p212.dtsi:197:	pinctrl-names = "default";
+1359:arch/arm64/boot/dts/amlogic/meson-gxl-s905x-vero4k.dts:17:	reserved-memory {
+1360-arch/arm64/boot/dts/amlogic/meson-gxl-s905x-vero4k.dts:160:	pinctrl-0 = <&spdif_out_h_pins>;
+1361-arch/arm64/boot/dts/amlogic/meson-gxl-s905x-vero4k.dts:161:	pinctrl-names = "default";
+1362-arch/arm64/boot/dts/amlogic/meson-gxl-s905x-vero4k.dts:166:	pinctrl-0 = <&ao_cec_pins>;
+--
+1533-arch/arm64/boot/dts/amlogic/meson-libretech-cottonwood.dtsi:527:	pinctrl-names = "default";
+1534-arch/arm64/boot/dts/amlogic/meson-libretech-cottonwood.dtsi:597:	pinctrl-0 = <&uart_ao_a_pins>;
+1535-arch/arm64/boot/dts/amlogic/meson-libretech-cottonwood.dtsi:598:	pinctrl-names = "default";
+1536:arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts:26:	reserved-memory {
+1537-arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts:136:	pinctrl-0 = <&pwm_e_pins1>;
+1538-arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts:137:	pinctrl-names = "default";
+1539-arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts:150:	pinctrl-0 = <&remote_pins>;
+--
+1548-arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts:194:	pinctrl-names = "default";
+1549-arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts:228:	pinctrl-names = "default";
+1550-arch/arm64/boot/dts/amlogic/meson-s4-s805x2-aq222.dts:229:	pinctrl-0 = <&spicc0_pins_x>;
+1551:arch/arm64/boot/dts/amlogic/meson-s4-s905y4-khadas-vim1s.dts:33:	reserved-memory {
+1552-arch/arm64/boot/dts/amlogic/meson-s4-s905y4-khadas-vim1s.dts:205:	pinctrl-0 = <&emmc_pins>, <&emmc_ds_pins>;
+1553-arch/arm64/boot/dts/amlogic/meson-s4-s905y4-khadas-vim1s.dts:206:	pinctrl-1 = <&emmc_clk_gate_pins>;
+1554-arch/arm64/boot/dts/amlogic/meson-s4-s905y4-khadas-vim1s.dts:207:	pinctrl-names = "default", "clk-gate";
+--
+1687-arch/arm64/boot/dts/amlogic/meson-sm1-sei610.dts:584:	pinctrl-names = "default";
+1688-arch/arm64/boot/dts/amlogic/meson-sm1-x96-air-gbit.dts:85:	pinctrl-0 = <&eth_pins>, <&eth_rgmii_pins>;
+1689-arch/arm64/boot/dts/amlogic/meson-sm1-x96-air-gbit.dts:86:	pinctrl-names = "default";
+1690:arch/arm64/boot/dts/apple/s5l8960x-common.dtsi:37:	reserved-memory {
+1691-arch/arm64/boot/dts/apple/s5l8960x.dtsi:98:			pinctrl-0 = <&i2c0_pins>;
+1692-arch/arm64/boot/dts/apple/s5l8960x.dtsi:99:			pinctrl-names = "default";
+1693-arch/arm64/boot/dts/apple/s5l8960x.dtsi:112:			pinctrl-0 = <&i2c1_pins>;
+--
+1696-arch/arm64/boot/dts/apple/s5l8960x.dtsi:127:			pinctrl-names = "default";
+1697-arch/arm64/boot/dts/apple/s5l8960x.dtsi:140:			pinctrl-0 = <&i2c3_pins>;
+1698-arch/arm64/boot/dts/apple/s5l8960x.dtsi:141:			pinctrl-names = "default";
+1699:arch/arm64/boot/dts/apple/s800-0-3-common.dtsi:37:	reserved-memory {
+1700-arch/arm64/boot/dts/apple/s800-0-3.dtsi:97:			pinctrl-0 = <&i2c0_pins>;
+1701-arch/arm64/boot/dts/apple/s800-0-3.dtsi:98:			pinctrl-names = "default";
+1702-arch/arm64/boot/dts/apple/s800-0-3.dtsi:111:			pinctrl-0 = <&i2c1_pins>;
+--
+1704-arch/arm64/boot/dts/apple/s800-0-3.dtsi:125:			pinctrl-0 = <&i2c2_pins>;
+1705-arch/arm64/boot/dts/apple/s800-0-3.dtsi:126:			pinctrl-names = "default";
+1706-arch/arm64/boot/dts/apple/s8000.dtsi:52:		/* Not available until CPU deep sleep is implemented */
+1707:arch/arm64/boot/dts/apple/s8001-common.dtsi:38:	reserved-memory {
+1708-arch/arm64/boot/dts/apple/s8001.dtsi:104:		/* Not available until CPU deep sleep is implemented */
+1709-arch/arm64/boot/dts/apple/s8001.dtsi:146:			pinctrl-0 = <&i2c0_pins>;
+1710-arch/arm64/boot/dts/apple/s8001.dtsi:147:			pinctrl-names = "default";
+--
+1716-arch/arm64/boot/dts/apple/s8001.dtsi:189:			pinctrl-names = "default";
+1717-arch/arm64/boot/dts/apple/s8003.dtsi:52:		/* Not available until CPU deep sleep is implemented */
+1718-arch/arm64/boot/dts/apple/t600x-common.dtsi:318:		/* Not available until CPU deep sleep is implemented
+1719:arch/arm64/boot/dts/apple/t600x-common.dtsi:386:	reserved-memory {
+1720-arch/arm64/boot/dts/apple/t600x-die0.dtsi:198:		pinctrl-0 = <&i2c0_pins>;
+1721-arch/arm64/boot/dts/apple/t600x-die0.dtsi:199:		pinctrl-names = "default";
+1722-arch/arm64/boot/dts/apple/t600x-die0.dtsi:211:		pinctrl-0 = <&i2c1_pins>;
+--
+1733-arch/arm64/boot/dts/apple/t600x-die0.dtsi:284:		pinctrl-names = "default";
+1734-arch/arm64/boot/dts/apple/t600x-die0.dtsi:297:		pinctrl-0 = <&spi3_pins>;
+1735-arch/arm64/boot/dts/apple/t600x-die0.dtsi:298:		pinctrl-names = "default";
+1736:arch/arm64/boot/dts/apple/t600x-die0.dtsi:364:		memory-region = <&uat_ttbs>, <&uat_pagetables>, <&uat_handoff>,
+1737:arch/arm64/boot/dts/apple/t600x-die0.dtsi:366:		memory-region-names = "ttbs", "pagetables", "handoff",
+1738-arch/arm64/boot/dts/apple/t600x-die0.dtsi:459:		pinctrl-0 = <&pcie_pins>;
+1739-arch/arm64/boot/dts/apple/t600x-die0.dtsi:460:		pinctrl-names = "default";
+1740-arch/arm64/boot/dts/apple/t600x-j314-j316.dtsi:276: * ps_atc3_usb_aon power-domain is always-on to keep dwc3 working over suspend.
+1741:arch/arm64/boot/dts/apple/t602x-common.dtsi:436:	reserved-memory {
+1742-arch/arm64/boot/dts/apple/t602x-die0.dtsi:188:		pinctrl-0 = <&i2c0_pins>;
+1743-arch/arm64/boot/dts/apple/t602x-die0.dtsi:189:		pinctrl-names = "default";
+1744-arch/arm64/boot/dts/apple/t602x-die0.dtsi:201:		pinctrl-0 = <&i2c1_pins>;
+--
+1763-arch/arm64/boot/dts/apple/t602x-die0.dtsi:330:		pinctrl-names = "default";
+1764-arch/arm64/boot/dts/apple/t602x-die0.dtsi:343:		pinctrl-0 = <&spi4_pins>;
+1765-arch/arm64/boot/dts/apple/t602x-die0.dtsi:344:		pinctrl-names = "default";
+1766:arch/arm64/boot/dts/apple/t602x-die0.dtsi:410:		memory-region = <&uat_ttbs>, <&uat_pagetables>, <&uat_handoff>,
+1767:arch/arm64/boot/dts/apple/t602x-die0.dtsi:412:		memory-region-names = "ttbs", "pagetables", "handoff",
+1768-arch/arm64/boot/dts/apple/t602x-die0.dtsi:472:		pinctrl-0 = <&pcie_pins>;
+1769-arch/arm64/boot/dts/apple/t602x-die0.dtsi:473:		pinctrl-names = "default";
+1770:arch/arm64/boot/dts/apple/t6030.dtsi:230:	reserved-memory {
+1771-arch/arm64/boot/dts/apple/t6030.dtsi:252:			pinctrl-0 = <&i2c1_pins>;
+1772-arch/arm64/boot/dts/apple/t6030.dtsi:253:			pinctrl-names = "default";
+1773-arch/arm64/boot/dts/apple/t6030.dtsi:266:			pinctrl-0 = <&i2c2_pins>;
+--
+1780-arch/arm64/boot/dts/apple/t6030.dtsi:309:			pinctrl-names = "default";
+1781-arch/arm64/boot/dts/apple/t6030.dtsi:322:			pinctrl-0 = <&i2c8_pins>;
+1782-arch/arm64/boot/dts/apple/t6030.dtsi:323:			pinctrl-names = "default";
+1783:arch/arm64/boot/dts/apple/t6031-base.dtsi:292:	reserved-memory {
+1784-arch/arm64/boot/dts/apple/t6031-die0.dtsi:55:		pinctrl-0 = <&i2c0_pins>;
+1785-arch/arm64/boot/dts/apple/t6031-die0.dtsi:56:		pinctrl-names = "default";
+1786-arch/arm64/boot/dts/apple/t6031-die0.dtsi:68:		pinctrl-0 = <&i2c1_pins>;
+--
+1799-arch/arm64/boot/dts/apple/t6031-die0.dtsi:153:		pinctrl-names = "default";
+1800-arch/arm64/boot/dts/apple/t6031-die0.dtsi:166:		pinctrl-0 = <&i2c8_pins>;
+1801-arch/arm64/boot/dts/apple/t6031-die0.dtsi:167:		pinctrl-names = "default";
+1802:arch/arm64/boot/dts/apple/t7000-common.dtsi:29:	reserved-memory {
+1803-arch/arm64/boot/dts/apple/t7000.dtsi:153:			pinctrl-0 = <&i2c0_pins>;
+1804-arch/arm64/boot/dts/apple/t7000.dtsi:154:			pinctrl-names = "default";
+1805-arch/arm64/boot/dts/apple/t7000.dtsi:167:			pinctrl-0 = <&i2c1_pins>;
+--
+1808-arch/arm64/boot/dts/apple/t7000.dtsi:182:			pinctrl-names = "default";
+1809-arch/arm64/boot/dts/apple/t7000.dtsi:195:			pinctrl-0 = <&i2c3_pins>;
+1810-arch/arm64/boot/dts/apple/t7000.dtsi:196:			pinctrl-names = "default";
+1811:arch/arm64/boot/dts/apple/t7001-air2.dtsi:64:	reserved-memory {
+1812-arch/arm64/boot/dts/apple/t7001.dtsi:153:			pinctrl-0 = <&i2c0_pins>;
+1813-arch/arm64/boot/dts/apple/t7001.dtsi:154:			pinctrl-names = "default";
+1814-arch/arm64/boot/dts/apple/t7001.dtsi:167:			pinctrl-0 = <&i2c1_pins>;
+--
+1817-arch/arm64/boot/dts/apple/t7001.dtsi:182:			pinctrl-names = "default";
+1818-arch/arm64/boot/dts/apple/t7001.dtsi:195:			pinctrl-0 = <&i2c3_pins>;
+1819-arch/arm64/boot/dts/apple/t7001.dtsi:196:			pinctrl-names = "default";
+1820:arch/arm64/boot/dts/apple/t8010-common.dtsi:37:	reserved-memory {
+1821-arch/arm64/boot/dts/apple/t8010.dtsi:130:		/* Not available until CPU deep sleep is implemented */
+1822-arch/arm64/boot/dts/apple/t8010.dtsi:173:			pinctrl-0 = <&i2c0_pins>;
+1823-arch/arm64/boot/dts/apple/t8010.dtsi:174:			pinctrl-names = "default";
+--
+1827-arch/arm64/boot/dts/apple/t8010.dtsi:202:			pinctrl-names = "default";
+1828-arch/arm64/boot/dts/apple/t8010.dtsi:215:			pinctrl-0 = <&i2c3_pins>;
+1829-arch/arm64/boot/dts/apple/t8010.dtsi:216:			pinctrl-names = "default";
+1830:arch/arm64/boot/dts/apple/t8011-common.dtsi:36:	reserved-memory {
+1831-arch/arm64/boot/dts/apple/t8011.dtsi:135:		/* Not available until CPU deep sleep is implemented */
+1832-arch/arm64/boot/dts/apple/t8011.dtsi:177:			pinctrl-0 = <&i2c0_pins>;
+1833-arch/arm64/boot/dts/apple/t8011.dtsi:178:			pinctrl-names = "default";
+--
+1837-arch/arm64/boot/dts/apple/t8011.dtsi:206:			pinctrl-names = "default";
+1838-arch/arm64/boot/dts/apple/t8011.dtsi:219:			pinctrl-0 = <&i2c3_pins>;
+1839-arch/arm64/boot/dts/apple/t8011.dtsi:220:			pinctrl-names = "default";
+1840:arch/arm64/boot/dts/apple/t8012-jxxx.dtsi:33:	reserved-memory {
+1841-arch/arm64/boot/dts/apple/t8012.dtsi:129:		/* Not available until CPU deep sleep is implemented */
+1842-arch/arm64/boot/dts/apple/t8012.dtsi:286:			 * suspended results in a hang.
+1843:arch/arm64/boot/dts/apple/t8015-common.dtsi:38:	reserved-memory {
+1844-arch/arm64/boot/dts/apple/t8015.dtsi:191:		/* Not available until CPU deep sleep is implemented */
+1845-arch/arm64/boot/dts/apple/t8015.dtsi:240:		/* Not available until CPU deep sleep is implemented */
+1846-arch/arm64/boot/dts/apple/t8015.dtsi:275:			pinctrl-0 = <&i2c0_pins>;
+--
+1854-arch/arm64/boot/dts/apple/t8015.dtsi:485:			 * suspended results in a hang.
+1855-arch/arm64/boot/dts/apple/t8103-j293.dts:95: * power-domain is powered off. This happens on suspend or when the driver is
+1856-arch/arm64/boot/dts/apple/t8103.dtsi:284:		/* Not available until CPU deep sleep is implemented */
+1857:arch/arm64/boot/dts/apple/t8103.dtsi:359:	reserved-memory {
+1858:arch/arm64/boot/dts/apple/t8103.dtsi:404:			memory-region = <&uat_ttbs>, <&uat_pagetables>, <&uat_handoff>,
+1859:arch/arm64/boot/dts/apple/t8103.dtsi:406:			memory-region-names = "ttbs", "pagetables", "handoff",
+1860-arch/arm64/boot/dts/apple/t8103.dtsi:511:			pinctrl-0 = <&i2c0_pins>;
+1861-arch/arm64/boot/dts/apple/t8103.dtsi:512:			pinctrl-names = "default";
+1862-arch/arm64/boot/dts/apple/t8103.dtsi:524:			pinctrl-0 = <&i2c1_pins>;
+--
+1877-arch/arm64/boot/dts/apple/t8103.dtsi:1188:			pinctrl-names = "default";
+1878-arch/arm64/boot/dts/apple/t8112-j493.dts:46: * power-domain is powered off. This happens on suspend or when the driver is
+1879-arch/arm64/boot/dts/apple/t8112.dtsi:305:		/* Not available until CPU deep sleep is implemented */
+1880:arch/arm64/boot/dts/apple/t8112.dtsi:374:	reserved-memory {
+1881:arch/arm64/boot/dts/apple/t8112.dtsi:419:			memory-region = <&uat_ttbs>, <&uat_pagetables>, <&uat_handoff>,
+1882:arch/arm64/boot/dts/apple/t8112.dtsi:421:			memory-region-names = "ttbs", "pagetables", "handoff",
+1883-arch/arm64/boot/dts/apple/t8112.dtsi:526:			pinctrl-0 = <&i2c0_pins>;
+1884-arch/arm64/boot/dts/apple/t8112.dtsi:527:			pinctrl-names = "default";
+1885-arch/arm64/boot/dts/apple/t8112.dtsi:540:			pinctrl-0 = <&i2c1_pins>;
+--
+1896-arch/arm64/boot/dts/apple/t8112.dtsi:620:			pinctrl-names = "default";
+1897-arch/arm64/boot/dts/apple/t8112.dtsi:1202:			pinctrl-0 = <&pcie_pins>;
+1898-arch/arm64/boot/dts/apple/t8112.dtsi:1203:			pinctrl-names = "default";
+1899:arch/arm64/boot/dts/apple/t8122-jxxx.dtsi:33:	reserved-memory {
+1900-arch/arm64/boot/dts/apple/t8122.dtsi:195:			pinctrl-0 = <&i2c0_pins>;
+1901-arch/arm64/boot/dts/apple/t8122.dtsi:196:			pinctrl-names = "default";
+1902-arch/arm64/boot/dts/apple/t8122.dtsi:209:			pinctrl-0 = <&i2c1_pins>;
+--
+1911-arch/arm64/boot/dts/arm/fvp-base-revc.dts:53:				arm,psci-suspend-param = <0x0010000>;
+1912-arch/arm64/boot/dts/arm/fvp-base-revc.dts:60:			CLUSTER_SLEEP_0: cluster-sleep-0 {
+1913-arch/arm64/boot/dts/arm/fvp-base-revc.dts:63:				arm,psci-suspend-param = <0x1010000>;
+1914:arch/arm64/boot/dts/arm/fvp-base-revc.dts:208:	reserved-memory {
+1915-arch/arm64/boot/dts/arm/juno-motherboard.dtsi:120:				 * the CPU idle states (suspend) and CPU
+1916-arch/arm64/boot/dts/arm/juno-r1.dts:69:			CPU_SLEEP_0: cpu-sleep-0 {
+1917-arch/arm64/boot/dts/arm/juno-r1.dts:71:				arm,psci-suspend-param = <0x0010000>;
+--
+1925-arch/arm64/boot/dts/arm/juno.dts:70:				arm,psci-suspend-param = <0x0010000>;
+1926-arch/arm64/boot/dts/arm/juno.dts:77:			CLUSTER_SLEEP_0: cluster-sleep-0 {
+1927-arch/arm64/boot/dts/arm/juno.dts:79:				arm,psci-suspend-param = <0x1010000>;
+1928:arch/arm64/boot/dts/arm/morello.dtsi:194:	reserved-memory {
+1929:arch/arm64/boot/dts/arm/rtsm_ve-aemv8a.dts:87:	reserved-memory {
+1930:arch/arm64/boot/dts/arm/rtsm_ve-motherboard.dtsi:246:					memory-region = <&vram>;
+1931:arch/arm64/boot/dts/arm/vexpress-v2f-1xv7-ca53x2.dts:70:	reserved-memory {
+1932-arch/arm64/boot/dts/arm/zena-css.dtsi:33:			cpu_sleep: cpu-sleep {
+1933-arch/arm64/boot/dts/arm/zena-css.dtsi:35:				arm,psci-suspend-param = <0x10000>;
+1934-arch/arm64/boot/dts/arm/zena-css.dtsi:42:			cluster_sleep: cluster-sleep {
+--
+1949-arch/arm64/boot/dts/arm/zena-css.dtsi:466:			cpu-idle-states = <&cpu_sleep &cluster_sleep>;
+1950-arch/arm64/boot/dts/arm/zena-css.dtsi:495:			cpu-idle-states = <&cpu_sleep &cluster_sleep>;
+1951-arch/arm64/boot/dts/arm/zena-css.dtsi:524:			cpu-idle-states = <&cpu_sleep &cluster_sleep>;
+1952:arch/arm64/boot/dts/aspeed/aspeed-g7-a35.dtsi:137:	reserved-memory {
+1953-arch/arm64/boot/dts/aspeed/aspeed-g7-soc0.dtsi:34:		pinctrl-names = "default";
+1954-arch/arm64/boot/dts/aspeed/aspeed-g7-soc0.dtsi:35:		pinctrl-0 = <&pinctrl_usb2axhpd1_default>;
+1955-arch/arm64/boot/dts/aspeed/aspeed-g7-soc0.dtsi:47:		pinctrl-names = "default";
+--
+1990-arch/arm64/boot/dts/bitmain/bm1880-sophon-edge.dts:177:	pinctrl-0 = <&pinctrl_uart1_default>;

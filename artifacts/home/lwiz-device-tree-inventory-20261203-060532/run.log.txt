@@ -1,0 +1,9 @@
+============================================================
+LWIZ DEVICE TREE STATE INVENTORY
+============================================================
+Date:   2026-12-03T06:05:33-05:00
+Input:  /root/readboot/tidl_expanded_regions
+Kernel: /home/builder/omamobile-kernel/linux
+Output: /home/builder/lwiz-device-tree-inventory-20261203-060532
+
+ERROR: input directory does not exist: /root/readboot/tidl_expanded_regions

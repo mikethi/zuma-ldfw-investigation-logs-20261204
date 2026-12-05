@@ -1,0 +1,4 @@
+SECTION: husky-zuma-dts
+PATTERN: husky|zuma|gs301|gs201|gs101|aoc|pinctrl-names|pinctrl-[0-9]+|sleep
+PATHS: arch/arm64/boot/dts/google
+

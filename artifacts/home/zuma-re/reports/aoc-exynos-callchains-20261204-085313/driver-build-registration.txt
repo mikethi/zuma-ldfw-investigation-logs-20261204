@@ -1,0 +1,55 @@
+=== driver-build-registration ===
+Pattern: config GOOGLE_AOC|config.*TRUSTY|config PINCTRL_EXYNOS|obj-.*aoc|obj-.*trusty|obj-.*exynos|select.*PINCTRL|depends on
+
+1:drivers/pinctrl/samsung/Kconfig:11:config PINCTRL_EXYNOS
+2:drivers/pinctrl/samsung/Kconfig:15:	select PINCTRL_EXYNOS_ARM if ARM && (ARCH_EXYNOS || ARCH_S5PV210)
+3:drivers/pinctrl/samsung/Kconfig:16:	select PINCTRL_EXYNOS_ARM64 if ARM64 && ARCH_EXYNOS
+4:drivers/pinctrl/samsung/Kconfig:18:config PINCTRL_EXYNOS_ARM
+5:drivers/pinctrl/samsung/Kconfig:20:	depends on PINCTRL_EXYNOS
+6:drivers/pinctrl/samsung/Kconfig:22:config PINCTRL_EXYNOS_ARM64
+7:drivers/pinctrl/samsung/Kconfig:24:	depends on PINCTRL_EXYNOS
+8:drivers/pinctrl/samsung/Makefile:5:obj-$(CONFIG_PINCTRL_EXYNOS)	+= pinctrl-exynos.o
+9:drivers/pinctrl/samsung/Makefile:6:obj-$(CONFIG_PINCTRL_EXYNOS_ARM)	+= pinctrl-exynos-arm.o
+10:drivers/pinctrl/samsung/Makefile:7:obj-$(CONFIG_PINCTRL_EXYNOS_ARM64)	+= pinctrl-exynos-arm64.o
+11-drivers/pinctrl/samsung/pinctrl-samsung.c:1466:#ifdef CONFIG_PINCTRL_EXYNOS_ARM
+12-drivers/pinctrl/samsung/pinctrl-samsung.c:1484:#ifdef CONFIG_PINCTRL_EXYNOS_ARM64
+13-drivers/soc/google/Kconfig:7:config GOOGLE_GSA
+14:drivers/soc/google/Kconfig:19:config GOOGLE_GSA_TRUSTY
+15:drivers/soc/google/Kconfig:21:	depends on GOOGLE_GSA && TRUSTY_VIRTIO_IPC
+16:drivers/soc/google/Kconfig:22:	depends on TRUSTY_VIRTIO_IPC=y || GOOGLE_GSA=m
+17:drivers/soc/google/Kconfig:38:	depends on GOOGLE_GSA && GS201_AOC_SYSMMU && DEBUG_FS
+18:drivers/soc/google/Kconfig:72:	depends on GOOGLE_GSA && GS201_AOC_SYSMMU && GS201_AOC_MBOX
+19-drivers/soc/google/Makefile:2:obj-$(CONFIG_GOOGLE_GSA)	+= gsa.o
+20:drivers/soc/google/Makefile:7:obj-y				+= aoc/
+21-drivers/soc/google/aoc/alsa/google-aoc-enum.h:14:#ifndef __GOOGLE_AOC_ENUM_H__
+22-drivers/soc/google/aoc/alsa/google-aoc-enum.h:15:#define __GOOGLE_AOC_ENUM_H__
+23-drivers/soc/google/aoc/alsa/google-aoc-enum.h:157:#endif /* __GOOGLE_AOC_ENUM_H__ */
+24-drivers/soc/google/aoc/aoc.c:1029: * overflow. debugfs aoc/services has the same listing, complete.
+25-drivers/soc/google/gs201-aoc-boot.c:6: * (google-modules/aoc/aoc.c aoc_fw_callback(), aoc_v1.c), one debugfs step
+--
+32-drivers/soc/google/gsa.c:405:#if IS_ENABLED(CONFIG_GOOGLE_GSA_TRUSTY)
+33-drivers/soc/google/gsa.c:787:#if IS_ENABLED(CONFIG_GOOGLE_GSA_TRUSTY)
+34-drivers/soc/google/gsa.c:828:	if (IS_ENABLED(CONFIG_GOOGLE_GSA_TRUSTY))
+35-drivers/soc/google/gsa.c:840:		 IS_ENABLED(CONFIG_GOOGLE_GSA_TRUSTY) ? ", Trusty" : "",
+36-drivers/soc/google/gsa.c:850:#if IS_ENABLED(CONFIG_GOOGLE_GSA_TRUSTY)
+37:drivers/trusty/Kconfig:8:config TRUSTY
+38:drivers/trusty/Kconfig:23:if TRUSTY
+39:drivers/trusty/Kconfig:25:config TRUSTY_IRQ
+40:drivers/trusty/Kconfig:38:config TRUSTY_LOG
+41:drivers/trusty/Kconfig:49:config TRUSTY_VIRTIO
+42:drivers/trusty/Kconfig:61:config TRUSTY_VIRTIO_IPC
+43:drivers/trusty/Kconfig:63:	depends on TRUSTY_VIRTIO
+44:drivers/trusty/Kconfig:70:config TRUSTY_DMA_BUF_FFA_TAG
+45:drivers/trusty/Kconfig:82:config TRUSTY_DMA_BUF_SHARED_MEM_ID
+46:drivers/trusty/Kconfig:95:config TRUSTY_CRASH_IS_PANIC
+47:drivers/trusty/Kconfig:105:endif # TRUSTY
+48:drivers/trusty/Makefile:9:obj-$(CONFIG_TRUSTY)		+= trusty-core.o
+49-drivers/trusty/Makefile:12:trusty-core-$(CONFIG_TRUSTY_IRQ)+= trusty-irq.o
+50:drivers/trusty/Makefile:13:obj-$(CONFIG_TRUSTY_LOG)	+= trusty-log.o
+51:drivers/trusty/Makefile:14:obj-$(CONFIG_TRUSTY_VIRTIO)	+= trusty-virtio.o
+52:drivers/trusty/Makefile:15:obj-$(CONFIG_TRUSTY_VIRTIO_IPC)	+= trusty-ipc.o
+53-drivers/trusty/trusty-ipc-trace.h:9:#if !defined(_TRUSTY_IPC_TRACE_H) || defined(TRACE_HEADER_MULTI_READ)
+54-drivers/trusty/trusty-ipc-trace.h:10:#define _TRUSTY_IPC_TRACE_H
+55-drivers/trusty/trusty-ipc-trace.h:239:#endif /* _TRUSTY_IPC_TRACE_H */
+56-drivers/trusty/trusty-ipc.c:1223:	 * using TRUSTY_SEND_SECURE. And conversely, TRUSTY_SEND_SECURE should
+57-drivers/trusty/trusty-ipc.c:1228:		if (transfer_kind != TRUSTY_SEND_SECURE) {

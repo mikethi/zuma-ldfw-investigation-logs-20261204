@@ -1,0 +1,117 @@
+=== DECEMBER 1 INODE-ORDERED FILENAME FORENSICS ===
+READ ONLY: recovered content not executed; no network.
+Suspicious source files are not modified.
+
+Recovered entries: 32
+Expected inode range: 5858046..5858080
+Missing inodes: [5858048, 5858049, 5858050]
+
+=== RECONSTRUCTION ===
+Length: 534
+SHA256: ee83fa508ef91413c2088f139a8e00309c50c668ef9aa915937df29ec74e17db
+Stream file: /home/builder/zuma-re/reports/dec1-inode-stream-20261204-081457.bin
+
+=== INODE ORDER / BYTE OFFSETS ===
+inode=5858046 offset=0 name_len=2 end=3 name=b'-o' hex=2d6f
+inode=5858047 offset=3 name_len=4 end=8 name=b'-not' hex=2d6e6f74
+inode=5858051 offset=8 name_len=6 end=15 name=b'-print' hex=2d7072696e74
+inode=5858052 offset=15 name_len=4 end=20 name=b'echo' hex=6563686f
+inode=5858053 offset=20 name_len=1 end=22 name=b'(' hex=28
+inode=5858054 offset=22 name_len=4 end=27 name=b'BASH' hex=42415348
+inode=5858055 offset=27 name_len=11 end=39 name=b'\x88T\xe7\x07\x1a\x95\x19\x98\x0b\xfe\xe7' hex=8854e7071a9519980bfee7
+inode=5858056 offset=39 name_len=61 end=101 name=b'jl\xe7\xee\xb2=@t\x8b@\xbbr\x9d\xd5H\xcb\x90\xcb\xb2\x8c\xa7\x0e\xa1\x1a\x16\x8a\x07\xd0\xbe2CGc\xa7\x1be\xa1\x9cH\x83\xb2\x8fu\xa6\xc2\xfa\x8fsk\x94]\xbc\xe1\xa7y\x18\xe7\xde\x9f\xd9\x07' hex=6a6ce7eeb23d40748b40bb729dd548cb90cbb28ca70ea11a168a07d0be32434763a71b65a19c4883b28f75a6c2fa8f736b945dbce1a77918e7de9fd907
+inode=5858057 offset=101 name_len=5 end=107 name=b'\xc0%\xeb\x93q' hex=c025eb9371
+inode=5858058 offset=107 name_len=11 end=119 name=b'\xe4?\xe3\x80\xe9b\xd7PX\xacG' hex=e43fe380e962d75058ac47
+inode=5858059 offset=119 name_len=6 end=126 name=b'\xaek\xf3\x8e\x08\xf6' hex=ae6bf38e08f6
+inode=5858060 offset=126 name_len=4 end=131 name=b'8R\x80\x04' hex=38528004
+inode=5858061 offset=131 name_len=7 end=139 name=b'\x98\xe8_\xb3=\xdeH' hex=98e85fb33dde48
+inode=5858062 offset=139 name_len=21 end=161 name=b'\xe9\xc0\xe6\x078\xc7\xa7\x1c\xdf\xa7\x1b0=\xc7\xda\xcdicQ\x0f\x7f' hex=e9c0e60738c7a71cdfa71b303dc7dacd6963510f7f
+inode=5858063 offset=161 name_len=1 end=163 name=b'e' hex=65
+inode=5858064 offset=163 name_len=6 end=170 name=b'm\x8e\xaew=\x8f' hex=6d8eae773d8f
+inode=5858065 offset=170 name_len=7 end=178 name=b'\x8fk\x12\x0cQ#\xca' hex=8f6b120c5123ca
+inode=5858066 offset=178 name_len=6 end=185 name=b'\xf0@u_\xd1\xd5' hex=f040755fd1d5
+inode=5858067 offset=185 name_len=21 end=207 name=b'R7\x9a\xb2T\xed\xd2x\xeaj\x97J\xe0\xf8Z\x82$\x17\x01\xcd\xd2' hex=52379ab254edd278ea6a974ae0f85a82241701cdd2
+inode=5858068 offset=207 name_len=18 end=226 name=b'\xf2#\xf0\x07S\x8c\xe6\x15R*\xf6\x99\x0c\xf0\x99\xaa\xf3\xaf' hex=f223f007538ce615522af6990cf099aaf3af
+inode=5858069 offset=226 name_len=10 end=237 name=b'!h\xb4\x1c\xbb\xbc\xe0\xd1*d' hex=2168b41cbbbce0d12a64
+inode=5858070 offset=237 name_len=20 end=258 name=b'Q\x83\xa4b\xea\x1c~$\x83w#vu\xfa]h\xac8\x0f\xf3' hex=5183a462ea1c7e248377237675fa5d68ac380ff3
+inode=5858071 offset=258 name_len=44 end=303 name=b'p\xdfH\xf9#\x9d\x87\x9d\xa7\x07\xb9\x9a\x93\xef\xccMn\xc5jU\x86_T\t\xa6L\x9a\x7f\xf0[T\x02\xed\xb9\x149\xf8\xa9\x81k\xfb\x137!' hex=70df48f9239d879da707b99a93efcc4d6ec56a55865f5409a64c9a7ff05b5402edb91439f8a9816bfb133721
+inode=5858072 offset=303 name_len=8 end=312 name=b'\x89\xd0\xc5_\xecs\xc6o' hex=89d0c55fec73c66f
+inode=5858073 offset=312 name_len=19 end=332 name=b'8\xff\xc4\xd5\x03\xc1W\xfc\x19w\xbf\xcb7\xa2\xe1\xc0j\xea\x9a' hex=38ffc4d503c157fc1977bfcb37a2e1c06aea9a
+inode=5858074 offset=332 name_len=13 end=346 name=b'\x9d2!\xe0\x87\x7fW23\r\xbaFH' hex=9d3221e0877f5732330dba4648
+inode=5858075 offset=346 name_len=7 end=354 name=b'stream\r' hex=73747265616d0d
+inode=5858076 offset=354 name_len=3 end=358 name=b'I\xff\xfc' hex=49fffc
+inode=5858077 offset=358 name_len=8 end=367 name=b'V#o3=*\xe6\x99' hex=56236f333d2ae699
+inode=5858078 offset=367 name_len=147 end=515 name=b's\xbc\x08\x0e\x8a\xe9\xea\xf0\xa1AC\xcb\xbay\x07\xafq\xda\xf4RO\xfc\xba\xc2IpXlg\xf9\xb7\x16\xc4\x80\x1bA\x81\x90\xd2F5eio\xe1\xfa\x9d\xa3\x85\xeaa\x8d\x04z\x98\xa9g\xcd\xb8=O\x93o\x0e\xdd\t\x03\x86\xd1 )\x8f\xddP7\xff\xea\xb3v\xc09<\r\xa4\x95\x83g\x15\x12Z0a\xf3\x18\xc4h\xbeI\xc0\xcf\xf0\x8d[\x0b\xdf\xef,\xc4|\xd5\xbb\xcc\x8b\x99\xc4\xf6&\x99\xae\x14q\xd3\xb6\xdf\x03\xdf3\x95\xa6\xa2\xd4a7\x9e\xa1\xaeF\xaf\x92\x1b\xfe|\x17\xfch\x8a\x19' hex=73bc080e8ae9eaf0a14143cbba7907af71daf4524ffcbac24970586c67f9b716c4801b418190d2463565696fe1fa9da385ea618d047a98a967cdb83d4f936f0edd090386d120298fdd5037ffeab376c0393c0da495836715125a3061f318c468be49c0cff08d5b0bdfef2cc47cd5bbcc8b99c4f62699ae1471d3b6df03df3395a6a2d461379ea1ae46af921bfe7c17fc688a19
+inode=5858079 offset=515 name_len=10 end=526 name=b'\xd8\xbeh\x84\xf7\xdf\xd3\x07\x97\x1d' hex=d8be6884f7dfd307971d
+inode=5858080 offset=526 name_len=7 end=534 name=b'\x97\xef\xa9iw\xea\x8d' hex=97efa96977ea8d
+
+Offset map: /home/builder/zuma-re/reports/dec1-inode-stream-map-20261204-081457.tsv
+
+=== RECOGNIZABLE ASCII RUNS ===
+b'-not'
+b'-print'
+b'echo'
+b'BASH'
+b'=@t'
+b'2CGc'
+b'icQ'
+b'@u_'
+b'w#vu'
+b'W23'
+b'stream'
+b'V#o3=*'
+b'IpXlg'
+b'F5eio'
+b'Z0a'
+
+=== KNOWN CANDIDATE COMPARISON ===
+Candidate: /home/builder/zuma-re/reports/dec1-filename-candidate-inode-20261204-071644.bin
+Length: 534
+SHA256: ee83fa508ef91413c2088f139a8e00309c50c668ef9aa915937df29ec74e17db
+Exact match: True
+
+Candidate: /home/builder/zuma-re/reports/dec1-filename-candidate-birthtime-20261204-071644.bin
+Length: 534
+SHA256: ee83fa508ef91413c2088f139a8e00309c50c668ef9aa915937df29ec74e17db
+Exact match: True
+
+=== METADATA CONSISTENCY ===
+inode=5858046 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162589421961556 ctime_ns=1796162589421961556
+inode=5858047 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162589421961556 ctime_ns=1796162589421961556
+inode=5858051 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162589421961556 ctime_ns=1796162589421961556
+inode=5858052 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162589801961577 ctime_ns=1796162589801961577
+inode=5858053 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162589421961556 ctime_ns=1796162589421961556
+inode=5858054 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162590209961599 ctime_ns=1796162590209961599
+inode=5858055 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162639245962106 ctime_ns=1796162639245962106
+inode=5858056 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162639417962108 ctime_ns=1796162639417962108
+inode=5858057 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162639649962110 ctime_ns=1796162639649962110
+inode=5858058 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162640561962120 ctime_ns=1796162640561962120
+inode=5858059 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162640685962121 ctime_ns=1796162640685962121
+inode=5858060 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162641081962125 ctime_ns=1796162641081962125
+inode=5858061 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162641305962128 ctime_ns=1796162641305962128
+inode=5858062 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162641801962133 ctime_ns=1796162641801962133
+inode=5858063 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162641989962135 ctime_ns=1796162641989962135
+inode=5858064 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162641965962135 ctime_ns=1796162641965962135
+inode=5858065 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162645405962173 ctime_ns=1796162645405962173
+inode=5858066 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162645665962177 ctime_ns=1796162645665962177
+inode=5858067 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162646189962183 ctime_ns=1796162646189962183
+inode=5858068 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162647033962193 ctime_ns=1796162647033962193
+inode=5858069 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162647109962194 ctime_ns=1796162647109962194
+inode=5858070 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162648057962205 ctime_ns=1796162648057962205
+inode=5858071 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162648089962205 ctime_ns=1796162648089962205
+inode=5858072 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162648285962208 ctime_ns=1796162648285962208
+inode=5858073 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162648353962209 ctime_ns=1796162648353962209
+inode=5858074 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162648441962210 ctime_ns=1796162648441962210
+inode=5858075 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162649461962222 ctime_ns=1796162649461962222
+inode=5858076 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162649821962226 ctime_ns=1796162649821962226
+inode=5858077 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162649925962227 ctime_ns=1796162649925962227
+inode=5858078 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162649925962227 ctime_ns=1796162649925962227
+inode=5858079 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162649989962228 ctime_ns=1796162649989962228
+inode=5858080 size=0 mode=0644 uid=1000 gid=1000 mtime_ns=1796162650205962231 ctime_ns=1796162650205962231
+
+=== INTERPRETATION ===
+Inode order is a filesystem ordering, not proof of creation intent.
+The stream is a reconstruction of names, not file contents.
+Binary-looking filename bytes are preserved without decoding.
+No process attribution, execution, consumption, or transmission is established.
+No recovered bytes were evaluated as shell code.

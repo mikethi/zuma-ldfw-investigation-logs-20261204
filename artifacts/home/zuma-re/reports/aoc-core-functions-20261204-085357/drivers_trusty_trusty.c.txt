@@ -1,0 +1,217 @@
+===== drivers/trusty/trusty.c =====
+FUNCTIONS / REGISTRATION / TRANSPORT / PM SYMBOLS
+156:static void trusty_local_irq_disable_before_smc(void)
+161:static void trusty_local_irq_enable_after_smc(void)
+168:static void trusty_local_irq_disable_before_smc(void)
+173:static void trusty_local_irq_enable_after_smc(void)
+244:static void trusty_std_call_cpu_idle(struct trusty_state *s)
+307:int trusty_share_memory(struct device *dev, u64 *id,
+321:static int __trusty_transfer_memory(struct trusty_state *s, u64 *id,
+489:int trusty_transfer_memory(struct device *dev, u64 *id,
+534:int trusty_transfer_mapped_memory(struct device *dev, u64 *id,
+555:int trusty_share_memory_compat(struct device *dev, u64 *id,
+570:static int __trusty_reclaim_memory(struct trusty_state *s, u64 id)
+596:int trusty_reclaim_memory(struct device *dev, u64 id,
+641:int trusty_reclaim_mapped_memory(struct device *dev, u64 id)
+655:int trusty_call_notifier_register(struct device *dev, struct notifier_block *n)
+663:int trusty_call_notifier_unregister(struct device *dev,
+672:static int trusty_remove_child(struct device *dev, void *data)
+678:static ssize_t trusty_version_show(struct device *dev,
+702:static int trusty_init_msg_buf(struct trusty_state *s, struct device *dev)
+808:static void trusty_free_msg_buf(struct trusty_state *s, struct device *dev)
+822:static void trusty_init_version(struct trusty_state *s, struct device *dev)
+861:bool trusty_get_panic_status(struct device *dev)
+870:static int trusty_init_api_version(struct trusty_state *s, struct device *dev)
+892:static bool dequeue_nop(struct trusty_state *s, u32 *args)
+935:static void locked_nop_work_func(struct trusty_work *tw)
+956:static void trusty_adjust_nice_nopreempt(struct trusty_state *s, bool do_nop)
+1000:static void nop_work_func(struct trusty_work *tw)
+1060:void trusty_enqueue_nop(struct device *dev, struct trusty_nop *nop)
+1095:void trusty_dequeue_nop(struct device *dev, struct trusty_nop *nop)
+1110:static int trusty_nop_thread(void *context)
+1147:static int trusty_cpu_up(unsigned int cpu, struct hlist_node *node)
+1161:static int trusty_cpu_down(unsigned int cpu, struct hlist_node *node)
+1184:static int trusty_probe(struct platform_device *pdev)
+1317:static void trusty_remove(struct platform_device *pdev)
+
+HIGH-SIGNAL REFERENCES
+15:#include <linux/trusty/arm_ffa.h>
+16:#include <linux/trusty/smcall.h>
+17:#include <linux/trusty/sm_err.h>
+18:#include <linux/trusty/trusty.h>
+27:#include "trusty-irq.h"
+28:#include "trusty-smc.h"
+29:#include "trusty-trace.h"
+30:#include "trusty-sched-share-api.h"
+33:struct trusty_state;
+34:static struct platform_driver trusty_driver;
+35:static int trusty_cpuhp_slot = -1;
+56:struct trusty_work {
+57:	struct trusty_state *s;
+64:struct trusty_state {
+65:	struct mutex smc_lock;
+70:	bool trusty_panicked;
+74:	struct trusty_work __percpu *nop_works;
+77:	struct device_dma_parameters dma_parms;
+78:	struct trusty_sched_share_state *trusty_sched_share_state;
+86:static inline unsigned long smc(unsigned long r0, unsigned long r1,
+91:	trace_trusty_smc(r0, r1, r2, r3);
+92:	ret = trusty_smc8(r0, r1, r2, r3, 0, 0, 0, 0).r0;
+93:	trace_trusty_smc_done(ret);
+97:s32 trusty_fast_call32(struct device *dev, u32 smcnr, u32 a0, u32 a1, u32 a2)
+99:	struct trusty_state *s = platform_get_drvdata(to_platform_device(dev));
+103:	if (WARN_ON(!SMC_IS_FASTCALL(smcnr)))
+105:	if (WARN_ON(SMC_IS_SMC64(smcnr)))
+108:	return smc(smcnr, a0, a1, a2);
+110:EXPORT_SYMBOL(trusty_fast_call32);
+113:s64 trusty_fast_call64(struct device *dev, u64 smcnr, u64 a0, u64 a1, u64 a2)
+115:	struct trusty_state *s = platform_get_drvdata(to_platform_device(dev));
+119:	if (WARN_ON(!SMC_IS_FASTCALL(smcnr)))
+121:	if (WARN_ON(!SMC_IS_SMC64(smcnr)))
+124:	return smc(smcnr, a0, a1, a2);
+126:EXPORT_SYMBOL(trusty_fast_call64);
+129:static unsigned long trusty_std_call_inner(struct device *dev,
+130:					   unsigned long smcnr,
+138:		__func__, smcnr, a0, a1, a2);
+140:		ret = smc(smcnr, a0, a1, a2);
+142:			ret = smc(SMC_SC_RESTART_FIQ, 0, 0, 0);
+147:			__func__, smcnr, a0, a1, a2);
+156:static void trusty_local_irq_disable_before_smc(void)
+161:static void trusty_local_irq_enable_after_smc(void)
+168:static void trusty_local_irq_disable_before_smc(void)
+173:static void trusty_local_irq_enable_after_smc(void)
+180:static unsigned long trusty_std_call_helper(struct device *dev,
+181:					    unsigned long smcnr,
+186:	int sleep_time = 1;
+187:	struct trusty_state *s = platform_get_drvdata(to_platform_device(dev));
+190:		trusty_local_irq_disable_before_smc();
+194:		trusty_set_actual_nice(smp_processor_id(),
+195:				s->trusty_sched_share_state, task_nice(current));
+200:		ret = trusty_std_call_inner(dev, smcnr, a0, a1, a2);
+202:			s->trusty_panicked = true;
+204:				panic("trusty crashed");
+206:				WARN_ONCE(1, "trusty crashed");
+213:			 * Make sure this cpu will eventually re-enter trusty
+214:			 * even if the std_call resumes on another cpu.
+216:			trusty_enqueue_nop(dev, NULL);
+218:		trusty_local_irq_enable_after_smc();
+223:		if (sleep_time == 256)
+225:				 __func__, smcnr, a0, a1, a2);
+227:			__func__, smcnr, a0, a1, a2, sleep_time);
+229:		msleep(sleep_time);
+230:		if (sleep_time < 1000)
+231:			sleep_time <<= 1;
+234:			__func__, smcnr, a0, a1, a2);
+237:	if (sleep_time > 256)
+239:			 __func__, smcnr, a0, a1, a2);
+244:static void trusty_std_call_cpu_idle(struct trusty_state *s)
+256:s32 trusty_std_call32(struct device *dev, u32 smcnr, u32 a0, u32 a1, u32 a2)
+259:	struct trusty_state *s = platform_get_drvdata(to_platform_device(dev));
+261:	if (WARN_ON(SMC_IS_FASTCALL(smcnr)))
+264:	if (WARN_ON(SMC_IS_SMC64(smcnr)))
+267:	if (s->trusty_panicked) {
+269:		 * Avoid calling the notifiers if trusty has panicked as they
+275:	trace_trusty_std_call32(smcnr, a0, a1, a2);
+277:	if (smcnr != SMC_SC_NOP) {
+278:		mutex_lock(&s->smc_lock);
+283:		__func__, smcnr, a0, a1, a2);
+285:	ret = trusty_std_call_helper(dev, smcnr, a0, a1, a2);
+288:			__func__, smcnr, a0, a1, a2);
+290:			trusty_std_call_cpu_idle(s);
+291:		ret = trusty_std_call_helper(dev, SMC_SC_RESTART_LAST, 0, 0, 0);
+294:		__func__, smcnr, a0, a1, a2, ret);
+296:	if (smcnr == SMC_SC_NOP)
+299:		mutex_unlock(&s->smc_lock);
+301:	trace_trusty_std_call32_done(ret);
+305:EXPORT_SYMBOL(trusty_std_call32);
+307:int trusty_share_memory(struct device *dev, u64 *id,
+311:	return trusty_transfer_memory(dev, id, sglist, nents, pgprot, 0,
+314:EXPORT_SYMBOL(trusty_share_memory);
+321:static int __trusty_transfer_memory(struct trusty_state *s, u64 *id,
+340:	struct smc_ret8 smc_ret;
+348:		dev_err(s->dev, "%s: old trusty version does not support non-contiguous memory objects\n",
+355:	ret = trusty_encode_page_info(&pg_inf, phys_to_page(sg_dma_address(sg)),
+358:		dev_err(s->dev, "%s: trusty_encode_page_info failed\n",
+370:		len += sg_dma_len(sg);
+372:	trace_trusty_share_memory(len, nents, lend);
+407:			cons_mrd[i].address = sg_dma_address(sg);
+408:			cons_mrd[i].page_count = sg_dma_len(sg) / FFA_PAGE_SIZE;
+414:			u32 smc = lend ? SMC_FC_FFA_MEM_LEND :
+417:			trace_trusty_smc(smc, total_len, fragment_len, 0);
+418:			smc_ret = trusty_smc8(smc, total_len,
+420:			trace_trusty_smc_done(smc_ret.r0);
+422:			trace_trusty_smc(SMC_FC_FFA_MEM_FRAG_TX, cookie_low,
+424:			smc_ret = trusty_smc8(SMC_FC_FFA_MEM_FRAG_TX,
+427:			trace_trusty_smc_done(smc_ret.r0);
+429:		if (smc_ret.r0 == SMC_FC_FFA_MEM_FRAG_RX) {
+430:			cookie_low = smc_ret.r1;
+431:			cookie_high = smc_ret.r2;
+445:		} else if (smc_ret.r0 == SMC_FC_FFA_SUCCESS) {
+446:			ffa_handle = smc_ret.r2 | (u64)smc_ret.r3 << 32;
+465:				smc_ret.r0, smc_ret.r1, smc_ret.r2);
+485:	trace_trusty_share_memory_done(len, nents, lend, ffa_handle, ret);
+489:int trusty_transfer_memory(struct device *dev, u64 *id,
+493:	struct trusty_state *s = platform_get_drvdata(to_platform_device(dev));
+497:	if (WARN_ON(dev->driver != &trusty_driver.driver))
+503:	count = dma_map_sg(dev, sglist, nents, DMA_BIDIRECTIONAL);
+509:	ret = __trusty_transfer_memory(s, id, sglist, nents, pgprot, tag, lend);
+511:		dma_unmap_sg(dev, sglist, nents, DMA_BIDIRECTIONAL);
+515:EXPORT_SYMBOL(trusty_transfer_memory);
+518: * trusty_transfer_mapped_memory() - share or lend an already mapped buffer
+520: * @id:     returns the shared memory ID
+522: *          table dma_buf_map_attachment() returns for a dma-buf importer
+527: * Unlike trusty_transfer_memory(), this neither maps @sgt nor touches its
+530: * done the cache maintenance. Release with trusty_reclaim_mapped_memory().
+534:int trusty_transfer_mapped_memory(struct device *dev, u64 *id,
+538:	struct trusty_state *s = platform_get_drvdata(to_platform_device(dev));
+540:	if (WARN_ON(dev->driver != &trusty_driver.driver))
+543:	return __trusty_transfer_memory(s, id, sgt->sgl, sgt->nents, pgprot,
+546:EXPORT_SYMBOL(trusty_transfer_mapped_memory);
+549: * trusty_share_memory_compat - trusty_share_memory wrapper for old apis
+551: * Call trusty_share_memory and filter out memory attributes if trusty version
+552: * is old. Used by clients that used to pass just a physical address to trusty
+555:int trusty_share_memory_compat(struct device *dev, u64 *id,
+560:	struct trusty_state *s = platform_get_drvdata(to_platform_device(dev));
+562:	ret = trusty_share_memory(dev, id, sglist, nents, pgprot);
+568:EXPORT_SYMBOL(trusty_share_memory_compat);
+570:static int __trusty_reclaim_memory(struct trusty_state *s, u64 id)
+572:	struct smc_ret8 smc_ret;
+575:	trace_trusty_reclaim_memory(id);
+578:	smc_ret = trusty_smc8(SMC_FC_FFA_MEM_RECLAIM, (u32)id, id >> 32, 0, 0,
+580:	if (smc_ret.r0 != SMC_FC_FFA_SUCCESS) {
+582:			__func__, smc_ret.r0, smc_ret.r1, smc_ret.r2);
+583:		if (smc_ret.r0 == SMC_FC_FFA_ERROR &&
+584:		    smc_ret.r2 == FFA_ERROR_DENIED)
+592:	trace_trusty_reclaim_memory_done(id, ret);
+596:int trusty_reclaim_memory(struct device *dev, u64 id,
+599:	struct trusty_state *s = platform_get_drvdata(to_platform_device(dev));
+602:	if (WARN_ON(dev->driver != &trusty_driver.driver))
+614:		dma_unmap_sg(dev, sglist, nents, DMA_BIDIRECTIONAL);
+620:	ret = __trusty_reclaim_memory(s, id);
+624:	dma_unmap_sg(dev, sglist, nents, DMA_BIDIRECTIONAL);
+629:EXPORT_SYMBOL(trusty_reclaim_memory);
+632: * trusty_reclaim_mapped_memory() - reclaim from trusty_transfer_mapped_memory()
+634: * @id:  the shared memory ID
+641:int trusty_reclaim_mapped_memory(struct device *dev, u64 id)
+643:	struct trusty_state *s = platform_get_drvdata(to_platform_device(dev));
+645:	if (WARN_ON(dev->driver != &trusty_driver.driver))
+651:	return __trusty_reclaim_memory(s, id);
+653:EXPORT_SYMBOL(trusty_reclaim_mapped_memory);
+655:int trusty_call_notifier_register(struct device *dev, struct notifier_block *n)
+657:	struct trusty_state *s = platform_get_drvdata(to_platform_device(dev));
+661:EXPORT_SYMBOL(trusty_call_notifier_register);
+663:int trusty_call_notifier_unregister(struct device *dev,
+666:	struct trusty_state *s = platform_get_drvdata(to_platform_device(dev));
+670:EXPORT_SYMBOL(trusty_call_notifier_unregister);
+672:static int trusty_remove_child(struct device *dev, void *data)
+678:static ssize_t trusty_version_show(struct device *dev,
+681:	struct trusty_state *s = platform_get_drvdata(to_platform_device(dev));
+686:static DEVICE_ATTR(trusty_version, 0400, trusty_version_show, NULL);
+688:static struct attribute *trusty_attrs[] = {
+689:	&dev_attr_trusty_version.attr,
+692:ATTRIBUTE_GROUPS(trusty);
+694:const char *trusty_version_str_get(struct device *dev)
+696:	struct trusty_state *s = platform_get_drvdata(to_platform_device(dev));
+700:EXPORT_SYMBOL(trusty_version_str_get);
+702:static int trusty_init_msg_buf(struct trusty_state *s, struct device *dev)
+707:	struct smc_ret8 smc_ret;

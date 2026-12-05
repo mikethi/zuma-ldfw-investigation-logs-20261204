@@ -1,0 +1,75 @@
+DRIVER FRAMEWORK MAP — EVIDENCE REQUIRED
+
+1. DMA transfer
+   Candidate Linux layer:
+     - DMAengine: peripheral/channel-oriented asynchronous DMA transactions.
+     - DMA API: mapping, coherent allocation, cache synchronization and device-visible addresses.
+     - dma-buf: sharing buffers between device drivers/processes.
+   Do not treat these as synonyms.
+   Required proof:
+     - source call path;
+     - device/channel identity;
+     - source and destination addresses;
+     - transfer length and direction;
+     - descriptor construction and completion;
+     - ownership and cache-coherency handling.
+
+2. IPC and doorbells
+   Candidate Linux layer:
+     - mailbox framework;
+     - SoC-specific mailbox controller/client;
+     - RPMsg/remoteproc only if the actual platform uses them;
+     - Trusty SMC/TIPC as a separate secure-world boundary.
+   Required proof:
+     - channel/controller identity;
+     - message layout and transaction ID;
+     - send/receive implementation;
+     - response or completion handling;
+     - matching firmware-side handler.
+
+3. Shared memory / address windows
+   Candidate Linux layer:
+     - reserved-memory device-tree declarations;
+     - memory-region references;
+     - DMA mapping API;
+     - IOMMU mappings where present.
+   Required proof:
+     - matching physical/IOVA ranges;
+     - sizes and alignment;
+     - mapping permissions;
+     - producer/consumer ownership;
+     - security-domain accessibility.
+
+4. Sleep pin changes
+   Candidate Linux layer:
+     - pinctrl states;
+     - GPIO/pinctrl driver;
+     - runtime/system PM callbacks.
+   Required proof:
+     - exact device node and pin group;
+     - default and sleep state definitions;
+     - PM callback or framework transition;
+     - evidence identifying which processor/firmware owns the transition.
+   A pinctrl sleep transition is not itself proof of a DMA update.
+
+5. Firmware update / inactive-slot staging
+   Candidate Linux layer:
+     - firmware loader or upload framework;
+     - platform-specific update driver;
+     - boot-control/slot metadata and secure monitor interface.
+   Required proof:
+     - inactive-slot identifier;
+     - target region and bounds;
+     - write/verify operation;
+     - commit/activation operation;
+     - boot-time selection or handoff.
+   A second buffer or memory window is not proof of an inactive firmware slot.
+
+6. LDFW / Secure Camera
+   Required bridge:
+     - identify Trusty syscall dispatcher for the observed syscall numbers;
+     - resolve the five-entry table and its initialization;
+     - trace LDFW send/receive and response paths;
+     - match any buffer/window values to the firmware and host-side mappings.
+   Do not assign meanings to syscall numbers or table entries from their
+   numeric values alone.

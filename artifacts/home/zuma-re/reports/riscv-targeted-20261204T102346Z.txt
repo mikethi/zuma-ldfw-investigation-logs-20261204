@@ -1,0 +1,29 @@
+=== TARGETED RISCV ELF DISCOVERY ===
+Mode: READ ONLY
+No source changes, firmware changes, builds, commits, or device operations.
+Report: /home/builder/zuma-re/reports/riscv-targeted-20261204T102346Z.txt
+
+readelf                      /usr/bin/readelf
+llvm-readelf                 /usr/bin/llvm-readelf
+llvm-objdump                 /usr/bin/llvm-objdump
+riscv64-linux-gnu-objdump    /usr/bin/riscv64-linux-gnu-objdump
+timeout                      /usr/bin/timeout
+
+=== SEARCH ROOTS ===
+
+--- /home/builder/zuma_emulation_project ---
+
+--- /home/builder/mikethi/linux-omamobile ---
+
+--- /home/builder/derekross/omamobile ---
+
+--- /mnt/c/husky_native_runtime/husky_native_runtime/firmware ---
+
+=== SUMMARY ===
+ELF-like files examined: 1
+RISC-V ELF files identified: 0
+No standalone RISC-V ELF was identified in the bounded search.
+This does not mean the firmware contains no RISC-V code.
+Raw firmware containers and embedded ELF payloads need separate inspection.
+
+Report saved: /home/builder/zuma-re/reports/riscv-targeted-20261204T102346Z.txt

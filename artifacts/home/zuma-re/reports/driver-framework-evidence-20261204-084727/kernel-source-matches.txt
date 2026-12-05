@@ -1,0 +1,28 @@
+
+### DMA ENGINE AND DMA API
+ROOT=/home/builder/omamobile-kernel/linux
+PATTERN=dmaengine|dma_request_chan|dma_async|dma_submit_error|dma_map_single|dma_map_sg|dma_alloc_coherent|dma_sync_
+
+### DMA-BUF SHARING
+ROOT=/home/builder/omamobile-kernel/linux
+PATTERN=dma_buf|dma-buf|dma_resv|dma_heap|dma_buf_attach|dma_buf_map_attachment
+
+### MAILBOX AND IPC
+ROOT=/home/builder/omamobile-kernel/linux
+PATTERN=mailbox_send_message|mbox_send_message|mbox_request_channel|of_mbox|mailbox-controller|doorbell|ring_buffer|rpmsg|remoteproc|TIPC|tipc_
+
+### MEMORY WINDOWS AND IOMMU
+ROOT=/home/builder/omamobile-kernel/linux
+PATTERN=reserved-memory|memory-region|shared-memory|shmem|of_reserved_mem|dma-ranges|iommus|iommu-map|dma-coherent
+
+### PINCTRL SLEEP AND PM
+ROOT=/home/builder/omamobile-kernel/linux
+PATTERN=pinctrl_pm_select_sleep_state|pinctrl_pm_select_default_state|pinctrl-names|pinctrl-[01]|sleep.*state|PIN_CONFIG_SLEEP|suspend.*pinctrl|resume.*pinctrl
+
+### FIRMWARE LOADING AND UPLOAD
+ROOT=/home/builder/omamobile-kernel/linux
+PATTERN=request_firmware|request_firmware_into_buf|firmware_upload|firmware_request|firmware_class|fw_upload|update_firmware
+
+### GOOGLE AOC AND TRUSTY / LDFW REFERENCES
+ROOT=/home/builder/omamobile-kernel/linux
+PATTERN=aoc|usf|win32t|ldfw|lwiz|secure.camera|secure_camera|trusty|smc_call|arm_smccc|riscv

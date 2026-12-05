@@ -1,0 +1,8 @@
+      6 drivers/soc/google/aoc/alsa/Makefile
+      5 drivers/soc/google/aoc/Makefile
+      4 drivers/soc/google/Makefile
+      2 drivers/soc/google/aoc/alsa/aoc_alsa_path.c
+      1 drivers/soc/google/gsa.c
+      1 SECTION
+      1 PATTERN
+      1 PATHS

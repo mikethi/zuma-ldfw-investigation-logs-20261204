@@ -1,0 +1,9 @@
+config/sources.json:10:  "secure_camera_analysis": "/home/builder/ldfw-secure-camera-xref"
+docs/ANALYSIS-NOTES.md:5:1. Recover the Trusty LDFW service call graph:
+docs/ANALYSIS-NOTES.md:6:   `ldfw_service_init`, `ldfw_service_loop`, `ldfw_handle_port_ready`,
+docs/ANALYSIS-NOTES.md:7:   `ldfw_get_mem_handle`, `ldfw_get_ipc_addr`, `ldfw_send_response`.
+docs/ANALYSIS-NOTES.md:10:4. Trace LDFW header candidate windows at absolute offsets:
+src/zuma_re/cli.py:65:    elif b"LDFW" in head:
+src/zuma_re/cli.py:66:        print("Type:   Contains LDFW marker in first 4096 bytes")
+src/zuma_re/cli.py:78:        if f.read(4) == b"LDFW":
+src/zuma_re/cli.py:79:            print("LDFW:   Magic at absolute offset 0x400")

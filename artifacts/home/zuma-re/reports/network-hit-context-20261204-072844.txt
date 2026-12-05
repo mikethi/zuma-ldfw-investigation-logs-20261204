@@ -1,0 +1,359 @@
+NETWORK-RELATED MATCH CONTEXT
+Mode: READ ONLY
+Input: /home/builder/zuma-re/reports/filename-stream-consumer-20261204-072015.txt
+
+
+============================================================
+REPORT LINES 2149-2229 (match near 2184)
+============================================================
+SOURCE FILE RECORD at report line 2050:
+FILE: /home/builder/audit-zuma-husky-gki61176-a17-v1.sh
+
+    2149  
+    2150    LINE 256 [shell expansion]
+    2151        --exclude='*.zip' \
+    2152  
+    2153    LINE 269 [find and grep]
+    2154    grep -RInE \
+    2155  
+    2156    LINE 271 [shell expansion]
+    2157        --exclude='*.img' \
+    2158  
+    2159    LINE 272 [shell expansion]
+    2160        --exclude='*.zip' \
+    2161  
+    2162    LINE 273 [shell expansion]
+    2163        --exclude='*.ko' \
+    2164  
+    2165    LINE 311 [find and grep]
+    2166        grep -nE \
+    2167  
+    2168    LINE 312 [network or transfer operations]
+    2169            '(^|[[:space:]])(build|make|mka|ninja|soong|lunch|brunch)|docker|podman|repo sync|git clone|curl|wget' \
+    2170  
+    2171    LINE 364 [find and grep]
+    2172    find families/zuma devices/husky recovery/root \
+    2173  
+    2174    LINE 368 [sorting or ordering]
+    2175        | sort -z \
+    2176  
+    2177    LINE 369 [find and grep]
+    2178        | xargs -0 sha256sum 2>/dev/null \
+    2179  
+    2180  FILE: /home/builder/download-and-flash.sh
+    2181  SIZE: 2606 bytes
+    2182  SHA256: 6715a8701553fbf5e642c60c7b2772ca8a75dd285a8b0081aebb8bf5c30acbef
+    2183  
+    2184    LINE 4 [stream marker]
+    2185    # Uses HTTP/1.1 and resume support to bypass CDN stream drops.
+    2186  
+    2187    LINE 16 [shell expansion]
+    2188    RED='\033[0;31m'
+    2189  
+    2190    LINE 17 [shell expansion]
+    2191    GREEN='\033[0;32m'
+    2192  
+    2193    LINE 18 [shell expansion]
+    2194    YELLOW='\033[1;33m'
+    2195  
+    2196    LINE 19 [shell expansion, network or transfer operations]
+    2197    NC='\033[0m'
+    2198  
+    2199    LINE 21 [network or transfer operations]
+    2200    log() { echo -e "${GREEN}[INFO]${NC} $1"; }
+    2201  
+    2202    LINE 22 [network or transfer operations]
+    2203    warn() { echo -e "${YELLOW}[WARN]${NC} $1"; }
+    2204  
+    2205    LINE 23 [network or transfer operations]
+    2206    error() { echo -e "${RED}[ERROR]${NC} $1"; exit 1; }
+    2207  
+    2208    LINE 28 [filename-based reads]
+    2209    ZIP_NAME=$(basename "$FACTORY_URL")
+    2210  
+    2211    LINE 41 [network or transfer operations]
+    2212    curl -fL --http1.1 -C - -# -o "$ZIP_NAME" "$FACTORY_URL" || error "Download failed."
+    2213  
+    2214    LINE 57 [find and grep, shell expansion]
+    2215    INNER_ZIP=$(find . -name "image-husky-*.zip" | head -n 1)
+    2216  
+    2217  FILE: /home/builder/checkpoint-zuma-before-sync.sh
+    2218  SIZE: 2402 bytes
+    2219  SHA256: 60ab1b7aa01e96215d572760e258155fdd0096b1a02e48e0308407cce46434f0
+    2220  
+    2221    LINE 13 [directory listing]
+    2222    printf '%s\n' '=== SAVING PARENT REPOSITORY PATCH ==='
+    2223  
+    2224    LINE 17 [directory listing]
+    2225    printf '\n%s\n' '=== SAVING PARENT UNTRACKED FILES ==='
+    2226  
+    2227    LINE 18 [directory listing]
+    2228    git ls-files --others --exclude-standard -z > "$BACKUP/parent-untracked.list0"
+    2229  
+
+============================================================
+REPORT LINES 6857-6937 (match near 6892)
+============================================================
+SOURCE FILE RECORD at report line 6826:
+FILE: /home/builder/build99.sh
+
+    6857    LINE 306 [shell expansion]
+    6858    - *.snapshot: copies of the four inspected source files
+    6859  
+    6860    LINE 318 [directory listing]
+    6861    printf 'Audit directory: %s\n' "$AUDIT"
+    6862  
+    6863    LINE 321 [directory listing]
+    6864    EXPECTED="$(printf '%s\n' \
+    6865  
+    6866    LINE 325 [sorting or ordering]
+    6867        'docs/TRANSACTION_PROTOCOL.md' | sort)"
+    6868  
+    6869    LINE 327 [sorting or ordering]
+    6870        sed -E 's/^...//' | sort)"
+    6871  
+    6872    LINE 353 [directory listing]
+    6873    git diff --cached --stat
+    6874  
+    6875    LINE 370 [directory listing]
+    6876    printf '\nBuild99 complete. Audit: %s\n' "$AUDIT"
+    6877  
+    6878  FILE: /home/builder/audit-mikethi-omamobile-fork.sh
+    6879  SIZE: 4556 bytes
+    6880  SHA256: e6acb5c87347b8dd00282bae1fa9ce593442a2a830c4e71e5f3df1830c37feeb
+    6881  
+    6882    LINE 59 [find and grep]
+    6883        git -C "$REPO" branch -a | grep -Ei 'husky|zuma|omamobile' || true
+    6884  
+    6885    LINE 64 [directory listing]
+    6886    git ls-remote --symref "$FORK" HEAD 2>&1 | tee "$OUT/fork-head.txt"
+    6887  
+    6888    LINE 68 [directory listing]
+    6889    git ls-remote --heads "$FORK" 2>&1 | tee "$OUT/fork-branches.txt"
+    6890  
+    6891    LINE 72 [directory listing]
+    6892    git ls-remote --symref "$UPSTREAM" HEAD 2>&1 | tee "$OUT/upstream-head.txt"
+    6893  
+    6894    LINE 76 [directory listing]
+    6895    git ls-remote --heads "$UPSTREAM" 2>&1 |
+    6896  
+    6897    LINE 77 [find and grep]
+    6898        grep -Ei 'husky|zuma' |
+    6899  
+    6900    LINE 80 [network or transfer operations]
+    6901    section "4. OPEN UPSTREAM PULL REQUESTS"
+    6902  
+    6903    LINE 84 [network or transfer operations]
+    6904    if command -v curl >/dev/null 2>&1; then
+    6905  
+    6906    LINE 85 [network or transfer operations]
+    6907        HTTP_CODE="$(curl -L -sS \
+    6908  
+    6909    LINE 90 [network or transfer operations]
+    6910            "$API" 2>"$OUT/curl-errors.txt" || true)"
+    6911  
+    6912    LINE 101 [filename-based reads]
+    6913    with open(source, encoding="utf-8") as f:
+    6914  
+    6915    LINE 110 [filename-based reads]
+    6916    with open(output, "w", encoding="utf-8") as out:
+    6917  
+    6918    LINE 132 [filename-based reads]
+    6919    print(open(output, encoding="utf-8").read())
+    6920  
+    6921    LINE 135 [network or transfer operations]
+    6922            echo "Could not retrieve PR list. See $OUT/curl-errors.txt"
+    6923  
+    6924    LINE 136 [network or transfer operations]
+    6925            cat "$OUT/curl-errors.txt" 2>/dev/null || true
+    6926  
+    6927    LINE 139 [network or transfer operations]
+    6928        echo "curl not installed; skipped GitHub PR API."
+    6929  
+    6930    LINE 157 [find and grep, directory listing, sorting or ordering]
+    6931    find "$OUT" -maxdepth 1 -type f -printf '%f (%s bytes)\n' | sort
+    6932  
+    6933  FILE: /home/builder/extract-earlgrey-edn-protocol.sh
+    6934  SIZE: 6907 bytes
+    6935  SHA256: ff240887c59252a07baf8cc7ce6dea3ee54f22d9a7fa3e5ca857996c39115daf
+    6936  
+    6937    LINE 14 [directory listing]
+
+============================================================
+REPORT LINES 25884-25964 (match near 25919)
+============================================================
+SOURCE FILE RECORD at report line 25876:
+FILE: /home/builder/audit-unhumans-commit-diff-v2.sh
+
+   25884        curl --version 2>&1 | head -n 1 || true
+   25885  
+   25886    LINE 50 [network or transfer operations]
+   25887    import socket
+   25888  
+   25889    LINE 52 [network or transfer operations]
+   25890        print(socket.getaddrinfo("github.com", 443))
+   25891  
+   25892    LINE 70 [network or transfer operations]
+   25893        curl -I --connect-timeout 10 --max-time 30 \
+   25894  
+   25895    LINE 79 [network or transfer operations]
+   25896        curl -L --connect-timeout 10 --max-time 45 \
+   25897  
+   25898    LINE 97 [network or transfer operations]
+   25899        curl -L --connect-timeout 10 --max-time 90 \
+   25900  
+   25901    LINE 101 [shell expansion]
+   25902            -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' \
+   25903  
+   25904    LINE 119 [network or transfer operations]
+   25905        curl -L --connect-timeout 10 --max-time 45 \
+   25906  
+   25907    LINE 125 [network or transfer operations]
+   25908        curl -L --connect-timeout 10 --max-time 45 \
+   25909  
+   25910    LINE 150 [find and grep]
+   25911            grep -Eo 'https?://[^"'\''<>[:space:]]+' \
+   25912  
+   25913    LINE 153 [sorting or ordering]
+   25914                | sort -u \
+   25915  
+   25916    LINE 164 [find and grep]
+   25917            grep -Ein \
+   25918  
+   25919    LINE 165 [stream marker, shell expansion]
+   25920                'fetch[[:space:]]*\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|ajax|jsonp|postMessage|MessageChannel|BroadcastChannel|crossorigin|CORS|polling|long.?poll|stream' \
+   25921  
+   25922    LINE 177 [find and grep]
+   25923            grep -Ein \
+   25924  
+   25925    LINE 178 [shell expansion]
+   25926                '(^|[^[:alnum:]_])(eval|Function)[[:space:]]*\(|new[[:space:]]+Function|document\.write|createElement[[:space:]]*\([[:space:]]*["'\'']script|\.src[[:space:]]*=|innerHTML|outerHTML|import[[:space:]]*\(' \
+   25927  
+   25928    LINE 190 [find and grep]
+   25929            grep -Ein \
+   25930  
+   25931    LINE 203 [find and grep]
+   25932            grep -Ein \
+   25933  
+   25934    LINE 216 [find and grep]
+   25935            grep -Ein \
+   25936  
+   25937    LINE 229 [find and grep]
+   25938            grep -Ein \
+   25939  
+   25940    LINE 230 [binary or encoding operations]
+   25941                'base64|atob|btoa|decodeURIComponent|encodeURIComponent|fromCharCode|charCodeAt|unescape|escape|crypto|subtle|digest|encrypt|decrypt' \
+   25942  
+   25943    LINE 250 [filename-based reads]
+   25944    with open(src, "r", encoding="utf-8", errors="replace") as f:
+   25945  
+   25946    LINE 254 [shell expansion]
+   25947    s = re.sub(r"(?is)<script.*?</script>", "\n", s)
+   25948  
+   25949    LINE 255 [shell expansion]
+   25950    s = re.sub(r"(?is)<style.*?</style>", "\n", s)
+   25951  
+   25952    LINE 257 [shell expansion]
+   25953    s = re.sub(r"\n[ \t]*\n+", "\n", s)
+   25954  
+   25955    LINE 259 [filename-based reads]
+   25956    with open(dst, "w", encoding="utf-8") as f:
+   25957  
+   25958    LINE 272 [find and grep, directory listing]
+   25959        find "$WORK" -maxdepth 1 -type f -printf '%f\t%s bytes\n' \
+   25960  
+   25961    LINE 273 [sorting or ordering]
+   25962            | sort || true
+   25963  
+   25964  FILE: /home/builder/recover-earlgrey-zuma-publication.sh
+
+============================================================
+REPORT LINES 26789-26869 (match near 26824)
+============================================================
+SOURCE FILE RECORD at report line 26787:
+FILE: /home/builder/audit-unhumans-commit-diff-v1.sh
+
+   26789  SHA256: 4fae22c5081bdb41146bdbb114cee6f7c19e0c0204736a87b885091e11c24230
+   26790  
+   26791    LINE 30 [network or transfer operations]
+   26792        command -v curl || true
+   26793  
+   26794    LINE 32 [network or transfer operations]
+   26795        curl --version 2>&1 | head -n 1 || true
+   26796  
+   26797    LINE 64 [directory listing]
+   26798        git diff --stat "$OLD" "$NEW" 2>&1 || true
+   26799  
+   26800    LINE 77 [find and grep]
+   26801        grep -Eo 'https?://[^"'\''[:space:]<>)]+' "$WORK/complete.diff" \
+   26802  
+   26803    LINE 78 [sorting or ordering]
+   26804            | sort -u || true
+   26805  
+   26806    LINE 84 [find and grep]
+   26807        grep -Ein \
+   26808  
+   26809    LINE 85 [shell expansion]
+   26810            'fetch[[:space:]]*\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|ajax|jsonp|cors|crossorigin|postMessage|MessageChannel|BroadcastChannel|navigator\.sendBeacon|http://|https://' \
+   26811  
+   26812    LINE 92 [find and grep]
+   26813        grep -Ein \
+   26814  
+   26815    LINE 93 [shell expansion]
+   26816            '(^|[^[:alnum:]_])(eval|Function)[[:space:]]*\(|new[[:space:]]+Function|setTimeout[[:space:]]*\([^,]+,|setInterval[[:space:]]*\([^,]+,|import[[:space:]]*\(|createElement[[:space:]]*\([[:space:]]*["'\'']script|\.src[[:space:]]*=|document\.write|innerHTML|outerHTML' \
+   26817  
+   26818    LINE 100 [find and grep]
+   26819        grep -Ein \
+   26820  
+   26821    LINE 108 [find and grep]
+   26822        grep -Ein \
+   26823  
+   26824    LINE 109 [stream marker]
+   26825            'poll|polling|subscribe|subscription|publish|message|command|queue|channel|broadcast|peer|rendezvous|heartbeat|keepalive|long.?poll|stream|listener|onmessage|onopen|onclose|onerror' \
+   26826  
+   26827    LINE 116 [find and grep]
+   26828        grep -Ein \
+   26829  
+   26830    LINE 124 [find and grep]
+   26831        grep -Ein \
+   26832  
+   26833    LINE 125 [binary or encoding operations]
+   26834            'base64|atob|btoa|decodeURIComponent|encodeURIComponent|fromCharCode|charCodeAt|hex|unescape|escape|rot13|crypto|subtle|digest|encrypt|decrypt' \
+   26835  
+   26836    LINE 132 [find and grep]
+   26837        grep -Ein \
+   26838  
+   26839    LINE 133 [shell expansion, network or transfer operations]
+   26840            'child_process|spawn[[:space:]]*\(|exec[[:space:]]*\(|execFile|fork[[:space:]]*\(|process\.|require[[:space:]]*\(|shell|powershell|cmd\.exe|/bin/sh|/bin/bash|wget|curl' \
+   26841  
+   26842    LINE 141 [find and grep]
+   26843            | grep '^+' \
+   26844  
+   26845    LINE 142 [find and grep]
+   26846            | grep -v '^+++' \
+   26847  
+   26848    LINE 150 [find and grep]
+   26849            | grep '^-' \
+   26850  
+   26851    LINE 151 [find and grep]
+   26852            | grep -v '^---' \
+   26853  
+   26854  FILE: /home/builder/summarize-pixel8pro-parser-review.sh
+   26855  SIZE: 3479 bytes
+   26856  SHA256: 56d383c4cd8685373c23477a681091f042fc2f5e2f1e801115cf94a7298d0fe0
+   26857  
+   26858    LINE 9 [directory listing]
+   26859        printf 'ERROR: review directory not found: %s\n' "$REVIEW"
+   26860  
+   26861    LINE 14 [directory listing]
+   26862        printf '%s\n' "PIXEL 8 PRO BOOT EDITOR — IMPORTANT SOURCE SUMMARY"
+   26863  
+   26864    LINE 15 [directory listing]
+   26865        printf '%s\n' "==================================================="
+   26866  
+   26867    LINE 16 [directory listing]
+   26868        printf 'Review: %s\n' "$REVIEW"
+   26869  
+
+============================================================
+END

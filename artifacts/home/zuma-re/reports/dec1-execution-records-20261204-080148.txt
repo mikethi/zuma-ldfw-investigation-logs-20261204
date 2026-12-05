@@ -1,0 +1,25 @@
+=== DECEMBER 1 EXECUTION RECORD AUDIT ===
+READ ONLY: no scripts executed, no network, no source modifications
+
+=== SYSTEM JOURNAL: INCIDENT WINDOW ===
+2026-12-01T17:00:22-05:00 herenow kernel:  process_one_work+0x1a2/0x3d0
+2026-12-01T17:00:30-05:00 herenow wsl-pro-service[483180]: ERROR context.Background could not create daemon: could not find address file: could not find $env:UserProfile: could not locate Windows' user profile directory: /mnt/c/WINDOWS/system32/cmd.exe: error: exit status 1.
+2026-12-01T17:00:30-05:00 herenow systemd[1]: wsl-pro.service: Main process exited, code=exited, status=1/FAILURE
+
+=== AUTH LOG: INCIDENT WINDOW ===
+--- /var/log/auth.log ---
+--- /var/log/auth.log.1 ---
+
+=== CRON LOG: INCIDENT WINDOW ===
+--- /var/log/syslog ---
+--- /var/log/syslog.1 ---
+
+=== SHELL CONFIGURATION REFERENCES ===
+--- /home/builder/.bashrc ---
+11:# don't put duplicate lines or lines starting with space in the history.
+15:# append to the history file, don't overwrite it
+18:# for setting history length see HISTSIZE and HISTFILESIZE in bash(1)
+97:alias alert='notify-send --urgency=low -i "$([ $? = 0 ] && echo terminal || echo error)" "$(history|tail -n1|sed -e '\''s/^\s*[0-9]\+\s*//;s/[;&|]\s*alert$//'\'')"'
+--- /home/builder/.profile ---
+
+=== END ===

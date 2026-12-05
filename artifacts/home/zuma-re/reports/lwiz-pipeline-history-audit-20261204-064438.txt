@@ -1,0 +1,1967 @@
+=== LWIZ PIPELINE HISTORY / FILE-CREATION AUDIT ===
+Time: 2026-12-04T06:44:38-05:00
+Mode: READ ONLY
+
+=== 1. CURRENT FILE METADATA AND HASHES ===
+
+/home/builder/lwiz-device-tree-pipeline.sh|inode=5858040|size=15832|mode=755|uid=1000|gid=1000|birth=2026-12-01 16:58:58.521961287 -0500|mtime=2026-12-03 06:05:29.573313982 -0500|ctime=2026-12-03 06:05:29.653313980 -0500
+f1d789f0db82657f256a0fbad1aefce0905b1224c7eb5659d9a5e6db6b25f17d  /home/builder/lwiz-device-tree-pipeline.sh
+
+/home/builder/identify-lwiz-source-on-d.sh|inode=5858045|size=1405|mode=755|uid=1000|gid=1000|birth=2026-12-01 17:02:40.625961224 -0500|mtime=2026-12-01 17:02:40.669961224 -0500|ctime=2026-12-01 17:02:40.689961223 -0500
+fabb2059158e682cbffc65f6f582cd49e888da6bdd177be9ea73505f08c3c371  /home/builder/identify-lwiz-source-on-d.sh
+
+/home/builder/lwiz-device-tree-pipeline-d-20261201-170132.log|inode=5858044|size=551|mode=600|uid=1000|gid=1000|birth=2026-12-01 17:01:32.713959044 -0500|mtime=2026-12-01 17:02:04.393960200 -0500|ctime=2026-12-01 17:02:04.393960200 -0500
+fb4065f44da77c2ce8f7c157be720627c0b95d8917ac3db790f7d277c69ca91d  /home/builder/lwiz-device-tree-pipeline-d-20261201-170132.log
+
+=== 2. PIPELINE GIT REPOSITORY DISCOVERY ===
+Candidate repository: /home/builder
+$ git -C /home/builder rev-parse --show-toplevel
+/home/builder
+$ git -C /home/builder status --short
+?? "!h\264\034\273\274\340\321*d"
+?? (
+?? -not
+?? -o
+?? -print
+?? .bash_history
+?? .bash_logout
+?? .bashrc
+?? .cache/
+?? .cargo/
+?? .config/
+?? .gitconfig
+?? .gradle/
+?? .grapheneos-husky-gki61176-historical-source-v6-20260923-101827/
+?? .grapheneos-husky-gki61176-historical-source-v7-20260923-102552/
+?? .grapheneos-husky-gki61176-historical-source-v8-20260923-102706/
+?? .grapheneos-husky-gki61176-history-v4-20260923-101342/
+?? .grapheneos-husky-gki61176-history-v5-20260923-101456/
+?? .landscape/
+?? .lesshst
+?? .local/
+?? .motd_shown
+?? .omamobile-docker-wrapper.vEV5K8/
+?? .profile
+?? .python_history
+?? .repo_.gitconfig.json
+?? .repoconfig/
+?? .ssh/
+?? .swp
+?? .viminfo
+?? .wget-hsts
+?? "8R\200\004"
+?? "8\377\304\325\003\301W\374\031w\277\3137\242\341\300j\352\232"
+?? BASH
+?? Find-NetRoute
+?? Format-List
+?? Format-Table
+?? Get-NetConnectionProfile
+?? Get-Service
+?? Get-WinEvent
+?? "I\377\374"
+?? Level
+?? LogName
+?? "Q\203\244b\352\034~$\203w#vu\372]h\2548\017\363"
+?? "R7\232\262T\355\322x\352j\227J\340\370Z\202$\027\001\315\322"
+?? Section
+?? Select-Object
+?? Sort-Object
+?? "V#o3=*\346\231"
+?? Write-Host
+?? a0
+?? acquire-grapheneos-a17-husky-source-v1-live.txt
+?? acquire-grapheneos-a17-husky-source-v1.sh
+?? add-earlgrey-plan-evidence.sh
+?? add-husky-dtb-plan-evidence.sh
+?? add-zuma-bazel-real-values-plan.sh
+?? advance-earlgrey-work-planning.sh
+?? android-source-root-locator-v1-20260923-103705.txt
+?? android/
+?? android14-aoc-acpm-metadata-20261201-154833/
+?? android14-aoc-daemon-insmod-20261201-155017/
+?? android14-aoc-init-trace-20261201-154933/
+?? android14-aoc-loader-20261201-155138/
+?? android14-aoc-loader-layout-20261201-155413/
+?? android14-aoc-loader-tight-20261201-155319/
+?? android14-module-forensics-20261201-152405/
+?? android17-grapheneos-husky/
+?? android_kernel_google_tensynos-16.0.0/
+?? aoc-acpm-transport-20261201-154733/
+?? aoc-firmware-request-inspect-20261201-160339/
+?? aoc-firmware-request-path-20261201-155450/
+?? aoc-firmware-request-trace-20261201-155752/
+?? aoc-firmware-trigger-20261201-160120/
+?? aosp-husky/
+?? apply-zuma-rootless-build-fix.sh
+?? audit-accidental-verilator-clone.sh
+?? audit-all-omamobile-dts-prs.sh
+?? audit-android-source-root-locator-v1-live.txt
+?? audit-android-source-root-locator-v1.sh
+?? audit-android-source-root-locator-v2-live.txt
+?? audit-android-source-root-locator-v2.sh
+?? audit-android14-aoc-acpm-runtime-metadata.sh
+?? audit-android14-mailbox-aoc-modules.sh
+?? audit-derekross-omamobile-husky-prs.sh
+?? audit-earlgrey-build-preflight.sh
+?? audit-earlgrey-container-next-step.sh
+?? audit-earlgrey-edn-extraction.sh
+?? audit-earlgrey-existing-evidence.sh
+?? audit-existing-husky-kernel-config.sh
+?? audit-grapheneos-a17-source-plan-v1-live.txt
+?? audit-grapheneos-a17-source-plan-v1.sh
+?? audit-grapheneos-a17-source-plan-v2-live.txt
+?? audit-grapheneos-a17-source-plan-v2.sh
+?? audit-grapheneos-husky-61176-provenance-v1-live.txt
+?? audit-grapheneos-husky-61176-provenance-v1.sh
+?? audit-grapheneos-husky-gki61176-a17-v1.sh
+?? audit-grapheneos-husky-gki61176-historical-source-v6-live.txt
+?? audit-grapheneos-husky-gki61176-historical-source-v6.sh
+?? audit-grapheneos-husky-gki61176-historical-source-v7-live.txt
+?? audit-grapheneos-husky-gki61176-historical-source-v7.sh
+?? audit-grapheneos-husky-gki61176-historical-source-v8-live.txt
+?? audit-grapheneos-husky-gki61176-historical-source-v8.sh
+?? audit-grapheneos-husky-gki61176-history-v4-live.txt
+?? audit-grapheneos-husky-gki61176-history-v4.sh
+?? audit-grapheneos-husky-gki61176-history-v5-live.txt
+?? audit-grapheneos-husky-gki61176-history-v5.sh
+?? audit-grapheneos-husky-gki61176-provenance-v3-live.txt
+?? audit-grapheneos-husky-gki61176-provenance-v3.sh
+?? audit-grapheneos-husky-kernel-identity-v2-live.txt
+?? audit-grapheneos-husky-kernel-identity-v2.1-live.txt
+?? audit-grapheneos-husky-kernel-identity-v2.1.sh
+?? audit-grapheneos-husky-kernel-identity-v2.sh
+?? audit-grapheneos-husky-kernel-identity-v3-live.txt
+?? audit-grapheneos-husky-kernel-identity-v3.sh
+?? audit-grapheneos-husky-prebuilt-consumer-wiring-v1-live.txt
+?? audit-grapheneos-husky-prebuilt-consumer-wiring-v1.sh
+?? audit-husky-aoc-uwb-api.sh
+?? audit-husky-binary-source.sh
+?? audit-husky-build-artifacts.sh
+?? audit-husky-cp1a-bootchain.sh
+?? audit-husky-device-tree-bootstrap-v1-20260923-093539.txt
+?? audit-husky-device-tree-bootstrap-v1-latest.log
+?? audit-husky-device-tree-bootstrap-v1.sh
+?? audit-husky-ipc-kernel-trace.sh
+?? audit-husky-kernel-generator-v1-latest.txt
+?? audit-husky-kernel-generator-v1.sh
+?? audit-husky-modules.sh
+?? audit-husky-pr-integration.sh
+?? audit-husky-pr1107-staged-patch.sh
+?? audit-husky-prebuilt-kernel-dtb-v1-20260923-093846.txt
+?? audit-husky-prebuilt-kernel-dtb-v1.sh
+?? audit-husky-qm35-consumer-chain.sh
+?? audit-husky-security-transports.sh
+?? audit-husky-st54l-wireless-relevance.sh
+?? audit-husky-transport-source-coverage.sh
+?? audit-husky-ufs-pinctrl-inheritance.sh
+?? audit-husky-ufs-pinctrl-pm-final.sh
+?? audit-husky-ufs-pr224-result.sh
+?? audit-husky-ufs-updater.sh
+?? audit-husky-uwb-chain.sh
+?? audit-husky-uwb-focused.sh
+?? audit-local-github-merge-v1.sh
+?? audit-local-v7-backup.sh
+?? audit-mikethi-omamobile-fork.sh
+?? audit-omamobile-husky-build.sh
+?? audit-omamobile-main-build.sh
+?? audit-omamobile-pr-compatibility.sh
+?? audit-omamobile-real-searches.sh
+?? audit-omamobile-search-efficiency.sh
+?? audit-omarchy-earlgrey-toolchain.sh
+?? audit-opentitan-pinned-toolchain.sh
+?? audit-pixel8pro-aosp-provenance-v1.sh
+?? audit-pixel8pro-avb-usage-flow.sh
+?? audit-pixel8pro-boot-editor-architecture.sh
+?? audit-pixel8pro-boot-vbmeta-blockers-v1-latest.txt
+?? audit-pixel8pro-boot-vbmeta-blockers-v1.sh
+?? audit-pixel8pro-boot-vbmeta-keypath-v1-latest.txt
+?? audit-pixel8pro-boot-vbmeta-keypath-v1.sh
+?? audit-pixel8pro-boot-vbmeta-keypath-v2-latest.txt
+?? audit-pixel8pro-boot-vbmeta-keypath-v2.sh
+?? audit-pixel8pro-bootv3-gki-avb.sh
+?? audit-pixel8pro-bootv4-husky.sh
+?? audit-pixel8pro-gki-producer-consumer.sh
+?? audit-pixel8pro-husky-assumptions.sh
+?? audit-pixel8pro-husky-real-images.sh
+?? audit-pixel8pro-parser-compat-patch-v2.sh
+?? audit-pixel8pro-parser-path-fix-v1.sh
+?? audit-pixel8pro-parser-path-resolution-v3.sh
+?? audit-pixel8pro-parser-path-resolution-v4.sh
+?? audit-pixel8pro-parser-runtime-cwd-v1.sh
+?? audit-pixel8pro-real-v4-avb-descriptors-v2.sh
+?? audit-pixel8pro-relative-paths-v1-latest.txt
+?? audit-pixel8pro-relative-paths-v1.sh
+?? audit-pixel8pro-v4-avb-descriptor-flow.sh
+?? audit-sultan-aoc-mailbox-acpm-suspend.sh
+?? audit-sultan-husky-transports.sh
+?? audit-unhumans-commit-diff-v1-latest.txt
+?? audit-unhumans-commit-diff-v1.sh
+?? audit-unhumans-commit-diff-v2-latest.txt
+?? audit-unhumans-commit-diff-v2.sh
+?? audit-v7-addition-git-history.sh
+?? audit-v7-nested-plan-history.sh
+?? audit-v7-physical-evidence-catalog-20261201-091317.log
+?? audit-v7-physical-evidence-catalog.sh
+?? audit-zuma-acpm-mailbox-trace.sh
+?? audit-zuma-bazel-integration-points.sh
+?? audit-zuma-husky-gki61176-a17-v1-latest.log
+?? audit-zuma-husky-gki61176-a17-v1.sh
+?? audit-zuma-husky-gki61176-a17-v2-latest.log
+?? audit-zuma-husky-gki61176-a17-v2.sh
+?? audit-zuma-husky-gki61176-a17-v3.sh
+?? audit-zuma-husky-gki61176-a17-v4-continue-latest.log
+?? audit-zuma-husky-gki61176-a17-v4-continue.sh
+?? audit-zuma-husky-gki61176-a17-v4.sh
+?? audit-zuma-husky-gki61176-a17-v5-continue-latest.log
+?? audit-zuma-husky-gki61176-a17-v5-continue.sh
+?? audit-zuma-husky-source-provenance-v1-latest.log
+?? audit-zuma-husky-source-provenance-v1.sh
+?? audit-zuma-readme-evidence.sh
+?? backup1/
+?? backup2/
+?? bin/
+?? bootstrap-husky-android-source-root-20260923-093004.txt
+?? bootstrap-husky-android-source-root-v1-latest.log
+?? bootstrap-husky-android-source-root-v1.sh
+?? bootstrap-husky-android-source-root-v2-20260923-093154.txt
+?? bootstrap-husky-android-source-root-v2-latest.log
+?? bootstrap-husky-android-source-root-v2.sh
+?? bootstrap-husky-android-source-root-v3-20260923-093241.txt
+?? bootstrap-husky-android-source-root-v3-latest.log
+?? bootstrap-husky-android-source-root-v3.sh
+?? bootstrap-zuma-husky-workspace.sh
+?? build-full-husky.sh
+?? build-husky-omamobile-kernel.sh
+?? build-husky-ufs-dtb-isolated.sh
+?? build-husky-ufs-sleep-dtb.sh
+?? build-husky-zuma-cp2a260805-v1-latest.log
+?? build-husky-zuma-cp2a260805-v1.sh
+?? build-husky.sh
+?? build-installer.sh
+?? build-omamobile-integration-matrix.sh
+?? build-omamobile-integration-matrix.sh.pre-baseRefOid-fix
+?? build-omamobile.sh
+?? build-opentitan-earlgrey-image.sh
+?? build.sh
+?? build/
+?? build1-github-commit.sh
+?? build1.sh
+?? build10.sh
+?? build100.sh
+?? build101.sh
+?? build102-clean-partial.sh
+?? build102-diagnose.sh
+?? build102-fixed-source.sh
+?? build102-fixed.sh
+?? build102-implement.sh
+?? build102-inspect-next.sh
+?? build102-latest-output.txt
+?? build102-recovery-check.sh
+?? build102-source-guard.sh
+?? build102-v2-diagnose.sh
+?? build102-v2-latest-output.txt
+?? build102-v2.sh
+?? build102-v3-prepare.sh
+?? build102-v3-recovery-latest.txt
+?? build102-v3-runner.sh
+?? build102-v3.sh
+?? build102.sh
+?? build102.sh.pre-repair-20261029-132801
+?? build103.sh
+?? build104.sh
+?? build105.sh
+?? build106.sh
+?? build107.sh
+?? build108.sh
+?? build109.sh
+?? build11.sh
+?? build110.sh
+?? build111.sh
+?? build112.sh
+?? build12.sh
+?? build13.sh
+?? build14.sh
+?? build15-20261017-054451.log
+?? build15.sh
+?? build16-20261017-054629.log
+?? build16.sh
+?? build17-20261017-054831.log
+?? build17-crowd-cloud.sh
+?? build17-crowd-cloud.sh.bak-20261027-094119
+?? build17.sh
+?? build18-merge-on-success.sh
+?? build18.sh
+?? build19-integration-audit.sh
+?? build19-source-review.sh
+?? build19.sh
+?? build2.sh
+?? build20-integration-candidate.sh
+?? build20.sh
+?? build21-integration-compatibility.sh
+?? build21.sh
+?? build22-refresh-candidate-fix.sh
+?? build22.sh
+?? build23-lifecycle-validation.sh
+?? build23.sh
+?? build24-transaction-flow-audit.sh
+?? build24.sh
+?? build25-core-validation-audit.sh
+?? build25.sh
+?? build26-ppm-state-transition-audit.sh
+?? build26.sh
+?? build27-app-lifecycle-comparison.sh
+?? build27-console.log
+?? build27.sh
+?? build28-console.log
+?? build28-controlled-ppm-transition.sh
+?? build28.sh
+?? build29-block-lifecycle-audit.sh
+?? build29-console.log
+?? build29-generator.sh
+?? build29.sh
+?? build3.sh
+?? build30-demo-lifecycle-regression.sh
+?? build30-generator.sh
+?? build30.sh
+?? build31-demo-runtime-trace.sh
+?? build31.sh
+?? build32-validator-runtime-trace.sh
+?? build32.sh
+?? build33-controlled-e2e-lifecycle.sh
+?? build33.sh
+?? build34-audit-core.sh
+?? build34-lifecycle-order-regression.sh
+?? build34.sh
+?? build35-audit-core.sh
+?? build35-candidate-safety-audit.sh
+?? build35.sh
+?? build36-audit-core.sh
+?? build36-ppm-formula-audit.sh
+?? build36.sh
+?? build37-audit-core.sh
+?? build37-resource-model-review.sh
+?? build37.sh
+?? build38-fix-import-path.sh
+?? build38-resource-differential-merge.sh
+?? build38-resource-differential-merge.sh.pre-import-fix
+?? build38.sh
+?? build39-diagnose-ast.sh
+?? build39.sh
+?? build4.sh
+?? build40-inspect-audit-predicates.sh
+?? build40.sh
+?? build41-prepare-minimal-audit.sh
+?? build41-repair-audit-copy.sh
+?? build41-resource-differential-audit.sh
+?? build41-resource-differential-audit.sh.build43-backup-20261027-111649
+?? build41.sh
+?? build42-inspect-hash-guards.sh
+?? build43-fix-hash-guards.sh
+?? build44-ppm-semantics-audit.sh
+?? build45-runtime-accounting-audit.sh
+?? build46-entrypoint-test-coverage-audit.sh
+?? build47-behavioral-acceptance-audit.sh
+?? build48-isolated-behavioral-tests.sh
+?? build49-path-api-correction-audit.sh
+?? build49.sh
+?? build5.sh
+?? build50-repository-implementation-discovery.sh
+?? build51-trace-source-provenance.sh
+?? build51.sh
+?? build52-static-ppm-validator-audit.sh
+?? build52.sh
+?? build53-validator-differential-audit.sh
+?? build53.sh
+?? build54-entrypoint-import-graph.sh
+?? build54.sh
+?? build55.sh
+?? build56-github-publish.sh
+?? build56.sh
+?? build57-merge-parent-to-github.sh
+?? build57.sh
+?? build58-github-merge-recovery-audit.sh
+?? build58.sh
+?? build59-publish-staged-changes.sh
+?? build59.sh
+?? build6.sh
+?? build60-create-crowd-cloud-docs.sh
+?? build60-push-crowd-cloud-docs.sh
+?? build60.sh
+?? build61-audit-and-push.sh
+?? build61.sh
+?? build62-test-and-push.sh
+?? build63-chain-sharding-audit.sh
+?? build63.sh
+?? build64-erasure-coding.sh
+?? build64.sh
+?? build65-chain-authority-audit.sh
+?? build65.sh
+?? build66-integration-gap-audit.sh
+?? build66.sh
+?? build67-implementation-readiness.sh
+?? build67.sh
+?? build68-contract-extraction.sh
+?? build68.sh
+?? build69-chain-authority-inspection.sh
+?? build69.sh
+?? build7.sh
+?? build70-adaptive-placement.sh
+?? build70.sh
+?? build71-placement-integration-audit.sh
+?? build71.sh
+?? build72-placement-safety-audit.sh
+?? build72.sh
+?? build73-placement-regression-tests.sh
+?? build73.sh
+?? build74-placement-validation-fix.sh
+?? build74.sh
+?? build75-fix-regression-expectations.sh
+?? build75.sh
+?? build76-integration-contract-audit.sh
+?? build76.sh
+?? build77-chain-authority-contract.sh
+?? build77-chain-authority-contract.sh.broken.20261029-112218.bak
+?? build77-repair.sh
+?? build77.sh
+?? build78-chain-authority-interface.sh
+?? build78.sh
+?? build79-integration-gap-audit.sh
+?? build8.sh
+?? build80-integration-preflight.sh
+?? build80.sh
+?? build81-characterization-audit.sh
+?? build81-fix-probe.sh
+?? build81.sh
+?? build82-valid-transaction-audit.sh
+?? build82.sh
+?? build83-regression-audit.sh
+?? build83.sh
+?? build84-transaction-repair.sh
+?? build84.sh
+?? build85-compatibility-audit.sh
+?? build85.sh
+?? build86-hash-parity-audit.sh
+?? build86.sh
+?? build87-validation-parity-audit.sh
+?? build87.sh
+?? build88-latest-report.txt
+?? build88-run.log
+?? build88-serialization-parity-fix.sh
+?? build88.sh
+?? build89-hash-transaction-audit.sh
+?? build89-latest-report.txt
+?? build89.sh
+?? build9.sh
+?? build90-hash-schema-tests.sh
+?? build90.sh
+?? build91-transaction-schema-audit.sh
+?? build91.sh
+?? build92-schema-contract-audit.sh
+?? build92.sh
+?? build93-transaction-flow-audit.sh
+?? build93.sh
+?? build94-execution-order-audit.sh
+?? build94.sh
+?? build95-block-contract-tests.sh
+?? build95.sh
+?? build96-transaction-semantics-audit.sh
+?? build96.sh
+?? build97-accounting-ppm-audit.sh
+?? build98-accounting-fix.sh
+?? build99.sh
+?? build_husky_zumapro.sh
+?? build_omarchy_rootfs.sh
+?? check-build-husky-zuma-gki61176.sh
+?? check-duplicate-husky-audit.sh
+?? check-husky-build-permissions.sh
+?? check-husky-kconfig-interruption.sh
+?? check-omamobile-installer-modules.sh
+?? check-pixel8pro-parser-java-latest.txt
+?? check-pixel8pro-parser-java.sh
+?? check-zuma-github-sync.sh
+?? checkpoint-zuma-before-sync.sh
+?? clone-and-inspect-derekross-omamobile.sh
+?? clone-opentitan.sh
+?? clone-pixel8pro-boot-editor-v3.sh
+?? commit-earlgrey-all-logs.sh
+?? commit-earlgrey-edn-logs.sh
+?? commit-husky-pr1107-reviewed-merge.sh
+?? compare-husky-uwb-reports.sh
+?? compare-zuma-github-remotes.sh
+?? continue-husky-pr1107-review.sh
+?? correct-earlgrey-rtl-evidence.sh
+?? create-husky-lwis-pr.sh
+?? create-titan-m2-weaver-architecture-pr.sh
+?? create-zuma-husky-github-project.sh
+?? create-zuma-lab-protocol-spec.sh
+?? create_crowd_cloud_repo.py
+?? crowd-cloud-doc-backups/
+?? crowd-cloud-system-beta/
+?? crowd-cloud-system-build100-20261029-131959/
+?? crowd-cloud-system-build101-20261029-132257/
+?? crowd-cloud-system-build102-20261029-132604/
+?? crowd-cloud-system-build102-20261029-132720/
+?? crowd-cloud-system-build102-20261029-132816/
+?? crowd-cloud-system-build102-20261029-133532/
+?? crowd-cloud-system-build102-20261029-133756/
+?? crowd-cloud-system-build102-implementation-20261029-133004/
+?? crowd-cloud-system-build102-source-guard-20261029-133348/
+?? crowd-cloud-system-build102-v2-20261029-134137/
+?? crowd-cloud-system-build102-v2-20261029-134459/
+?? crowd-cloud-system-build102-v3-recovery-20261029-134459/
+?? crowd-cloud-system-build103-review-20261029-135025/
+?? crowd-cloud-system-build104-hash-audit-20261029-135141/
+?? crowd-cloud-system-build105-20261029-135329/
+?? crowd-cloud-system-build106-review-20261029-135514/
+?? crowd-cloud-system-build107-readiness-20261029-135646/
+?? crowd-cloud-system-build108-staging-20261029-135808/
+?? crowd-cloud-system-build109-final-audit-20261029-135917/
+?? crowd-cloud-system-build110-commit-20261029-140034/
+?? crowd-cloud-system-build111-publish-20261029-140630/
+?? crowd-cloud-system-build99-20261029-124547/
+?? crowd-cloud-system-build99-20261029-124637/
+?? crowd-cloud-system/
+?? d-drive-evidence-inventory-20261201-134253/
+?? d-drive-kernel-discovery-20261201-140140/
+?? deep-audit-derekross-omamobile-prs.sh
+?? deep-audit-husky-ufs-source.sh
+?? derekross/
+?? diagnose-husky-pr1107-worktree-state.sh
+?? diagnose-omamobile-modules-permissions.sh
+?? diagnose-omamobile-output.sh
+?? diagnose-omamobile-staging-access.sh
+?? diagnose-zuma-build.sh
+?? diff-husky-modules-archives.sh
+?? diff-remaining-husky-work.sh
+?? diff-v7-backup-vs-live.sh
+?? done
+?? download-and-flash.sh
+?? duplicate-husky-plans.sh
+?? e
+?? earlgrey-build-preflight-20261201-121308.log
+?? earlgrey-container-next-step-20261201-121143.log
+?? earlgrey-edn-log-audit-20261201-101907/
+?? echo
+?? else:
+?? extract-android14-mailbox-aoc-symbol-evidence.sh
+?? extract-earlgrey-edn-protocol.sh
+?? extract-omamobile-safety-review.sh
+?? extract-pixel8pro-parser-source.sh
+?? extract-sultan-transport-evidence.sh
+?? fetch-husky-toolchain.sh
+?? fetch-sultan-husky-kernel-source.sh
+?? fetch_kernel.sh
+?? fi
+?? final-husky-ufs-pm-guard-audit-v2.sh
+?? final-husky-ufs-pm-guard-audit.sh
+?? finalize-husky-pr1107-audit.sh
+?? finalize-husky-pr1107-review.sh
+?? find
+?? find-android14-aoc-acpm-provider-source.sh
+?? find-d-drive-kernel-source.sh
+?? find-husky-kernel-config.sh
+?? find-local-derekross-omamobile-v2.sh
+?? find-local-derekross-omamobile-v3.sh
+?? find-local-derekross-omamobile.sh
+?? find-lwiz-dt-root.sh
+?? find-specific-husky-evidence.sh
+?? finish-earlgrey-edn-log-publication.sh
+?? finish-husky-ufs-pr-message-fix.sh
+?? finish-local-github-merge-v4.sh
+?? finish-local-github-merge-v5.sh
+?? finish-omamobile-husky.sh
+?? finish-titan-m2-weaver-architecture-pr.sh
+?? finish-zuma-parent-publish.sh
+?? fix-and-commit-husky-pr1107.sh
+?? fix-and-rerun-husky-compat-audit.sh
+?? fix-and-rerun-husky-ufs-pr224-audit.sh
+?? fix-and-resubmit-husky-ufs-pr.sh
+?? fix-earlgrey-pr-link.sh
+?? fix-husky-dtb-plan-reconciliation.sh
+?? fix-husky-module-audit-layout.sh
+?? fix-husky-pr1107-audit-condition.sh
+?? fix-omamobile-dtb-target.sh
+?? fix-omamobile-kernel-build.sh
+?? fix-omamobile-output-symlink-owner.sh
+?? fix-pr316-ai-attribution.sh
+?? fix-pr316-checkpatch-message.sh
+?? generate_script.py
+?? gpio0-write
+?? grapheneos-husky-gki61176-a17-source-20260923-095857/
+?? grapheneos-husky-gki61176-a17-source-audit-latest.txt
+?? grapheneos-husky-gki61176-historical-source-v7-20260923-102551.txt
+?? grapheneos-husky-gki61176-historical-source-v8-20260923-102706.txt
+?? grapheneos-husky-gki61176-prebuilt-stage-v1-20260923-103325.txt
+?? grapheneos-husky-gki61176-provenance-v3-20260923-100853.txt
+?? grapheneos-husky-kernel-identity-audit-20260923-100126.txt
+?? grapheneos-husky-kernel-identity-audit-latest.txt
+?? grapheneos-husky-kernel-identity-audit-v2.1-20260923-100222.txt
+?? grapheneos-husky-prebuilt-consumer-wiring-v1-20260923-103459.txt
+?? gsc-ioctl-trace-20261201-170943/
+?? gsc-nos-secure-world-20261201-151212/
+?? gsc-nos-trace-20261203-031939/
+?? husky-acquisition-live.log
+?? husky-android-repo-source-audit-20261109-091937/
+?? husky-android-repo-source-audit-run-20261109-091937.log
+?? husky-android-repo-source-audit.sh
+?? husky-aoc-uwb-api-20261203-081248/
+?? husky-apk-content-audit-20261020-141130/
+?? husky-artifact-audit/
+?? husky-backup-all-images.sh
+?? husky-bazel-artifact-inspect-20261108-020651.log
+?? husky-bazel-artifact-inspect.sh
+?? husky-bazel-dependency-closure-20261108-055043.log
+?? husky-bazel-dependency-closure-20261108-055043/
+?? husky-bazel-dependency-closure-audit.sh
+?? husky-bazel-dependency-closure-run-20261108-055043.log
+?? husky-bazel-setup-inspect-20261108-020923.log
+?? husky-bazel-setup-inspect.sh
+?? husky-bazel-target-inspect-20261108-021147.log
+?? husky-bazel-target-inspect.sh
+?? husky-binary-source-audit-20261203-045023.txt
+?? husky-boot-handoff-20261019-092439.log
+?? husky-boot-image-audit-20261017-233045/
+?? husky-clone-20261108-010253.log
+?? husky-clone.sh
+?? husky-cog-source-integrity-audit-20261108-042352.log
+?? husky-cog-source-integrity-audit.sh
+?? husky-config-stage1.sh
+?? husky-config-validation/
+?? husky-cp1a-bootchain-audit-20261201-144731/
+?? husky-cp1a-evidence-20261201-144930/
+?? husky-d-kernel-location-20261201-140242/
+?? husky-driver-coverage-20261019-091932.log
+?? husky-driver-coverage-20261027-092430.log
+?? husky-driver-coverage-audit/
+?? husky-dt-driver-audit/
+?? husky-dtb-artifact-inventory-20261130-093015.log
+?? husky-dtb-audit-20261106-092530/
+?? husky-dtb-audit-20261106-092605/
+?? husky-dtb-deep-audit-20261106-093101/
+?? husky-dtb-plan-pr-worktree-20261130-143559/
+?? husky-dtb-qualification-20261106-093629/
+?? husky-export-validation-20261019-091455.log
+?? husky-firmware-inspect-20261203-033002/
+?? husky-flash-stack-20261017-205824/
+?? husky-focused-audit-20261108-002732.txt
+?? husky-focused-audit.sh
+?? husky-followup-audit-20261018-002030/
+?? husky-followup-audit-build26-20261018-014227/
+?? husky-group-a-build.sh
+?? husky-group-a-build/
+?? husky-image-backup-work/
+?? husky-image-stack/
+?? husky-initramfs-content-20261019-091721.log
+?? husky-initramfs-diagnostic-20261017-052054.log
+?? husky-integration-audit-20261106-094327/
+?? husky-ipc-kernel-trace-20261201-131909.log
+?? husky-kernel-audit-20261107-235737.txt
+?? husky-kernel-audit.sh
+?? husky-kernel-build-runner-20261128-072325.sh
+?? husky-kernel-build/
+?? husky-kernel-compare-20261020-014046.log
+?? husky-kernel-discovery-20261017-052557.log
+?? husky-kernel-next-audit-20261107-235935.txt
+?? husky-kernel-next-audit.sh
+?? husky-kernel-provenance-20261019-093615.log
+?? husky-kernel-provenance-build22.log
+?? husky-kernel-rebuild-20261017-093742.log
+?? husky-kernel-release-check-20261017-054242.log
+?? husky-kernel-rootfs-install-20261017-192418.log
+?? husky-kernel-upstream-update-20261125-011331.log
+?? husky-kleaf-bootstrap-audit-20261108-040809.log
+?? husky-kleaf-bootstrap-audit.sh
+?? husky-lab-dtbo-plan-pre-ff-20261201-083746.patch
+?? husky-local-mailbox-trace-20261201-135928/
+?? husky-locate-kernel-source-20261108-020735.log
+?? husky-locate-kernel-source.sh
+?? husky-mailbox-path-details-20261201-131741.log
+?? husky-missing-source-recovery-20261109-031632/
+?? husky-missing-source-recovery-audit.sh
+?? husky-missing-source-recovery-continue-run-20261109-080304.log
+?? husky-missing-source-recovery-continue.sh
+?? husky-missing-source-recovery-run-20261109-031632.log
+?? husky-mkinitfs-discovery-20261017-053227.log
+?? husky-mkinitfs-discovery-20261017-054133.log
+?? husky-mkinitfs-failure-context-20261017-053032.log
+?? husky-mkinitfs-inputs-20261017-052953.log
+?? husky-mkinitfs-metadata-20261017-052715.log
+?? husky-mkinitfs-owner-20261017-052843.log
+?? husky-mkinitfs-runtime-20261020-133625/
+?? husky-mkinitfs-targeted-audit-20261017-053811.log
+?? husky-mkinitfs-version-check-20261017-053957.log
+?? husky-module-archive-verification-20261128-122842.txt
+?? husky-module-audit-20261202-104223/
+?? husky-module-compat-audit/
+?? husky-module-compatibility-audit/
+?? husky-native-acquisition-20261007-023519/
+?? husky-native-build/
+?? husky-omamobile-04-repair-report.sh
+?? husky-omamobile-04-report.sh
+?? husky-omamobile-05-integration-audit.sh
+?? husky-omamobile-build.env
+?? husky-omamobile-build/
+?? husky-omamobile-u3-build.sh
+?? husky-omamobile-u3/
+?? husky-omamobile-update-build/
+?? husky-omarchy-focused-reconciliation-launch.log
+?? husky-omarchy-focused-reconciliation.sh
+?? husky-omarchy-pmos-reconciliation-launch.log
+?? husky-omarchy-pmos-reconciliation.sh
+?? husky-omarchy-reconciliation/
+?? husky-online-pr-verification-20261127-123337/
+?? husky-output-provenance-audit-20261108-021801.log
+?? husky-output-provenance-audit.sh
+?? husky-package-origin-audit-20261020-140008/
+?? husky-pmos-install-20261017-192712.log
+?? husky-pmos-install-20261017-192712.log.exit
+?? husky-pmos-install.latest
+?? husky-port-audit-20261013-073459/
+?? husky-port-audit-20261013-074131/
+?? husky-pr-validation-launch.log
+?? husky-pr-validation.sh
+?? husky-pr-validation/
+?? husky-pr298-conflict-inspection-20261127-053324.txt
+?? husky-pr298-order-20261127-064306.txt
+?? husky-prebuilt-kernel-dtb-v1-live.log
+?? husky-private-layout-audit-20261108-042143.log
+?? husky-private-layout-audit.sh
+?? husky-private-symlink-audit-20261108-042519.log
+?? husky-private-symlink-audit.sh
+?? husky-project-audit-20261108-003419.log
+?? husky-project-audit.sh
+?? husky-provenance-audit-20261019-093030.log
+?? husky-provenance-build24-20261020-014233.log
+?? husky-provenance-build24-20261020-014736.log
+?? husky-qm35-consumer-audit-20261203-082620/
+?? husky-qm35-uwb-deep-audit-20261203-081954/
+?? husky-qm35-uwb-deep-audit-20261203-082037/
+?? husky-recipe-review-20261019-093406.log
+?? husky-repo-discovery-20261108-003504.log
+?? husky-repo-discovery.sh
+?? husky-runtime-aoc-acpm-20261201-154431/
+?? husky-secure-world-string-audit-20261201-145416/
+?? husky-security-transport-audit-20261203-033840/
+?? husky-source-audit-20261017-210533/
+?? husky-specific-search-20261201-134458/
+?? husky-st54l-wireless-audit-20261203-081151/
+?? husky-stack-image-inventory-20261018-191359.txt
+?? husky-target-inspection-20261201-134856/
+?? husky-transport-coverage-20261201-135753/
+?? husky-transport-investigation-20261201-135332/
+?? husky-transport-source-trace-20261201-135620/
+?? husky-trusty-mailbox-review-20261201-135039/
+?? husky-u3-binfmt-test/
+?? husky-u3-clang-source-check-20261120-173653.log
+?? husky-u3-clang-source-check.sh
+?? husky-u3-final-preflight-20261121-021934.log
+?? husky-u3-final-preflight-20261121-055417.log
+?? husky-u3-final-preflight.sh
+?? husky-u3-final-preflight.sh.pre-readelf-20261121-055342
+?? husky-u3-finish-modules-20261120-182629.log
+?? husky-u3-finish-modules.sh
+?? husky-u3-kernel-commit-chain-20261121-020905.log
+?? husky-u3-kernel-commit-chain.sh
+?? husky-u3-kernel-provenance-audit-20261121-001549.log
+?? husky-u3-kernel-provenance-audit.sh
+?? husky-u3-module-diagnostic-20261120-172836.log
+?? husky-u3-module-diagnostic.sh
+?? husky-u3-module-permission-fix.sh
+?? husky-u3-recovery-20261120-172630.log
+?? husky-u3-recovery-build.sh
+?? husky-u3-safe-husky-u3-safe-20261120-181227.log
+?? husky-u3-safe-recovery-build.sh
+?? husky-u3-toolchain-check-20261120-173000.log
+?? husky-u3-toolchain-check.sh
+?? husky-ufs-dtb-build/
+?? husky-ufs-dtb-result/
+?? husky-ufs-dtb-validation/
+?? husky-ufs-final-audit-20261127-132444/
+?? husky-ufs-final-audit-20261127-132850/
+?? husky-ufs-pinctrl-inheritance-audit-20261127-131646.log
+?? husky-ufs-pm-guard-audit-20261127-122115/
+?? husky-ufs-pm-guard-audit-v2-20261127-122332/
+?? husky-ufs-pr224/
+?? husky-upstream-integration-audit-20261125-012212.log
+?? husky-upstream-integration-audit.sh
+?? husky-uwb-audit-20261203-041548/
+?? husky-uwb-audit-20261203-042026/
+?? husky-uwb-focused-20261203-075452/
+?? husky-zuma-build-20260923-092555.log
+?? husky-zuma-build-20260923-092555.txt
+?? husky-zuma-gki61176-build-20260923-082550.log
+?? husky-zuma-gki61176-build-latest.log
+?? i+=total
+?? identify-android14-aoc-firmware-loader.sh
+?? identify-lwiz-source-on-d.sh
+?? if
+?? implement-husky-ufs-pr224.sh
+?? import
+?? inspect-aoc-firmware-request-path.sh
+?? inspect-dtbo-plan-conflict.sh
+?? inspect-earlgrey-edn-published-files.sh
+?? inspect-earlgrey-publication-failure.sh
+?? inspect-husky-cp1a-evidence.sh
+?? inspect-husky-dtb-kbuild-target.sh
+?? inspect-husky-evidence-targets.sh
+?? inspect-husky-firmware.sh
+?? inspect-husky-kernel-plan-evidence-v2.sh
+?? inspect-husky-kernel-plan-evidence.sh
+?? inspect-husky-mailbox-paths.sh
+?? inspect-husky-pr1107-audit-report.sh
+?? inspect-husky-pr298-conflict.sh
+?? inspect-husky-pr298-conflicts.sh
+?? inspect-husky-pr298-order.sh
+?? inspect-husky-providence-transport.sh
+?? inspect-husky-runtime-aoc-acpm.sh
+?? inspect-include-resolution-v2.sh
+?? inspect-neo-titan-check.sh
+?? inspect-omamobile-container-access.sh
+?? inspect-omamobile-docker-user.sh
+?? inspect-omamobile-husky-build.sh
+?? inspect-omamobile-runtime.sh
+?? inspect-opentitan-bazel-wrapper.sh
+?? inspect-opentitan-container-workflow.sh
+?? inspect-pr316-dirty-worktree.sh
+?? inspect-pr316-remote-advance.sh
+?? inspect-rust-weaver-call-chain.sh
+?? inspect-sultan-aoc-acpm-provider-build.sh
+?? inspect-sultan-husky-kernel.sh
+?? inspect-v7-seven-differences.sh
+?? inspect-zuma-build-permissions.sh
+?? inspect-zuma-checkpoint-differences.sh
+?? inspect-zuma-container-identity.sh
+?? inspect-zuma-main-advance.sh
+?? inspect-zuma-pr-blocker.sh
+?? inspect-zuma-protocol-revision-state.sh
+?? inspect-zuma-stash-and-paste-artifact.sh
+?? inspect-zuma-sync-conflicts.sh
+?? install-phone.sh
+?? install-pixel8pro-parser-deps-latest.txt
+?? install-pixel8pro-parser-deps.sh
+?? install-repo-and-acquire-grapheneos-a17-v1-live.txt
+?? install-repo-and-acquire-grapheneos-a17-v1.sh
+?? integrate-husky-prs.sh
+?? inventory-husky-dtb-artifacts.sh
+?? inventory-virtual-hardware-lab-plans.sh
+?? inventory-zuma-existing-evidence.sh
+?? "jl\347\356\262=@t\213@\273r\235\325H\313\220\313\262\214\247\016\241\032\026\212\a\320\2762CGc\247\033e\241\234H\203\262\217u\246\302\372\217sk\224]\274\341\247y\030\347\336\237\331\a"
+?? kernel-diagnose.sh
+?? latest-shrinker-baseline-audit.path
+?? latest-shrinker-baseline-review.path
+?? latest-shrinker-commit-api.path
+?? latest-shrinker-deadlock-review.path
+?? latest-shrinker-lock-review.path
+?? latest-shrinker-remote-review.path
+?? latest-shrinker-upstream-patches.path
+?? ldfw-fetch-complete-set.sh
+?? ldfw-fetch-sources.sh
+?? ldfw-finalize-source-set.sh
+?? ldfw-format-trace-20261201-151648/
+?? ldfw-secure-camera-deep-dive.sh
+?? ldfw-secure-camera-disassemble.sh
+?? ldfw-secure-camera-xref.sh
+?? ldfw-secure-camera-xref/
+?? ldfw-smc-ipc-dispatch-audit.sh
+?? ldfw-win32t-glue-audit.sh
+?? ldfw-zuma-husky-source-compare.sh
+?? linux-google-husky-6.1.0-r0.apk
+?? linux-google-husky-6.1.0-r1.apk
+?? linux-google-husky-6.12.0_git20261013-r0.apk
+?? linux-google-husky-6.19.0_git20261015-r0.apk
+?? live-dump-mailbox-search-20261201-131626.log
+?? local-weaver-gsc-search-20261201-161648/
+?? locate-husky-kernel-on-d.sh
+?? logs/
+?? lwiz-device-tree-inventory-20261203-060532/
+?? lwiz-device-tree-pipeline-d-20261201-170132.log
+?? lwiz-device-tree-pipeline-d.sh
+?? lwiz-device-tree-pipeline.sh
+?? lwiz-inventory-20261201-165858/
+?? make_husky_images.sh
+?? make_script.py
+?? merge-husky-pr261.sh
+?? mikethi-combined-merge-tests/
+?? mikethi-omamobile-audit/
+?? mikethi-pr-compatibility/
+?? mikethi-pr-merge-tests/
+?? mikethi/
+?? missing-repos-clone.log
+?? "m\216\256w=\217"
+?? omamobile-add-kmod-to-build-image.sh
+?? omamobile-dipper-build-profile.sh
+?? omamobile-dipper-build-profile/
+?? omamobile-dipper-prerequisite-audit.sh
+?? omamobile-dipper-prerequisite-audit/
+?? omamobile-docker-identity-audit.sh
+?? omamobile-dts-pr-audit/
+?? omamobile-husky-branch-matrix-20261115-020847.log
+?? omamobile-husky-branch-matrix.sh
+?? omamobile-husky-build-20261114-083615.log
+?? omamobile-husky-build-20261114-083729.log
+?? omamobile-husky-build-audit/
+?? omamobile-husky-build-inspection-20261128-074606.log
+?? omamobile-husky-candidate-build.sh
+?? omamobile-husky-candidate-build/
+?? omamobile-husky-candidate-validation.sh
+?? omamobile-husky-compat-audit.sh
+?? omamobile-husky-deep-audit-20261127-102259/
+?? omamobile-husky-driver-coverage-audit.sh
+?? omamobile-husky-dt-driver-audit.sh
+?? omamobile-husky-dtb-diagnostic-20261115-014453.log
+?? omamobile-husky-dtb-diagnostic.sh
+?? omamobile-husky-dts-candidates-20261114-192610.txt
+?? omamobile-husky-export.log
+?? omamobile-husky-export/
+?? omamobile-husky-finish-20261114-192557.log
+?? omamobile-husky-finish-20261114-195428.log
+?? omamobile-husky-flashable/
+?? omamobile-husky-full-build.sh
+?? omamobile-husky-full-build/
+?? omamobile-husky-integration-audit/
+?? omamobile-husky-integration-check-20261115-021621.log
+?? omamobile-husky-integration-check-20261115-021758.log
+?? omamobile-husky-integration-check.sh
+?? omamobile-husky-integration-inventory-run.log
+?? omamobile-husky-integration-inventory.sh
+?? omamobile-husky-integration/
+?? omamobile-husky-kernel/
+?? omamobile-husky-module-backups/
+?? omamobile-husky-module-compatibility-audit.sh
+?? omamobile-husky-module-compatibility-audit.sh.pre-layout-fix-20261128-135531
+?? omamobile-husky-modules-rebuild-20261128-134543.log
+?? omamobile-husky-modules-rebuild.sh
+?? omamobile-husky-native-build-20261114-212944.log
+?? omamobile-husky-native-build-20261114-223312.log
+?? omamobile-husky-patch-equivalence-20261115-024407.log
+?? omamobile-husky-patch-equivalence.sh
+?? omamobile-husky-pr-audit-20261127-102151/
+?? omamobile-husky-pr-integration-20261126-095108/
+?? omamobile-husky-pr-refresh-20261127-052911.log
+?? omamobile-husky-pr-refresh-20261127-052911/
+?? omamobile-husky-stock-integration-audit-run-20261115-093247.log
+?? omamobile-husky-stock-integration-audit.sh
+?? omamobile-husky-validation/
+?? omamobile-initramfs-mtime-check.sh
+?? omamobile-initramfs-mtime-check/
+?? omamobile-integration-matrix-20261127-102916/
+?? omamobile-integration-matrix-20261127-103009/
+?? omamobile-integration-matrix-20261127-103246/
+?? omamobile-kernel-branch-check-20261115-020505.log
+?? omamobile-kernel-branch-check.sh
+?? omamobile-kernel/
+?? omamobile-main-build-audit/
+?? omamobile-output-diagnostics-20261114-094020.log
+?? omamobile-output-symlink-repair-20261114-223303.log
+?? omamobile-pr1107-review-20261127-103910/
+?? omamobile-pruner-optimization-check.sh
+?? omamobile-pruner-optimization-check/
+?? omamobile-real-search-audit/
+?? omamobile-repository-traversal-audit.sh
+?? omamobile-repository-traversal-audit/
+?? omamobile-safety-review/
+?? omamobile-search-deep-audit-repaired/
+?? omamobile-search-deep-audit/
+?? omamobile-search-efficiency-audit/
+?? omamobile-toolchain-fetch-20261125-071204.log
+?? omamobile-traversal-context-review.sh
+?? omamobile-traversal-context-review/
+?? omamobile-traversal-scope-deep-review.sh
+?? omamobile-traversal-scope-deep-review/
+?? omamobile-vdso-investigation-run.log
+?? omamobile-vdso-investigation.sh
+?? omamobile/
+?? omarchy-workspace/
+?? opentitan-container-workflow-20261201-115627.log
+?? opentitan-earlgrey-image-build-20261201-121442.log
+?? opentitan-pinned-toolchain-audit-20261201-115041.log
+?? opentitan-qemu-bringup.sh
+?? opentitan/
+?? p=sys.argv[1]
+?? pack-kernel-boot.sh
+?? package-omamobile-husky-build.sh
+?? patch-husky-gki61176-a17-v1-latest.txt
+?? patch-husky-gki61176-a17-v1.sh
+?? patch-husky-gki61176-a17-v2.sh
+?? pixel8pro-android-boot-editor/
+?? pixel8pro-aosp-provenance-audit-20260915-062407/
+?? pixel8pro-aosp-provenance-latest.txt
+?? pixel8pro-aosp-provenance-v1-latest.txt
+?? pixel8pro-architecture-audit-console.txt
+?? pixel8pro-avb-usage-flow-audit-20260915-041716/
+?? pixel8pro-avb-usage-flow-audit-latest.txt
+?? pixel8pro-boot-editor-architecture-audit-20260915-035707/
+?? pixel8pro-boot-editor-v3-console.txt
+?? pixel8pro-boot-vbmeta-blockers-v1-20260915-055245/
+?? pixel8pro-boot-vbmeta-keypath-audit-v1-20260915-054650/
+?? pixel8pro-boot-vbmeta-keypath-audit-v2-20260915-054832/
+?? pixel8pro-bootv3-gki-avb-audit-20260915-041339/
+?? pixel8pro-bootv3-gki-avb-audit-latest.txt
+?? pixel8pro-bootv4-husky-audit-20260915-042209/
+?? pixel8pro-bootv4-husky-audit-latest.txt
+?? pixel8pro-factory-native-cli-v1-20260915-063637/
+?? pixel8pro-factory-native-cli-v1-latest.txt
+?? pixel8pro-factory-native-cli-v2-20260915-064340/
+?? pixel8pro-factory-native-cli-v2-latest.txt
+?? pixel8pro-factory-native-cli-v3-20260915-064524/
+?? pixel8pro-factory-native-cli-v3-latest.txt
+?? pixel8pro-factory-rooted-parser-v1-20260915-063008/
+?? pixel8pro-factory-rooted-parser-v1-latest.txt
+?? pixel8pro-gki-producer-consumer-audit-20260915-041907/
+?? pixel8pro-gki-producer-consumer-audit-latest.txt
+?? pixel8pro-husky-assumption-audit-20260915-040924/
+?? pixel8pro-husky-assumption-audit-latest.txt
+?? pixel8pro-husky-factory-parser-v1-20260915-053847/
+?? pixel8pro-husky-factory-parser-v1-latest.txt
+?? pixel8pro-husky-real-image-audit-20260915-042740/
+?? pixel8pro-husky-real-image-audit-latest.txt
+?? pixel8pro-parser-compat-patch-v2-20260915-060312/
+?? pixel8pro-parser-compat-patch-v2-latest.txt
+?? pixel8pro-parser-path-fix-v1-20260915-055829/
+?? pixel8pro-parser-path-fix-v1-latest.txt
+?? pixel8pro-parser-path-resolution-v3-20260915-060828/
+?? pixel8pro-parser-path-resolution-v3-latest.txt
+?? pixel8pro-parser-path-resolution-v4-20260915-061154/
+?? pixel8pro-parser-path-resolution-v4-latest.txt
+?? pixel8pro-parser-real-images-20260915-043330/
+?? pixel8pro-parser-real-images-latest.txt
+?? pixel8pro-parser-real-images-v2-20260915-043413/
+?? pixel8pro-parser-real-images-v2-latest.txt
+?? pixel8pro-parser-real-images-v3-20260915-051359/
+?? pixel8pro-parser-real-images-v4-20260915-052839/
+?? pixel8pro-parser-real-images-v4-latest.txt
+?? pixel8pro-parser-runtime-cwd-v1-20260915-064905/
+?? pixel8pro-parser-runtime-cwd-v1-latest.txt
+?? pixel8pro-parser-source-console.txt
+?? pixel8pro-parser-source-review-20260915-035909/
+?? pixel8pro-parser-summary-console.txt
+?? pixel8pro-real-v4-avb-descriptors-audit-20260915-042951/
+?? pixel8pro-real-v4-avb-descriptors-audit-latest.txt
+?? pixel8pro-relative-paths-v1-20260915-055525/
+?? pixel8pro-rooted-parser-v1-20260915-065832/
+?? pixel8pro-rooted-parser-v1-20260919-115401/
+?? pixel8pro-rooted-parser-v1-latest.txt
+?? pixel8pro-v4-avb-descriptor-flow-audit-20260915-042413/
+?? pixel8pro-v4-avb-descriptor-flow-audit-latest.txt
+?? pmbootstrap/
+?? pmbootstrap_husky_backup_20261016_032001.zip
+?? pmbootstrap_native_chroot_backup.tar.gz
+?? pmos-build-run-build25-20261020-015427.log
+?? pmos-build-run-build25-20261020-021846.log
+?? pmos-build-run/
+?? pmos-husky-build/
+?? pmos_build_ws/
+?? pmosv1.sh
+?? port-husky-ufs-sleep-state.sh
+?? postmarketos-husky/
+?? pr298-stage-1-max77759_charger.c
+?? pr298-stage-2-max77759_charger.c
+?? pr298-stage-3-max77759_charger.c
+?? pr316-commit-message.after
+?? pr316-commit-message.before
+?? prepare-husky-pr1107-worktree.sh
+?? prepare-zuma-github-sync.sh
+?? printf
+?? publish-earlgrey-edn-log-correction.sh
+?? publish-earlgrey-evidence-preserving-logs.sh
+?? publish-earlgrey-ignored-logs.sh
+?? publish-earlgrey-zuma-plan-and-log.sh
+?? publish-husky-dtb-plan-reconciliation-pr.sh
+?? publish-husky-evidence-reviewed.sh
+?? publish-husky-evidence-to-main.sh
+?? publish-husky-lab-integration.sh
+?? publish-lwiz-device-tree-lab.sh
+?? publish-omarchy-earlgrey-toolchain-audit.sh
+?? publish-zuma-husky-lab-pr.sh
+?? publish-zuma-local-to-github.sh
+?? push-staged-husky-lab.sh
+?? push-verified-husky-ufs-pr.sh
+?? "p\337H\371#\235\207\235\247\a\271\232\223\357\314Mn\305jU\206_T\t\246L\232\177\360[T\002\355\271\0249\370\251\201k\373\0237!"
+?? read-husky-plans-after-pr1107.sh
+?? reconcile-husky-lab-integration.sh
+?? reconstruct-and-publish-earlgrey-edn-report.sh
+?? recover-earlgrey-zuma-publication.sh
+?? refine-husky-pr1107-review.sh
+?? regenerate-and-publish-earlgrey-edn-report.sh
+?? repair-and-rerun-husky-pr1107-audit.sh
+?? repair-build102.sh
+?? repair-husky-evidence-worktree.sh
+?? repair-integration-matrix-script.sh
+?? repair-omamobile-search-deep-audit.sh
+?? rerun-husky-pr1107-audit.sh
+?? resolve-android14-aoc-core-and-acpm.sh
+?? resolve-husky-dtbo-plan.sh
+?? resolve-husky-pr298-conflict.sh
+?? resolve-sultan-aoc-mailbox-channels.sh
+?? resume-earlgrey-capability-inventory.sh
+?? resume-omarchy-earlgrey-publication.sh
+?? retry-husky-ufs-dtb-build.sh
+?? review-husky-evidence-staged.sh
+?? review-omamobile-plans.sh
+?? revise-zuma-lab-protocol-spec.sh
+?? run-husky-kernel-20261125.sh
+?? run-omamobile-install.sh
+?? run-pixel8pro-husky-factory-parser-v1.sh
+?? run-pixel8pro-parser-real-images-v2.sh
+?? run-pixel8pro-parser-real-images-v3-latest.txt
+?? run-pixel8pro-parser-real-images-v3.sh
+?? run-pixel8pro-parser-real-images-v4.sh
+?? run-pixel8pro-parser-real-images.sh
+?? run-zumapro-reconcile.sh
+?? run_zuma_final.sh
+?? run_zuma_fix.sh
+?? rust-weaver-call-chain-20261201-163251/
+?? search-android14-aoc-loader-layout.sh
+?? search-android14-aoc-loader-tight.sh
+?? search-husky-live-dump.sh
+?? search-local-weaver-gsc-repos.sh
+?? setup_zuma_emulation.sh
+?? show-earlgrey-evidence-rows.sh
+?? show-gsc-nos-report.sh
+?? show-latest-weaver-report.sh
+?? show-omamobile-search-priority-review.sh
+?? show-sultan-aoc-mailbox-chain.sh
+?? show-v7-content-diffs.sh
+?? show-zuma-completion-evidence-review.sh
+?? shrinker-baseline-audit-20261010-095720/
+?? shrinker-baseline-review-20261010-101541/
+?? shrinker-commit-api-20261010-101929/
+?? shrinker-deadlock-review-20261010-101410/
+?? shrinker-dependency-audit-20261009-095214.log
+?? shrinker-dependency-audit-20261009-095214/
+?? shrinker-followup-audit-20261010-094034/
+?? shrinker-history-audit-20261010-102116/
+?? shrinker-lock-audit-20261009-094242.log
+?? shrinker-lock-audit-20261009-094844.log
+?? shrinker-lock-audit-20261009-094844/
+?? shrinker-lock-diff-audit-20261013-004807/
+?? shrinker-lock-path-audit-20261010-093503.log
+?? shrinker-lock-path-audit-20261010-093503/
+?? shrinker-lock-review-20261010-101122/
+?? shrinker-remote-review-20261010-101702/
+?? shrinker-upstream-patches-20261010-101808/
+?? smc.notif_irq
+?? smc.sec_caps
+?? snapshot-husky-zuma-cp2a260805-v1-latest.log
+?? snapshot-husky-zuma-cp2a260805-v1.sh
+?? src/
+?? stage-grapheneos-husky-gki61176-a17-prebuilt-v1-live.txt
+?? stage-grapheneos-husky-gki61176-a17-prebuilt-v1.sh
+?? stage_and_validate_husky.sh
+?? stock_unpack/
+?? stop-stalled-husky-audits.sh
+?? "stream\r"
+?? sultan-aoc-acpm-provider-20261201-154051/
+?? sultan-aoc-channel-map-20261201-141939/
+?? sultan-aoc-logical-map-20261201-142131/
+?? sultan-aoc-mailbox-acpm-suspend-20261201-143323/
+?? sultan-aoc-mailbox-chain-20261201-141731/
+?? sultan-aoc-service-irq-routing-20261201-142237/
+?? sultan-aoc-service-routing-next-20261201-142545/
+?? sultan-decisive-findings-20261201-141551/
+?? sultan-gsc-ioctl-provider-20261201-163507/
+?? sultan-husky-kernel-inspection-20261201-140333/
+?? sultan-husky-transport-audit-20261201-141411/
+?? sultan-kernel-origin-20261201-140447/
+?? sultan-source-fetch-20261201-140611/
+?? sultan-source-fetch-20261201-140716/
+?? sultan-source-fetch-20261201-140818/
+?? sultan-transport-decisive-findings.sh
+?? sultan-transport-evidence-20261201-141503/
+?? sultan17_full_repo/
+?? summarize-pixel8pro-parser-review.sh
+?? sync-husky-lab-to-github.sh
+?? sync-zuma-local-with-github.sh
+?? sync-zuma-preserving-work.sh
+?? "s\274\b\016\212\351\352\360\241AC\313\272y\a\257q\332\364RO\374\272\302IpXlg\371\267\026\304\200\033A\201\220\322F5eio\341\372\235\243\205\352a\215\004z\230\251g\315\270=O\223o\016\335\t\003\206\321 )\217\335P7\377\352\263v\3009<\r\244\225\203g\025\022Z0a\363\030\304h\276I\300\317\360\215[\v\337\357,\304|\325\273\314\213\231\304\366&\231\256\024q\323\266\337\003\3373\225\246\242\324a7\236\241\256F\257\222\033\376|\027\374h\212\031"
+?? test-omamobile-combined-merges.sh
+?? test-omamobile-keep-id.sh
+?? test-omamobile-pr-merges.sh
+?? test-pixel8pro-factory-native-cli-v1.sh
+?? test-pixel8pro-factory-native-cli-v2.sh
+?? test-pixel8pro-factory-native-cli-v3.sh
+?? test-pixel8pro-factory-rooted-parser-v1.sh
+?? test-pixel8pro-rooted-parser-v1.sh
+?? test-zuma-container-access.sh
+?? test-zuma-rootless-mapping.sh
+?? titan-documentation-update-2026-11-29-013521.log
+?? trace-android14-aoc-daemon-and-insmod.sh
+?? trace-android14-aoc-module-init.sh
+?? trace-aoc-acpm-provider-transport.sh
+?? trace-aoc-firmware-request-path.sh
+?? trace-aoc-firmware-trigger.sh
+?? trace-gsc-ioctl-endpoints.sh
+?? trace-gsc-nos-secure-world.sh
+?? trace-gsc-nos.sh
+?? trace-husky-local-mailbox-sources.sh
+?? trace-husky-secure-world-strings.sh
+?? trace-husky-transport-implementations.sh
+?? trace-husky-trusty-mailbox-evidence.sh
+?? trace-ldfw-container-format.sh
+?? trace-sultan-aoc-logical-channel-map.sh
+?? trace-sultan-aoc-mailbox-chain.sh
+?? trace-sultan-aoc-service-irq-routing.sh
+?? trace-sultan-aoc-service-routing-next.sh
+?? trace-sultan-gsc-ioctl-provider.sh
+?? trace-sultan-kernel-origin.sh
+?? trace-zuma-acpm-aoc-gsa.sh
+?? twrp_device_google_pixels/
+?? ufs-updater-audit-20261203-071526/
+?? ufs-updater-audit-20261203-071843/
+?? ufs-updater-audit-20261203-072244/
+?? ufs-updater-audit-20261203-072327/
+?? unhumans-diff-audit-20260919-133013.txt
+?? unhumans-diff-audit-20260919-133013/
+?? unhumans-diff-audit-v2-20260919-133153.txt
+?? unhumans-diff-audit-v2-20260919-133153/
+?? update-and-build-husky.sh
+?? update-and-publish-zuma-pr.sh
+?? update-earlgrey-hardware-plan.sh
+?? update-husky-dtbo-omarchy-plan.sh
+?? update-husky-kernel-upstream.sh
+?? update-husky-new-prs.sh
+?? update-pr316-description.sh
+?? update-titan-repo-docs.sh
+?? update-zuma-husky-readme-roadmap.sh
+?? validate-husky-ufs-sleep-dtb.sh
+?? verify-husky-aoc-alias-consumers.sh
+?? verify-husky-module-archive.sh
+?? verify-husky-modules-order.sh
+?? verify-husky-ufs-audit-local-source.sh
+?? verify-husky-ufs-pr-evidence.sh
+?? verify-omamobile-toolchain.sh
+?? verify-zuma-preservation.sh
+?? verilator/
+?? view-earlgrey-build.sh
+?? view-husky-group-a-build.sh
+?? view-husky-u3.sh
+?? view-opentitan-google-husky-import.sh
+?? view.sh
+?? vmscan-shrinker-mutex.patch
+?? zuma-acpm-aoc-gsa-20261201-132529.log
+?? zuma-acpm-mailbox-trace-20261201-132415.log
+?? zuma-bringup-readiness.sh
+?? zuma-earlgrey-hardware-plan-20261130/
+?? zuma-husky-bootstrap-resources.sh
+?? zuma-husky-check-existing-repos.sh
+?? zuma-husky-cp2a260805-husky-tree-20260923/
+?? zuma-husky-evidence-worktree-20261130-105457/
+?? zuma-husky-git-recovery/
+?? zuma-husky-github-project-20261129-002849.log
+?? zuma-husky-gki61176-a17-audit-20260923-075918/
+?? zuma-husky-gki61176-a17-audit-20260923-080003/
+?? zuma-husky-gki61176-a17-audit-20260923-080005/
+?? zuma-husky-gki61176-a17-audit-20260923-080403/
+?? zuma-husky-gki61176-a17-v5-live.log
+?? zuma-husky-source-provenance-v1-20260923-084838.txt
+?? zuma-husky-virtual-hardware-lab-completion-20261201-022615/
+?? zuma-husky-virtual-hardware-lab/
+?? zuma-husky-weaver-pr-worktree/
+?? zuma-re/
+?? zuma-sync-checkpoints/
+?? zuma_emulation_project/
+?? zumapro-reconcile/
+?? }
+?? "\210T\347\a\032\225\031\230\v\376\347"
+?? "\211\320\305_\354s\306o"
+?? "\217k\022\fQ#\312"
+?? "\227\357\251iw\352\215"
+?? "\230\350_\263=\336H"
+?? "\2352!\340\207\177W23\r\272FH"
+?? "\256k\363\216\b\366"
+?? "\300%\353\223q"
+?? "\330\276h\204\367\337\323\a\227\035"
+?? "\344?\343\200\351b\327PX\254G"
+?? "\351\300\346\a8\307\247\034\337\247\0330=\307\332\315icQ\017\177"
+?? "\360@u_\321\325"
+?? "\362#\360\aS\214\346\025R*\366\231\f\360\231\252\363\257"
+$ git -C /home/builder log -8 --date=iso-strict --format=%h %ad %an %s -- /home/builder/lwiz-device-tree-pipeline.sh
+fatal: your current branch 'master' does not have any commits yet
+
+=== 3. FILE-CREATION / PATHNAME OPERATIONS IN CURRENT PIPELINE ===
+7:# No build, flash, reboot, or modification of source files / active .config.
+10:KERNEL="$HOME/omamobile-kernel/linux"
+12:OUT="$HOME/lwiz-device-tree-inventory-$STAMP"
+14:mkdir -p "$OUT"
+16:exec > >(tee -a "$LOG") 2>&1
+39:    echo "WARNING: kernel source not found at $KERNEL"
+112:        if path.stat().st_size > MAX_TEXT:
+121:        with path.open("rb") as f:
+155:(out / "input_manifest.json").write_text(
+159:# Stage 1: parse state variables and source evidence.
+174:                    if len(hits) >= 300:
+176:            if len(hits) >= 300:
+184:(out / "lwiz_state_map.json").write_text(
+188:# Extract DT-compatible strings and resource references.
+210:(out / "dt_compatible_inventory.json").write_text(
+213:(out / "dt_resource_properties.json").write_text(
+245:    # The property is evidence that a resource relationship is declared,
+264:# Stage 3: match Linux kernel drivers and source symbols.
+284:                if len(found) >= 12:
+301:        add_edge(state_ref, sid, "keyword/source match",
+306:(out / "lwiz_driver_matches.json").write_text(
+345:(out / "lwiz_config_requirements.json").write_text(
+349:with (out / "lwiz_config_requirements.txt").open("w") as f:
+373:(out / "lwiz_vm_hardware_model.json").write_text(
+385:with candidate_path.open("w") as f:
+387:    f.write("# Generated from source keyword/Kconfig correlation.\n")
+405:(out / "lwiz_dependency_graph.json").write_text(
+410:with (out / "lwiz_dependency_graph.dot").open("w") as f:
+419:        f.write(f'  "{a}" -> "{b}" [label="{label}"];\n')
+435:(out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+443:        print(f"{p.name:40s} {p.stat().st_size:>12,} bytes")
+454:echo "No source files or active kernel configuration were modified."
+
+=== 4. SHELL TOKEN / FIND EXPRESSION CONTEXT ===
+--- Discovery script ---
+     1	#!/usr/bin/env bash
+     2	# READ-ONLY D: source discovery. No changes to files.
+     3	set -u
+     4	umask 077
+     5	
+     6	ROOT="/mnt/d"
+     7	echo "===== IDENTIFY LWIZ SOURCE ON D: ====="
+     8	date --iso-8601=seconds
+     9	
+    10	if [[ ! -d "$ROOT" ]]; then
+    11	    echo "ERROR: $ROOT is not mounted."
+    12	    exit 1
+    13	fi
+    14	
+    15	echo
+    16	echo "===== 1. D: MOUNT ====="
+    17	findmnt "$ROOT" 2>/dev/null || mount | grep -F "$ROOT" || true
+    18	
+    19	echo
+    20	echo "===== 2. D: TOP-LEVEL CONTENTS ====="
+    21	ls -lah "$ROOT" 2>&1 | head -100
+    22	
+    23	echo
+    24	echo "===== 3. LIKELY SOURCE DIRECTORIES ====="
+    25	find "$ROOT" -maxdepth 8 -type d \
+    26	    \( -iname '*tidl*' \
+    27	       -o -iname '*lwiz*' \
+    28	       -o -iname '*expanded*region*' \
+    29	       -o -iname 'readboot' \) \
+    30	    -not -path '*/.git/*' \
+    31	    -not -path '*/$RECYCLE.BIN/*' \
+    32	    -print 2>/dev/null | head -200
+    33	
+    34	echo
+    35	echo "===== 4. DEVICE-TREE FILE LOCATIONS (MAX DEPTH 8) ====="
+    36	find "$ROOT" -maxdepth 8 -type f \
+    37	    \( -iname '*.dts' -o -iname '*.dtsi' \
+    38	       -o -iname '*.dtso' -o -iname '*.dtb' \
+    39	       -o -iname '*.dtbo' \) \
+    40	    -not -path '*/.git/*' \
+    41	    -not -path '*/$RECYCLE.BIN/*' \
+    42	    -print 2>/dev/null | head -200
+    43	
+    44	echo
+    45	echo "===== 5. POSSIBLE INVENTORY / REGION FILES ====="
+    46	find "$ROOT" -maxdepth 8 -type f \
+    47	    \( -iname '*region*' -o -iname '*inventory*' \
+    48	       -o -iname '*state*' -o -iname '*lwiz*' \) \
+    49	    -not -path '*/.git/*' \
+    50	    -not -path '*/$RECYCLE.BIN/*' \
+    51	    -print 2>/dev/null | head -200
+    52	
+    53	echo
+    54	echo "===== END ====="
+
+=== 5. ALL CURRENT PIPELINE LINES WITH NUMBERING ===
+     1	#!/usr/bin/env bash
+     2	set -Eeuo pipefail
+     3	umask 077
+     4	
+     5	# LWIZ DEVICE TREE STATE INVENTORY
+     6	# READ-ONLY INPUT AUDIT
+     7	# No build, flash, reboot, or modification of source files / active .config.
+     8	
+     9	SRC="/root/readboot/tidl_expanded_regions"
+    10	KERNEL="$HOME/omamobile-kernel/linux"
+    11	STAMP="$(date +%Y%m%d-%H%M%S)"
+    12	OUT="$HOME/lwiz-device-tree-inventory-$STAMP"
+    13	
+    14	mkdir -p "$OUT"
+    15	LOG="$OUT/run.log"
+    16	exec > >(tee -a "$LOG") 2>&1
+    17	
+    18	echo "============================================================"
+    19	echo "LWIZ DEVICE TREE STATE INVENTORY"
+    20	echo "============================================================"
+    21	echo "Date:   $(date --iso-8601=seconds)"
+    22	echo "Input:  $SRC"
+    23	echo "Kernel: $KERNEL"
+    24	echo "Output: $OUT"
+    25	echo
+    26	
+    27	if [[ ! -d "$SRC" ]]; then
+    28	    echo "ERROR: input directory does not exist: $SRC"
+    29	    exit 1
+    30	fi
+    31	
+    32	if [[ ! -r "$SRC" || ! -x "$SRC" ]]; then
+    33	    echo "ERROR: input directory is not readable/traversable by $(id -un)."
+    34	    echo "Check permissions on /root, /root/readboot and the input directory."
+    35	    exit 1
+    36	fi
+    37	
+    38	if [[ ! -d "$KERNEL" ]]; then
+    39	    echo "WARNING: kernel source not found at $KERNEL"
+    40	    echo "The input inventory will run, but driver and Kconfig matching will be limited."
+    41	fi
+    42	
+    43	export LWIZ_SRC="$SRC"
+    44	export LWIZ_KERNEL="$KERNEL"
+    45	export LWIZ_OUT="$OUT"
+    46	
+    47	python3 - <<'PY'
+    48	import os, re, json, hashlib
+    49	from pathlib import Path
+    50	from collections import defaultdict
+    51	
+    52	src = Path(os.environ["LWIZ_SRC"])
+    53	kernel = Path(os.environ["LWIZ_KERNEL"])
+    54	out = Path(os.environ["LWIZ_OUT"])
+    55	
+    56	TEXT_EXTS = {
+    57	    ".dts", ".dtsi", ".dtso", ".yaml", ".yml", ".txt", ".json",
+    58	    ".conf", ".config", ".h", ".c", ".cc", ".cpp", ".mk", ".xml",
+    59	    ".md", ".defconfig", ".cfg"
+    60	}
+    61	MAX_TEXT = 8 * 1024 * 1024
+    62	
+    63	groups = {
+    64	    "state": {
+    65	        "watchdog": ["watchdog", "wdt"],
+    66	        "thermal": ["thermal", "cooling", "trip-point", "throttle"],
+    67	        "Trusty": ["trusty", "trusty-ipc"],
+    68	        "TIPC": ["tipc", "trusty-ipc"],
+    69	        "Keymaster": ["keymaster", "km4"],
+    70	        "Secretkeeper": ["secretkeeper", "secret-keeper"],
+    71	        "GSA_GSC": ["gsa", "gsc", "google-security"],
+    72	        "boot_state": ["boot-state", "bootmode", "boot-mode", "chosen",
+    73	                       "androidboot", "bootargs", "verifiedboot"]
+    74	    },
+    75	    "control": {
+    76	        "clocks": ["clock", "clocks", "assigned-clocks", "clock-names"],
+    77	        "PLL": ["pll", "pll-clock"],
+    78	        "regulators": ["regulator", "regulators", "supply"],
+    79	        "DVFS": ["dvfs", "opp-table", "operating-points", "devfreq"],
+    80	        "reset": ["reset", "resets", "reset-gpios"],
+    81	        "GPIO": ["gpio", "gpios", "gpio-hog"]
+    82	    },
+    83	    "resource": {
+    84	        "reserved_memory": ["reserved-memory", "memory-region", "no-map"],
+    85	        "DMA": ["dma", "dma-ranges", "dma-coherent", "iommus"],
+    86	        "IOMMU": ["iommu", "iommus", "iommu-map", "iommu-group"]
+    87	    }
+    88	}
+    89	
+    90	driver_terms = {
+    91	    "watchdog": ["watchdog", "wdt"],
+    92	    "thermal": ["thermal", "cooling", "trip-point"],
+    93	    "Trusty": ["trusty", "trusty-ipc"],
+    94	    "TIPC": ["tipc"],
+    95	    "Keymaster": ["keymaster"],
+    96	    "Secretkeeper": ["secretkeeper", "secret-keeper"],
+    97	    "GSA_GSC": ["gsa", "gsc"],
+    98	    "boot_state": ["bootargs", "chosen", "verifiedboot", "boot-mode"],
+    99	    "clocks": ["clock", "clk"],
+   100	    "PLL": ["pll"],
+   101	    "regulators": ["regulator"],
+   102	    "DVFS": ["dvfs", "devfreq", "opp-table"],
+   103	    "reset": ["reset-controller", "reset"],
+   104	    "GPIO": ["gpio"],
+   105	    "reserved_memory": ["reserved-memory", "memory-region"],
+   106	    "DMA": ["dma", "dmaengine"],
+   107	    "IOMMU": ["iommu", "io-pgtable"]
+   108	}
+   109	
+   110	def read_text(path):
+   111	    try:
+   112	        if path.stat().st_size > MAX_TEXT:
+   113	            return None
+   114	        return path.read_text(errors="replace")
+   115	    except (OSError, UnicodeError):
+   116	        return None
+   117	
+   118	def sha256(path):
+   119	    h = hashlib.sha256()
+   120	    try:
+   121	        with path.open("rb") as f:
+   122	            for chunk in iter(lambda: f.read(1024 * 1024), b""):
+   123	                h.update(chunk)
+   124	        return h.hexdigest()
+   125	    except OSError:
+   126	        return None
+   127	
+   128	def files_under(root):
+   129	    result = []
+   130	    for base, dirs, names in os.walk(root, followlinks=False):
+   131	        dirs[:] = [d for d in dirs if not (Path(base) / d).is_symlink()]
+   132	        for name in names:
+   133	            p = Path(base) / name
+   134	            if p.is_file() and not p.is_symlink():
+   135	                result.append(p)
+   136	    return sorted(result)
+   137	
+   138	source_files = files_under(src)
+   139	inventory = []
+   140	source_text = []
+   141	
+   142	for p in source_files:
+   143	    rel = str(p.relative_to(src))
+   144	    size = p.stat().st_size
+   145	    inventory.append({
+   146	        "path": rel,
+   147	        "size_bytes": size,
+   148	        "sha256": sha256(p)
+   149	    })
+   150	    if p.suffix.lower() in TEXT_EXTS or p.name in ("Makefile", "Kconfig"):
+   151	        data = read_text(p)
+   152	        if data is not None:
+   153	            source_text.append((rel, data))
+   154	
+   155	(out / "input_manifest.json").write_text(
+   156	    json.dumps(inventory, indent=2) + "\n"
+   157	)
+   158	
+   159	# Stage 1: parse state variables and source evidence.
+   160	state_map = {}
+   161	for category, items in groups.items():
+   162	    state_map[category] = {}
+   163	    for label, terms in items.items():
+   164	        hits = []
+   165	        for rel, data in source_text:
+   166	            for n, line in enumerate(data.splitlines(), 1):
+   167	                low = line.lower()
+   168	                if any(t.lower() in low for t in terms):
+   169	                    hits.append({
+   170	                        "file": rel,
+   171	                        "line": n,
+   172	                        "text": line.strip()[:500]
+   173	                    })
+   174	                    if len(hits) >= 300:
+   175	                        break
+   176	            if len(hits) >= 300:
+   177	                break
+   178	        state_map[category][label] = {
+   179	            "detected": bool(hits),
+   180	            "evidence_count_capped": len(hits),
+   181	            "evidence": hits
+   182	        }
+   183	
+   184	(out / "lwiz_state_map.json").write_text(
+   185	    json.dumps(state_map, indent=2) + "\n"
+   186	)
+   187	
+   188	# Extract DT-compatible strings and resource references.
+   189	dt_properties = defaultdict(list)
+   190	compatible_records = []
+   191	phandle_properties = {
+   192	    "clocks", "assigned-clocks", "resets", "power-domains",
+   193	    "iommus", "memory-region", "mboxes", "interrupt-parent",
+   194	    "phys", "dmas", "pwms", "gpio", "gpios"
+   195	}
+   196	
+   197	for rel, data in source_text:
+   198	    for n, line in enumerate(data.splitlines(), 1):
+   199	        m = re.search(r'compatible\s*=\s*"([^"]+)"', line)
+   200	        if m:
+   201	            compatible_records.append({
+   202	                "file": rel, "line": n, "compatible": m.group(1)
+   203	            })
+   204	        prop = re.match(r"\s*([a-zA-Z0-9,_-]+)\s*=", line)
+   205	        if prop and prop.group(1) in phandle_properties:
+   206	            dt_properties[prop.group(1)].append({
+   207	                "file": rel, "line": n, "text": line.strip()[:500]
+   208	            })
+   209	
+   210	(out / "dt_compatible_inventory.json").write_text(
+   211	    json.dumps(compatible_records, indent=2) + "\n"
+   212	)
+   213	(out / "dt_resource_properties.json").write_text(
+   214	    json.dumps(dict(dt_properties), indent=2) + "\n"
+   215	)
+   216	
+   217	# Stage 2: create a dependency/evidence graph.
+   218	# Edges based on co-occurrence are explicitly marked inferred.
+   219	graph = {"nodes": [], "edges": []}
+   220	node_ids = set()
+   221	
+   222	def add_node(node_id, label, kind, evidence=None):
+   223	    if node_id not in node_ids:
+   224	        node_ids.add(node_id)
+   225	        graph["nodes"].append({
+   226	            "id": node_id, "label": label, "kind": kind,
+   227	            "evidence": evidence or []
+   228	        })
+   229	
+   230	def add_edge(a, b, relation, confidence, evidence):
+   231	    graph["edges"].append({
+   232	        "from": a, "to": b, "relation": relation,
+   233	        "confidence": confidence, "evidence": evidence
+   234	    })
+   235	
+   236	for category, items in state_map.items():
+   237	    for label, record in items.items():
+   238	        sid = f"{category}.{label}"
+   239	        add_node(sid, label, category, record["evidence"][:5])
+   240	
+   241	for prop, records in dt_properties.items():
+   242	    rid = f"resource_property.{prop}"
+   243	    add_node(rid, prop, "device-tree-resource", records[:5])
+   244	
+   245	    # The property is evidence that a resource relationship is declared,
+   246	    # but the actual phandle target must be resolved in the DTS.
+   247	    related = {
+   248	        "clocks": ["control.clocks", "control.PLL"],
+   249	        "assigned-clocks": ["control.clocks", "control.PLL"],
+   250	        "resets": ["control.reset"],
+   251	        "power-domains": ["control.DVFS"],
+   252	        "iommus": ["resource.IOMMU", "resource.DMA"],
+   253	        "memory-region": ["resource.reserved_memory"],
+   254	        "dmas": ["resource.DMA"],
+   255	        "mboxes": ["state.GSA_GSC", "state.Trusty"],
+   256	        "gpios": ["control.GPIO"],
+   257	        "gpio": ["control.GPIO"]
+   258	    }.get(prop, [])
+   259	    for target in related:
+   260	        add_node(target, target.split(".")[-1], "state-or-resource")
+   261	        add_edge(rid, target, "DT property category association",
+   262	                 "inferred", records[:3])
+   263	
+   264	# Stage 3: match Linux kernel drivers and source symbols.
+   265	kernel_files = []
+   266	if kernel.is_dir():
+   267	    for p in files_under(kernel):
+   268	        if p.suffix.lower() in {".c", ".h", ".dts", ".dtsi", ".yaml", ".yml"} \
+   269	                or p.name in ("Kconfig", "Makefile"):
+   270	            kernel_files.append(p)
+   271	
+   272	driver_matches = {}
+   273	for domain, terms in driver_terms.items():
+   274	    matches = []
+   275	    for p in kernel_files:
+   276	        data = read_text(p)
+   277	        if data is None:
+   278	            continue
+   279	        lines = data.splitlines()
+   280	        found = []
+   281	        for n, line in enumerate(lines, 1):
+   282	            if any(t.lower() in line.lower() for t in terms):
+   283	                found.append({"line": n, "text": line.strip()[:400]})
+   284	                if len(found) >= 12:
+   285	                    break
+   286	        if found:
+   287	            matches.append({
+   288	                "path": str(p.relative_to(kernel)),
+   289	                "matching_lines": found
+   290	            })
+   291	    driver_matches[domain] = matches
+   292	
+   293	    sid = f"driver_domain.{domain}"
+   294	    add_node(sid, domain, "kernel-driver-match")
+   295	    state_ref = None
+   296	    for category in ("state", "control", "resource"):
+   297	        if domain in state_map.get(category, {}):
+   298	            state_ref = f"{category}.{domain}"
+   299	            break
+   300	    if state_ref:
+   301	        add_edge(state_ref, sid, "keyword/source match",
+   302	                 "candidate-only", [
+   303	                     {"kernel_matches": len(matches)}
+   304	                 ])
+   305	
+   306	(out / "lwiz_driver_matches.json").write_text(
+   307	    json.dumps(driver_matches, indent=2) + "\n"
+   308	)
+   309	
+   310	# Stage 4: extract Kconfig symbols from matching Kconfig blocks.
+   311	kconfig_files = [p for p in kernel_files if p.name == "Kconfig"]
+   312	candidate_symbols = {}
+   313	for p in kconfig_files:
+   314	    data = read_text(p)
+   315	    if data is None:
+   316	        continue
+   317	    lines = data.splitlines()
+   318	    current = None
+   319	    block = []
+   320	    blocks = []
+   321	
+   322	    for line in lines + ["config __LWIZ_END_SENTINEL"]:
+   323	        m = re.match(r"^\s*(?:menuconfig|config)\s+([A-Z0-9_]+)", line)
+   324	        if m:
+   325	            if current:
+   326	                blocks.append((current, block))
+   327	            current = m.group(1)
+   328	            block = [line]
+   329	        elif current:
+   330	            block.append(line)
+   331	    for symbol, content in blocks:
+   332	        joined = "\n".join(content).lower()
+   333	        matching_domains = []
+   334	        for domain, terms in driver_terms.items():
+   335	            if any(t.lower() in joined for t in terms):
+   336	                matching_domains.append(domain)
+   337	        if matching_domains:
+   338	            candidate_symbols[symbol] = {
+   339	                "kconfig_file": str(p.relative_to(kernel)),
+   340	                "domains": sorted(set(matching_domains)),
+   341	                "evidence": "Kconfig block contains subsystem keyword",
+   342	                "activation": "REVIEW REQUIRED; not automatically enabled"
+   343	            }
+   344	
+   345	(out / "lwiz_config_requirements.json").write_text(
+   346	    json.dumps(candidate_symbols, indent=2) + "\n"
+   347	)
+   348	
+   349	with (out / "lwiz_config_requirements.txt").open("w") as f:
+   350	    f.write("# LWIZ candidate CONFIG requirements\n")
+   351	    f.write("# Review dependencies, architecture and device-tree bindings.\n")
+   352	    f.write("# No symbols are enabled automatically by this audit.\n\n")
+   353	    for sym, info in sorted(candidate_symbols.items()):
+   354	        f.write(f"# CONFIG_{sym} — review candidate\n")
+   355	        f.write(f"# Kconfig: {info['kconfig_file']}\n")
+   356	        f.write(f"# Domains: {', '.join(info['domains'])}\n\n")
+   357	
+   358	# Stage 5: construct a VM hardware model from observed declarations.
+   359	vm_model = {
+   360	    "model": "LWIZ candidate hardware model",
+   361	    "source_root": str(src),
+   362	    "kernel_root": str(kernel),
+   363	    "compatible_strings": compatible_records,
+   364	    "resource_properties": dict(dt_properties),
+   365	    "state_domains": state_map,
+   366	    "limitations": [
+   367	        "A declared DT property does not prove the referenced hardware works.",
+   368	        "Phandle targets and address ranges require full DTS/DTB resolution.",
+   369	        "Firmware execution and secure-world policy are not inferred from names.",
+   370	        "A kernel driver match does not prove runtime binding or successful boot."
+   371	    ]
+   372	}
+   373	(out / "lwiz_vm_hardware_model.json").write_text(
+   374	    json.dumps(vm_model, indent=2) + "\n"
+   375	)
+   376	
+   377	# Stage 6: produce a candidate augmented config without modifying .config.
+   378	config_candidates = [
+   379	    kernel / ".config",
+   380	    kernel / "out" / ".config"
+   381	]
+   382	base_config = next((p for p in config_candidates if p.is_file()), None)
+   383	
+   384	candidate_path = out / "lwiz_kernel.config"
+   385	with candidate_path.open("w") as f:
+   386	    f.write("# LWIZ AUGMENTED KERNEL CONFIGURATION CANDIDATE\n")
+   387	    f.write("# Generated from source keyword/Kconfig correlation.\n")
+   388	    f.write("# Not a validated defconfig. Review before use.\n")
+   389	    f.write("# Active kernel .config was not modified.\n\n")
+   390	
+   391	    if base_config:
+   392	        f.write(f"# Base config copied from: {base_config}\n")
+   393	        try:
+   394	            f.write(base_config.read_text(errors="replace"))
+   395	            f.write("\n")
+   396	        except OSError as e:
+   397	            f.write(f"# Could not read base config: {e}\n")
+   398	    else:
+   399	        f.write("# No existing kernel .config found at inspected locations.\n")
+   400	
+   401	    f.write("\n# ---- LWIZ CONFIG REVIEW CANDIDATES ----\n")
+   402	    for sym, info in sorted(candidate_symbols.items()):
+   403	        f.write(f"# CONFIG_{sym}: candidate only; inspect dependencies\n")
+   404	
+   405	(out / "lwiz_dependency_graph.json").write_text(
+   406	    json.dumps(graph, indent=2) + "\n"
+   407	)
+   408	
+   409	# DOT rendering for graph viewers.
+   410	with (out / "lwiz_dependency_graph.dot").open("w") as f:
+   411	    f.write("digraph LWIZ {\n  rankdir=LR;\n")
+   412	    for node in graph["nodes"]:
+   413	        label = node["label"].replace('"', '\\"')
+   414	        f.write(f'  "{node["id"]}" [label="{label}"];\n')
+   415	    for edge in graph["edges"]:
+   416	        a = edge["from"].replace('"', '\\"')
+   417	        b = edge["to"].replace('"', '\\"')
+   418	        label = edge["relation"].replace('"', '\\"')
+   419	        f.write(f'  "{a}" -> "{b}" [label="{label}"];\n')
+   420	    f.write("}\n")
+   421	
+   422	summary = {
+   423	    "source_files": len(source_files),
+   424	    "text_files_parsed": len(source_text),
+   425	    "kernel_source_files_scanned": len(kernel_files),
+   426	    "compatible_strings": len(compatible_records),
+   427	    "dt_resource_property_occurrences": sum(map(len, dt_properties.values())),
+   428	    "driver_domains_with_matches": sum(bool(v) for v in driver_matches.values()),
+   429	    "driver_match_files_total": sum(len(v) for v in driver_matches.values()),
+   430	    "kconfig_candidate_symbols": len(candidate_symbols),
+   431	    "dependency_graph_nodes": len(graph["nodes"]),
+   432	    "dependency_graph_edges": len(graph["edges"]),
+   433	    "base_config_found": str(base_config) if base_config else None
+   434	}
+   435	(out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+   436	
+   437	print("\n===== LWIZ PIPELINE SUMMARY =====")
+   438	for k, v in summary.items():
+   439	    print(f"{k}: {v}")
+   440	print("\n===== GENERATED ARTIFACTS =====")
+   441	for p in sorted(out.iterdir()):
+   442	    if p.is_file():
+   443	        print(f"{p.name:40s} {p.stat().st_size:>12,} bytes")
+   444	PY
+   445	
+   446	echo
+   447	echo "============================================================"
+   448	echo "LWIZ INVENTORY COMPLETE"
+   449	echo "Output: $OUT"
+   450	echo "Log:    $LOG"
+   451	echo "============================================================"
+   452	echo
+   453	echo "This is a candidate analysis, not a validated boot configuration."
+   454	echo "No source files or active kernel configuration were modified."
+
+=== 6. NEARBY BACKUP / COPY CANDIDATES ===
+2026-09-23 09:35:39.1955807910 | 10519 bytes | 57255 | /home/builder/audit-husky-device-tree-bootstrap-v1.sh
+2026-09-23 09:36:18.2955798450 | 87685 bytes | 57265 | /home/builder/audit-husky-device-tree-bootstrap-v1-latest.log
+2026-09-23 09:36:18.2955798450 | 87685 bytes | 57266 | /home/builder/audit-husky-device-tree-bootstrap-v1-20260923-093539.txt
+2026-10-08 08:48:42.6431883310 | 58 bytes | 2830331 | /home/builder/aosp-husky/husky-source-provenance-20261008-081431/device-tree-directories.txt
+2026-10-13 07:58:51.4856695840 | 30654 bytes | 16309 | /home/builder/pmos_build_ws/repos/u-boot/.azure-pipelines.yml
+2026-10-22 01:50:56.8088430800 | 89283 bytes | 21865 | /home/builder/pmos-build-run/build54-dtb-source-20261022-014858/03-device-tree-sources.txt
+2026-10-25 12:53:41.6418979630 | 1151 bytes | 2972287 | /home/builder/pmos-build-run/build94-boot-chain-inputs-20261025-125124/device-tree-candidates.txt
+2026-10-26 01:49:22.2978119890 | 716968 bytes | 2972350 | /home/builder/pmos-build-run/build95-source-qualification-20261026-014854/tracked-device-tree-config-paths.txt
+2026-10-26 02:31:11.6738117230 | 0 bytes | 2972362 | /home/builder/pmos-build-run/build96-device-tree-provenance-20261026-022819/device-tree-source-candidates.txt
+2026-10-26 02:32:20.8538094850 | 0 bytes | 2972363 | /home/builder/pmos-build-run/build96-device-tree-provenance-20261026-022819/device-tree-content-matches.txt
+2026-11-27 10:20:04.1149293900 | 1276 bytes | 3843747 | /home/builder/omamobile/packages/libcamera/0001-pipeline-simple-Add-the-Google-gs201-CSIS-receiver.patch
+2026-11-27 10:20:04.1149293900 | 2859 bytes | 3843760 | /home/builder/omamobile/packages/libcamera/0014-pipeline-simple-Accept-a-sensor-configuration-within.patch
+2026-11-27 10:20:04.1203977900 | 3216 bytes | 3843800 | /home/builder/omamobile/packages/libcamera/0054-pipeline-simple-Pass-the-start-controls-to-the-softw.patch
+2026-11-28 14:14:04.5563309570 | 151256 bytes | 4194561 | /home/builder/husky-dt-driver-audit/20261128-141353/device-tree-files.txt
+2026-11-28 14:14:04.5923309630 | 1772737 bytes | 4194562 | /home/builder/husky-dt-driver-audit/20261128-141353/device-tree-compatibles.tsv
+2026-11-28 14:14:04.5946745630 | 151256 bytes | 4194563 | /home/builder/husky-dt-driver-audit/20261128-141353/husky-device-tree-files.txt
+2026-11-28 14:21:50.8403282050 | 334322 bytes | 4204457 | /home/builder/husky-module-compat-audit/20261128-142148/device-tree-files.txt
+2026-11-29 11:33:32.2203330680 | 13035 bytes | 4600920 | /home/builder/zuma-husky-virtual-hardware-lab/cli/scripts/audit-imported-device-trees.sh.pre-csv-fix-20261130-021703
+2026-11-29 11:34:30.7683323380 | 1070 bytes | 4600818 | /home/builder/zuma-husky-virtual-hardware-lab/cli/log/device-tree-audit-20261129-113334.log
+2026-11-30 02:17:01.3455540120 | 3166 bytes | 4600918 | /home/builder/zuma-husky-virtual-hardware-lab/cli/scripts/fix-and-rerun-device-tree-audit.sh
+2026-11-30 02:17:04.1664896900 | 13039 bytes | 4600817 | /home/builder/zuma-husky-virtual-hardware-lab/cli/scripts/audit-imported-device-trees.sh
+2026-11-30 02:17:52.0535587740 | 1843 bytes | 4600921 | /home/builder/zuma-husky-virtual-hardware-lab/cli/log/device-tree-audit-20261130-021704.log
+2026-11-30 02:17:52.0575587750 | 3878 bytes | 4600919 | /home/builder/zuma-husky-virtual-hardware-lab/cli/log/fix-device-tree-audit-20261130-021703.log
+2026-11-30 02:32:06.8295567920 | 10019 bytes | 4600930 | /home/builder/zuma-husky-virtual-hardware-lab/cli/scripts/investigate-device-tree-includes.sh
+2026-11-30 02:38:28.9175576570 | 11253 bytes | 4600942 | /home/builder/zuma-husky-virtual-hardware-lab/cli/scripts/resolve-device-tree-includes-v2.sh
+2026-11-30 02:48:31.7575551180 | 9009 bytes | 4600954 | /home/builder/zuma-husky-virtual-hardware-lab/cli/scripts/verify-device-tree-includes-v3.sh
+2026-11-30 09:36:13.8055301180 | 13039 bytes | 4604230 | /home/builder/husky-dtb-plan-pr-worktree-20261130-143559/cli/scripts/audit-imported-device-trees.sh
+2026-11-30 09:36:13.8335301260 | 13035 bytes | 4604231 | /home/builder/husky-dtb-plan-pr-worktree-20261130-143559/cli/scripts/audit-imported-device-trees.sh.pre-csv-fix-20261130-021703
+2026-11-30 09:36:14.0855301990 | 3166 bytes | 4604240 | /home/builder/husky-dtb-plan-pr-worktree-20261130-143559/cli/scripts/fix-and-rerun-device-tree-audit.sh
+2026-11-30 09:36:14.2295302410 | 10019 bytes | 4604246 | /home/builder/husky-dtb-plan-pr-worktree-20261130-143559/cli/scripts/investigate-device-tree-includes.sh
+2026-11-30 09:36:14.2375302430 | 11253 bytes | 4604254 | /home/builder/husky-dtb-plan-pr-worktree-20261130-143559/cli/scripts/resolve-device-tree-includes-v2.sh
+2026-11-30 09:36:14.3535302770 | 9009 bytes | 4604262 | /home/builder/husky-dtb-plan-pr-worktree-20261130-143559/cli/scripts/verify-device-tree-includes-v3.sh
+2026-11-30 10:55:05.5735344550 | 13039 bytes | 4846447 | /home/builder/zuma-husky-evidence-worktree-20261130-105457/cli/scripts/audit-imported-device-trees.sh
+2026-11-30 10:55:05.5895344550 | 13035 bytes | 4846448 | /home/builder/zuma-husky-evidence-worktree-20261130-105457/cli/scripts/audit-imported-device-trees.sh.pre-csv-fix-20261130-021703
+2026-11-30 10:55:05.7895344500 | 3166 bytes | 4846457 | /home/builder/zuma-husky-evidence-worktree-20261130-105457/cli/scripts/fix-and-rerun-device-tree-audit.sh
+2026-11-30 10:55:05.9935344460 | 10019 bytes | 4846463 | /home/builder/zuma-husky-evidence-worktree-20261130-105457/cli/scripts/investigate-device-tree-includes.sh
+2026-11-30 10:55:06.0815344440 | 11253 bytes | 4846471 | /home/builder/zuma-husky-evidence-worktree-20261130-105457/cli/scripts/resolve-device-tree-includes-v2.sh
+2026-11-30 10:55:06.1735344410 | 9009 bytes | 4846479 | /home/builder/zuma-husky-evidence-worktree-20261130-105457/cli/scripts/verify-device-tree-includes-v3.sh
+2026-11-30 12:06:50.2695319890 | 13039 bytes | 5088680 | /home/builder/zuma-earlgrey-hardware-plan-20261130/cli/scripts/audit-imported-device-trees.sh
+2026-11-30 12:06:50.3415319890 | 13035 bytes | 5088681 | /home/builder/zuma-earlgrey-hardware-plan-20261130/cli/scripts/audit-imported-device-trees.sh.pre-csv-fix-20261130-021703
+2026-11-30 12:06:51.0695319980 | 3166 bytes | 5088690 | /home/builder/zuma-earlgrey-hardware-plan-20261130/cli/scripts/fix-and-rerun-device-tree-audit.sh
+2026-11-30 12:06:51.2775320000 | 10019 bytes | 5088696 | /home/builder/zuma-earlgrey-hardware-plan-20261130/cli/scripts/investigate-device-tree-includes.sh
+2026-11-30 12:06:51.2855320010 | 11253 bytes | 5088704 | /home/builder/zuma-earlgrey-hardware-plan-20261130/cli/scripts/resolve-device-tree-includes-v2.sh
+2026-11-30 12:06:51.3935320020 | 9009 bytes | 5088712 | /home/builder/zuma-earlgrey-hardware-plan-20261130/cli/scripts/verify-device-tree-includes-v3.sh
+2026-12-01 02:33:58.6731951980 | 10019 bytes | 5330936 | /home/builder/zuma-husky-virtual-hardware-lab-completion-20261201-022615/cli/scripts/investigate-device-tree-includes.sh
+2026-12-01 02:33:58.6731951980 | 11253 bytes | 5330944 | /home/builder/zuma-husky-virtual-hardware-lab-completion-20261201-022615/cli/scripts/resolve-device-tree-includes-v2.sh
+2026-12-01 02:33:58.6731951980 | 13035 bytes | 5330921 | /home/builder/zuma-husky-virtual-hardware-lab-completion-20261201-022615/cli/scripts/audit-imported-device-trees.sh.pre-csv-fix-20261130-021703
+2026-12-01 02:33:58.6731951980 | 13039 bytes | 5330920 | /home/builder/zuma-husky-virtual-hardware-lab-completion-20261201-022615/cli/scripts/audit-imported-device-trees.sh
+2026-12-01 02:33:58.6731951980 | 3166 bytes | 5330930 | /home/builder/zuma-husky-virtual-hardware-lab-completion-20261201-022615/cli/scripts/fix-and-rerun-device-tree-audit.sh
+2026-12-01 02:33:58.6731951980 | 9009 bytes | 5330952 | /home/builder/zuma-husky-virtual-hardware-lab-completion-20261201-022615/cli/scripts/verify-device-tree-includes-v3.sh
+2026-12-01 11:43:16.3939608910 | 1860 bytes | 5759067 | /home/builder/verilator/test_regress/t/t_order_pipeline_scale.py
+2026-12-01 17:00:04.5219609780 | 1173 bytes | 5858039 | /home/builder/find-lwiz-dt-root.sh
+2026-12-01 17:01:30.5379592500 | 3548 bytes | 5858043 | /home/builder/lwiz-device-tree-pipeline-d.sh
+2026-12-01 17:02:04.3939602000 | 551 bytes | 5858044 | /home/builder/lwiz-device-tree-pipeline-d-20261201-170132.log
+2026-12-01 17:02:40.6699612240 | 1405 bytes | 5858045 | /home/builder/identify-lwiz-source-on-d.sh
+2026-12-01 17:35:14.5099587050 | 30781 bytes | 5858032 | /home/builder/publish-lwiz-device-tree-lab.sh
+2026-12-01 17:35:19.0454859810 | 3591 bytes | 5858093 | /home/builder/zuma-husky-virtual-hardware-lab/projects/lwiz-device-tree-lab/DEVICE-TREE-PIPELINE.md
+2026-12-03 06:05:29.5733139820 | 15832 bytes | 5858040 | /home/builder/lwiz-device-tree-pipeline.sh
+2026-12-04 06:38:35.2210684280 | 3898 bytes | 14172 | /home/builder/zuma-re/audit-lwiz-file-creation-sources.sh
+2026-12-04 06:41:18.7370646530 | 5056 bytes | 13744 | /home/builder/zuma-re/audit-lwiz-dec1-session-trail.sh
+2026-12-04 06:42:23.1290638050 | 2001 bytes | 13745 | /home/builder/zuma-re/audit-lwiz-birthtimes.sh
+2026-12-04 06:44:37.2650667730 | 5036 bytes | 13746 | /home/builder/zuma-re/audit-lwiz-pipeline-history.sh
+2026-12-04 06:44:50.0170667360 | 70999 bytes | 14323 | /home/builder/zuma-re/reports/lwiz-pipeline-history-audit-20261204-064438.txt
+
+=== 7. GIT OBJECT / REF SEARCH FOR PIPELINE HISTORY ===
+Repository: /home/builder
+Relative path: lwiz-device-tree-pipeline.sh
+
+--- Tracked file status ---
+error: pathspec 'lwiz-device-tree-pipeline.sh' did not match any file(s) known to git
+Did you forget to 'git add'?
+
+=== 8. DECEMBER 1 LOG CONTENT ===
+===== LWIZ DEVICE TREE PIPELINE: D: PATH CORRECTION =====
+2026-12-01T17:01:32-05:00
+SEARCH_ROOT=/mnt/d
+KERNEL_SRC=/home/builder/src/android_kernel_google_zuma-16.0.0-sultan
+MODULE_DIR=/mnt/d/husky_native_runtime/lib/modules/6.1-husky
+PIPELINE=/home/builder/lwiz-device-tree-pipeline.sh
+LOG=/home/builder/lwiz-device-tree-pipeline-d-20261201-170132.log
+MODE=READ-ONLY
+
+Searching D: for directory named tidl_expanded_regions ...
+ERROR: tidl_expanded_regions was not found anywhere under /mnt/d
+
+Nearby candidate directories:
+
+No pipeline run performed.
+
+=== 9. EXACT DECEMBER 1 INODE CLUSTER ===
+inode=1307728 size=0 birth=2026-12-01T17:03:09.421962-05:00 name_hex=66696e64
+inode=5858043 size=3548 birth=2026-12-01T17:01:30.605959-05:00 name_hex=6c77697a2d6465766963652d747265652d706970656c696e652d642e7368
+inode=5858044 size=551 birth=2026-12-01T17:02:04.393960-05:00 name_hex=6c77697a2d6465766963652d747265652d706970656c696e652d642d32303236313230312d3137303133322e6c6f67
+inode=5858045 size=1405 birth=2026-12-01T17:02:40.689961-05:00 name_hex=6964656e746966792d6c77697a2d736f757263652d6f6e2d642e7368
+inode=5858046 size=0 birth=2026-12-01T17:03:09.421962-05:00 name_hex=2d6f
+inode=5858047 size=0 birth=2026-12-01T17:03:09.421962-05:00 name_hex=2d6e6f74
+inode=5858051 size=0 birth=2026-12-01T17:03:09.421962-05:00 name_hex=2d7072696e74
+inode=5858052 size=0 birth=2026-12-01T17:03:09.801962-05:00 name_hex=6563686f
+inode=5858053 size=0 birth=2026-12-01T17:03:09.421962-05:00 name_hex=28
+inode=5858054 size=0 birth=2026-12-01T17:03:10.209962-05:00 name_hex=42415348
+inode=5858055 size=0 birth=2026-12-01T17:03:59.245962-05:00 name_hex=8854e7071a9519980bfee7
+inode=5858056 size=0 birth=2026-12-01T17:03:59.417962-05:00 name_hex=6a6ce7eeb23d40748b40bb729dd548cb90cbb28ca70ea11a168a07d0be32434763a71b65a19c4883b28f75a6c2fa8f736b945dbce1a77918e7de9fd907
+inode=5858057 size=0 birth=2026-12-01T17:03:59.649962-05:00 name_hex=c025eb9371
+inode=5858058 size=0 birth=2026-12-01T17:04:00.561962-05:00 name_hex=e43fe380e962d75058ac47
+inode=5858059 size=0 birth=2026-12-01T17:04:00.685962-05:00 name_hex=ae6bf38e08f6
+inode=5858060 size=0 birth=2026-12-01T17:04:01.081962-05:00 name_hex=38528004
+inode=5858061 size=0 birth=2026-12-01T17:04:01.305962-05:00 name_hex=98e85fb33dde48
+inode=5858062 size=0 birth=2026-12-01T17:04:01.801962-05:00 name_hex=e9c0e60738c7a71cdfa71b303dc7dacd6963510f7f
+inode=5858063 size=0 birth=2026-12-01T17:04:01.989962-05:00 name_hex=65
+inode=5858064 size=0 birth=2026-12-01T17:04:01.965962-05:00 name_hex=6d8eae773d8f
+inode=5858065 size=0 birth=2026-12-01T17:04:05.405962-05:00 name_hex=8f6b120c5123ca
+inode=5858066 size=0 birth=2026-12-01T17:04:05.665962-05:00 name_hex=f040755fd1d5
+inode=5858067 size=0 birth=2026-12-01T17:04:06.189962-05:00 name_hex=52379ab254edd278ea6a974ae0f85a82241701cdd2
+inode=5858068 size=0 birth=2026-12-01T17:04:07.033962-05:00 name_hex=f223f007538ce615522af6990cf099aaf3af
+inode=5858069 size=0 birth=2026-12-01T17:04:07.109962-05:00 name_hex=2168b41cbbbce0d12a64
+inode=5858070 size=0 birth=2026-12-01T17:04:08.057962-05:00 name_hex=5183a462ea1c7e248377237675fa5d68ac380ff3
+inode=5858071 size=0 birth=2026-12-01T17:04:08.089962-05:00 name_hex=70df48f9239d879da707b99a93efcc4d6ec56a55865f5409a64c9a7ff05b5402edb91439f8a9816bfb133721
+inode=5858072 size=0 birth=2026-12-01T17:04:08.285962-05:00 name_hex=89d0c55fec73c66f
+inode=5858073 size=0 birth=2026-12-01T17:04:08.353962-05:00 name_hex=38ffc4d503c157fc1977bfcb37a2e1c06aea9a
+inode=5858074 size=0 birth=2026-12-01T17:04:08.441962-05:00 name_hex=9d3221e0877f5732330dba4648
+inode=5858075 size=0 birth=2026-12-01T17:04:09.461962-05:00 name_hex=73747265616d0d
+inode=5858076 size=0 birth=2026-12-01T17:04:09.821962-05:00 name_hex=49fffc
+inode=5858077 size=0 birth=2026-12-01T17:04:09.925962-05:00 name_hex=56236f333d2ae699
+inode=5858078 size=0 birth=2026-12-01T17:04:09.925962-05:00 name_hex=73bc080e8ae9eaf0a14143cbba7907af71daf4524ffcbac24970586c67f9b716c4801b418190d2463565696fe1fa9da385ea618d047a98a967cdb83d4f936f0edd090386d120298fdd5037ffeab376c0393c0da495836715125a3061f318c468be49c0cff08d5b0bdfef2cc47cd5bbcc8b99c4f62699ae1471d3b6df03df3395a6a2d461379ea1ae46af921bfe7c17fc688a19
+inode=5858079 size=0 birth=2026-12-01T17:04:09.989962-05:00 name_hex=d8be6884f7dfd307971d
+inode=5858080 size=0 birth=2026-12-01T17:04:10.205962-05:00 name_hex=97efa96977ea8d
+Entries: 36
+
+=== 10. INTERPRETATION LIMITS ===
+- Current script contents may differ from the December 1 version.
+- Git history only helps if the file was tracked or committed.
+- A backup is useful only if its timestamp and contents can be verified.
+- Filename-generation patterns are leads, not proof of execution.
+- This audit cannot retrospectively identify a process without audit,
+  process-accounting, or terminal-session records.
+- No files were created by the inspected pipeline or discovery scripts.
+
+=== AUDIT COMPLETE ===
+Report: /home/builder/zuma-re/reports/lwiz-pipeline-history-audit-20261204-064438.txt

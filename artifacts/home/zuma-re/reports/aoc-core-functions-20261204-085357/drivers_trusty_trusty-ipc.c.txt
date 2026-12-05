@@ -1,0 +1,245 @@
+===== drivers/trusty/trusty-ipc.c =====
+FUNCTIONS / REGISTRATION / TRANSPORT / PM SYMBOLS
+198:static int trusty_dma_buf_get_shared_mem_id(struct dma_buf *dma_buf,
+205:static int _match_any(int id, void *p, void *data)
+210:static int _match_data(int id, void *p, void *data)
+220:static void _free_shareable_mem(size_t sz, void *va)
+264:static void vds_free_msg_buf(struct tipc_virtio_dev *vds,
+286:static void vds_free_msg_buf_list(struct tipc_virtio_dev *vds,
+310:static void _free_vds(struct kref *kref)
+325:static void _free_chan(struct kref *kref)
+336:static bool _put_txbuf_locked(struct tipc_virtio_dev *vds,
+382:static void vds_put_txbuf(struct tipc_virtio_dev *vds, struct tipc_msg_buf *mb)
+435:static int vds_queue_txbuf(struct tipc_virtio_dev *vds,
+458:static int vds_add_channel(struct tipc_virtio_dev *vds,
+481:static void vds_del_channel(struct tipc_virtio_dev *vds,
+550:static void fill_msg_hdr(struct tipc_msg_buf *mb, u32 src, u32 dst)
+562:static int tipc_shared_handle_new(struct tipc_shared_handle **shared_handle,
+582:static bool is_same_memory_region(struct tipc_shared_handle *h1,
+592:static bool dma_buf_owns_shared_mem_id(struct tipc_shared_handle *h)
+598:static void tipc_shared_handle_register(struct tipc_shared_handle
+670:static int tipc_shared_handle_drop(struct tipc_shared_handle *shared_handle)
+754:void tipc_chan_put_rxbuf(struct tipc_chan *chan, struct tipc_msg_buf *mb)
+767:void tipc_chan_put_txbuf(struct tipc_chan *chan, struct tipc_msg_buf *mb)
+773:int tipc_chan_queue_msg(struct tipc_chan *chan, struct tipc_msg_buf *mb)
+808:int tipc_chan_connect(struct tipc_chan *chan, const char *name)
+881:int tipc_chan_shutdown(struct tipc_chan *chan)
+926:void tipc_chan_destroy(struct tipc_chan *chan)
+944:static int dn_wait_for_reply(struct tipc_dn_chan *dn, int timeout)
+1006:static void dn_connected(struct tipc_dn_chan *dn)
+1017:static void dn_disconnected(struct tipc_dn_chan *dn)
+1031:static void dn_shutdown(struct tipc_dn_chan *dn)
+1047:static void dn_handle_event(void *data, int event)
+1072:static void dn_handle_release(void *data)
+1101:static int tipc_open(struct inode *inode, struct file *filp)
+1146:static int dn_connect_ioctl(struct tipc_dn_chan *dn, char __user *usr_name)
+1171:static int dn_share_fd(struct tipc_dn_chan *dn, int fd,
+1297:static ssize_t txbuf_write_iter(struct tipc_msg_buf *txbuf,
+1315:static ssize_t txbuf_write_handles(struct tipc_msg_buf *txbuf,
+1340:static long filp_send_ioctl(struct file *filp,
+1476:static long tipc_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+1495:static long tipc_compat_ioctl(struct file *filp,
+1524:static ssize_t tipc_read_iter(struct kiocb *iocb, struct iov_iter *iter)
+1587:static ssize_t tipc_write_iter(struct kiocb *iocb, struct iov_iter *iter)
+1653:static int tipc_release(struct inode *inode, struct file *filp)
+1686:static void chan_trigger_event(struct tipc_chan *chan, int event)
+1694:static void _cleanup_vq(struct tipc_virtio_dev *vds, struct virtqueue *vq)
+1702:static int _create_cdev_node(struct device *parent,
+1756:static void create_cdev_node(struct tipc_virtio_dev *vds,
+1780:static void destroy_cdev_node(struct tipc_virtio_dev *vds,
+1800:static void _go_online(struct tipc_virtio_dev *vds)
+1812:static void _go_offline(struct tipc_virtio_dev *vds)
+1844:static void _handle_conn_rsp(struct tipc_virtio_dev *vds,
+1883:static void _handle_disc_req(struct tipc_virtio_dev *vds,
+1911:static void _handle_release(struct tipc_virtio_dev *vds,
+1946:static void _handle_ctrl_msg(struct tipc_virtio_dev *vds,
+1993:static void handle_dropped_chan_msg(struct tipc_virtio_dev *vds,
+2027:static void handle_dropped_mb(struct tipc_virtio_dev *vds,
+2039:static int _handle_rxbuf(struct tipc_virtio_dev *vds,
+2102:static void _rxvq_cb(struct virtqueue *rxvq)
+2120:static void _txvq_cb(struct virtqueue *txvq)
+2142:static int tipc_virtio_probe(struct virtio_device *vdev)
+2222:static void tipc_virtio_remove(struct virtio_device *vdev)
+2309:void trusty_register_func_for_dma_buf(
+
+HIGH-SIGNAL REFERENCES
+27:#include <linux/trusty/trusty.h>
+28:#include <linux/trusty/trusty_ipc.h>
+30:#include <uapi/linux/trusty/ipc.h>
+32:#include "trusty-ipc-trace.h"
+54:struct tipc_virtio_dev;
+56:struct tipc_dev_config {
+62:struct tipc_shm {
+63:	trusty_shared_mem_id_t obj_id;
+68:struct tipc_msg_hdr {
+78:enum tipc_ctrl_msg_types {
+87:struct tipc_ctrl_msg {
+93:struct tipc_conn_req_body {
+97:struct tipc_conn_rsp_body {
+105:struct tipc_disc_req_body {
+109:struct tipc_release_body {
+110:	trusty_shared_mem_id_t id;
+113:struct tipc_cdev_node {
+119:enum tipc_device_state {
+125:struct tipc_virtio_dev {
+138:	enum tipc_device_state state;
+139:	struct tipc_cdev_node cdev_node;
+140:	/* protects shared_handles, dev lock never acquired while held */
+141:	struct mutex shared_handles_lock;
+142:	struct rb_root shared_handles;
+146:enum tipc_chan_state {
+153:struct tipc_chan {
+154:	struct mutex lock; /* protects channel state  */
+156:	enum tipc_chan_state state;
+157:	struct tipc_virtio_dev *vds;
+158:	const struct tipc_chan_ops *ops;
+167:struct tipc_shared_handle {
+169:	struct tipc_shm tipc;
+170:	struct tipc_virtio_dev *vds;
+171:	struct dma_buf *dma_buf;
+172:	bool shared;
+174:	 * Following fields are only used if dma_buf does not own a
+175:	 * trusty_shared_mem_id_t.
+177:	struct dma_buf_attachment *attach;
+181:static struct class *tipc_class;
+182:static unsigned int tipc_major;
+186:static DEFINE_IDR(tipc_devices);
+187:static DEFINE_MUTEX(tipc_devices_lock);
+189:static u64 (*dma_buf_get_ffa_tag)(struct dma_buf *dma_buf) = NULL;
+190:static int (*dma_buf_get_shared_mem_id)(struct dma_buf *dma_buf,
+191:	trusty_shared_mem_id_t *id) = NULL;
+193:static inline u64 trusty_dma_buf_get_ffa_tag(struct dma_buf *dma_buf)
+195:	return dma_buf_get_ffa_tag ? dma_buf_get_ffa_tag(dma_buf) : 0;
+198:static int trusty_dma_buf_get_shared_mem_id(struct dma_buf *dma_buf,
+199:					    trusty_shared_mem_id_t *id)
+201:	return  dma_buf_get_shared_mem_id ?
+202:		dma_buf_get_shared_mem_id(dma_buf, id) : -ENODATA;
+225:static struct tipc_msg_buf *vds_alloc_msg_buf(struct tipc_virtio_dev *vds,
+229:	struct tipc_msg_buf *mb;
+234:	mb = kzalloc(sizeof(struct tipc_msg_buf), GFP_KERNEL);
+238:	/* allocate buffer that can be shared with secure world */
+244:	ret = trusty_share_memory_compat(vds->vdev->dev.parent->parent,
+247:		dev_err(&vds->vdev->dev, "trusty_share_memory failed: %d\n",
+264:static void vds_free_msg_buf(struct tipc_virtio_dev *vds,
+265:			     struct tipc_msg_buf *mb)
+269:	ret = trusty_reclaim_memory(vds->vdev->dev.parent->parent, mb->buf_id,
+273:			"trusty_revoke_memory failed: %d txbuf %lld\n",
+277:		 * It is not safe to free this memory if trusty_revoke_memory
+286:static void vds_free_msg_buf_list(struct tipc_virtio_dev *vds,
+289:	struct tipc_msg_buf *mb = NULL;
+291:	mb = list_first_entry_or_null(list, struct tipc_msg_buf, node);
+295:		mb = list_first_entry_or_null(list, struct tipc_msg_buf, node);
+299:static inline void mb_reset(struct tipc_msg_buf *mb)
+305:static inline void mb_reset_read(struct tipc_msg_buf *mb)
+312:	struct tipc_virtio_dev *vds =
+313:		container_of(kref, struct tipc_virtio_dev, refcount);
+317:	 * No need to lock shared_handles_lock. All references to this lock
+321:	WARN_ON(!RB_EMPTY_ROOT(&vds->shared_handles));
+327:	struct tipc_chan *ch = container_of(kref, struct tipc_chan, refcount);
+336:static bool _put_txbuf_locked(struct tipc_virtio_dev *vds,
+337:			      struct tipc_msg_buf *mb)
+343:static struct tipc_msg_buf *_get_txbuf_locked(struct tipc_virtio_dev *vds)
+345:	struct tipc_msg_buf *mb;
+353:				      struct tipc_msg_buf, node);
+371:static struct tipc_msg_buf *_vds_get_txbuf(struct tipc_virtio_dev *vds)
+373:	struct tipc_msg_buf *mb;
+382:static void vds_put_txbuf(struct tipc_virtio_dev *vds, struct tipc_msg_buf *mb)
+386:	wake_up_interruptible(&vds->sendq);
+390:static struct tipc_msg_buf *vds_get_txbuf(struct tipc_virtio_dev *vds,
+393:	struct tipc_msg_buf *mb;
+398:		DEFINE_WAIT_FUNC(wait, woken_wake_function);
+419:		remove_wait_queue(&vds->sendq, &wait);
+430:	mb_put_data(mb, sizeof(struct tipc_msg_hdr));
+435:static int vds_queue_txbuf(struct tipc_virtio_dev *vds,
+436:			   struct tipc_msg_buf *mb)
+458:static int vds_add_channel(struct tipc_virtio_dev *vds,
+459:			   struct tipc_chan *chan)
+481:static void vds_del_channel(struct tipc_virtio_dev *vds,
+482:			    struct tipc_chan *chan)
+486:		idr_remove(&vds->addr_idr, chan->local);
+494:static struct tipc_chan *vds_lookup_channel(struct tipc_virtio_dev *vds,
+498:	struct tipc_chan *chan = NULL;
+515:static struct tipc_chan *vds_create_channel(struct tipc_virtio_dev *vds,
+516:					    const struct tipc_chan_ops *ops,
+520:	struct tipc_chan *chan = NULL;
+540:	ret = vds_add_channel(vds, chan);
+550:static void fill_msg_hdr(struct tipc_msg_buf *mb, u32 src, u32 dst)
+552:	struct tipc_msg_hdr *hdr = mb_get_data(mb, sizeof(*hdr));
+562:static int tipc_shared_handle_new(struct tipc_shared_handle **shared_handle,
+563:				  struct tipc_virtio_dev *vds)
+565:	struct tipc_shared_handle *out = kzalloc(sizeof(*out), GFP_KERNEL);
+571:	*shared_handle = out;
+576:static struct device *tipc_shared_handle_dev(struct tipc_shared_handle
+577:					     *shared_handle)
+579:	return shared_handle->vds->vdev->dev.parent->parent;
+582:static bool is_same_memory_region(struct tipc_shared_handle *h1,
+583:				  struct tipc_shared_handle *h2)
+585:	return h1->tipc.obj_id == h2->tipc.obj_id &&
+586:			h1->tipc.size == h2->tipc.size &&
+587:			h1->tipc.tag == h2->tipc.tag &&
+588:			h1->dma_buf == h2->dma_buf &&
+589:			h1->shared == h2->shared;
+592:static bool dma_buf_owns_shared_mem_id(struct tipc_shared_handle *h)
+594:	/* h->shared is true only if dma_buf did not own an shared memory ID */
+595:	return !h->shared;
+598:static void tipc_shared_handle_register(struct tipc_shared_handle
+601:	struct tipc_virtio_dev *vds = new_handle->vds;
+605:	mutex_lock(&vds->shared_handles_lock);
+607:	new = &vds->shared_handles.rb_node;
+609:		struct tipc_shared_handle *handle =
+610:			rb_entry(*new, struct tipc_shared_handle, node);
+614:		 * dma_buf, because in this case we use the same obj_id across
+617:		if (handle->tipc.obj_id == new_handle->tipc.obj_id) {
+618:			if (dma_buf_owns_shared_mem_id(new_handle)) {
+627:		if (handle->tipc.obj_id > new_handle->tipc.obj_id)
+634:	rb_insert_color(&new_handle->node, &vds->shared_handles);
+637:	mutex_unlock(&vds->shared_handles_lock);
+640:static struct tipc_shared_handle *tipc_shared_handle_take(struct tipc_virtio_dev
+642:							  trusty_shared_mem_id_t
+646:	struct tipc_shared_handle *out = NULL;
+648:	mutex_lock(&vds->shared_handles_lock);
+650:	node = vds->shared_handles.rb_node;
+652:		struct tipc_shared_handle *handle =
+653:			rb_entry(node, struct tipc_shared_handle, node);
+654:		if (obj_id == handle->tipc.obj_id) {
+655:			rb_erase(node, &vds->shared_handles);
+658:		} else if (obj_id < handle->tipc.obj_id) {
+665:	mutex_unlock(&vds->shared_handles_lock);
+670:static int tipc_shared_handle_drop(struct tipc_shared_handle *shared_handle)
+673:	struct tipc_virtio_dev *vds = shared_handle->vds;
+674:	struct device *dev = tipc_shared_handle_dev(shared_handle);
+676:	if (shared_handle->shared) {
+678:		 * If this warning fires, it means this shared handle was still
+687:		 * multiple times is not allowed, i.e. when dma_buf doesn't own
+690:		WARN_ON(tipc_shared_handle_take(vds,
+691:						shared_handle->tipc.obj_id));
+693:		ret = trusty_reclaim_mapped_memory(dev,
+694:						   shared_handle->tipc.obj_id);
+705:	if (shared_handle->sgt)
+706:		dma_buf_unmap_attachment_unlocked(shared_handle->attach,
+707:					 shared_handle->sgt, DMA_BIDIRECTIONAL);
+708:	if (shared_handle->attach)
+709:		dma_buf_detach(shared_handle->dma_buf, shared_handle->attach);
+710:	if (shared_handle->dma_buf)
+711:		dma_buf_put(shared_handle->dma_buf);
+713:	kfree(shared_handle);
+720:struct tipc_chan *tipc_create_channel(struct device *dev,
+721:				      const struct tipc_chan_ops *ops,
+725:	struct tipc_chan *chan;
+726:	struct tipc_virtio_dev *vds;
+728:	mutex_lock(&tipc_devices_lock);
+734:			mutex_unlock(&tipc_devices_lock);
+740:	mutex_unlock(&tipc_devices_lock);
+742:	chan = vds_create_channel(vds, ops, ops_arg);
+746:EXPORT_SYMBOL(tipc_create_channel);
+748:struct tipc_msg_buf *tipc_chan_get_rxbuf(struct tipc_chan *chan)
+752:EXPORT_SYMBOL(tipc_chan_get_rxbuf);
+754:void tipc_chan_put_rxbuf(struct tipc_chan *chan, struct tipc_msg_buf *mb)
+758:EXPORT_SYMBOL(tipc_chan_put_rxbuf);
+760:struct tipc_msg_buf *tipc_chan_get_txbuf_timeout(struct tipc_chan *chan,
+765:EXPORT_SYMBOL(tipc_chan_get_txbuf_timeout);
+767:void tipc_chan_put_txbuf(struct tipc_chan *chan, struct tipc_msg_buf *mb)
+771:EXPORT_SYMBOL(tipc_chan_put_txbuf);
+773:int tipc_chan_queue_msg(struct tipc_chan *chan, struct tipc_msg_buf *mb)
+799:			"%s: unexpected channel state %d\n",
+805:EXPORT_SYMBOL(tipc_chan_queue_msg);

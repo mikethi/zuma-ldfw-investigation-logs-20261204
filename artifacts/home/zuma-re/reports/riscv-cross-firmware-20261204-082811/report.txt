@@ -1,0 +1,13 @@
+ZUMA LDFW / RISC-V / CROSS-FIRMWARE AUDIT
+Date: 2026-12-04T08:28:11-05:00
+Mode: READ ONLY
+Firmware root: /mnt/c/husky_native_runtime/husky_native_runtime/firmware
+LDFW xref: /home/builder/ldfw-secure-camera-xref
+
+No firmware executed.
+No source or firmware files modified.
+No network, flashing, or device access.
+
+
+=== FIRMWARE TREE ===
+/mnt/c/husky_native_runtime/husky_native_runtime/firmware

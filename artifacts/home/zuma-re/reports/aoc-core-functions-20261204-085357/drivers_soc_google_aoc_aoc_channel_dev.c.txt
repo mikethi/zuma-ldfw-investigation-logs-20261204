@@ -1,0 +1,177 @@
+===== drivers/soc/google/aoc/aoc_channel_dev.c =====
+FUNCTIONS / REGISTRATION / TRANSPORT / PM SYMBOLS
+66:static int aocc_probe(struct aoc_service_dev *dev);
+67:static int aocc_remove(struct aoc_service_dev *dev);
+151:static int aocc_send_cmd_msg(aoc_service *service_id, enum aoc_cmd_code code,
+154:static int aocc_demux_kthread(void *data)
+272:static void sh_mem_doorbell_service_handler(struct aoc_service_dev *dev)
+279:static void aocc_sh_mem_handle_doorbell(struct work_struct *work)
+301:static int aocc_send_cmd_msg(aoc_service *service_id, enum aoc_cmd_code code,
+318:static int aocc_open(struct inode *inode, struct file *file);
+319:static int aocc_release(struct inode *inode, struct file *file);
+320:static ssize_t aocc_read(struct file *file, char __user *buf, size_t count,
+322:static ssize_t aocc_write(struct file *file, const char __user *buf,
+325:static long aocc_unlocked_ioctl(struct file *file, unsigned int cmd,
+339:static void aocc_device_entry_release(struct kref *ref)
+371:static int create_character_device(struct aoc_service_dev *dev)
+406:static int aocc_open(struct inode *inode, struct file *file)
+488:static int aocc_release(struct inode *inode, struct file *file)
+540:static bool aocc_are_messages_pending(struct file_prvdata *private)
+546:static ssize_t aocc_read(struct file *file, char __user *buf, size_t count,
+622:static ssize_t aocc_write(struct file *file, const char __user *buf,
+704:static long aocc_unlocked_ioctl(struct file *file, unsigned int cmd,
+733:static void aocc_sh_mem_doorbell_probe(struct aoc_service_dev *dev)
+768:static int aocc_probe(struct aoc_service_dev *dev)
+800:static int aocc_remove(struct aoc_service_dev *dev)
+844:static void cleanup_resources(void)
+859:static int aocc_prepare(struct device *dev)
+875:static void aocc_complete(struct device *dev)
+
+HIGH-SIGNAL REFERENCES
+24:#include "uapi/aoc_channel_dev.h"
+39:	struct wakeup_source *user_wakelock;
+48:	int sh_mem_doorbell_count;
+49:	bool sh_mem_doorbell_available;
+50:	struct work_struct sh_mem_doorbell_work;
+60:static atomic_t channel_index_counter = ATOMIC_INIT(1);
+63:static u32 aocc_block_channel_threshold;
+66:static int aocc_probe(struct aoc_service_dev *dev);
+67:static int aocc_remove(struct aoc_service_dev *dev);
+69:static const char * const channel_service_names[] = {
+71:	"com.google.usf.non_wake_up",
+73:	"com.google.chre.non_wake_up",
+75:	"com.google.bt.non_wake_up",
+76:	"usf_sh_mem_doorbell",
+84:	.service_names = channel_service_names,
+85:	.probe = aocc_probe,
+86:	.remove = aocc_remove,
+92: * Maximum channel index for a 31-bit channel index value. It's set at half of
+94: * maximum channel index check and then each allocate and increment the channel
+98:struct aoc_channel_message {
+99:	uint32_t channel_index : 31;
+100:	uint32_t non_wake_up : 1;
+109:		struct aoc_channel_message msg;
+122:struct aocc_channel_control_msg {
+123:	int channel_index; /* Should always be 0 for CMD messages */
+125:	int channel_to_modify;
+130:	int channel_index;
+136:	bool is_channel_blocked;
+137:	int prev_sh_mem_doorbell_count;
+138:	bool sh_mem_doorbell_enabled;
+145:/* Shared memory transport doorbell globals. */
+146:/* TODO (b/184637825): Use mailbox device for AoC shared memory transport. */
+147:static struct aoc_service_dev *sh_mem_doorbell_service_dev;
+148:static struct aocc_device_entry* sh_mem_doorbell_channel_device;
+152:			      int channel_to_modify);
+165:		int channel = 0;
+166:		bool take_wake_lock = false;
+186:				 * kthread and aocc_remove(), so we need to be
+206:		channel = node->msg.channel_index;
+211:			if (channel == entry->channel_index) {
+213:				if (!node->msg.non_wake_up &&
+217:					take_wake_lock = true;
+223:						"Too many pending messages on channel %d.  More than %d allocated",
+224:						channel, aocc_max_pending_msgs);
+235:				    aocc_block_channel_threshold &&
+236:				    !entry->is_channel_blocked) {
+238:						AOCC_CMD_BLOCK_CHANNEL, channel);
+240:						entry->is_channel_blocked = true;
+244:				/* wake up anyone blocked on reading */
+245:				wake_up(&entry->read_queue);
+252:		 * If the message is "waking", take wakelock to allow userspace to dequeue
+255:		if (take_wake_lock) {
+256:			pm_wakeup_ws_event(service_prvdata->user_wakelock, 200, true);
+260:			pr_warn_ratelimited("Could not find handler for channel %d",
+261:					    channel);
+262:			/* Notifies AOC the channel is closed. */
+263:			aocc_send_cmd_msg(service, AOCC_CMD_CLOSE_CHANNEL, channel);
+272:static void sh_mem_doorbell_service_handler(struct aoc_service_dev *dev)
+276:	schedule_work(&(aocc_device->sh_mem_doorbell_work));
+279:static void aocc_sh_mem_handle_doorbell(struct work_struct *work)
+283:		container_of(work, struct aocc_device_entry, sh_mem_doorbell_work);
+285:	/* One more doorbell. */
+286:	aocc_device->sh_mem_doorbell_count++;
+289:	 * Wake up all read queue waiters that have the shared memory transport
+290:	 * doorbell enabled.
+294:		if (entry->sh_mem_doorbell_enabled) {
+295:			wake_up(&entry->read_queue);
+302:			      int channel_to_modify)
+304:	struct aocc_channel_control_msg msg;
+307:	msg.channel_index = 0;
+309:	msg.channel_to_modify = channel_to_modify;
+421:	prvdata->prev_sh_mem_doorbell_count = 0;
+422:	prvdata->sh_mem_doorbell_enabled = false;
+433:	if (atomic_read(&channel_index_counter) >= AOCC_MAX_CHANNEL_INDEX) {
+434:		pr_err("Too many channels have been opened.");
+437:		goto err_channel_index_counter;
+447:	prvdata->channel_index = atomic_inc_return(&channel_index_counter);
+448:	dev_info(&(entry->service->dev), "New client with channel ID %d", prvdata->channel_index);
+450:	/* Start a new empty message list for this channel's message queue. */
+462:	/*Send a message to AOC to register a new channel. */
+464:			  AOCC_CMD_OPEN_CHANNEL, prvdata->channel_index);
+481:err_channel_index_counter:
+503:	/*Remove this file from from the list of active channels. */
+519:		/*Send a message to AOC to close the channel. */
+521:				  private->channel_index);
+525:		pr_warn("Destroyed channel %d with %d unread messages",
+526:			private->channel_index, scrapped);
+528:		pr_debug("Destroyed channel %d with no unread messages",
+529:			 private->channel_index);
+600:	/* copy message payload to userspace, minus the channel ID */
+609:	    aocc_block_channel_threshold && private->is_channel_blocked) {
+611:				       AOCC_CMD_UNBLOCK_CHANNEL, private->channel_index);
+613:			private->is_channel_blocked = false;
+648:	/*Prepend the appropriate channel index to the message. */
+649:	((int *)buffer)[0] = private->channel_index;
+665:		pr_err("Write failed for channel %d with code %zd\n", private->channel_index, retval);
+692:	 * If the shared memory doorbell is enabled and the doorbell has been
+695:	if (private->sh_mem_doorbell_enabled &&
+696:	    (private->prev_sh_mem_doorbell_count != private->aocc_device_entry->sh_mem_doorbell_count)) {
+698:		private->prev_sh_mem_doorbell_count = private->aocc_device_entry->sh_mem_doorbell_count;
+712:		if (!private->aocc_device_entry->sh_mem_doorbell_available) {
+716:		private->sh_mem_doorbell_enabled = true;
+733:static void aocc_sh_mem_doorbell_probe(struct aoc_service_dev *dev)
+735:	/* Get the shared memory doorbell service device. */
+736:	if (strcmp(dev_name(&dev->dev), "usf_sh_mem_doorbell") == 0) {
+737:		sh_mem_doorbell_service_dev = dev;
+740:	/* Use the first channel device with the shared memory doorbell. */
+741:	sh_mem_doorbell_channel_device =
+745:	 * If both a shared memory doorbell service device and a channel device
+746:	 * are available, initialize the shared memory doorbell.
+748:	if ((sh_mem_doorbell_channel_device != NULL) &&
+749:	    (sh_mem_doorbell_service_dev != NULL)) {
+750:		/* Install the shared memory doorbell service handler. */
+751:		sh_mem_doorbell_service_dev->handler =
+752:			sh_mem_doorbell_service_handler;
+753:		sh_mem_doorbell_service_dev->prvdata = sh_mem_doorbell_channel_device;
+755:		/* Initialize the shared memory transport doorbell work task. */
+756:		INIT_WORK(&(sh_mem_doorbell_channel_device->sh_mem_doorbell_work),
+757:			  aocc_sh_mem_handle_doorbell);
+760:		 * Initialize the shared memory doorbell count and mark the
+761:		 * doorbell as available.
+763:		sh_mem_doorbell_channel_device->sh_mem_doorbell_count = 0;
+764:		sh_mem_doorbell_channel_device->sh_mem_doorbell_available = true;
+768:static int aocc_probe(struct aoc_service_dev *dev)
+772:	pr_notice("probe service with name %s\n", dev_name(&dev->dev));
+780:	aocc_block_channel_threshold = 0x40;
+782:	if (strcmp(dev_name(&dev->dev), "usf_sh_mem_doorbell") != 0) {
+786:		prvdata->user_wakelock = wakeup_source_register(&dev->dev, dev_name(&dev->dev));
+795:	aocc_sh_mem_doorbell_probe(dev);
+800:static int aocc_remove(struct aoc_service_dev *dev)
+806:	/* Uninstall the shared memory doorbell service. */
+807:	if (dev == sh_mem_doorbell_service_dev) {
+808:		sh_mem_doorbell_service_dev->handler = NULL;
+809:		sh_mem_doorbell_service_dev = NULL;
+813:		if (prvdata->user_wakelock) {
+814:			wakeup_source_unregister(prvdata->user_wakelock);
+815:			prvdata->user_wakelock = NULL;
+822:			pr_debug("remove service with name %s\n",
+825:			/* Disable shared memory transport doorbell. */
+826:			if (entry == sh_mem_doorbell_channel_device) {
+827:				sh_mem_doorbell_channel_device = NULL;
+829:			entry->sh_mem_doorbell_available = false;
+870:		dev_err(dev, "failed to send suspend message: %d\n", rc);
+886:		dev_err(dev, "failed to send resume message: %d\n", rc);
+889:static const struct dev_pm_ops aocc_pm_ops = {
+913:	aocc_class->pm = &aocc_pm_ops;
+934:MODULE_DESCRIPTION("Google AoC channelized service character devices");

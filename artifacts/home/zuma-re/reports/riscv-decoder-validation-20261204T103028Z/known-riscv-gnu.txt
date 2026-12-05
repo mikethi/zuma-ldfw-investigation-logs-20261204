@@ -1,0 +1,9 @@
+
+/home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z/known-riscv.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000000000 <.data>:
+   0:	00150513          	addi	a0,a0,1
+   4:	0001                	c.addi	zero,0

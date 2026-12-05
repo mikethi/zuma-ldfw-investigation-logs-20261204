@@ -1,0 +1,31 @@
+origin	https://github.com/mikethi/zuma-husky-virtual-hardware-lab.git (fetch)
+origin	https://github.com/mikethi/zuma-husky-virtual-hardware-lab.git (push)
+  backup/pre-sync-20261201-083104                                   9345123d6 docs: publish Husky plans and Zuma hardware lab evidence
++ docs/earlgrey-hardware-reference-20261130                         83b11cc90 (/home/builder/zuma-earlgrey-hardware-plan-20261130) [origin/docs/earlgrey-hardware-reference-20261130] docs: fix Earlgrey architecture reference link
++ docs/husky-dtb-plan-reconciliation-20261130-143559                c86950e01 (/home/builder/husky-dtb-plan-pr-worktree-20261130-143559) [origin/docs/husky-dtb-plan-reconciliation-20261130-143559] docs(husky): reconcile DTB DTBO build implementation
++ docs/husky-physical-evidence-20261130-105457                      f9b452a3f (/home/builder/zuma-husky-evidence-worktree-20261130-105457) docs: add Husky physical evidence catalog
+  integration/local-and-github-20261130-051355                      b97e69c5c [origin/integration/local-and-github-20261130-051355] Archive Omarchy Earlgrey toolchain audit
+  main                                                              c5270ec13 Initialize Zuma-Husky virtual hardware lab
++ titan-m2-weaver-endpoints-architecture                            619bb4205 (/home/builder/zuma-husky-weaver-pr-worktree) [origin/titan-m2-weaver-endpoints-architecture] docs: define Titan M2 Weaver endpoint architecture
+* work/lwiz-device-tree-lab-20261201-173514                         fd4e3a8ef [origin/work/lwiz-device-tree-lab-20261201-173514] docs: add LWIZ device-tree virtual hardware workstream
+  remotes/origin/HEAD                                               -> origin/main
+  remotes/origin/backup/2026-12-01-pre-task-completion              f9b452a3f docs: add Husky physical evidence catalog
+  remotes/origin/backup/pre-sync-20261201-083104                    9345123d6 docs: publish Husky plans and Zuma hardware lab evidence
+  remotes/origin/docs/earlgrey-hardware-reference-20261130          83b11cc90 docs: fix Earlgrey architecture reference link
+  remotes/origin/docs/husky-dtb-plan-reconciliation-20261130-143559 c86950e01 docs(husky): reconcile DTB DTBO build implementation
+  remotes/origin/integration/local-and-github-20261130-051355       b97e69c5c Archive Omarchy Earlgrey toolchain audit
+  remotes/origin/main                                               abc9402ab Merge pull request #6 from mikethi/integration/local-and-github-20261130-051355
+  remotes/origin/titan-m2-weaver-endpoints-architecture             619bb4205 docs: define Titan M2 Weaver endpoint architecture
+  remotes/origin/work/lwiz-device-tree-lab-20261201-173514          fd4e3a8ef docs: add LWIZ device-tree virtual hardware workstream
+fd4e3a8ef docs: add LWIZ device-tree virtual hardware workstream
+b97e69c5c Archive Omarchy Earlgrey toolchain audit
+80c2ecbab Archive Earlgrey protocol investigation evidence
+abc9402ab Merge pull request #6 from mikethi/integration/local-and-github-20261130-051355
+9278d55cb docs: archive Earlgrey extraction and audit logs
+72210a3de docs: archive Earlgrey extraction and audit logs
+0e64210c9 docs: integrate Earlgrey reference findings into Zuma plan
+424af6131 docs: reconstruct Earlgrey EDN extraction report
+3d49385be docs: include Earlgrey EDN extraction log
+0e41f4fe6 Merge pull request #5 from mikethi/integration/local-and-github-20261130-051355
+1af3fb060 docs: add Earlgrey EDN protocol extraction logs
+6ebae319c docs: add Omarchy DTBO baseline and toolchain plan

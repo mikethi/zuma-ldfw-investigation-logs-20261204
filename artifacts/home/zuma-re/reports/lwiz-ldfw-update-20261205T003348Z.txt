@@ -1,0 +1,2117 @@
+===== LDFW / LWIZ INCREMENTAL UPDATE TRACE =====
+READ ONLY: no source changes, builds, firmware execution or flashing.
+
+===== 1. FRAMEWORK BUILDER =====
+     1	#!/usr/bin/env bash
+     2	set -Eeuo pipefail
+     3	umask 077
+     4	
+     5	OUT="${LDFW_FRAMEWORK_OUT:-$HOME/zuma-re/ldfw-framework}"
+     6	mkdir -p "$OUT/include" "$OUT/src" "$OUT/reports"
+     7	
+     8	# Locate the extracted firmware, unless explicitly supplied.
+     9	if [[ -z "${LDFW_BIN:-}" ]]; then
+    10	    LDFW_BIN="$(find "$HOME" -type f -name ldfw.bin \
+    11	        -not -path '*/ldfw-framework/*' -print -quit 2>/dev/null || true)"
+    12	fi
+    13	
+    14	if [[ -z "$LDFW_BIN" || ! -f "$LDFW_BIN" ]]; then
+    15	    echo "ERROR: ldfw.bin not found."
+    16	    echo "Set LDFW_BIN=/absolute/path/to/ldfw.bin and rerun."
+    17	    exit 1
+    18	fi
+    19	
+    20	if ! command -v python3 >/dev/null 2>&1; then
+    21	    echo "ERROR: python3 is required."
+    22	    exit 1
+    23	fi
+    24	
+    25	echo "LDFW framework bootstrap"
+    26	echo "Input: $LDFW_BIN"
+    27	echo "Output: $OUT"
+    28	echo
+    29	
+    30	export LDFW_BIN OUT
+    31	
+    32	python3 <<'PY'
+    33	import os
+    34	import json
+    35	import hashlib
+    36	from pathlib import Path
+    37	from datetime import datetime, timezone
+    38	
+    39	src = Path(os.environ["LDFW_BIN"]).resolve()
+    40	out = Path(os.environ["OUT"]).resolve()
+    41	data = src.read_bytes()
+    42	
+    43	if len(data) < 0x20:
+    44	    raise SystemExit("ERROR: image is shorter than retained 0x20-byte header")
+    45	
+    46	def observe(offset, length=0x10):
+    47	    available = max(0, min(length, len(data) - offset))
+    48	    raw = data[offset:offset + available]
+    49	    return {
+    50	        "absolute_offset": f"0x{offset:X}",
+    51	        "requested_length": length,
+    52	        "available_length": available,
+    53	        "raw_hex": raw.hex(),
+    54	        "complete": available == length,
+    55	    }
+    56	
+    57	observations = {
+    58	    "candidate_0x410": observe(0x410),
+    59	    "candidate_0x480": observe(0x480),
+    60	}
+    61	
+    62	manifest = {
+    63	    "schema": "omamobile.ldfw.abi-observations.v1",
+    64	    "generated_utc": datetime.now(timezone.utc).isoformat(),
+    65	    "source": {
+    66	        "path": str(src),
+    67	        "size": len(data),
+    68	        "sha256": hashlib.sha256(data).hexdigest(),
+    69	    },
+    70	    "image_layout": {
+    71	        "retained_header_start": "0x0",
+    72	        "retained_header_end_exclusive": "0x20",
+    73	        "payload_start": "0x20",
+    74	        "payload_analysis_excludes_header": True,
+    75	        "offset_convention": "absolute file offsets",
+    76	    },
+    77	    "communication_abi": {
+    78	        "working_interpretation":
+    79	            "Header fields describe RISC-V communication windows",
+    80	        "validated_field_semantics": [],
+    81	        "candidate_observations": observations,
+    82	        "semantic_assignment_allowed": False,
+    83	    },
+    84	    "update_path": {
+    85	        "lwiz_integration": "unverified",
+    86	        "incremental_update_semantics": "unverified",
+    87	        "delta_application_implemented": False,
+    88	    },
+    89	    "implementation_status": {
+    90	        "container_extraction": "separate layer",
+    91	        "header_mapping": "observation only",
+    92	        "window_discovery": "not implemented",
+    93	        "riscv_transport": "not implemented",
+    94	        "trusty_integration": "not implemented",
+    95	        "firmware_update": "not implemented",
+    96	    },
+    97	}
+    98	
+    99	(out / "abi-observations.json").write_text(
+   100	    json.dumps(manifest, indent=2) + "\n"
+   101	)
+   102	
+   103	header = r"""/* Generated LDFW ABI observation interface.
+   104	 * Do not treat candidate offsets as confirmed structure definitions.
+   105	 */
+   106	#ifndef OMAMOBILE_LDFW_ABI_H
+   107	#define OMAMOBILE_LDFW_ABI_H
+   108	
+   109	#include <stddef.h>
+   110	#include <stdint.h>
+   111	
+   112	#define LDFW_RETAINED_HEADER_SIZE  0x20U
+   113	#define LDFW_PAYLOAD_START         0x20U
+   114	
+   115	#define LDFW_CANDIDATE_0410        0x410U
+   116	#define LDFW_CANDIDATE_0480        0x480U
+   117	#define LDFW_CANDIDATE_LENGTH      0x10U
+   118	
+   119	/*
+   120	 * These are observation locations, not confirmed register addresses,
+   121	 * field widths, or RISC-V virtual/physical addresses.
+   122	 */
+   123	struct ldfw_raw_observation {
+   124	    uint32_t absolute_file_offset;
+   125	    uint32_t length;
+   126	    uint8_t bytes[LDFW_CANDIDATE_LENGTH];
+   127	};
+   128	
+   129	int ldfw_copy_observation(
+   130	    const uint8_t *image,
+   131	    size_t image_size,
+   132	    uint32_t absolute_offset,
+   133	    uint8_t *destination,
+   134	    size_t length
+   135	);
+   136	
+   137	#endif
+   138	"""
+   139	
+   140	(out / "include/ldfw_abi.h").write_text(header)
+   141	
+   142	source = r"""#include "ldfw_abi.h"
+   143	
+   144	#include <errno.h>
+   145	#include <string.h>
+   146	
+   147	/*
+   148	 * Raw observation helper only.
+   149	 * No address translation, firmware execution, or writes.
+   150	 */
+   151	int ldfw_copy_observation(
+   152	    const uint8_t *image,
+   153	    size_t image_size,
+   154	    uint32_t absolute_offset,
+   155	    uint8_t *destination,
+   156	    size_t length)
+   157	{
+   158	    if (!image || !destination)
+   159	        return -EINVAL;
+   160	
+   161	    if (length == 0)
+   162	        return -EINVAL;
+   163	
+   164	    if ((size_t)absolute_offset > image_size)
+   165	        return -ERANGE;
+   166	
+   167	    if (length > image_size - (size_t)absolute_offset)
+   168	        return -ERANGE;
+   169	
+   170	    memcpy(destination, image + absolute_offset, length);
+   171	    return 0;
+   172	}
+   173	"""
+   174	
+   175	(out / "src/ldfw_probe.c").write_text(source)
+   176	
+   177	readme = """# Omamobile LDFW implementation framework
+   178	
+   179	## Current scope
+   180	
+   181	This is a source-analysis and implementation scaffold.
+   182	
+   183	The first 0x20 bytes are retained in the header map and excluded
+   184	from payload interpretation. All offsets are absolute file offsets.
+   185	
+   186	The 0x410 and 0x480 observations are retained as raw bytes.
+   187	Their exact field boundaries and meanings must be established
+   188	before implementation.
+   189	
+   190	## Components
+   191	
+   192	- abi-observations.json: input values and evidence status.
+   193	- include/ldfw_abi.h: C interface and observation offsets.
+   194	- src/ldfw_probe.c: bounds-checked raw observation helper.
+   195	
+   196	## Not implemented
+   197	
+   198	- RISC-V window address translation.
+   199	- Trusty LDFW service protocol.
+   200	- DMA ownership and synchronization.
+   201	- AoC/GSA hand-off.
+   202	- LWIZ incremental update application.
+   203	- A/B update and recovery integration.
+   204	
+   205	Do not use candidate offsets as hardware addresses.
+   206	
+   207	## Next implementation stage
+   208	
+   209	Validate each descriptor against the source ELF/binary, the Trusty
+   210	service, and the corresponding kernel interfaces. Only then promote
+   211	a candidate observation into a typed ABI field.
+   212	"""
+   213	
+   214	(out / "README.md").write_text(readme)
+   215	
+   216	report = {
+   217	    "input": str(src),
+   218	    "output": str(out),
+   219	    "image_size": len(data),
+   220	    "sha256": manifest["source"]["sha256"],
+   221	    "observations": observations,
+   222	    "generated": [
+   223	        "abi-observations.json",
+   224	        "include/ldfw_abi.h",
+   225	        "src/ldfw_probe.c",
+   226	        "README.md",
+   227	    ],
+   228	}
+   229	
+   230	(out / "reports/bootstrap-report.json").write_text(
+   231	    json.dumps(report, indent=2) + "\n"
+   232	)
+   233	
+   234	print("Generated framework:")
+   235	for item in report["generated"]:
+   236	    print("  " + item)
+   237	
+   238	print()
+   239	print("Image size:", len(data))
+   240	print("SHA256:", manifest["source"]["sha256"])
+   241	
+   242	for name, item in observations.items():
+   243	    print(
+   244	        name,
+   245	        "offset =", item["absolute_offset"],
+   246	        "bytes =", item["raw_hex"],
+   247	        "complete =", item["complete"],
+   248	    )
+   249	
+   250	print()
+   251	print("No firmware execution, build, flash, commit or push performed.")
+   252	PY
+   253	
+   254	echo
+   255	echo "Framework created: $OUT"
+   256	echo "Review: $OUT/README.md"
+   257	echo "Manifest: $OUT/abi-observations.json"
+
+===== 2. LWIZ REFERENCES =====
+
+--- /home/builder/zuma-re ---
+/home/builder/zuma-re/audit-lwiz-native-update-path.sh:14:OUT="$BASE/audits/lwiz-native-update-$STAMP"
+/home/builder/zuma-re/audit-lwiz-native-update-path.sh:80:PATTERN='lwiz|LWIZ|firmware.build|firmware_build|incremental.build|incremental_build|build.artifact|artifact.manifest|vendor.firmware|firmware.package'
+/home/builder/zuma-re/audit-lwiz-native-update-path.sh:149:PATTERN='update_engine|updateengine|UpdateEngine|lwiz|trusty_apploader|storageproxyd|Binder|IUpdateEngine|applyPayload|installOperation|payloadProperties|ldfw|tzsw'
+/home/builder/zuma-re/audit-lwiz-native-update-path.sh:209:PATTERN='trusty_transfer_mapped_memory|trusty_reclaim_mapped_memory|trusty_get_api_version|trusty_ipc|trusty.*handle|ldfw_service|ldfw_get_mem_handle|ldfw_handle_port_ready|ldfw_service_loop|LDFW|SMC_CALL|arm_smccc|smc_call|GSA_AOC_START|GSA.*AUTH|secure.camera|secure_camera'
+/home/builder/zuma-re/audit-lwiz-native-update-path.sh:247:            -iname '*lwiz*' -o \
+/home/builder/zuma-re/audit-lwiz-native-update-path.sh:248:            -iname '*ldfw*' -o \
+/home/builder/zuma-re/audit-lwiz-native-update-path.sh:272:                'lwiz|ldfw|update.?engine|incremental|trusty|secure.?camera|dma.?buf|firmware.?update|GSA_AOC_START|mem.?handle' |
+/home/builder/zuma-re/audit-lwiz-native-update-path.sh:280:                    -iname '*lwiz*' -o \
+/home/builder/zuma-re/audit-lwiz-native-update-path.sh:282:                    -iname '*ldfw*' -o \
+/home/builder/zuma-re/analyze-ldfw-raw-payload.sh:5:INPUT="$HOME/mikethi/linux-omamobile/ldfw.bin"
+/home/builder/zuma-re/analyze-ldfw-raw-payload.sh:6:REPORT="$HOME/zuma-re/reports/ldfw-raw-analysis-$(date -u +%Y%m%dT%H%M%SZ).txt"
+/home/builder/zuma-re/docs/ANALYSIS-NOTES.md:6:   `ldfw_service_init`, `ldfw_service_loop`, `ldfw_handle_port_ready`,
+/home/builder/zuma-re/docs/ANALYSIS-NOTES.md:7:   `ldfw_get_mem_handle`, `ldfw_get_ipc_addr`, `ldfw_send_response`.
+/home/builder/zuma-re/audit-dec1-toolchain-context.sh:28:    "$HOME/ldfw-secure-camera-deep-dive.sh" \
+/home/builder/zuma-re/audit-dec1-toolchain-context.sh:29:    "$HOME/ldfw-secure-camera-xref" \
+/home/builder/zuma-re/audit-dec1-toolchain-context.sh:30:    "$HOME/ldfw-fetch-complete-set.sh" \
+/home/builder/zuma-re/audit-dec1-toolchain-context.sh:33:    "$HOME/ldfw-secure-camera-xref/20261204T090756Z"
+/home/builder/zuma-re/audit-dec1-toolchain-context.sh:72:    os.path.join(home, "ldfw-secure-camera-deep-dive.sh"),
+/home/builder/zuma-re/audit-dec1-toolchain-context.sh:73:    os.path.join(home, "ldfw-secure-camera-xref"),
+/home/builder/zuma-re/audit-dec1-toolchain-context.sh:74:    os.path.join(home, "ldfw-fetch-complete-set.sh"),
+/home/builder/zuma-re/audit-dec1-toolchain-context.sh:159:    os.path.join(home, "ldfw-secure-camera-deep-dive.sh"),
+/home/builder/zuma-re/audit-dec1-toolchain-context.sh:160:    os.path.join(home, "ldfw-secure-camera-xref"),
+/home/builder/zuma-re/audit-dec1-toolchain-context.sh:161:    os.path.join(home, "ldfw-fetch-complete-set.sh"),
+/home/builder/zuma-re/audit-dec1-toolchain-context.sh:183:    (b"lwiz-device-tree-pipeline-d.sh", "December 1 script name"),
+/home/builder/zuma-re/audit-dec1-toolchain-context.sh:184:    (b"identify-lwiz-source-on-d.sh", "December 1 script name"),
+/home/builder/zuma-re/audit-dec1-toolchain-context.sh:299:    "$HOME/ldfw-secure-camera-deep-dive.sh" \
+/home/builder/zuma-re/audit-dec1-toolchain-context.sh:300:    "$HOME/ldfw-secure-camera-xref/20261204T090756Z/deep-dive.txt" \
+/home/builder/zuma-re/audit-dec1-toolchain-context.sh:301:    "$HOME/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis" \
+/home/builder/zuma-re/audit-dec1-toolchain-context.sh:302:    "$HOME/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf"
+/home/builder/zuma-re/inspect-dec1-creator-candidate.sh:5:SCRIPT="$HOME/identify-lwiz-source-on-d.sh"
+/home/builder/zuma-re/inspect-dec1-creator-candidate.sh:48:    for f in "$HOME"/lwiz-device-tree-pipeline-d-20261201-*.log; do
+/home/builder/zuma-re/config/sources.json:10:  "secure_camera_analysis": "/home/builder/ldfw-secure-camera-xref"
+/home/builder/zuma-re/build-driver-framework-evidence.sh:19:XREF="${XREF:-$HOME/ldfw-secure-camera-xref}"
+/home/builder/zuma-re/build-driver-framework-evidence.sh:30:XREF_REPORT="$OUT/ldfw-trusty-evidence.txt"
+/home/builder/zuma-re/build-driver-framework-evidence.sh:155:              'win32t|ldfw|lwiz|smc|trusty|syscall|svc|ipc|send|receive|response|window|buffer|dma|slot|update|address|0xA330|22BC|22DC|22FC|2304|2324' \
+/home/builder/zuma-re/build-driver-framework-evidence.sh:188:  'request_firmware|request_firmware_into_buf|firmware_upload|firmware_request|firmware_class|fw_upload|update_firmware' \
+/home/builder/zuma-re/build-driver-framework-evidence.sh:192:  'aoc|usf|win32t|ldfw|lwiz|secure.camera|secure_camera|trusty|smc_call|arm_smccc|riscv' \
+/home/builder/zuma-re/trace-ldfw-sleep-pinctrl.sh:8:OUT="$HOME/zuma-re/reports/ldfw-sleep-pinctrl-$(date +%Y%m%d-%H%M%S)"
+/home/builder/zuma-re/trace-ldfw-sleep-pinctrl.sh:72:        r'\b(ldfw|lwiz|win32t|tidl|secure.?camera)\b', re.I),
+/home/builder/zuma-re/trace-ldfw-sleep-pinctrl.sh:161:            if any(x in low for x in ("ldfw", "aoc", "secure_camera",
+/home/builder/zuma-re/build-ldfw-framework.sh:5:OUT="${LDFW_FRAMEWORK_OUT:-$HOME/zuma-re/ldfw-framework}"
+/home/builder/zuma-re/build-ldfw-framework.sh:10:    LDFW_BIN="$(find "$HOME" -type f -name ldfw.bin \
+/home/builder/zuma-re/build-ldfw-framework.sh:11:        -not -path '*/ldfw-framework/*' -print -quit 2>/dev/null || true)"
+/home/builder/zuma-re/build-ldfw-framework.sh:15:    echo "ERROR: ldfw.bin not found."
+/home/builder/zuma-re/build-ldfw-framework.sh:16:    echo "Set LDFW_BIN=/absolute/path/to/ldfw.bin and rerun."
+/home/builder/zuma-re/build-ldfw-framework.sh:63:    "schema": "omamobile.ldfw.abi-observations.v1",
+/home/builder/zuma-re/build-ldfw-framework.sh:85:        "lwiz_integration": "unverified",
+/home/builder/zuma-re/build-ldfw-framework.sh:86:        "incremental_update_semantics": "unverified",
+/home/builder/zuma-re/build-ldfw-framework.sh:95:        "firmware_update": "not implemented",
+/home/builder/zuma-re/build-ldfw-framework.sh:123:struct ldfw_raw_observation {
+/home/builder/zuma-re/build-ldfw-framework.sh:129:int ldfw_copy_observation(
+/home/builder/zuma-re/build-ldfw-framework.sh:140:(out / "include/ldfw_abi.h").write_text(header)
+/home/builder/zuma-re/build-ldfw-framework.sh:142:source = r"""#include "ldfw_abi.h"
+/home/builder/zuma-re/build-ldfw-framework.sh:151:int ldfw_copy_observation(
+/home/builder/zuma-re/build-ldfw-framework.sh:175:(out / "src/ldfw_probe.c").write_text(source)
+/home/builder/zuma-re/build-ldfw-framework.sh:193:- include/ldfw_abi.h: C interface and observation offsets.
+/home/builder/zuma-re/build-ldfw-framework.sh:194:- src/ldfw_probe.c: bounds-checked raw observation helper.
+/home/builder/zuma-re/build-ldfw-framework.sh:202:- LWIZ incremental update application.
+/home/builder/zuma-re/build-ldfw-framework.sh:224:        "include/ldfw_abi.h",
+/home/builder/zuma-re/build-ldfw-framework.sh:225:        "src/ldfw_probe.c",
+/home/builder/zuma-re/audit-network-script-links.sh:61:          '5858046|5858047|5858051|5858052|5858053|5858054|dec1-filename|filename-candidate|filename-stream|zuma-re/reports|lwiz-device-tree-pipeline' \
+/home/builder/zuma-re/audit-dec1-execution-records.sh:16:        grep -Ei 'builder|bash|sudo|cron|audit|find|python|lwiz|session|process' |
+/home/builder/zuma-re/audit-dec1-execution-records.sh:44:        grep -nEi 'history|PROMPT_COMMAND|trap|find|lwiz|BASH_ENV' "$f" || true
+/home/builder/zuma-re/audit-aoc-host-and-sleep-paths.sh:117:collect "trusty-ldfw-host" \
+/home/builder/zuma-re/audit-aoc-host-and-sleep-paths.sh:118:    'ldfw|lwiz|win32t|secure_camera|trusty|TIPC|tipc|smc_read_response|smc.*call|riscv|RISC-V' \
+/home/builder/zuma-re/audit-aoc-host-and-sleep-paths.sh:163:    echo "  - DMA API use does not by itself prove a firmware update path."
+/home/builder/zuma-re/audit-aoc-host-and-sleep-paths.sh:174:echo "Trusty/LDFW context: $OUT/trusty-ldfw-host.context.txt"
+/home/builder/zuma-re/audit-dec1-filename-creation.sh:59:    ("known suspicious names", r"identify-lwiz-source-on-d|lwiz-device-tree-pipeline-d"),
+/home/builder/zuma-re/audit-dec1-filename-creation.sh:158:        home / "find-lwiz-dt-root.sh",
+/home/builder/zuma-re/audit-dec1-filename-creation.sh:159:        home / "lwiz-device-tree-pipeline-d.sh",
+/home/builder/zuma-re/audit-dec1-filename-creation.sh:160:        home / "identify-lwiz-source-on-d.sh",
+/home/builder/zuma-re/audit-dec1-filename-creation.sh:161:        home / "lwiz-device-tree-pipeline.sh",
+/home/builder/zuma-re/audit-dec1-filename-creation.sh:162:        home / "publish-lwiz-device-tree-lab.sh",
+/home/builder/zuma-re/recover-dec1-lwiz-log-v2.sh:5:REPORT="$HOME/zuma-re/reports/dec1-lwiz-log-recovery-v2-$(date +%Y%m%d-%H%M%S).txt"
+/home/builder/zuma-re/recover-dec1-lwiz-log-v2.sh:34:            -name 'lwiz-device-tree-pipeline-d-*.log' -print0 2>/dev/null
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:7:Output: /home/builder/zuma-re/audits/lwiz-native-update-20261204-094719
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:40:?? analyze-ldfw-raw-payload.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:41:?? analyze-ldfw-with-toolchain.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:49:?? audit-lwiz-birthtimes.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:50:?? audit-lwiz-dec1-session-trail.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:51:?? audit-lwiz-file-creation-sources.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:52:?? audit-lwiz-native-update-path.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:53:?? audit-lwiz-pipeline-history.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:74:?? inspect-dec1-lwiz-scripts.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:77:?? inspect-ldfw-payload.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:84:?? recover-dec1-lwiz-log-v2.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:85:?? recover-dec1-lwiz-log.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:92:?? trace-ldfw-sleep-pinctrl.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:965:?? ../find-lwiz-dt-root.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1195:?? ../identify-lwiz-source-on-d.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1256:?? ../ldfw-fetch-complete-set.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1257:?? ../ldfw-fetch-sources.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1258:?? ../ldfw-finalize-source-set.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1259:?? ../ldfw-format-trace-20261201-151648/
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1260:?? ../ldfw-secure-camera-deep-dive.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1261:?? ../ldfw-secure-camera-disassemble.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1262:?? ../ldfw-secure-camera-xref.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1263:?? ../ldfw-secure-camera-xref/
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1264:?? ../ldfw-smc-ipc-dispatch-audit.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1265:?? ../ldfw-win32t-glue-audit.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1266:?? ../ldfw-zuma-husky-source-compare.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1275:?? ../lwiz-device-tree-inventory-20261203-060532/
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1276:?? ../lwiz-device-tree-pipeline-d-20261201-170132.log
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1277:?? ../lwiz-device-tree-pipeline-d.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1278:?? ../lwiz-device-tree-pipeline.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1279:?? ../lwiz-inventory-20261201-165858/
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1472:?? ../publish-lwiz-device-tree-lab.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1599:?? ../trace-ldfw-container-format.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1686:/home/builder/zuma-re/audit-lwiz-native-update-path.sh:9:# Scope: LWIZ -> Rust Update Engine -> Linux native interfaces
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1687:/home/builder/zuma-re/audit-lwiz-native-update-path.sh:14:OUT="$BASE/audits/lwiz-native-update-$STAMP"
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1688:/home/builder/zuma-re/audit-lwiz-native-update-path.sh:24:echo "LWIZ / NATIVE UPDATE ENGINE INTEGRATION AUDIT"
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1689:/home/builder/zuma-re/audit-lwiz-native-update-path.sh:77:echo "2. LWIZ BUILD ORCHESTRATION"
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1690:/home/builder/zuma-re/audit-lwiz-native-update-path.sh:80:PATTERN='lwiz|LWIZ|firmware.build|firmware_build|incremental.build|incremental_build|build.artifact|artifact.manifest|vendor.firmware|firmware.package'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1691:/home/builder/zuma-re/audit-lwiz-native-update-path.sh:149:PATTERN='update_engine|updateengine|UpdateEngine|lwiz|trusty_apploader|storageproxyd|Binder|IUpdateEngine|applyPayload|installOperation|payloadProperties|ldfw|tzsw'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1692:/home/builder/zuma-re/audit-lwiz-native-update-path.sh:247:            -iname '*lwiz*' -o \
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1693:/home/builder/zuma-re/audit-lwiz-native-update-path.sh:272:                'lwiz|ldfw|update.?engine|incremental|trusty|secure.?camera|dma.?buf|firmware.?update|GSA_AOC_START|mem.?handle' |
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1694:/home/builder/zuma-re/audit-lwiz-native-update-path.sh:280:                    -iname '*lwiz*' -o \
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1695:/home/builder/zuma-re/audit-lwiz-native-update-path.sh:337:echo "Correlate LWIZ artifacts -> Rust update operations ->"
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1696:/home/builder/zuma-re/audit-dec1-toolchain-context.sh:183:    (b"lwiz-device-tree-pipeline-d.sh", "December 1 script name"),
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1697:/home/builder/zuma-re/audit-dec1-toolchain-context.sh:184:    (b"identify-lwiz-source-on-d.sh", "December 1 script name"),
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1698:/home/builder/zuma-re/inspect-dec1-creator-candidate.sh:5:SCRIPT="$HOME/identify-lwiz-source-on-d.sh"
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1700:/home/builder/zuma-re/inspect-dec1-creator-candidate.sh:48:    for f in "$HOME"/lwiz-device-tree-pipeline-d-20261201-*.log; do
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1701:/home/builder/zuma-re/build-driver-framework-evidence.sh:155:              'win32t|ldfw|lwiz|smc|trusty|syscall|svc|ipc|send|receive|response|window|buffer|dma|slot|update|address|0xA330|22BC|22DC|22FC|2304|2324' \
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1702:/home/builder/zuma-re/build-driver-framework-evidence.sh:192:  'aoc|usf|win32t|ldfw|lwiz|secure.camera|secure_camera|trusty|smc_call|arm_smccc|riscv' \
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1703:/home/builder/zuma-re/trace-ldfw-sleep-pinctrl.sh:71:    "LDFW_AND_LWIZ": re.compile(
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1704:/home/builder/zuma-re/trace-ldfw-sleep-pinctrl.sh:72:        r'\b(ldfw|lwiz|win32t|tidl|secure.?camera)\b', re.I),
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1705:/home/builder/zuma-re/trace-ldfw-sleep-pinctrl.sh:144:                if g in ("LDFW_AND_LWIZ", "TRUSTY_AND_IPC",
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1706:/home/builder/zuma-re/audit-network-script-links.sh:61:          '5858046|5858047|5858051|5858052|5858053|5858054|dec1-filename|filename-candidate|filename-stream|zuma-re/reports|lwiz-device-tree-pipeline' \
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1707:/home/builder/zuma-re/audit-dec1-execution-records.sh:16:        grep -Ei 'builder|bash|sudo|cron|audit|find|python|lwiz|session|process' |
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1708:/home/builder/zuma-re/audit-dec1-execution-records.sh:44:        grep -nEi 'history|PROMPT_COMMAND|trap|find|lwiz|BASH_ENV' "$f" || true
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1709:/home/builder/zuma-re/audit-aoc-host-and-sleep-paths.sh:118:    'ldfw|lwiz|win32t|secure_camera|trusty|TIPC|tipc|smc_read_response|smc.*call|riscv|RISC-V' \
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1710:/home/builder/zuma-re/audit-dec1-filename-creation.sh:59:    ("known suspicious names", r"identify-lwiz-source-on-d|lwiz-device-tree-pipeline-d"),
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1711:/home/builder/zuma-re/audit-dec1-filename-creation.sh:158:        home / "find-lwiz-dt-root.sh",
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1712:/home/builder/zuma-re/audit-dec1-filename-creation.sh:159:        home / "lwiz-device-tree-pipeline-d.sh",
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1713:/home/builder/zuma-re/audit-dec1-filename-creation.sh:160:        home / "identify-lwiz-source-on-d.sh",
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1714:/home/builder/zuma-re/audit-dec1-filename-creation.sh:161:        home / "lwiz-device-tree-pipeline.sh",
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1715:/home/builder/zuma-re/audit-dec1-filename-creation.sh:162:        home / "publish-lwiz-device-tree-lab.sh",
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1716:/home/builder/zuma-re/audit-lwiz-birthtimes.sh:7:echo "=== LWIZ FILE BIRTH-TIME AUDIT ==="
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1717:/home/builder/zuma-re/recover-dec1-lwiz-log-v2.sh:5:REPORT="$HOME/zuma-re/reports/dec1-lwiz-log-recovery-v2-$(date +%Y%m%d-%H%M%S).txt"
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1718:/home/builder/zuma-re/recover-dec1-lwiz-log-v2.sh:8:    echo "=== DECEMBER 1 LWIZ LOG RECOVERY V2 ==="
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1719:/home/builder/zuma-re/recover-dec1-lwiz-log-v2.sh:34:            -name 'lwiz-device-tree-pipeline-d-*.log' -print0 2>/dev/null
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1720:/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:2:LWIZ / NATIVE UPDATE ENGINE INTEGRATION AUDIT
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1721:/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:7:Output: /home/builder/zuma-re/audits/lwiz-native-update-20261204-094719
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1722:/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:49:?? audit-lwiz-birthtimes.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1723:/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:50:?? audit-lwiz-dec1-session-trail.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1724:/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:51:?? audit-lwiz-file-creation-sources.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1725:/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:52:?? audit-lwiz-native-update-path.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1726:/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:53:?? audit-lwiz-pipeline-history.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1727:/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:74:?? inspect-dec1-lwiz-scripts.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1728:/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:84:?? recover-dec1-lwiz-log-v2.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1729:/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:85:?? recover-dec1-lwiz-log.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1730:/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:538:?? ../audit-husky-build-artifacts.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1731:/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:965:?? ../find-lwiz-dt-root.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1732:/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1195:?? ../identify-lwiz-source-on-d.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1733:/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1275:?? ../lwiz-device-tree-inventory-20261203-060532/
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1734:/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1276:?? ../lwiz-device-tree-pipeline-d-20261201-170132.log
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1735:/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1277:?? ../lwiz-device-tree-pipeline-d.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1736:/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1278:?? ../lwiz-device-tree-pipeline.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1737:/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1279:?? ../lwiz-inventory-20261201-165858/
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1738:/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1472:?? ../publish-lwiz-device-tree-lab.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1739:/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1682:2. LWIZ BUILD ORCHESTRATION
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1740:/home/builder/zuma-re/find-filename-stream-consumer.sh:57:    ("known LWIZ scripts", r"lwiz|identify-lwiz|find-lwiz|device-tree-pipeline"),
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1741:/home/builder/zuma-re/find-filename-stream-consumer.sh:156:        home / "find-lwiz-dt-root.sh",
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1742:/home/builder/zuma-re/find-filename-stream-consumer.sh:157:        home / "lwiz-device-tree-pipeline-d.sh",
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1743:/home/builder/zuma-re/find-filename-stream-consumer.sh:158:        home / "identify-lwiz-source-on-d.sh",
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1744:/home/builder/zuma-re/find-filename-stream-consumer.sh:159:        home / "lwiz-device-tree-pipeline.sh",
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1745:/home/builder/zuma-re/find-filename-stream-consumer.sh:160:        home / "publish-lwiz-device-tree-lab.sh",
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1746:/home/builder/zuma-re/check-dec1-audit-state.sh:12:    "$HOME/zuma-re/recover-dec1-lwiz-log-v2.sh"
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1747:/home/builder/zuma-re/inspect-dec1-lwiz-scripts.sh:5:REPORT="$HOME/zuma-re/reports/dec1-lwiz-script-inspection-$(date +%Y%m%d-%H%M%S).txt"
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1748:/home/builder/zuma-re/inspect-dec1-lwiz-scripts.sh:9:    echo "=== DECEMBER 1 LWIZ SCRIPT INSPECTION ==="
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1749:/home/builder/zuma-re/inspect-dec1-lwiz-scripts.sh:38:    inspect_file "$HOME/find-lwiz-dt-root.sh"
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1750:/home/builder/zuma-re/inspect-dec1-lwiz-scripts.sh:39:    inspect_file "$HOME/lwiz-device-tree-pipeline-d.sh"
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1751:/home/builder/zuma-re/inspect-dec1-lwiz-scripts.sh:40:    inspect_file "$HOME/lwiz-device-tree-pipeline.sh"
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1752:/home/builder/zuma-re/inspect-dec1-lwiz-scripts.sh:41:    inspect_file "$HOME/identify-lwiz-source-on-d.sh"
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1753:/home/builder/zuma-re/inspect-dec1-lwiz-scripts.sh:44:    echo "=== NEARBY LWIZ FILES: TOP LEVEL ==="
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1754:/home/builder/zuma-re/inspect-dec1-lwiz-scripts.sh:46:      \( -iname '*lwiz*' -o -iname '*tidl*' -o -iname '*dt-root*' \) \
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1755:/home/builder/zuma-re/inspect-dec1-lwiz-scripts.sh:51:    echo "=== DECEMBER 1 LWIZ PROJECT FILES ==="
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1756:/home/builder/zuma-re/inspect-dec1-lwiz-scripts.sh:53:      \( -iname '*lwiz*' -o -iname '*pipeline*' -o -iname '*tidl*' \) \
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1757:/home/builder/zuma-re/inspect-dec1-lwiz-scripts.sh:59:    DOC="$HOME/zuma-husky-virtual-hardware-lab/projects/lwiz-device-tree-lab/DEVICE-TREE-PIPELINE.md"
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1758:/home/builder/zuma-re/inspect-dec1-lwiz-scripts.sh:71:      \( -iname '*lwiz*.log' -o -iname '*dt-root*.log' -o -iname '*tidl*.log' \) \
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1759:/home/builder/zuma-re/inspect-dec1-history.sh:35:grep -anE 'lwiz-device-tree-pipeline|identify-lwiz-source|tidl_expanded_regions|NATIVE_FW|find .* -o |touch |tee | >|2>' "$H" |
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1760:/home/builder/zuma-re/recover-dec1-lwiz-log.sh:5:REPORT="$HOME/zuma-re/reports/dec1-lwiz-log-recovery-$(date +%Y%m%d-%H%M%S).txt"
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1761:/home/builder/zuma-re/recover-dec1-lwiz-log.sh:8:    echo "=== DECEMBER 1 LWIZ LOG RECOVERY ==="
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1762:/home/builder/zuma-re/recover-dec1-lwiz-log.sh:22:        -name 'lwiz-device-tree-pipeline-d-*.log' \
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1763:/home/builder/zuma-re/recover-dec1-lwiz-log.sh:36:            -name 'lwiz-device-tree-pipeline-d-*.log' -print0
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1764:/home/builder/zuma-re/reports/dec1-lwiz-log-recovery-20261204-075137.txt:1:=== DECEMBER 1 LWIZ LOG RECOVERY ===
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1765:/home/builder/zuma-re/reports/dec1-lwiz-log-recovery-v2-20261204-075232.txt:1:=== DECEMBER 1 LWIZ LOG RECOVERY V2 ===
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1766:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:121:file	/home/builder/zuma-re/audit-lwiz-birthtimes.sh	inode=13745	size=2001	mode=0o755	birth=unavailable	mtime=2026-12-04T06:42:23.129064-05:00
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1767:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:137:file	/home/builder/zuma-re/inspect-dec1-lwiz-scripts.sh	inode=14327	size=3547	mode=0o755	birth=unavailable	mtime=2026-12-04T07:05:53.425069-05:00
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1768:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:165:file	/home/builder/zuma-re/audit-lwiz-dec1-session-trail.sh	inode=13744	size=5056	mode=0o755	birth=unavailable	mtime=2026-12-04T06:41:18.737065-05:00
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1769:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:167:file	/home/builder/zuma-re/audit-lwiz-pipeline-history.sh	inode=13746	size=5036	mode=0o755	birth=unavailable	mtime=2026-12-04T06:44:37.265067-05:00
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1770:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:173:file	/home/builder/zuma-re/audit-lwiz-file-creation-sources.sh	inode=14172	size=3898	mode=0o755	birth=unavailable	mtime=2026-12-04T06:38:35.221068-05:00
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1771:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7107:  MATCH: December 1 script name: b'lwiz-device-tree-pipeline-d.sh'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1772:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7108:  MATCH: December 1 script name: b'identify-lwiz-source-on-d.sh'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1773:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7139:  LINE 183 [December 1 script name]: b'    (b"lwiz-device-tree-pipeline-d.sh", "December 1 script name"),'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1774:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7140:  LINE 184 [December 1 script name]: b'    (b"identify-lwiz-source-on-d.sh", "December 1 script name"),'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1775:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7171:  LINE 61 [suspicious inode 5858046; suspicious inode 5858047; suspicious inode 5858051; suspicious inode 5858052; suspicious inode 5858053; suspicious inode 5858054]: b"          '5858046|5858047|5858051|5858052|5858053|5858054|dec1-filename|filename-candidate|filename-stream|zuma-re/reports|lwiz-device-tree-pipeline' \\"
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1776:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7188:  MATCH: December 1 script name: b'lwiz-device-tree-pipeline-d.sh'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1777:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7189:  MATCH: December 1 script name: b'identify-lwiz-source-on-d.sh'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1778:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7199:  LINE 159 [December 1 script name]: b'        home / "lwiz-device-tree-pipeline-d.sh",'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1779:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7200:  LINE 160 [December 1 script name]: b'        home / "identify-lwiz-source-on-d.sh",'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1780:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7203:FILE: /home/builder/zuma-re/audit-lwiz-birthtimes.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1781:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7269:  MATCH: December 1 script name: b'lwiz-device-tree-pipeline-d.sh'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1782:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7270:  MATCH: December 1 script name: b'identify-lwiz-source-on-d.sh'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1783:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7292:  LINE 157 [December 1 script name]: b'        home / "lwiz-device-tree-pipeline-d.sh",'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1784:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7293:  LINE 158 [December 1 script name]: b'        home / "identify-lwiz-source-on-d.sh",'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1785:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7350:FILE: /home/builder/zuma-re/inspect-dec1-lwiz-scripts.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1786:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7351:  MATCH: December 1 script name: b'lwiz-device-tree-pipeline-d.sh'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1787:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7352:  MATCH: December 1 script name: b'identify-lwiz-source-on-d.sh'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1788:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7359:  LINE 39 [December 1 script name]: b'    inspect_file "$HOME/lwiz-device-tree-pipeline-d.sh"'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1789:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7360:  LINE 41 [December 1 script name]: b'    inspect_file "$HOME/identify-lwiz-source-on-d.sh"'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1790:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7409:  MATCH: December 1 script name: b'identify-lwiz-source-on-d.sh'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1791:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7410:  LINE 19 [December 1 script name]: b'    home / "identify-lwiz-source-on-d.sh",'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1792:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7419:  MATCH: December 1 script name: b'lwiz-device-tree-pipeline-d.sh'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1793:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7420:  MATCH: December 1 script name: b'identify-lwiz-source-on-d.sh'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1794:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7427:  LINE 28 [December 1 script name]: b'    "$HOME/lwiz-device-tree-pipeline-d.sh" \\'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1795:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7428:  LINE 29 [December 1 script name]: b'    "$HOME/lwiz-device-tree-pipeline-d.sh.log" \\'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1796:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7429:  LINE 30 [December 1 script name]: b'    "$HOME/identify-lwiz-source-on-d.sh" \\'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1797:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7430:  LINE 44 [December 1 script name]: b'    "$HOME/lwiz-device-tree-pipeline-d.sh" \\'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1798:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7431:  LINE 45 [December 1 script name]: b'    "$HOME/identify-lwiz-source-on-d.sh" \\'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1799:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7432:  LINE 57 [December 1 script name]: b'LOG="$HOME/lwiz-device-tree-pipeline-d.sh.log"'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1800:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7434:  LINE 84 [December 1 script name]: b'    b"lwiz-device-tree-pipeline-d.sh",'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1801:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7435:  LINE 85 [December 1 script name]: b'    b"identify-lwiz-source-on-d.sh",'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1802:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7441:  LINE 149 [December 1 search target]: b"      'Dec[[:space:]]+1 17:0[0-9]|2026-12-01T17:0[0-9]|585804[6-9]|585805[0-9]|585806[0-9]|lwiz|lwis|tidl_expanded_regions' \\"
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1803:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7444:  LINE 195 [December 1 script name]: b'    b"lwiz-device-tree-pipeline-d.sh",'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1804:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7445:  LINE 196 [December 1 script name]: b'    b"identify-lwiz-source-on-d.sh",'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1805:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7452:FILE: /home/builder/zuma-re/audit-lwiz-dec1-session-trail.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1806:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7453:  MATCH: December 1 script name: b'identify-lwiz-source-on-d.sh'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1807:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7458:  LINE 172 [December 1 script name]: b'    "identify-lwiz-source-on-d.sh",'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1808:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7460:FILE: /home/builder/zuma-re/audit-lwiz-pipeline-history.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1809:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7461:  MATCH: December 1 script name: b'identify-lwiz-source-on-d.sh'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1810:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7466:  LINE 6 [December 1 script name]: b'DISC="$HOME/identify-lwiz-source-on-d.sh"'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1811:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7484:FILE: /home/builder/zuma-re/audit-lwiz-file-creation-sources.sh
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1812:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7485:  MATCH: December 1 script name: b'identify-lwiz-source-on-d.sh'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1813:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7491:  LINE 23 [December 1 script name]: b'    home / "identify-lwiz-source-on-d.sh",'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1814:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7614:FILE: /home/builder/zuma-re/reports/dec1-lwiz-script-inspection-20261204-070554.txt
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1815:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7621:  MATCH: December 1 script name: b'lwiz-device-tree-pipeline-d.sh'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1816:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7622:  MATCH: December 1 script name: b'identify-lwiz-source-on-d.sh'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1817:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7634:  LINE 67 [December 1 script name]: b'FILE: /home/builder/lwiz-device-tree-pipeline-d.sh'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1818:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7635:  LINE 69 [December 1 script name]: b'path=/home/builder/lwiz-device-tree-pipeline-d.sh inode=5858043 size=3548 mode=755 uid=1000 gid=1000 birth=2026-12-01 17:01:30.489959254 -0500 mtime=2026-12-01 17:01:30.537959250 -0500 ctime=2026-12-01 17:01:30.605959244 -0500'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1819:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7636:  LINE 70 [December 1 script name]: b'4f50b5fcb9fa68ac3234b4160bddd550e35edcb7a6dab65314bc2b35ccf46eca  /home/builder/lwiz-device-tree-pipeline-d.sh'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1820:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7649:  LINE 572 [Python file open]: b'   349\twith (out / "lwiz_config_requirements.txt").open("w") as f:'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1824:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7668:  LINE 633 [Python file open]: b'   410\twith (out / "lwiz_dependency_graph.dot").open("w") as f:'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1826:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7675:  LINE 707 [Python file open]: b'349:with (out / "lwiz_config_requirements.txt").open("w") as f:'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1827:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7678:  LINE 712 [Python file open]: b'410:with (out / "lwiz_dependency_graph.dot").open("w") as f:'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1828:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7680:  LINE 719 [December 1 script name]: b'FILE: /home/builder/identify-lwiz-source-on-d.sh'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1829:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7681:  LINE 721 [December 1 script name]: b'path=/home/builder/identify-lwiz-source-on-d.sh inode=5858045 size=1405 mode=755 uid=1000 gid=1000 birth=2026-12-01 17:02:40.625961224 -0500 mtime=2026-12-01 17:02:40.669961224 -0500 ctime=2026-12-01 17:02:40.689961223 -0500'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1830:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7682:  LINE 722 [December 1 script name]: b'fabb2059158e682cbffc65f6f582cd49e888da6bdd177be9ea73505f08c3c371  /home/builder/identify-lwiz-source-on-d.sh'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1831:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7686:  LINE 792 [December 1 script name]: b'2026-12-01 17:01:30.5379592500 | inode=5858043 | size=3548 | /home/builder/lwiz-device-tree-pipeline-d.sh'
+/home/builder/zuma-re/audits/lwiz-native-update-20261204-094719/REPORT.txt:1832:/home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt:7687:  LINE 794 [December 1 script name]: b'2026-12-01 17:02:40.6699612240 | inode=5858045 | size=1405 | /home/builder/identify-lwiz-source-on-d.sh'
+
+--- /home/builder/omamobile-kernel/linux ---
+/home/builder/omamobile-kernel/linux/MAINTAINERS:13617:W:	https://slimbootloader.github.io/security/firmware-update.html
+/home/builder/omamobile-kernel/linux/drivers/s390/scsi/zfcp_fsf.c:179:			 "firmware update\n");
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/raydium_i2c_ts.c:346:		 * then the size changed (due to firmware update?) and keep
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/raydium_i2c_ts.c:691:static int raydium_i2c_do_update_firmware(struct raydium_data *ts,
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/raydium_i2c_ts.c:834:	error = raydium_i2c_do_update_firmware(ts, fw);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/raydium_i2c_ts.c:836:		dev_err(&client->dev, "firmware update failed: %d\n", error);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/raydium_i2c_ts.c:844:			"failed to initialize device after firmware update: %d\n",
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/hideep.c:629:static int hideep_update_firmware(struct hideep_ts *ts,
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/hideep.c:634:	dev_dbg(&ts->client->dev, "starting firmware update");
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/hideep.c:644:			"firmware update failed: %d\n", error);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/hideep.c:646:		dev_dbg(&ts->client->dev, "firmware updated successfully\n");
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/hideep.c:653:			"failed to load dwz after firmware update: %d\n",
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/hideep.c:907:		error = hideep_update_firmware(ts,
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/iqs5xx.c:820:static int iqs5xx_update_firmware(struct iqs5xx_private *iqs5xx, const u8 *pmap)
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/iqs5xx.c:873:	error = iqs5xx_update_firmware(iqs5xx, pmap);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:375:static int ili251x_firmware_update_resolution(struct device *dev)
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:383:	/* The firmware update blob might have changed the resolution. */
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:396:	 * e.g. after a failed firmware update. Set maximum resolution, but
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:414:static ssize_t ili251x_firmware_update_firmware_version(struct device *dev)
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:430:static ssize_t ili251x_firmware_update_kernel_version(struct device *dev)
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:446:static ssize_t ili251x_firmware_update_protocol_version(struct device *dev)
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:462:static ssize_t ili251x_firmware_update_ic_mode(struct device *dev)
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:477:static int ili251x_firmware_update_cached_state(struct device *dev)
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:490:	error = ili251x_firmware_update_resolution(dev);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:494:	error = ili251x_firmware_update_firmware_version(dev);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:498:	error = ili251x_firmware_update_kernel_version(dev);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:502:	error = ili251x_firmware_update_protocol_version(dev);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:506:	error = ili251x_firmware_update_ic_mode(dev);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:783:static int ili210x_do_firmware_update(struct ili210x *priv,
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:811:		dev_err(dev, "DF firmware update failed, error=%d\n", error);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:819:		dev_err(dev, "AC firmware update failed, error=%d\n", error);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:837:	error = ili251x_firmware_update_cached_state(dev);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:844:static ssize_t ili210x_firmware_update(struct device *dev, const u8 *fwbuf,
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:856:	error = ili210x_do_firmware_update(priv, fwbuf, ac_end, df_end);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:865:static ssize_t ili210x_firmware_update_store(struct device *dev,
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:890:	 * interrupt during firmware update, and so that the IRQ handler won't
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:891:	 * trigger and interfere with the firmware update. There is no bit in
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:897:		error = ili210x_firmware_update(dev, fwbuf, ac_end, df_end);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:899:		error = ili210x_firmware_update(dev, fwbuf, ac_end, df_end);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:905:static DEVICE_ATTR(firmware_update, 0200, NULL, ili210x_firmware_update_store);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:909:	&dev_attr_firmware_update.attr,
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/ili210x.c:1012:	error = ili251x_firmware_update_cached_state(dev);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/wdt87xx_i2c.c:816:static int wdt87xx_do_update_firmware(struct wdt87xx_data *wdt,
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/wdt87xx_i2c.c:848:static int wdt87xx_update_firmware(struct device *dev,
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/wdt87xx_i2c.c:870:		error = wdt87xx_do_update_firmware(wdt, fw, chunk_id);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/wdt87xx_i2c.c:915:	error = wdt87xx_update_firmware(dev, WDT87XX_CFG_NAME, CHUNK_ID_CNFG);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/wdt87xx_i2c.c:926:	error = wdt87xx_update_firmware(dev, WDT87XX_FW_NAME, CHUNK_ID_FRWR);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/melfas_mip4.c:1327:	/* Take lock to prevent racing with firmware update */
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/melfas_mip4.c:1344:	/* Take lock to prevent racing with firmware update */
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/elants_i2c.c:781:static int elants_i2c_do_update_firmware(struct i2c_client *client,
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/elants_i2c.c:900:	dev_info(&client->dev, "firmware update completed\n");
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/elants_i2c.c:933:		error = elants_i2c_do_update_firmware(client, fw, force_update);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/elants_i2c.c:935:			dev_err(&client->dev, "firmware update failed: %d\n",
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/elants_i2c.c:941:					"failed to initialize device after firmware update: %d\n",
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/atmel_mxt_ts.c:3037:		dev_err(dev, "The firmware update failed(%d)\n", error);
+/home/builder/omamobile-kernel/linux/drivers/input/touchscreen/atmel_mxt_ts.c:3040:		dev_info(dev, "The firmware update succeeded\n");
+/home/builder/omamobile-kernel/linux/drivers/input/mouse/cyapa.c:1036:	/* Require IRQ support for firmware update commands. */
+/home/builder/omamobile-kernel/linux/drivers/input/mouse/cyapa.c:1113:		dev_err(dev, "firmware update failed: %d\n", error);
+/home/builder/omamobile-kernel/linux/drivers/input/mouse/cyapa.c:1115:		dev_dbg(dev, "firmware update successfully done.\n");
+/home/builder/omamobile-kernel/linux/drivers/input/mouse/cyapa.c:1118:	 * Re-detect trackpad device states because firmware update process
+/home/builder/omamobile-kernel/linux/drivers/input/mouse/elan_i2c_core.c:381:			 "unexpected iap version %#04x (ic type: %#04x), firmware update will not work\n",
+/home/builder/omamobile-kernel/linux/drivers/input/mouse/elan_i2c_core.c:485: * IAP firmware updater related routines
+/home/builder/omamobile-kernel/linux/drivers/input/mouse/elan_i2c_core.c:509:static int __elan_update_firmware(struct elan_tp_data *data,
+/home/builder/omamobile-kernel/linux/drivers/input/mouse/elan_i2c_core.c:567:static int elan_update_firmware(struct elan_tp_data *data,
+/home/builder/omamobile-kernel/linux/drivers/input/mouse/elan_i2c_core.c:573:	dev_dbg(&client->dev, "Starting firmware update....\n");
+/home/builder/omamobile-kernel/linux/drivers/input/mouse/elan_i2c_core.c:579:	retval = __elan_update_firmware(data, fw);
+/home/builder/omamobile-kernel/linux/drivers/input/mouse/elan_i2c_core.c:581:		dev_err(&client->dev, "firmware update failed: %d\n", retval);
+/home/builder/omamobile-kernel/linux/drivers/input/mouse/elan_i2c_core.c:693:		error = elan_update_firmware(data, fw);
+/home/builder/omamobile-kernel/linux/drivers/input/mouse/cyapa.h:375:	 * And since update firmware and read firmware image process will take
+/home/builder/omamobile-kernel/linux/drivers/input/misc/ims-pcu.c:68:	int update_firmware_status;
+/home/builder/omamobile-kernel/linux/drivers/input/misc/ims-pcu.c:925:		pcu->update_firmware_status = (count * 100) / n_fw_records;
+/home/builder/omamobile-kernel/linux/drivers/input/misc/ims-pcu.c:940:static int ims_pcu_handle_firmware_update(struct ims_pcu *pcu,
+/home/builder/omamobile-kernel/linux/drivers/input/misc/ims-pcu.c:962:	pcu->update_firmware_status = retval;
+/home/builder/omamobile-kernel/linux/drivers/input/misc/ims-pcu.c:963:	sysfs_notify(&pcu->dev->kobj, NULL, "update_firmware_status");
+/home/builder/omamobile-kernel/linux/drivers/input/misc/ims-pcu.c:988:		ims_pcu_handle_firmware_update(pcu, fw);
+/home/builder/omamobile-kernel/linux/drivers/input/misc/ims-pcu.c:1204:static ssize_t ims_pcu_update_firmware_store(struct device *dev,
+/home/builder/omamobile-kernel/linux/drivers/input/misc/ims-pcu.c:1238:			error = ims_pcu_handle_firmware_update(pcu, fw);
+/home/builder/omamobile-kernel/linux/drivers/input/misc/ims-pcu.c:1249:static DEVICE_ATTR(update_firmware, S_IWUSR,
+/home/builder/omamobile-kernel/linux/drivers/input/misc/ims-pcu.c:1250:		   NULL, ims_pcu_update_firmware_store);
+/home/builder/omamobile-kernel/linux/drivers/input/misc/ims-pcu.c:1253:ims_pcu_update_firmware_status_show(struct device *dev,
+/home/builder/omamobile-kernel/linux/drivers/input/misc/ims-pcu.c:1260:	return sysfs_emit(buf, "%d\n", pcu->update_firmware_status);
+/home/builder/omamobile-kernel/linux/drivers/input/misc/ims-pcu.c:1263:static DEVICE_ATTR(update_firmware_status, S_IRUGO,
+/home/builder/omamobile-kernel/linux/drivers/input/misc/ims-pcu.c:1264:		   ims_pcu_update_firmware_status_show, NULL);
+/home/builder/omamobile-kernel/linux/drivers/input/misc/ims-pcu.c:1274:	&dev_attr_update_firmware.attr,
+/home/builder/omamobile-kernel/linux/drivers/input/misc/ims-pcu.c:1275:	&dev_attr_update_firmware_status.attr,
+/home/builder/omamobile-kernel/linux/drivers/input/misc/ims-pcu.c:1291:		if (attr != &dev_attr_update_firmware_status.attr &&
+/home/builder/omamobile-kernel/linux/drivers/input/misc/ims-pcu.c:1292:		    attr != &dev_attr_update_firmware.attr &&
+/home/builder/omamobile-kernel/linux/drivers/input/misc/ims-pcu.c:1297:		if (attr == &dev_attr_update_firmware_status.attr)
+/home/builder/omamobile-kernel/linux/drivers/input/rmi4/rmi_f01.c:698:			 "Device in bootloader mode, please update firmware\n");
+/home/builder/omamobile-kernel/linux/drivers/input/rmi4/rmi_f34.c:243:static int rmi_f34_update_firmware(struct f34_data *f34,
+/home/builder/omamobile-kernel/linux/drivers/input/rmi4/rmi_f34.c:344:static int rmi_firmware_update(struct rmi_driver_data *data,
+/home/builder/omamobile-kernel/linux/drivers/input/rmi4/rmi_f34.c:405:	/* Perform firmware update */
+/home/builder/omamobile-kernel/linux/drivers/input/rmi4/rmi_f34.c:409:		ret = rmi_f34_update_firmware(f34, fw);
+/home/builder/omamobile-kernel/linux/drivers/input/rmi4/rmi_f34.c:473:	error = rmi_firmware_update(data, fw);
+/home/builder/omamobile-kernel/linux/drivers/char/ipmi/ipmi_si_intf.c:1082:			 * possible to allow firmware updates to
+/home/builder/omamobile-kernel/linux/drivers/tty/serial/atmel_serial.c:2974: * For example, a connected device can require a specific firmware update
+/home/builder/omamobile-kernel/linux/drivers/nfc/st-nci/st-nci.h:87: * @HCI_DM_FWUPD_START: Allow to put CLF into firmware update mode. It is a
+/home/builder/omamobile-kernel/linux/drivers/nfc/st-nci/st-nci.h:89: * @HCI_DM_FWUPD_END:  Allow to complete firmware update.
+/home/builder/omamobile-kernel/linux/drivers/nfc/s3fwrn5/core.c:38:static int s3fwrn5_firmware_update(struct s3fwrn5_info *info)
+/home/builder/omamobile-kernel/linux/drivers/nfc/s3fwrn5/core.c:135:	ret = s3fwrn5_firmware_update(info);
+/home/builder/omamobile-kernel/linux/drivers/platform/mellanox/mlxreg-dpu.c:77:/* Voltage regulator firmware update status mask. */
+/home/builder/omamobile-kernel/linux/drivers/platform/chrome/cros_ec.c:9: * battery charging and regulator control, firmware update.
+/home/builder/omamobile-kernel/linux/drivers/platform/x86/intel/wmi/Kconfig:10:	tristate "Intel WMI Slim Bootloader firmware update signaling driver"
+/home/builder/omamobile-kernel/linux/drivers/platform/x86/intel/wmi/sbl-fw-update.c:3: * Slim Bootloader(SBL) firmware update signaling driver
+/home/builder/omamobile-kernel/linux/drivers/platform/x86/intel/wmi/sbl-fw-update.c:9: * This driver further adds "firmware_update_request" device attribute.
+/home/builder/omamobile-kernel/linux/drivers/platform/x86/intel/wmi/sbl-fw-update.c:11: * to update firmware, on next reboot, by writing a value of 1.
+/home/builder/omamobile-kernel/linux/drivers/platform/x86/intel/wmi/sbl-fw-update.c:13: * More details of SBL firmware update process is available at:
+/home/builder/omamobile-kernel/linux/drivers/platform/x86/intel/wmi/sbl-fw-update.c:14: * https://slimbootloader.github.io/security/firmware-update.html
+/home/builder/omamobile-kernel/linux/drivers/platform/x86/intel/wmi/sbl-fw-update.c:53:static ssize_t firmware_update_request_show(struct device *dev,
+/home/builder/omamobile-kernel/linux/drivers/platform/x86/intel/wmi/sbl-fw-update.c:67:static ssize_t firmware_update_request_store(struct device *dev,
+/home/builder/omamobile-kernel/linux/drivers/platform/x86/intel/wmi/sbl-fw-update.c:88:static DEVICE_ATTR_RW(firmware_update_request);
+/home/builder/omamobile-kernel/linux/drivers/platform/x86/intel/wmi/sbl-fw-update.c:90:static struct attribute *firmware_update_attrs[] = {
+/home/builder/omamobile-kernel/linux/drivers/platform/x86/intel/wmi/sbl-fw-update.c:91:	&dev_attr_firmware_update_request.attr,
+/home/builder/omamobile-kernel/linux/drivers/platform/x86/intel/wmi/sbl-fw-update.c:94:ATTRIBUTE_GROUPS(firmware_update);
+/home/builder/omamobile-kernel/linux/drivers/platform/x86/intel/wmi/sbl-fw-update.c:117:		.dev_groups = firmware_update_groups,
+/home/builder/omamobile-kernel/linux/drivers/platform/x86/intel/wmi/sbl-fw-update.c:127:MODULE_DESCRIPTION("Slim Bootloader firmware update signaling driver");
+/home/builder/omamobile-kernel/linux/drivers/platform/surface/surface_aggregator_registry.c:212:/* HID device instance 5 (KIP hub, type-cover firmware update). */
+/home/builder/omamobile-kernel/linux/drivers/platform/arm64/qcom-hamoa-ec.c:380:		dev_warn(dev, FW_BUG "Failed to get fan count, firmware update required\n");
+/home/builder/omamobile-kernel/linux/drivers/ata/sata_highbank.c:569:		dev_err(dev, "firmware update required for suspend/resume\n");
+/home/builder/omamobile-kernel/linux/drivers/ata/libata-core.c:3309:		ata_dev_warn(dev, "WARNING: device requires firmware update to be fully functional\n");
+/home/builder/omamobile-kernel/linux/drivers/ata/libahci_platform.c:844:		dev_err(dev, "firmware update required for suspend/resume\n");
+/home/builder/omamobile-kernel/linux/drivers/mtd/devices/powernv_flash.c:109:	 * During firmware updates by the service processor OPAL may
+/home/builder/omamobile-kernel/linux/drivers/staging/greybus/fw-management.c:319:			"backend %s firmware update request failed (%d)\n", tag,
+/home/builder/omamobile-kernel/linux/drivers/staging/greybus/fw-management.c:335:		dev_err(fw_mgmt->parent, "unexpected backend firmware updated request received\n");
+/home/builder/omamobile-kernel/linux/drivers/staging/greybus/fw-management.c:340:		dev_err(fw_mgmt->parent, "illegal size of backend firmware updated request (%zu != %zu)\n",
+/home/builder/omamobile-kernel/linux/drivers/staging/greybus/fw-management.c:349:		dev_err(fw_mgmt->parent, "invalid request id for backend firmware updated request (%02u != %02u)\n",
+/home/builder/omamobile-kernel/linux/drivers/staging/greybus/fw-management.c:461:							  backend_update.firmware_tag);
+/home/builder/omamobile-kernel/linux/drivers/staging/greybus/fw-management.c:467:			dev_err(fw_mgmt->parent, "timed out waiting for backend firmware update to finish\n");
+/home/builder/omamobile-kernel/linux/drivers/staging/greybus/Documentation/firmware/firmware.c:132:	strncpy((char *)&backend_update.firmware_tag, firmware_tag,
+/home/builder/omamobile-kernel/linux/drivers/staging/greybus/Documentation/firmware/firmware.c:145:		printf("Retrying firmware update: %d\n", backend_update.status);
+/home/builder/omamobile-kernel/linux/drivers/gpu/drm/xe/xe_ras.c:253:		 * runtime survivability mode which notifies userspace that a firmware update
+/home/builder/omamobile-kernel/linux/drivers/gpu/drm/xe/xe_device_sysfs.c:191: * initiated firmware updates. It has been observed that devices configured with
+/home/builder/omamobile-kernel/linux/drivers/gpu/drm/xe/xe_device_sysfs.c:195: * firmware updates rather risky on such setups. It is required to ensure that
+/home/builder/omamobile-kernel/linux/drivers/gpu/drm/xe/xe_device_sysfs.c:210: * making further firmware updates impossible with RMA being the only last
+/home/builder/omamobile-kernel/linux/drivers/gpu/drm/bridge/lontium-lt9611uxc.c:628:static int lt9611uxc_firmware_update(struct lt9611uxc *lt9611uxc)
+/home/builder/omamobile-kernel/linux/drivers/gpu/drm/bridge/lontium-lt9611uxc.c:716:	ret = lt9611uxc_firmware_update(lt9611uxc);
+/home/builder/omamobile-kernel/linux/drivers/gpu/drm/bridge/lontium-lt9611uxc.c:807:			dev_err(dev, "FW version 0, enforcing firmware update\n");
+/home/builder/omamobile-kernel/linux/drivers/gpu/drm/bridge/lontium-lt9611uxc.c:808:			ret = lt9611uxc_firmware_update(lt9611uxc);
+/home/builder/omamobile-kernel/linux/drivers/gpu/drm/bridge/lontium-lt8713sx.c:383:static int lt8713sx_firmware_update(struct lt8713sx *lt8713sx)
+/home/builder/omamobile-kernel/linux/drivers/gpu/drm/bridge/lontium-lt8713sx.c:489:	ret = lt8713sx_firmware_update(lt8713sx);
+/home/builder/omamobile-kernel/linux/drivers/gpu/drm/amd/display/dc/core/dc.c:1339:	 * avoid conflicting with firmware updates.
+/home/builder/omamobile-kernel/linux/drivers/pci/hotplug/pci_hotplug_core.c:499: * D3cold transition, firmware update or FPGA reconfiguration.
+/home/builder/omamobile-kernel/linux/drivers/pci/hotplug/pciehp_hpc.c:767:	 * suspend to D3cold, firmware update, FPGA reconfiguration, etc.
+/home/builder/omamobile-kernel/linux/drivers/pci/vpd.c:151:	pci_warn(dev, "VPD access failed.  This is likely a firmware bug on this device.  Contact the card vendor for a firmware update\n");
+/home/builder/omamobile-kernel/linux/drivers/scsi/elx/efct/efct_driver.c:124:static int efct_request_firmware_update(struct efct *efct);
+/home/builder/omamobile-kernel/linux/drivers/scsi/elx/efct/efct_driver.c:191:		efct_request_firmware_update(efct);
+/home/builder/omamobile-kernel/linux/drivers/scsi/elx/efct/efct_driver.c:327:efct_request_firmware_update(struct efct *efct)
+/home/builder/omamobile-kernel/linux/drivers/scsi/megaraid/megaraid_sas.h:1444:		/* FW supports dual firmware update feature */
+/home/builder/omamobile-kernel/linux/drivers/scsi/csiostor/csio_hw.c:2530:			/* Do firmware update */
+/home/builder/omamobile-kernel/linux/drivers/scsi/pm8001/pm8001_hwi.c:687:	/* notify firmware update finished and check initialization status */
+/home/builder/omamobile-kernel/linux/drivers/scsi/pm8001/pm8001_hwi.c:4540: * pm8001_chip_fw_flash_update_build - support the firmware update operation
+/home/builder/omamobile-kernel/linux/drivers/scsi/pm8001/pm8001_ctl.c:828:			   "controller in fatal error state, firmware update rejected\n");
+/home/builder/omamobile-kernel/linux/drivers/scsi/pm8001/pm80xx_hwi.c:1474:	/* notify firmware update finished and check initialization status */
+/home/builder/omamobile-kernel/linux/drivers/scsi/device_handler/scsi_dh_alua.c:575:		 * an error during things like firmware update etc.
+/home/builder/omamobile-kernel/linux/drivers/scsi/lpfc/lpfc_attr.c:4721:	rc = lpfc_sli4_request_firmware_update(phba, RUN_FW_UPGRADE);
+/home/builder/omamobile-kernel/linux/drivers/scsi/lpfc/lpfc_crtn.h:586:int lpfc_sli4_request_firmware_update(struct lpfc_hba *, uint8_t);
+/home/builder/omamobile-kernel/linux/drivers/scsi/lpfc/lpfc_init.c:14658: * lpfc_sli4_request_firmware_update - Request linux generic firmware upgrade
+/home/builder/omamobile-kernel/linux/drivers/scsi/lpfc/lpfc_init.c:14666:lpfc_sli4_request_firmware_update(struct lpfc_hba *phba, uint8_t fw_upgrade)
+/home/builder/omamobile-kernel/linux/drivers/scsi/lpfc/lpfc_init.c:14856:		lpfc_sli4_request_firmware_update(phba, INT_FW_UPGRADE);
+/home/builder/omamobile-kernel/linux/drivers/scsi/qla2xxx/qla_mbx.c:4605:				    "without update firmware.\n");
+/home/builder/omamobile-kernel/linux/drivers/base/firmware_loader/main.c:474:	"/lib/firmware/updates/" UTS_RELEASE,
+/home/builder/omamobile-kernel/linux/drivers/base/firmware_loader/main.c:475:	"/lib/firmware/updates",
+/home/builder/omamobile-kernel/linux/drivers/base/firmware_loader/Kconfig:14:		o /lib/firmware/updates/UTS_RELEASE
+/home/builder/omamobile-kernel/linux/drivers/base/firmware_loader/Kconfig:15:		o /lib/firmware/updates
+/home/builder/omamobile-kernel/linux/drivers/base/firmware_loader/Kconfig:225:	bool "Enable users to initiate firmware updates using sysfs"
+/home/builder/omamobile-kernel/linux/drivers/base/firmware_loader/Kconfig:230:	  sysfs interface that allows firmware updates to be initiated from
+/home/builder/omamobile-kernel/linux/drivers/base/firmware_loader/sysfs_upload.h:15: * @FW_UPLOAD_PROG_PROGRAMMING: device is performing the firmware update
+/home/builder/omamobile-kernel/linux/drivers/hid/i2c-hid/i2c-hid-acpi-prp0001.c:57:		 "hid-descr-addr device property NOT found, using ACPI _DSM fallback. Contact vendor for firmware update!\n");
+/home/builder/omamobile-kernel/linux/drivers/hid/hid-roccat-kone.h:217:	 * firmware doesn't change unless firmware update is implemented,
+/home/builder/omamobile-kernel/linux/drivers/watchdog/ziirave_wdt.c:234:	 * of firmware update
+/home/builder/omamobile-kernel/linux/drivers/watchdog/ziirave_wdt.c:527:		dev_err(&client->dev, "The firmware update failed: %d\n", err);
+/home/builder/omamobile-kernel/linux/drivers/watchdog/ziirave_wdt.c:558:static DEVICE_ATTR(update_firmware, S_IWUSR, NULL,
+/home/builder/omamobile-kernel/linux/drivers/watchdog/ziirave_wdt.c:565:	&dev_attr_update_firmware.attr,
+/home/builder/omamobile-kernel/linux/drivers/crypto/ccp/sev-dev.c:2134:static int sev_update_firmware(struct device *dev)
+/home/builder/omamobile-kernel/linux/drivers/crypto/ccp/sev-dev.c:3073:	if (sev_update_firmware(sev->dev) == 0)
+/home/builder/omamobile-kernel/linux/drivers/crypto/ccp/sev-dev.c:3078:		dev_info(sev->dev, "SEV firmware updated from %d.%d.%d to %d.%d.%d\n",
+/home/builder/omamobile-kernel/linux/drivers/mmc/core/block.c:3186:	 * will change due to firmware updates.
+/home/builder/omamobile-kernel/linux/drivers/mfd/cs42l43.c:711: * Callback to load firmware updates.
+/home/builder/omamobile-kernel/linux/drivers/mfd/cs42l43.c:746:		dev_err(cs42l43->dev, "Failed to update firmware: %d, 0x%x\n", ret, val);
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c:1642:		esw_warn(dev, "Tc chains and priorities offload aren't supported, update firmware if needed\n");
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/meta/fbnic/fbnic_pci.c:385:	  * firmware updates for fixes.
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/huawei/hinic/hinic_devlink.c:223:				dev_err(&priv->hwdev->hwif->pdev->dev, "Failed to update firmware, err: %d, status: 0x%x, out size: 0x%x\n",
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/huawei/hinic/hinic_devlink.c:242:static int hinic_firmware_update(struct hinic_devlink_priv *priv,
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/huawei/hinic/hinic_devlink.c:287:	return hinic_firmware_update(priv, params->fw, extack);
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/qlogic/qed/qed_dev.c:3246:			DP_INFO(p_hwfn, "Failed to update firmware version\n");
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c:959:		"[4.0.505]. Please update firmware on flash\n",
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/pensando/ionic/ionic_fw.c:94:int ionic_firmware_update(struct ionic_lif *lif, const struct firmware *fw,
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/pensando/ionic/ionic_devlink.c:18:	return ionic_firmware_update(ionic->lif, params->fw, extack);
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/pensando/ionic/ionic_devlink.h:9:int ionic_firmware_update(struct ionic_lif *lif, const struct firmware *fw,
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/broadcom/bnxt/bnxt.c:10419:		netdev_warn(bp->dev, "Please update firmware with HWRM interface 1.0.0 or newer.\n");
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/broadcom/bnxt/bnxt_devlink.c:89:	case REMEDY_FW_UPDATE: return "update firmware";
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/sfc/mcdi_pcol.h:3889: * by the driver to manage selection of appropriate firmware updates. Unused on
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/sfc/siena/mcdi_pcol.h:3013: * by the driver to manage selection of appropriate firmware updates. Unused on
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/sfc/fw_formats.h:14:/* Header layouts of firmware update images recognised by Efx NICs.
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/intel/ixgbe/devlink/devlink.c:414:		NL_SET_ERR_MSG_MOD(extack, "No pending firmware update");
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/intel/i40e/i40e_main.c:2300: * the normal firmware update path.
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/intel/i40e/i40e_main.c:10744: * i40e_send_version - update firmware with driver version
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/intel/i40e/i40e_main.c:10862:		/* The following delay is necessary for firmware update. */
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/intel/ice/devlink/devlink.c:429:		NL_SET_ERR_MSG_MOD(extack, "No pending firmware update");
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/intel/ice/ice_main.c:4313: * ice_send_version - update firmware with driver version
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/amd/pds_core/core.h:359:int pdsc_firmware_update(struct pdsc *pdsc,
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/amd/pds_core/fw.c:154:pdsc_legacy_firmware_update(struct pdsc *pdsc,
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/amd/pds_core/fw.c:933:static int pdsc_pldm_firmware_update(struct pdsc *pdsc,
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/amd/pds_core/fw.c:977:int pdsc_firmware_update(struct pdsc *pdsc,
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/amd/pds_core/fw.c:986:		err = pdsc_pldm_firmware_update(pdsc, params, extack,
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/amd/pds_core/fw.c:989:		err = pdsc_legacy_firmware_update(pdsc, params, extack);
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/amd/pds_core/devlink.c:93:	return pdsc_firmware_update(pdsc, params, extack);
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/amd/pds_core/devlink.c:202:	"fw.goldfw",
+/home/builder/omamobile-kernel/linux/drivers/net/ethernet/ibm/ibmvnic.c:5433:		return "firmware updated";
+/home/builder/omamobile-kernel/linux/drivers/net/pse-pd/si3474.c:23: * - Global I2C Address (0x7F) used for firmware updates.
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/mediatek/mt76/mt7915/mcu.c:1538:		/* firmware updates only TXCMD but doesn't take WTBL into
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c:2406:		/* firmware updates only TXCMD but doesn't take WTBL into
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/ath/ath11k/mac.c:8279:			/* If firmware updated max tx power is non zero, then take
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/ath/ath11k/mac.c:8280:			 * the min of firmware updated ap tx power
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/ath/ath11k/mac.c:8303:			/* If firmware updated max tx power is non zero, then take
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/ath/ath11k/mac.c:8304:			 * the min of firmware updated ap tx power
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/ath/ath12k/mac.c:12183:			/* If firmware updated max tx power is non zero, then take
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/ath/ath12k/mac.c:12184:			 * the min of firmware updated ap tx power
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/ath/ath12k/mac.c:12207:			/* If firmware updated max tx power is non zero, then take
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/ath/ath12k/mac.c:12208:			 * the min of firmware updated ap tx power
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmsmac/main.c:4587:		 * keeping wlc_hw->band->pi as well for incremental update of
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/realtek/rtw89/fw.c:438:	WARN_ONCE(ret, "Current firmware in blacklist. Please update firmware.\n");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/realtek/rtw88/main.c:1754:static void __update_firmware_feature(struct rtw_dev *rtwdev,
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/realtek/rtw88/main.c:1769:static void __update_firmware_info(struct rtw_dev *rtwdev,
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/realtek/rtw88/main.c:1780:	__update_firmware_feature(rtwdev, fw);
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/realtek/rtw88/main.c:1783:static void __update_firmware_info_legacy(struct rtw_dev *rtwdev,
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/realtek/rtw88/main.c:1795:static void update_firmware_info(struct rtw_dev *rtwdev,
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/realtek/rtw88/main.c:1799:		__update_firmware_info_legacy(rtwdev, fw);
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/realtek/rtw88/main.c:1801:		__update_firmware_info(rtwdev, fw);
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/realtek/rtw88/main.c:1817:	update_firmware_info(rtwdev, fw);
+/home/builder/omamobile-kernel/linux/drivers/firmware/efi/esrt.c:9: * what firmware updates can be applied to this system, and potentially arrange
+/home/builder/omamobile-kernel/linux/drivers/usb/typec/ucsi/ucsi_ccg.c:1324: * USB PD and Type-C functionality while a firmware update is in progress.
+/home/builder/omamobile-kernel/linux/drivers/usb/typec/ucsi/ucsi_ccg.c:1370:static void ccg_update_firmware(struct work_struct *work)
+/home/builder/omamobile-kernel/linux/drivers/usb/typec/ucsi/ucsi_ccg.c:1448:	INIT_WORK(&uc->work, ccg_update_firmware);
+/home/builder/omamobile-kernel/linux/drivers/usb/class/cdc-acm.c:2015:	/*Samsung phone in firmware update mode */
+/home/builder/omamobile-kernel/linux/drivers/usb/storage/unusual_devs.h:855: * to change with firmware updates, I changed the range to maximum for all
+/home/builder/omamobile-kernel/linux/drivers/usb/serial/io_ti.c:800:/* Build firmware header used for firmware update */
+/home/builder/omamobile-kernel/linux/drivers/usb/serial/io_ti.c:1361:			dev_dbg(dev, "%s - Start firmware update\n", __func__);
+/home/builder/omamobile-kernel/linux/drivers/misc/keba/cp500.c:304:	 * In case of a firmware update of the FPGA, the configuration stream
+/home/builder/omamobile-kernel/linux/drivers/misc/mei/Kconfig:59:	  tasks such as graphics card firmware update and security
+/home/builder/omamobile-kernel/linux/drivers/misc/mei/Kconfig:70:	  tasks such as graphics card firmware update and security
+/home/builder/omamobile-kernel/linux/drivers/misc/mei/Kconfig:103:	  Late Binding is a method for applying firmware updates at runtime,
+/home/builder/omamobile-kernel/linux/drivers/misc/mei/Kconfig:105:	  fan controller or voltage regulator. These firmware updates are
+/home/builder/omamobile-kernel/linux/drivers/misc/mei/mei_lb.c:22: * Late Binding is a firmware update/upload mechanism that allows configuration
+/home/builder/omamobile-kernel/linux/drivers/misc/gehc-achc.c:434:static ssize_t update_firmware_store(struct device *dev, struct device_attribute *attr,
+/home/builder/omamobile-kernel/linux/drivers/misc/gehc-achc.c:454:static DEVICE_ATTR_WO(update_firmware);
+/home/builder/omamobile-kernel/linux/drivers/misc/gehc-achc.c:491:	&dev_attr_update_firmware.attr,
+/home/builder/omamobile-kernel/linux/drivers/media/dvb-core/Kconfig:25:	  standard. It is used, for example, by automatic firmware updates used
+/home/builder/omamobile-kernel/linux/drivers/media/i2c/cvs/icvs.h:125: * @ICVS_SKIP_FW_RESET:  Skip issuing a post firmware-update reset sequence.
+/home/builder/omamobile-kernel/linux/drivers/media/i2c/cvs/icvs.h:135: * @ICVS_NO_FW_UPDATE:   Device does not support firmware update.
+
+--- /home/builder/omamobile ---
+/home/builder/omamobile/device/oriole/NOTES.md:230:- **No `init_boot` or `vendor_kernel_boot` partition** [V] (`getvar all`, `/dev/block/by-name`). The A/B partitions are `boot`, `vendor_boot`, `dtbo`, `pvmfw`, `vbmeta`, `vbmeta_system`, `vbmeta_vendor`, `modem`, the bootloader images (`abl`, `bl1`, `bl2`, `bl31`, `pbl`, `tzsw`, `gsa`, `ldfw`, `dram_train`) and `dpm`, plus the dynamic partitions in `super`. `BOOT_IMAGES="boot vendor_boot dtbo"` is right.
+/home/builder/omamobile/device/tegu/NOTES.md:1302:- Other slotted names: `bl1`, `ldfw`, `dpm`, `gcf`, `pbl`, `bl2`,
+/home/builder/omamobile/device/tegu/NOTES.md:1428:image writes targeted B; no stock-firmware update or downgrade is recorded
+/home/builder/omamobile/device/cheetah/WIFI-BATTERY-PLAN.md:274:Files go under `/usr/lib/firmware/updates/brcm/`. The firmware loader looks
+/home/builder/omamobile/device/cheetah/WIFI-BATTERY-PLAN.md:1039:tools/phone-ssh 'ls -l /usr/lib/firmware/updates/brcm/ | grep cheetah'   # .bin .txt .clm_blob (+ BT .hcd)
+/home/builder/omamobile/device/cheetah/WIFI-BATTERY-PLAN.md:1040:#       rollback: tools/phone-ssh 'rm /usr/lib/firmware/updates/brcm/*google,gs201-cheetah*'
+/home/builder/omamobile/device/cheetah/WIFI-BATTERY-PLAN.md:1547:tools/phone-ssh 'uname -r; ls /usr/lib/firmware/updates/brcm/ | grep 4389c1;
+/home/builder/omamobile/device/cheetah/WIFI-BATTERY-PLAN.md:1615:  the boot images; the firmware files stay in `/usr/lib/firmware/updates/brcm/`
+/home/builder/omamobile/device/cheetah/BLUETOOTH-PLAN.md:140:   first one under `/usr/lib/firmware/updates/brcm/`.
+/home/builder/omamobile/device/cheetah/BLUETOOTH-PLAN.md:285:tools/phone-ssh 'ls -l "/usr/lib/firmware/updates/brcm/BCM.google,gs201-cheetah.hcd"'
+/home/builder/omamobile/device/cheetah/NOTES.md:456:  ldfw, pbl, tzsw and modem match slot A's.
+/home/builder/omamobile/device/cheetah/RADIOS-CAMERA-PLAN.md:529:  - Never run the firmware updater.
+/home/builder/omamobile/device/cheetah/AOC-PLAN.md:133:   `tools/phone-ssh 'mkdir -p /usr/lib/firmware/updates && cat > /usr/lib/firmware/updates/aoc.bin' < V/firmware/aoc.bin`.
+/home/builder/omamobile/device/cheetah/AOC-PLAN.md:792:     tar -C out/vendor-firmware -cf - usr/lib/firmware/updates/cirrus | tools/phone-ssh 'tar -C / -xf -'
+/home/builder/omamobile/device/cheetah/AOC-PLAN.md:803:     tools/phone-ssh 'uname -r; ls /usr/lib/firmware/updates/cirrus/; lsmod | grep -c cs35l41; cat /proc/asound/cards;
+/home/builder/omamobile/device/cheetah/AOC-PLAN.md:1028:        tar -C out/vendor-firmware -cf - usr/lib/firmware/updates/cirrus | tools/phone-ssh 'tar -C / -xf -'
+/home/builder/omamobile/device/cheetah/AOC-PLAN.md:1982:   `OMAMOBILE_FW_DIRS=<out>/usr/lib/firmware/updates packages/omamobile-audio/bin/omamobile-speaker-protection digest`;
+/home/builder/omamobile/device/cheetah/AOC-PLAN.md:3069:- **Does:** copies `V/firmware/aoc.bin` to `/usr/lib/firmware/updates/aoc.bin`
+/home/builder/omamobile/device/cheetah/HAPTICS-TORCH-PLAN.md:185:  `/usr/lib/firmware/updates/` (format checks: Halo WMFW with
+/home/builder/omamobile/device/cheetah/HAPTICS-TORCH-PLAN.md:220:tools/phone-ssh 'uname -r; ls /usr/lib/firmware/updates/cs40l26*; pacman -Q i2c-tools || pacman -S --noconfirm i2c-tools'
+/home/builder/omamobile/device/coral/NOTES.md:390:    1. **CRC-error auto-reflash & firmware update (`fts_fw_update()` in `fts.c`):**
+/home/builder/omamobile/device/akita/NOTES.md:140:- **The same partitions as husky** [V] (R/ `/dev/block/by-name` against H/): four LUNs `sda`-`sdd`; slotted `abl`, `bl1`, `bl2`, `bl31`, `pbl`, `gsa`, `gsa_bl1`, `gcf`, `ldfw`, `tzsw`, `dram_train`, `dpm`, `modem`, `pvmfw`, `vbmeta`, `vbmeta_system`, `vbmeta_vendor` and the five boot images; not slotted `persist`, `efs`, `efs_backup`, `modem_userdata`, `devinfo`, `mfg_data`, `pinfo`, `fips`, `frp`, `klog`, `blenv`, `misc`, `metadata`, `trusty_persist`, `trusty_userdata`, `ufs_internal`, `super`, `userdata`.
+/home/builder/omamobile/device/felix/COVER-TOUCH-REPORTS-PLAN.md:283:Do not flash `bootloader_a`, `radio_a`, `abl`, `bl1`, `bl2`, `bl31`, `gsa`, `ldfw`, `modem`, `pbl`, or `tzsw`. The image contains those files. They are not in `fastboot-info.txt`. They are not this write. Do not flash `system_other.img`, and do not use `--slot-other`. Do not flash `super`, `userdata`, `misc`, `metadata`, `devinfo`, `persist`, `efs`, `efs_backup`, `modem_userdata`, `modem_a`, or `modem_b`. Do not flash anything unsuffixed, and nothing `_b`. Do not relock. Do not run the image's `flash-all.sh`. It flashes the bootloader and the radio and wipes `userdata`.
+/home/builder/omamobile/device/felix/COVER-TOUCH-REPORTS-PLAN.md:422:- Step 5 showed no CX CRC event within 100 ms of controller-ready. The four types Google checks, `0xA0`, `0xA1`, `0xA5`, and `0xA6`, did not arrive. The hand-load returned 0 and continued, so that boot does not show the probe stop. The panel CRC types `0x22` and `0x23` did not arrive either. Config CRC types `0x20` and `0x21` are the same class of stop. They were not in that hand-load's fail set. Published head `aa42f8a8c`, `salixp.c` blob `c1752a85`, fails probe on them, and on a missing scan echo. Step 8 booted that head on 2026-10-26. The fold the review asked for is before #48 leaves draft. It was not done before this boot. This phone's header, MP flag, and AFE bytes do not take the repair path, so the stop is still a code fact, not a log line. The stop set is not the whole of stock's write decisions: felix leaves auto firmware update on, and stock would also flash on a version difference with the file.
+/home/builder/omamobile/device/husky/NOTES.md:47:Colin's phone, the third unit (Samsung 128 GB UFS 3.1, SKU G1MNW; [2026-11-08](#2026-11-08-a-third-phone-samsung-128-gb-ufs-31-still-locked)), unlocked since, with Google's CP3A.261005.005 on slot A and Omarchy on slot B. Kernel: `omamobile` at `82f31d3a7`, unchanged (`7.3.0-rc6-omamobile-push1-g82f31d3a7a35`, flashed with `bin/omamobile flash` on 2026-11-13). Firmware from the owner's own factory image with `tools/extract-vendor-firmware -d husky -s G1MNW` ([#722](https://github.com/derekross/omamobile/pull/722)), installed under `/usr/lib/firmware/updates`. `omamobile-device-husky` 0.1.13 from [#752](https://github.com/derekross/omamobile/pull/752) (0.1.12 plus the Bluetooth address step; merged 2026-11-15). Each item below was checked by a person at the phone.
+/home/builder/omamobile/device/husky/NOTES.md:142:- **The U2 probe passes on it** [V] (UFS-PLAN U2: `omamobile.ufs-probe` and `omamobile.initramfs` on the command line, no hand-over to Arch, nothing written to UFS). The existing driver brings the link up 0.28 s into boot (`exynos-ufshc 13200000.ufs: Power mode changed to : FAST series_B G_4 L_2`); SCSI sees `KIOXIA THGJFJT1E45BATPC 0300` on three well-known LUNs and four disks, 62 partitions: `sda` has 34 (`persist` is `sda1`, `userdata` is `sda34`), `sdb` and `sdc` are the boot LUNs with 12 each (`bl1`, `pbl`, `bl2`, `dram_train`, `abl`, `bl31`, `tzsw`, `gsa`, `gsa_bl1`, `ldfw`, `dpm`, `gcf`), `sdd` has `devinfo`, `pinfo`, `blenv` and `mfg_data`. The storage guard held: the allowlist was `boot_b init_boot_b vendor_boot_b vendor_kernel_boot_b dtbo_b userdata`, the whole-disk node `/dev/sda` was removed, and only those six partitions were writable. Both watchdogs said "watchdog inactive, reset disabled" and the phone stayed up.
+/home/builder/omamobile/device/husky/NOTES.md:242:- **Other slotted partitions**: `abl`, `bl1`, `bl2`, `bl31`, `pbl`, `gsa`, `gsa_bl1` (new against gs201 [I]), `gcf`, `ldfw`, `tzsw`, `dram_train`, `dpm`, `modem`, `pvmfw`, `vbmeta`, `vbmeta_system`, `vbmeta_vendor`.
+/home/builder/omamobile/device/lynx/NOTES.md:213:- **Firmware on the phone** lives in `/usr/lib/firmware/updates/ath11k/WCN6855/hw2.1`: linux-firmware `amss.bin` and `m3.bin`, plus the phone's own calibration as `board.bin`. Nothing from the vendor image goes into this repo.
+/home/builder/omamobile/device/lynx/WIFI-PLAN.md:436:  `/usr/lib/firmware/updates/ath11k/WCN6855/hw2.1`: linux-firmware
+/home/builder/omamobile/device/flame/GPU-PLAN.md:43:  firmware update and enabled sensing. A later guarded probe captured 320
+/home/builder/omamobile/device/flame/GPU-PLAN.md:77:| Test touch separately | Registered input device and observed events | Controller error or firmware update attempt | Stop; reboot without the SPI module | Medium |
+/home/builder/omamobile/device/flame/GPU-PLAN.md:80:FTS driver contains an automatic firmware updater; controller firmware and
+/home/builder/omamobile/device/flame/BRINGUP-M1.md:247:  firmware-update bypass and sensing enabled. A physical tap/swipe capture
+/home/builder/omamobile/device/raven/HAPTICS-TORCH-PLAN.md:119:image, copied to the phone's `/usr/lib/firmware/updates/` for the test,
+/home/builder/omamobile/device/raven/AUDIO-PLAN.md:142:  `/usr/lib/firmware/updates/cirrus` (not packaged).
+/home/builder/omamobile/device/mustang/NOTES.md:109:  - **New against husky** [V, by comparison with husky's list in its NOTES.md]: `bl_data`, `cap`, `cpm`, `dbc`, `dbl`, `dram_init_0` to `dram_init_9`, `dram_phy`, `gc`, `gdmc`, `gsa_fw`, `rdbl`, `userdata_exp.ai`. Listed on husky but not here: `bl1`, `bl2`, `pbl`, `gcf`, `gsa`, `ldfw`, `fips`. What each one is: I10.
+/home/builder/omamobile/device/panther/BLUETOOTH-PLAN.md:38:- copy the `.hcd` to the phone's `/usr/lib/firmware/updates/brcm/`;
+/home/builder/omamobile/device/panther/BLUETOOTH-PLAN.md:76:modules, with the firmware copied to `/usr/lib/firmware/updates/brcm/`
+/home/builder/omamobile/device/panther/NOTES.md:124:- **Haptics (H1).** Kernel `7.3.0-rc6-omamobile-push1-g575bb567ca5f`: the G1 kernel plus local commit `575bb567c`, the same change as [linux-omamobile#130](https://github.com/derekross/linux-omamobile/pull/130). The CS40L26A is on USI8 I2C at 0x43 with the same pins and stock values as the Pixel 7 Pro (read from the live device tree). With `cs40l26.wmfw` and `cs40l26.bin` from this phone's own factory image (`tools/extract-vendor-firmware -d panther`) in `/usr/lib/firmware/updates`, `cs40l26-vibra` finds revision A1, runs firmware 7.2.91 with the wavetable, and registers `cs40l26_vibra`; `tools/ff-rumble` effects of 100-500 ms at 25-80 % were felt.
+/home/builder/omamobile/device/bluejay/TOUCH-PLAN.md:21:no firmware update, calibration, production test or repair command is sent.
+/home/builder/omamobile/device/bluejay/NOTES.md:152:- **`vbmeta` chains `boot`, `vbmeta_system` and `vbmeta_vendor`, and nothing else** (`avbtool info_image vbmeta.img`): three chain partition descriptors, `boot` at rollback index location 2, `vbmeta_system` at 1, `vbmeta_vendor` at 3, flags 0 on each; the vbmeta itself is SHA256_RSA4096, rollback index 1791158400, flags 0, location 0, release string `avbtool 1.4.0`. `vendor_boot` (32,421,888 bytes) and `dtbo` (978,260 bytes) are hash descriptors inside `vbmeta`, next to the bootloader images (`abl`, `bl1`, `bl2`, `bl31`, `gsa`, `ldfw`, `pbl`, `tzsw`); there is no `init_boot`, as expected. Its props carry the build fingerprint `google/bluejay/bluejay:17/CP3A.261005.002.A1/16269273:user/release-keys` for `dtbo`, `vendor_boot` and `vendor_dlkm`.
+/home/builder/omamobile/docs/INSTALL-LINK-PLAN.md:89:- **Not firmware updates.** M5 reuses §6's extraction package, not the link.
+/home/builder/omamobile/docs/INSTALL-LINK-PLAN.md:975:| firmware | `/usr/lib/firmware/updates` | merged |
+/home/builder/omamobile/docs/review/lessons/safety-3.md:177:- **L-90. A touch controller's firmware update can erase its calibration.**
+/home/builder/omamobile/docs/INSTALL-EXPERIENCE-PLAN.md:38:9. [Firmware updates later](#9-firmware-updates-later)
+/home/builder/omamobile/docs/INSTALL-EXPERIENCE-PLAN.md:339:  WebAssembly. It uses many GB on the user's computer. And firmware updates
+/home/builder/omamobile/docs/INSTALL-EXPERIENCE-PLAN.md:348:code later serves firmware updates (§9).
+/home/builder/omamobile/docs/INSTALL-EXPERIENCE-PLAN.md:602:   (`/usr/lib/firmware/updates` and the vendor chroots in versioned
+/home/builder/omamobile/tests/phone-provision:456:mkdir -p "$out/usr/lib/firmware/updates" "$out/usr/share/omamobile/sensors/registry"
+/home/builder/omamobile/tests/phone-provision:457:: > "$out/usr/lib/firmware/updates/fw.bin"
+/home/builder/omamobile/tests/rootfs-smoke:212:for p in /usr/lib/firmware/updates /usr/lib/omamobile-fp/root /usr/lib/omamobile-vendor/gnss/root \
+/home/builder/omamobile/tests/extract-vendor-firmware:157:FW=usr/lib/firmware/updates
+/home/builder/omamobile/tools/phone-provision:30:#   firmware     the AoC, Wi-Fi, Bluetooth, haptics, speaker amplifiers -> /usr/lib/firmware/updates
+/home/builder/omamobile/tools/phone-provision:408:    note "would push the firmware tree to /usr/lib/firmware/updates"
+/home/builder/omamobile/tools/phone-provision:414:    push_tree "$W/fw/usr/lib/firmware/updates" /usr/lib/firmware/updates merge
+/home/builder/omamobile/tools/phone-provision:468:    note "would push the firmware tree to /usr/lib/firmware/updates"
+/home/builder/omamobile/tools/phone-provision:474:    push_tree "$W/fw/usr/lib/firmware/updates" /usr/lib/firmware/updates merge
+/home/builder/omamobile/tools/extract-vendor-firmware:120:# Output is a tree rooted at /, under usr/lib/firmware/updates (searched before
+/home/builder/omamobile/tools/extract-vendor-firmware:124:# this script owns there (usr/lib/firmware/updates, usr/share/omamobile/sensors,
+/home/builder/omamobile/tools/extract-vendor-firmware:147:DEST_REL="usr/lib/firmware/updates"
+/home/builder/omamobile/tools/aoc-stage:144:  : "${FW:=$HOME/android/vendor-firmware-raven/usr/lib/firmware/updates/aoc.bin}"
+/home/builder/omamobile/tools/aoc-stage:227:    got=$(phone 'sha256sum < /usr/lib/firmware/updates/aoc.bin 2>/dev/null | cut -d" " -f1')
+/home/builder/omamobile/tools/aoc-stage:229:      say "copying $(basename "$FW") to /usr/lib/firmware/updates/aoc.bin"
+/home/builder/omamobile/tools/aoc-stage:230:      phone 'mkdir -p /usr/lib/firmware/updates && cat > /usr/lib/firmware/updates/aoc.bin' < "$FW" ||
+/home/builder/omamobile/tools/aoc-stage:274:    phone 'test -e /usr/lib/firmware/updates/aoc.bin' || die "no aoc.bin on the phone (run c4a once, or copy it)"
+/home/builder/omamobile/packages/omamobile-device-cheetah/bin/omamobile-aoc-start:68:for d in /usr/lib/firmware/updates /usr/lib/firmware; do
+/home/builder/omamobile/packages/omamobile-shell/bin/omamobile-setup-user:653:    sed -i '0,/^{/s//{\n  \/\/ Omamobile: updates through the phone'"'"'s update sheet; no fwupd or Plymouth rebuilds\n  "update.omarchy": {"icon": "\xee\xa4\x80", "iconFont": "omarchy", "label": "Omarchy", "action": "omarchy-shell shell summon omamobile.update '"'"'{}'"'"'"},\n  "update.firmware": {"when": "false"},\n  "update.config.plymouth": {"when": "false"},/' "$extension"
+/home/builder/omamobile/packages/omamobile-shell/test/all:1015:grep -c '"update.firmware": {"when": "false"}' bin/omamobile-setup-user >/dev/null || fail "Update > Firmware is hidden"
+/home/builder/omamobile/packages/omamobile-audio/lib/speaker_dsp.py:799:FW_DIRS = os.environ.get('OMAMOBILE_FW_DIRS', '/usr/lib/firmware/updates /usr/lib/firmware').split()
+/home/builder/omamobile/packages/omamobile-audio/bin/omamobile-speaker-protection:183:FW_DIRS=${OMAMOBILE_FW_DIRS:-/usr/lib/firmware/updates /usr/lib/firmware}
+/home/builder/omamobile/packages/omamobile-device-raven/bin/omamobile-aoc-start:70:for d in /usr/lib/firmware/updates /usr/lib/firmware; do
+/home/builder/omamobile/packages/omamobile-omarchy/test/update.sh:528:rc=0; bash lib/update-bin/omarchy-update-firmware 2>/dev/null || rc=$?
+/home/builder/omamobile/packages/omamobile-omarchy/test/all:29:         omarchy-update-firmware omarchy-update-restart omarchy-update-boot omarchy-migrate sudo; do
+/home/builder/omamobile/packages/omamobile-device-tegu/bin/omamobile-tegu-graphics-start:49:wifi_fw=$root/usr/lib/firmware/updates/brcm/brcmfmac4383-pcie.google,zumapro-tegu.bin
+/home/builder/omamobile/packages/omamobile-device-tegu/bin/omamobile-tegu-aoc-start:71:for d in "$root/usr/lib/firmware/updates" "$root/usr/lib/firmware"; do
+/home/builder/omamobile/packages/omamobile-device-tegu/test/graphics-start:215:mkdir -p "$devices/13120000.pcie" "$dt/reserved-memory/wifi-dma-pool" "$OMAMOBILE_TEGU_ROOT/usr/lib/firmware/updates/brcm"
+/home/builder/omamobile/packages/omamobile-device-tegu/test/graphics-start:216:: > "$OMAMOBILE_TEGU_ROOT/usr/lib/firmware/updates/brcm/brcmfmac4383-pcie.google,zumapro-tegu.bin"
+/home/builder/omamobile/packages/omamobile-device-husky/README.md:35:Nothing here is in the package. Wi-Fi needs four files from Google's firmware for the BCM4398 D0, which `tools/extract-vendor-firmware -d husky -s SKU` takes from the owner's own factory image or OTA `vendor.img`. They're installed under `/usr/lib/firmware/updates/brcm`, with the board-suffixed names brcmfmac loads first:
+/home/builder/omamobile/packages/omamobile-device-husky/bin/omamobile-husky-aoc-start:85:for d in /usr/lib/firmware/updates /usr/lib/firmware; do
+
+--- /mnt/c/husky_native_runtime/husky_native_runtime ---
+/mnt/c/husky_native_runtime/husky_native_runtime/init/init_dauntless.rc:23:# This checks for and applies firmware updates
+/mnt/c/husky_native_runtime/husky_native_runtime/lib/modules/6.1-husky/modules.symbols:962:alias symbol:sec_ts_firmware_update_on_hidden_menu sec_touch
+
+===== 3. KERNEL FIRMWARE UPDATE IMPLEMENTATION =====
+
+----- drivers/soc/google/gsa.c -----
+3: * Google GSA mailbox (gs201)
+6: * Samsung-style mailbox: the command goes into shared register 0, the
+9: * (command | BIT(31), error, argument count, arguments) and raises interrupt
+12: * The GSA authenticates and loads the AoC (audio and sensor DSP) firmware
+13: * (gsa_load_aoc_fw_image(), mailbox command 90). AoC state commands
+14: * (gsa_send_aoc_cmd()) go to the Trusty service
+15: * com.android.trusty.gsa.hwmgr.aoc, as in Google's kernels, when the
+16: * driver is built with CONFIG_GOOGLE_GSA_TRUSTY.
+18: * While the GSA reads an image header by DMA, its stage-2 MPU (S2MPU) must
+22: * other S2MPU register is touched) for the duration of an image load, under
+25: * debugfs, for bring-up:
+28: *                 every boot; a ping that proves the mailbox works.
+29: *   aoc_state     GSA_MB_CMD_AOC_CMD with GSA_AOC_GET_STATE, only with the
+30: *                 aoc_query parameter: does the GSA firmware still serve AoC
+31: *                 state commands on the mailbox?
+32: *   aoc_state_tz  GSA_AOC_GET_STATE through Trusty (CONFIG_GOOGLE_GSA_TRUSTY)
+36: * Command numbers, error codes, the register protocol and the Trusty
+39: * gsa_tz.c, hwmgr-ipc.h). Unlike Google's driver, a mailbox command that
+40: * gets no answer times out, and the mailbox is then refused until reload.
+60:#include <linux/string.h>
+62:#if IS_ENABLED(CONFIG_GOOGLE_GSA_TRUSTY)
+63:#include <linux/trusty/trusty_ipc.h>
+78:/* Commands (gsa_mbox.h, enum gsa_mbox_cmd) */
+79:#define GSA_MB_CMD_LOAD_AOC_FW_IMG	90
+81:#define GSA_MB_CMD_UNLOAD_AOC_FW_IMG	92
+100:/* Authenticating a 21 MB AoC image takes the GSA a while */
+101:#define GSA_LOAD_TIMEOUT_MS		10000
+105:MODULE_PARM_DESC(aoc_query, "Expose aoc_state (GSA_MB_CMD_AOC_CMD, GET_STATE) in debugfs");
+109:MODULE_PARM_DESC(aoc_cmd_mbox, "Send AoC state commands on the mailbox (cmd 91) instead of through Trusty");
+115:#if IS_ENABLED(CONFIG_GOOGLE_GSA_TRUSTY)
+116:#define HWMGR_AOC_PORT			"com.android.trusty.gsa.hwmgr.aoc"
+118:#define HWMGR_CMD_STATE_CMD		1
+119:#define HWMGR_CMD_UNLOAD_IMG		2
+127:	struct tipc_chan *chan;
+132:	size_t rsp_size;
+142:	struct mutex cmd_lock;		/* one command in the shared registers */
+148:#if IS_ENABLED(CONFIG_GOOGLE_GSA_TRUSTY)
+205: * Run one command. Returns the number of response arguments copied to
+244:		dev_err(gsa->dev, "cmd %u: no answer in %u ms, mailbox disabled\n",
+347: * gsa_load_aoc_fw_image() - authenticate and load an AoC firmware image
+349: * @header: DMA address (for the GSA device) of the 4 KiB image header
+350: * @body: physical address of the image body, at its load address
+357:int gsa_load_aoc_fw_image(struct device *dev, dma_addr_t header,
+376:	dev_info(dev, "loading AoC image: header %pad body %pa\n", &header, &body);
+377:	ret = gsa_cmd_timeout(gsa, GSA_MB_CMD_LOAD_AOC_FW_IMG, req, 4, NULL, 0,
+378:			      &err, GSA_LOAD_TIMEOUT_MS);
+382:		dev_err(dev, "AoC image load failed: %d (gsa err %u)\n", ret, err);
+390:EXPORT_SYMBOL_GPL(gsa_load_aoc_fw_image);
+405:#if IS_ENABLED(CONFIG_GOOGLE_GSA_TRUSTY)
+406:static struct tipc_msg_buf *gsa_tz_handle_msg(void *data,
+407:					      struct tipc_msg_buf *rxbuf)
+410:	size_t len = mb_avail_data(rxbuf);
+415:	} else if (len > tz->rsp_size) {
+417:			len, tz->rsp_size);
+418:		tz->rsp_res = -EMSGSIZE;
+436:static const struct tipc_chan_ops gsa_tz_ops = {
+444:		tipc_chan_shutdown(tz->chan);
+445:		tipc_chan_destroy(tz->chan);
+452:	struct tipc_chan *chan;
+455:	chan = tipc_create_channel(NULL, &gsa_tz_ops, tz);
+460:	ret = tipc_chan_connect(chan, HWMGR_AOC_PORT);
+464:	/* The connection state is checked when the message is queued */
+468:		tipc_chan_shutdown(chan);
+476:	tipc_chan_destroy(chan);
+481:static int gsa_tz_xchg(struct gsa_tz *tz, const void *req, size_t req_len,
+482:		       void *rsp, size_t rsp_size)
+484:	struct tipc_msg_buf *txbuf;
+498:	txbuf = tipc_chan_get_txbuf_timeout(tz->chan,
+508:	tz->rsp_size = rsp_size;
+513:	ret = tipc_chan_queue_msg(tz->chan, txbuf);
+515:		tipc_chan_put_txbuf(tz->chan, txbuf);
+538:	tz->rsp_size = 0;
+550:	} req = { HWMGR_CMD_STATE_CMD, cmd };
+554:		u32 state;
+558:	ret = gsa_tz_xchg(&gsa->tz, &req, sizeof(req), &rsp, sizeof(rsp));
+561:	if (ret != sizeof(rsp) || rsp.hdr_cmd != (req.hdr_cmd | HWMGR_CMD_RESP)) {
+570:	return rsp.state;
+573:static int gsa_tz_aoc_unload(struct gsa *gsa)
+575:	u32 req = HWMGR_CMD_UNLOAD_IMG;
+582:	ret = gsa_tz_xchg(&gsa->tz, &req, sizeof(req), &rsp, sizeof(rsp));
+585:	if (ret != sizeof(rsp) || rsp.hdr_cmd != (req | HWMGR_CMD_RESP) || rsp.err)
+595:static int gsa_tz_aoc_unload(struct gsa *gsa)
+602: * gsa_send_aoc_cmd() - run an AoC management command (GSA_AOC_*)
+604: * @cmd: the command
+606: * Return: the new AoC state (GSA_AOC_STATE_*) or a negative error.
+619:		 aoc_cmd_mbox ? "mailbox" : "Trusty", ret);
+625: * gsa_unload_aoc_fw_image() - unlock and unload the AoC image
+629: * longer protects the carve-out and the AoC state is "inactive".
+633:int gsa_unload_aoc_fw_image(struct device *dev)
+640:		ret = gsa_cmd(gsa, GSA_MB_CMD_UNLOAD_AOC_FW_IMG, NULL, 0, NULL, 0,
+645:		ret = gsa_tz_aoc_unload(gsa);
+647:	dev_info(dev, "AoC unload (%s): %d\n", aoc_cmd_mbox ? "mailbox" : "Trusty",
+651:EXPORT_SYMBOL_GPL(gsa_unload_aoc_fw_image);
+698:		      rsp, ARRAY_SIZE(rsp), &err);
+710:static const char *gsa_aoc_state_name(int state)
+712:	static const char * const names[] = { "inactive", "loaded", "running" };
+714:	return state >= 0 && state < ARRAY_SIZE(names) ? names[state] : "?";
+717:static int gsa_aoc_state_show(struct seq_file *s, void *unused)
+720:	u32 req = GSA_AOC_GET_STATE;
+725:	ret = gsa_cmd(gsa, GSA_MB_CMD_AOC_CMD, &req, 1, rsp, ARRAY_SIZE(rsp), &err);
+
+----- drivers/soc/google/aoc/aoc.c -----
+8: * it under the terms of the GNU General Public License version 2 as
+18:#include <linux/firmware.h>
+36:#include <linux/string.h>
+48:#include "aoc_firmware.h"
+57:#define MAX_RESET_REASON_STRING_LEN 128UL
+65:enum AOC_FW_STATE aoc_state;
+94:/* gs-chipid.c, gs201 variant: product, type, revision for the firmware */
+132:static const char *default_firmware = "aoc.bin";
+133:static bool aoc_autoload_firmware = false;
+134:module_param(aoc_autoload_firmware, bool, 0644);
+135:MODULE_PARM_DESC(aoc_autoload_firmware, "Automatically load firmware if true");
+147:	.aoc_autoload_firmware = &aoc_autoload_firmware,
+164:static int aoc_configure_iommu(struct aoc_prvdata *p, const struct firmware *fw);
+178:static bool write_reset_trampoline(const struct firmware *fw);
+184:static void aoc_process_services(struct aoc_prvdata *prvdata, int offset);
+190: * while the A32 is held in reset, and only the restart and unsigned-image
+193:void *aoc_sram_translate(u32 offset)
+197:	if (offset > resource_size(aoc_sram_resource))
+200:	return aoc_sram_virt_mapping + offset;
+203:static inline void *aoc_dram_translate(struct aoc_prvdata *p, u32 offset)
+206:	if (offset > p->dram_size)
+209:	return p->dram_virt + offset;
+214:	ptrdiff_t offset;
+219:	offset = addr - prv->dram_virt;
+220:	return (offset < prv->dram_size);
+227:	phys_addr_t phys_end = phys_start + resource_size(&p->dram_resource);
+228:	u32 offset;
+233:	offset = addr - phys_start;
+234:	return AOC_BINARY_DRAM_BASE + offset;
+275:		size_t name_len;
+311:		size_t name_len;
+343:		memcpy_fromio(name1, name, sizeof(name1));
+353:			memcpy_fromio(name2, name, sizeof(name2));
+368:static void free_mailbox_channels(struct aoc_prvdata *prv);
+370:static int allocate_mailbox_channels(struct aoc_prvdata *prv)
+383:			dev_err(dev, "failed to find mailbox interface %d : %d\n", i, rc);
+391:		free_mailbox_channels(prv);
+396:static void free_mailbox_channels(struct aoc_prvdata *prv)
+415:	switch (aoc_state) {
+416:	case AOC_STATE_FIRMWARE_LOADED:
+418:			aoc_state = AOC_STATE_STARTING;
+422:	case AOC_STATE_ONLINE:
+462:				    size_t num)
+469:	writel_relaxed(12 + (num * (3 * sizeof(u32))), data++);
+473:		writel_relaxed(sizeof(u32), data++);
+478:/* The board id and revision passed to the firmware (google,board-id/-rev) */
+500:			       const struct firmware *fw)
+506:	if (prvdata->soc->firmware_managed_mmu && prvdata->firmware_submitted)
+510:	if (prvdata->soc->firmware_managed_mmu) {
+514:							   AOC_AUTH_HEADER_SIZE,
+522:						  AOC_AUTH_HEADER_SIZE,
+528:	memcpy(header_vaddr, fw->data, AOC_AUTH_HEADER_SIZE);
+529:	/* Publish the coherent authentication header before the mailbox request. */
+531:	prvdata->firmware_submitted = true;
+532:	rc = gsa_load_aoc_fw_image(prvdata->gsa_dev, header_dma_addr,
+533:				   prvdata->dram_resource.start + AOC_BINARY_DRAM_OFFSET);
+537:	if (!prvdata->soc->firmware_managed_mmu)
+538:		dma_free_coherent(prvdata->gsa_dev, AOC_AUTH_HEADER_SIZE,
+545: * clocks don't cache their rate). On zumapro the firmware faulted at every
+559:static void aoc_fw_callback(const struct firmware *fw, void *ctx)
+561:	static bool first_load_prevented = false;
+566:	u32 carveout_size = prvdata->dram_size;
+585:	bool dt_prevent_aoc_load = (dt_property(prvdata->dev->of_node, "prevent-fw-load")==1);
+597:		{ .key = kAOCCarveoutSize, .value = carveout_size},
+599:		{ .key = kAOCSensorDirectHeapSize, .value = SENSOR_DIRECT_HEAP_SIZE },
+601:		{ .key = kAOCPlaybackHeapSize, .value = PLAYBACK_HEAP_SIZE },
+603:		{ .key = kAOCCaptureHeapSize, .value = CAPTURE_HEAP_SIZE },
+617:	const char *version;
+618:	u32 fw_data_entries = ARRAY_SIZE(fw_data);
+619:	u32 ipc_offset;
+621:	if ((dt_prevent_aoc_load) && (!first_load_prevented)) {
+622:		dev_err(dev, "DTS settings prevented AoC firmware from being loaded\n");
+623:		first_load_prevented = true;
+628:	    prvdata->soc->firmware_managed_mmu) {
+634:		dev_err(dev, "Failed to load AoC firmware image\n");
+639:		dev_info(dev, "Force Reload Trigger: Free current loaded\n");
+654:		dev_err(dev, "firmware image contains no data\n");
+659:		dev_err(dev, "firmware validation failed\n");
+663:	ipc_offset = _aoc_fw_ipc_offset(fw);
+664:	version = _aoc_fw_version(fw);
+666:	prvdata->firmware_version = devm_kasprintf(dev, GFP_KERNEL, "%s", version);
+668:	pr_notice("successfully loaded firmware version %s type %s",
+669:		  version ? version : "unknown",
+690:		dev_err(dev, "firmware and drivers are incompatible\n");
+696:		dev_err(dev, "Loading unsigned aoc image is unsupported\n");
+700:	dev_info(dev, "Loading signed aoc image\n");
+704:	aoc_control = aoc_dram_translate(prvdata, ipc_offset);
+706:	if (prvdata->soc->firmware_managed_mmu) {
+707:		int state = gsa_send_aoc_cmd(prvdata->gsa_dev, GSA_AOC_GET_STATE);
+709:		if (state != GSA_AOC_STATE_INACTIVE || prvdata->firmware_submitted) {
+710:			dev_err(dev, "refusing firmware copy: secure state %d\n", state);
+714:			dev_err(dev, "firmware-owned power request is not acknowledged\n");
+720:		bool commit_rc = _aoc_fw_commit(fw, aoc_dram_virt_mapping + AOC_BINARY_DRAM_OFFSET);
+724:			if (prvdata->soc->firmware_managed_mmu)
+729:	/* Signed images only, authenticated by the GSA */
+738:		 * the System MMU gets the windows from the image header.
+744:		if (!prvdata->soc->firmware_managed_mmu) {
+764:	aoc_pass_fw_information(aoc_dram_translate(prvdata, ipc_offset),
+765:			fw_data, ARRAY_SIZE(fw_data));
+767:	aoc_state = AOC_STATE_FIRMWARE_LOADED;
+
+----- drivers/soc/google/aoc/aoc_firmware.c -----
+3: * Google Whitechapel AoC Firmware Loading Support
+8: * it under the terms of the GNU General Public License version 2 as
+16:#include <linux/string.h>
+21:#include "aoc_firmware.h"
+37:			u8 image_config [256];
+48:			u8 image_config [256];
+57:	u32 image_size;
+58:	u32 bootloader_low;
+59:	u32 bootloader_high;
+60:	u32 bootloader_offset;
+61:	u32 bootloader_size;
+62:	u32 uuid_table_offset;
+63:	u32 uuid_table_size;
+64:	u8 version_prefix[8];
+65:	u8 version_string[64];
+66:	u32 section_table_offset;
+67:	u32 section_table_entry_size;
+69:	u32 sram_offset;
+70:	u32 repo_info_offset;
+71:	u32 a32_data_offset;
+72:	u32 a32_data_size;
+73:	u32 ff1_data_offset;
+74:	u32 ff1_data_size;
+75:	u32 hifi3z_data_offset;
+76:	u32 hifi3z_data_size;
+80:struct aoc_image_config {
+83:			uint32_t version;
+86:				uint32_t fw_size;
+88:				uint16_t bl_offset;
+89:				uint16_t bl_size;
+90:				uint16_t iommu_offset;
+91:				uint16_t iommu_size;
+98:static u32 aoc_img_header_size(const struct firmware *fw)
+101:		return AOC_AUTH_HEADER_SIZE;
+106:static bool region_is_in_firmware(size_t start, size_t length,
+107:				  const struct firmware *fw)
+109:	return ((start + length) < (fw->size - aoc_img_header_size(fw)));
+112:static const struct aoc_superbin_header *superbin_header(const struct firmware* fw) {
+113:	return (const struct aoc_superbin_header *)(fw->data + aoc_img_header_size(fw));
+116:bool _aoc_fw_is_valid(const struct firmware *fw)
+119:	u32 bootloader_offset;
+120:	u32 uuid_offset, uuid_size;
+125:	if (!region_is_in_firmware(0, sizeof(*header), fw))
+132:	/* Validate that the AoC firmware recognizes the messages known at
+136:	uuid_offset = le32_to_cpu(header->uuid_table_offset);
+137:	uuid_size = le32_to_cpu(header->uuid_table_size);
+139:	if (!region_is_in_firmware(uuid_offset, uuid_size, fw)) {
+144:	bootloader_offset = _aoc_fw_bootloader_offset(fw);
+146:	/* The bootloader resides within the FW image, so make sure
+149:	if (!region_is_in_firmware(bootloader_offset,
+150:				   le32_to_cpu(header->bootloader_size), fw))
+156:bool _aoc_fw_is_release(const struct firmware *fw)
+163:u32 _aoc_fw_get_header_version(const struct firmware *fw)
+179:bool _aoc_fw_is_signed(const struct firmware *fw)
+181:	return _aoc_fw_get_header_version(fw) != 0;
+184:struct aoc_image_config *_aoc_fw_image_config(const struct firmware *fw)
+187:	u32 header_version = _aoc_fw_get_header_version(fw);
+189:	switch (header_version) {
+191:		return (struct aoc_image_config *)&header->header_v1.image_config;
+193:		return (struct aoc_image_config *)&header->header_v2.image_config;
+195:		return (struct aoc_image_config *)&header->header_v1.image_config;
+199:uint16_t _aoc_fw_iommu_offset(const struct firmware *fw)
+201:	struct aoc_image_config *cfg = _aoc_fw_image_config(fw);
+203:	return cfg->iommu_offset;
+206:uint16_t _aoc_fw_iommu_size(const struct firmware *fw)
+208:	struct aoc_image_config *cfg = _aoc_fw_image_config(fw);
+210:	return cfg->iommu_size;
+213:bool _aoc_fw_is_valid_iommu_size(const struct firmware *fw)
+215:	struct aoc_image_config *cfg = _aoc_fw_image_config(fw);
+217:	return cfg->iommu_offset < sizeof(*cfg) &&
+218:		(cfg->iommu_offset + cfg->iommu_size) <= sizeof(*cfg) &&
+219:		(cfg->iommu_size % sizeof(struct iommu_entry) == 0);
+222:uint16_t _aoc_fw_bl_size(const struct firmware *fw)
+224:	struct aoc_image_config *cfg = _aoc_fw_image_config(fw);
+226:	return cfg->bl_size;
+229:u32 *_aoc_fw_bl(const struct firmware *fw)
+231:	struct aoc_image_config *cfg = _aoc_fw_image_config(fw);
+233:	return (u32 *)((uint8_t *)cfg + cfg->bl_offset);
+236:struct iommu_entry *_aoc_fw_iommu_entry(const struct firmware *fw)
+238:	struct aoc_image_config *cfg = _aoc_fw_image_config(fw);
+240:	return (struct iommu_entry *)((uint8_t *)cfg + cfg->iommu_offset);
+243:bool _aoc_fw_is_compatible(const struct firmware *fw)
+246:	u32 uuid_offset, uuid_size;
+251:	uuid_offset = le32_to_cpu(header->uuid_table_offset);
+252:	uuid_size = le32_to_cpu(header->uuid_table_size);
+254:	if (AocInterfaceCheck(fw->data + aoc_img_header_size(fw) + uuid_offset, uuid_size) != 0) {
+262:u32 _aoc_fw_bootloader_offset(const struct firmware *fw)
+265:	return le32_to_cpu(header->bootloader_offset);
+268:u32 _aoc_fw_ipc_offset(const struct firmware *fw)
+271:	return le32_to_cpu(header->image_size);
+274:/* Returns firmware version, or 0 on error */
+275:const char* _aoc_fw_version(const struct firmware *fw)
+278:	size_t maxlen = sizeof(header->version_string);
+280:	if (strnlen(header->version_string, maxlen) == maxlen)
+283:	return (const char *)header->version_string;
+286:bool _aoc_fw_commit(const struct firmware *fw, void *dest)
+288:	u32 header_size = aoc_img_header_size(fw);
+292:	memcpy(dest, fw->data + header_size, fw->size - header_size);
+
+----- drivers/soc/google/aoc/aoc_firmware.h -----
+3: * Google Whitechapel AoC Firmware loading support
+8: * it under the terms of the GNU General Public License version 2 as
+12:#include <linux/firmware.h>
+14:#define AOC_FIRMWARE_OFFSET_INVALID 0xffffffff
+16:#define AOC_AUTH_HEADER_SIZE 4096
+25:#define IOMMU_SIZE(v) ((((v) >> 44) & 0x000FFFFF) << 12)
+27:/* Dev builds bypass the UUID check on load */
+28:bool _aoc_fw_is_release(const struct firmware *fw);
+30:bool _aoc_fw_is_signed(const struct firmware *fw);
+32:bool _aoc_fw_is_compatible(const struct firmware *fw);
+34:bool _aoc_fw_is_valid(const struct firmware *fw);
+36:u32 _aoc_fw_bootloader_offset(const struct firmware *fw);
+38:u32 _aoc_fw_ipc_offset(const struct firmware *fw);
+40:/* Returns firmware version, or NULL on error */
+41:const char *_aoc_fw_version(const struct firmware *fw);
+43:bool _aoc_fw_commit(const struct firmware *fw, void *dest);
+45:uint16_t _aoc_fw_iommu_offset(const struct firmware *fw);
+47:uint16_t _aoc_fw_iommu_size(const struct firmware *fw);
+49:bool _aoc_fw_is_valid_iommu_size(const struct firmware *fw);
+51:struct iommu_entry *_aoc_fw_iommu_entry(const struct firmware *fw);
+53:struct aoc_image_config *_aoc_fw_image_config(const struct firmware *fw);
+55:u32 _aoc_fw_get_header_version(const struct firmware *fw);
+57:uint16_t _aoc_fw_bl_size(const struct firmware *fw);
+59:u32 *_aoc_fw_bl(const struct firmware *fw);
+
+----- drivers/soc/google/aoc/aoc_ipc_core.c -----
+5: * Licensed under the Apache License, Version 2.0 (the "License");
+18:#include "aoc_ipc_core.h"
+19:#include "aoc_ipc_core_internal.h"
+53:static inline void _region_advance_tx(struct aoc_ipc_memory_region *r,
+56:	u32 sz = ioread32(&r->size);
+60:	u32 updated_tx = (tx + amount);
+61:	u32 updated_wp = (wp + amount) % sz;
+63:	iowrite32(updated_tx, &r->tx);
+64:	iowrite32(updated_wp, &r->wp);
+67:static inline void _region_advance_rx(struct aoc_ipc_memory_region *r,
+70:	u32 sz = ioread32(&r->size);
+74:	u32 updated_rx = (rx + amount);
+75:	u32 updated_rp = (rp + amount) % sz;
+77:	iowrite32(updated_rx, &r->rx);
+78:	iowrite32(updated_rp, &r->rp);
+82:static u32 _aoc_ring_read_buffer(const u8 *ring,
+83:				 struct aoc_ipc_memory_region *r,
+85:				 size_t *dest_size);
+87:static u32 _read_write_delta(struct aoc_ipc_memory_region *r)
+98:		return (SIZE_MAX - rx) + tx + 1;
+104:	struct aoc_ipc_message_header hdr = {
+108:	copy_to_buffer(dest, &hdr, sizeof(hdr));
+109:	dest += sizeof(hdr);
+115:static bool _aoc_ring_reader_sync_offset(struct aoc_ipc_memory_region *r,
+116:					 size_t bytes_to_leave)
+118:	u32 sz = r->size;
+132:static u32 _aoc_ring_read_buffer(const u8 *ring,
+133:				 struct aoc_ipc_memory_region *r,
+135:				 size_t *dest_size)
+146:	sz = ioread32(&r->size);
+149:		_aoc_ring_reader_sync_offset(r, sz);
+167:	if (bytes_available > *dest_size)
+168:		to_read = *dest_size;
+173:		copy_from_buffer(dest, ring + rp, to_read);
+177:		copy_from_buffer(dest, ring + rp, partial);
+178:		copy_from_buffer(dest + partial, ring, to_read - partial);
+181:	*dest_size = to_read;
+185:static u32 _aoc_ring_write_buffer(u8 *ring,
+186:				  struct aoc_ipc_memory_region *r,
+188:				  size_t size)
+191:	u32 sz = r->size;
+193:	u32 to_write = size;
+201:		copy_to_buffer(ring + wp, src, to_write);
+203:		size_t partial = sz - wp;
+205:		copy_to_buffer(ring + wp, src, partial);
+206:		copy_to_buffer(ring, src + partial, to_write - partial);
+214:	struct aoc_ipc_service_header *header = service;
+223:	struct aoc_ipc_service_header *header = service;
+232:bool aoc_service_is_ring(aoc_service *service)
+234:	return aoc_service_type(service) == AOC_SERVICE_TYPE_RING;
+244:        struct aoc_ipc_service_header *header = service;
+248:size_t aoc_ring_bytes_read(aoc_service *service, aoc_direction dir)
+250:	struct aoc_ipc_service_header *header = service;
+251:	struct aoc_ipc_memory_region *region;
+253:	if (!service || !aoc_service_is_ring(service) || !VALID_DIRECTION(dir))
+259:EXPORT_SYMBOL(aoc_ring_bytes_read);
+261:size_t aoc_ring_bytes_written(aoc_service *service, aoc_direction dir)
+263:	struct aoc_ipc_service_header *header = service;
+264:	struct aoc_ipc_memory_region *region;
+266:	if (!service || !aoc_service_is_ring(service) || !VALID_DIRECTION(dir))
+272:EXPORT_SYMBOL(aoc_ring_bytes_written);
+274:bool aoc_ring_did_overflow(aoc_service *service, aoc_direction dir)
+276:	struct aoc_ipc_service_header *header = service;
+277:	struct aoc_ipc_memory_region *region;
+279:	if (!service || !aoc_service_is_ring(service) || !VALID_DIRECTION(dir))
+284:	return (_read_write_delta(region) > region->size);
+287:size_t aoc_service_message_size(aoc_service *service, aoc_direction dir)
+289:	struct aoc_ipc_service_header *header = service;
+290:	struct aoc_ipc_memory_region *region;
+296:	if (aoc_service_is_ring(service) || aoc_service_is_buffer(service)) {
+297:		return region->size;
+299:		const size_t header_size =
+300:			sizeof(struct aoc_ipc_message_header);
+301:		if (region->size <= header_size)
+304:		return region->size - header_size;
+308:size_t aoc_service_message_slots(aoc_service *service, aoc_direction dir)
+310:	struct aoc_ipc_service_header *header = service;
+311:	struct aoc_ipc_memory_region *region;
+320:size_t aoc_service_total_size(aoc_service *service, aoc_direction dir)
+322:	struct aoc_ipc_service_header *header = service;
+323:	struct aoc_ipc_memory_region *region;
+329:	return ioread32(&region->slots) * region->size;
+332:size_t aoc_ring_bytes_available_to_read(aoc_service *service, aoc_direction dir)
+334:	struct aoc_ipc_service_header *s;
+335:	struct aoc_ipc_memory_region *region;
+336:	size_t difference;
+339:	    !(aoc_service_is_ring(service)))
+346:	return difference > region->size ? region->size : difference;
+348:EXPORT_SYMBOL(aoc_ring_bytes_available_to_read);
+350:size_t aoc_ring_bytes_available_to_write(aoc_service *service,
+353:	struct aoc_ipc_service_header *s;
+354:	struct aoc_ipc_memory_region *region;
+357:	    !(aoc_service_is_ring(service)))
+363:	return region->size - aoc_ring_bytes_available_to_read(service, dir);
+365:EXPORT_SYMBOL(aoc_ring_bytes_available_to_write);
+367:size_t aoc_service_slots_available_to_read(aoc_service *service,
+370:	struct aoc_ipc_service_header *s = service;
+371:	struct aoc_ipc_memory_region *region;
+382:	if (aoc_service_is_ring(service)) {
+384:     * Rings have one slot and the tx/rx counters specify bytes.  If the
+
+----- drivers/soc/google/aoc/aoc_ipc_core_internal.h -----
+5: * Licensed under the Apache License, Version 2.0 (the "License");
+18:#include "aoc_ipc_core.h"
+22:#include <linux/string.h>
+45:#define AOC_VERSION_LENGTH 48
+48:#define AOC_SERVICE_FLAG_RING        0x00010000
+49:#define AOC_SERVICE_FLAG_RING_PUSH   0x01000000
+57:	AOC_SERVICE_TYPE_RING,
+64:	u32 fw_version;
+65:	u32 hw_version;
+69:	u32 service_size;
+70:	u32 services_offset;
+71:	u8 fw_version_name[AOC_VERSION_LENGTH];
+72:	u8 hw_version_name[AOC_VERSION_LENGTH];
+73:	u64 system_clock_offset;
+76:struct aoc_ipc_memory_region {
+77:	u32 offset;
+78:	u32 size;
+93:struct aoc_ipc_service_header {
+97:	struct aoc_ipc_memory_region regions[2];
+100:struct aoc_ipc_message_header {
+107:size_t aoc_service_current_message_size(aoc_service *service, void *base,
+110:size_t aoc_ring_bytes_available_to_read(aoc_service *service,
+115:size_t aoc_ring_bytes_available_to_write(aoc_service *service,
+118:bool aoc_ring_flush_read_data(aoc_service *service, aoc_direction dir, size_t bytes_to_leave);
+119:bool aoc_ring_reset_write_pointer(aoc_service *service, aoc_direction dir);
+122:void *aoc_service_current_read_pointer(struct aoc_ipc_service_header *service,
+124:void *aoc_service_current_write_pointer(struct aoc_ipc_service_header *service,
+136:void *aoc_service_ring_base(aoc_service *service, void *base,
+138:size_t aoc_service_ring_size(aoc_service *service, aoc_direction dir);
+139:size_t aoc_service_ring_read_offset(aoc_service *service, aoc_direction dir);
+140:size_t aoc_service_ring_write_offset(aoc_service *service, aoc_direction dir);
+
+----- drivers/soc/google/aoc/aoc_service_core.c -----
+8: * it under the terms of the GNU General Public License version 2 as
+14:extern enum AOC_FW_STATE aoc_state;
+19:ssize_t aoc_service_read_timeout(struct aoc_service_dev *dev, uint8_t *buffer,
+20:				 size_t count, long timeout)
+25:	size_t msg_size;
+40:	if (aoc_state != AOC_STATE_ONLINE) {
+63:			aoc_state != AOC_STATE_ONLINE || dev->dead ||
+69:	if (dev->dead || (aoc_state != AOC_STATE_ONLINE)) {
+83:	if (!aoc_service_is_ring(service) &&
+84:	    count < aoc_service_current_message_size(service, prvdata->ipc_base,
+90:	msg_size = count;
+91:	aoc_service_read_message(service, prvdata->ipc_base, AOC_UP, buffer,
+92:				 &msg_size);
+100:	return msg_size;
+104:ssize_t aoc_service_write(struct aoc_service_dev *dev, const uint8_t *buffer,
+105:			  size_t count, bool block)
+121:	if (aoc_state != AOC_STATE_ONLINE)
+135:	if (aoc_state != AOC_STATE_ONLINE) {
+154:	if (count > aoc_service_message_size(service, AOC_DOWN)) {
+167:			aoc_state != AOC_STATE_ONLINE || dev->dead ||
+177:	if (aoc_state != AOC_STATE_ONLINE) {
+191:	ret = aoc_service_write_message(service, prvdata->ipc_base, AOC_DOWN,
+194:	if (!aoc_service_is_ring(service) || aoc_ring_is_push(service))
+205:ssize_t aoc_service_write_timeout(struct aoc_service_dev *dev, const uint8_t *buffer,
+206:				  size_t count, long timeout)
+226:	if (aoc_state != AOC_STATE_ONLINE) {
+245:	if (count > aoc_service_message_size(service, AOC_DOWN)) {
+254:			aoc_state != AOC_STATE_ONLINE || dev->dead ||
+260:	if (dev->dead || aoc_state != AOC_STATE_ONLINE) {
+273:	ret = aoc_service_write_message(service, prvdata->ipc_base, AOC_DOWN,
+276:	if (!aoc_service_is_ring(service) || aoc_ring_is_push(service))
+346:	return (((uint8_t *)prvdata->ipc_base) + aoc_control->services_offset +
+347:		(le32_to_cpu(aoc_control->service_size) * index));
+354:	if (!aoc_fw_ready() || index > aoc_num_services() || aoc_state != AOC_STATE_ONLINE)
+363:	struct aoc_ipc_service_header *hdr = service_at_index(prv, i);
+377:	if (aoc_service_is_ring(hdr) &&
+379:		dev_err(dev, "service %d has invalid ring slot configuration\n",
+394:	size_t slots;
+413:ssize_t aoc_service_read(struct aoc_service_dev *dev, uint8_t *buffer,
+414:			 size_t count, bool block)
+420:	size_t msg_size;
+432:	if (aoc_state != AOC_STATE_ONLINE)
+441:	if (aoc_state != AOC_STATE_ONLINE) {
+468:			aoc_state != AOC_STATE_ONLINE || dev->dead ||
+478:	if (aoc_state != AOC_STATE_ONLINE) {
+492:	if (!aoc_service_is_ring(service) &&
+493:	    count < aoc_service_current_message_size(service, prvdata->ipc_base,
+499:	msg_size = count;
+502:	aoc_service_read_message(service, prvdata->ipc_base, AOC_UP, buffer,
+503:				 &msg_size);
+516:	return msg_size;
+520:bool aoc_online_state(struct aoc_service_dev *dev)
+531:	if (aoc_state != AOC_STATE_ONLINE)
+535:EXPORT_SYMBOL_GPL(aoc_online_state);
+561: * A doorbell carries no data: it tells the AoC to look at its rings. One
+564: * mailbox's queue. tx_done (aoc_mbox_tx_done) counts them back down.
+
+----- arch/arm64/boot/dts/exynos/google/zumapro.dtsi -----
+18:	#size-cells = <1>;
+40:	 * release its firmware-owned memory to the allocator.
+66:		#size-cells = <0>;
+112:			clocks = <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_CPUCL0>;
+124:			clocks = <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_CPUCL0>;
+136:			clocks = <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_CPUCL0>;
+148:			clocks = <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_CPUCL0>;
+160:			clocks = <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_CPUCL1>;
+172:			clocks = <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_CPUCL1>;
+184:			clocks = <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_CPUCL1>;
+196:			clocks = <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_CPUCL2>;
+241:		method = "smc";
+252:	firmware {
+253:		acpm_ipc: power-management {
+254:			compatible = "google,zumapro-acpm-ipc";
+256:			mboxes = <&ap2apm_mailbox>;
+268:	 * CPU levels: the APM firmware's own DVFS levels, read on the Pixel 9a
+598:	/* Trusty, the secure OS that runs from the bootloader's tzsw image. */
+599:	trusty: trusty {
+600:		compatible = "android,trusty-smc-v1";
+604:			compatible = "android,trusty-irq-v1";
+605:			/* Trusty IPIs 8-15 are GIC SGIs 8-15 */
+610:			compatible = "android,trusty-log-v1";
+614:			compatible = "android,trusty-virtio-v1";
+621:		#size-cells = <1>;
+786:				 <&cmu_peric0 CLK_GOUT_PERIC0_USI2_IPCLK>;
+787:			clock-names = "pclk", "ipclk";
+791:			#size-cells = <1>;
+800:				clocks = <&cmu_peric0 CLK_GOUT_PERIC0_USI2_IPCLK>,
+804:				#size-cells = <0>;
+813:				 <&cmu_peric0 CLK_GOUT_PERIC0_USI3_IPCLK>;
+814:			clock-names = "pclk", "ipclk";
+818:			#size-cells = <1>;
+827:				clocks = <&cmu_peric0 CLK_GOUT_PERIC0_USI3_IPCLK>,
+831:				#size-cells = <0>;
+840:				 <&cmu_peric0 CLK_GOUT_PERIC0_USI4_IPCLK>;
+841:			clock-names = "pclk", "ipclk";
+845:			#size-cells = <1>;
+854:				clocks = <&cmu_peric0 CLK_GOUT_PERIC0_USI4_IPCLK>,
+858:				#size-cells = <0>;
+867:				 <&cmu_peric0 CLK_GOUT_PERIC0_USI5_IPCLK>;
+868:			clock-names = "pclk", "ipclk";
+872:			#size-cells = <1>;
+881:				clocks = <&cmu_peric0 CLK_GOUT_PERIC0_USI5_IPCLK>,
+885:				#size-cells = <0>;
+894:				 <&cmu_peric0 CLK_GOUT_PERIC0_USI6_IPCLK>;
+895:			clock-names = "pclk", "ipclk";
+899:			#size-cells = <1>;
+908:				clocks = <&cmu_peric0 CLK_GOUT_PERIC0_USI6_IPCLK>,
+912:				#size-cells = <0>;
+976:				 <&cmu_peric1 CLK_GOUT_PERIC1_USI9_IPCLK>;
+977:			clock-names = "pclk", "ipclk";
+981:			#size-cells = <1>;
+990:				clocks = <&cmu_peric1 CLK_GOUT_PERIC1_USI9_IPCLK>,
+994:				#size-cells = <0>;
+1003:				 <&cmu_peric1 CLK_GOUT_PERIC1_USI10_IPCLK>;
+1004:			clock-names = "pclk", "ipclk";
+1008:			#size-cells = <1>;
+1017:				clocks = <&cmu_peric1 CLK_GOUT_PERIC1_USI10_IPCLK>,
+1021:				#size-cells = <0>;
+1074:			clock-names = "pclk", "ipclk";
+1078:			#size-cells = <1>;
+1091:				#size-cells = <0>;
+1101:			clock-names = "pclk", "ipclk";
+1105:			#size-cells = <1>;
+1118:				#size-cells = <0>;
+1128:			clock-names = "pclk", "ipclk";
+1132:			#size-cells = <1>;
+1146:				#size-cells = <0>;
+1164:		/* The bootloader leaves HSI1 powered; there's no power domain yet. */
+1218:		 * programs its outbound iATU; there is no secure-ATU SMC on
+1228:			#size-cells = <2>;
+1361:			#size-cells = <2>;
+1509:		ap2apm_mailbox: mailbox@15110000 {
+1512:			clocks = <&cmu_apm CLK_GOUT_APM_MAILBOX_AP>;
+1519:		aoc_mbox_a32: mailbox@15200000 {
+1527:		aoc_mbox_f1: mailbox@15220000 {
+1535:		aoc_mbox_p6: mailbox@15240000 {
+1574:				offset = <0x0810>;
+1576:				mode-bootloader = <0xfc>;
+1582:		 * The audio and sensor DSP. Its authenticated firmware owns its
+1592:			clocks = <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_MIF>,
+1593:				 <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_INT>,
+1594:				 <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_CPUCL0>,
+1595:				 <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_CPUCL1>,
+1596:				 <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_CPUCL2>,
+1597:				 <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_DSU>,
+1598:				 <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_BCI>,
+1599:				 <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_G3D>,
+1600:				 <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_G3DL2>,
+1601:				 <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_TPU>,
+1602:				 <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_INTCAM>,
+1603:				 <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_TNR>,
+1604:				 <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_CAM>,
+1605:				 <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_MFC>,
+1606:				 <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_DISP>,
+1607:				 <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_AOC>,
+1608:				 <&acpm_ipc ZUMAPRO_CLK_ACPM_DVFS_BW>;
+1730:				 <&cmu_apm CLK_GOUT_APM_USI1_UART_IPCLK>;
+1731:			clock-names = "pclk", "ipclk";
+
+===== 4. GSA FIRMWARE LOAD AND STATE PATH =====
+3: * Google GSA mailbox (gs201)
+6: * Samsung-style mailbox: the command goes into shared register 0, the
+12: * The GSA authenticates and loads the AoC (audio and sensor DSP) firmware
+13: * (gsa_load_aoc_fw_image(), mailbox command 90). AoC state commands
+14: * (gsa_send_aoc_cmd()) go to the Trusty service
+15: * com.android.trusty.gsa.hwmgr.aoc, as in Google's kernels, when the
+28: *                 every boot; a ping that proves the mailbox works.
+30: *                 aoc_query parameter: does the GSA firmware still serve AoC
+31: *                 state commands on the mailbox?
+39: * gsa_tz.c, hwmgr-ipc.h). Unlike Google's driver, a mailbox command that
+40: * gets no answer times out, and the mailbox is then refused until reload.
+63:#include <linux/trusty/trusty_ipc.h>
+107:static bool aoc_cmd_mbox;
+108:module_param(aoc_cmd_mbox, bool, 0444);
+109:MODULE_PARM_DESC(aoc_cmd_mbox, "Send AoC state commands on the mailbox (cmd 91) instead of through Trusty");
+116:#define HWMGR_AOC_PORT			"com.android.trusty.gsa.hwmgr.aoc"
+244:		dev_err(gsa->dev, "cmd %u: no answer in %u ms, mailbox disabled\n",
+347: * gsa_load_aoc_fw_image() - authenticate and load an AoC firmware image
+357:int gsa_load_aoc_fw_image(struct device *dev, dma_addr_t header,
+390:EXPORT_SYMBOL_GPL(gsa_load_aoc_fw_image);
+392:static int gsa_mbox_aoc_cmd(struct gsa *gsa, u32 cmd)
+545:static int gsa_tz_aoc_cmd(struct gsa *gsa, u32 cmd)
+590:static int gsa_tz_aoc_cmd(struct gsa *gsa, u32 cmd)
+602: * gsa_send_aoc_cmd() - run an AoC management command (GSA_AOC_*)
+608:int gsa_send_aoc_cmd(struct device *dev, u32 cmd)
+613:	if (aoc_cmd_mbox)
+614:		ret = gsa_mbox_aoc_cmd(gsa, cmd);
+616:		ret = gsa_tz_aoc_cmd(gsa, cmd);
+619:		 aoc_cmd_mbox ? "mailbox" : "Trusty", ret);
+622:EXPORT_SYMBOL_GPL(gsa_send_aoc_cmd);
+639:	if (aoc_cmd_mbox) {
+647:	dev_info(dev, "AoC unload (%s): %d\n", aoc_cmd_mbox ? "mailbox" : "Trusty",
+743:	int ret = gsa_tz_aoc_cmd(gsa, GSA_AOC_GET_STATE);
+838:	dev_info(dev, "mailbox ready, irq %d%s%s%s\n", irq,
+875:MODULE_DESCRIPTION("Google GSA mailbox");
+
+===== 5. AOC FIRMWARE IMAGE METADATA =====
+     1	// SPDX-License-Identifier: GPL-2.0-only
+     2	/*
+     3	 * Google Whitechapel AoC Firmware Loading Support
+     4	 *
+     5	 * Copyright (c) 2019 Google LLC
+     6	 *
+     7	 * This program is free software; you can redistribute it and/or modify
+     8	 * it under the terms of the GNU General Public License version 2 as
+     9	 * published by the Free Software Foundation.
+    10	 */
+    11	#define pr_fmt(fmt) "aoc-fw: " fmt
+    12	
+    13	#define AOC_AUTH_HEADER_MAGIC_VALUE 0x00434F41
+    14	
+    15	#include <linux/slab.h>
+    16	#include <linux/string.h>
+    17	#include <linux/types.h>
+    18	#include <linux/uaccess.h>
+    19	
+    20	#include "aoc.h"
+    21	#include "aoc_firmware.h"
+    22	#include "aoc-interface.h"
+    23	
+    24	struct aoc_auth_header {
+    25		u8 signature[512];
+    26		u8 key[512];
+    27		union {
+    28			struct {
+    29				u32 magic;
+    30				u32 generation;
+    31				u32 rollback_info;
+    32				u32 length;
+    33				u8 flags [16];
+    34				u8 hash [32];
+    35				u8 chip_id [32];
+    36				u8 auth_config [256];
+    37				u8 image_config [256];
+    38			} header_v1;
+    39			struct {
+    40				u32 magic;
+    41				u32 generation;
+    42				u32 rollback_info;
+    43				u32 length;
+    44				u8 flags [16];
+    45				u8 hash [64];
+    46				u8 chip_id [32];
+    47				u8 auth_config [256];
+    48				u8 image_config [256];
+    49			} header_v2;
+    50		};
+    51	} __packed;
+    52	
+    53	struct aoc_superbin_header {
+    54		u32 magic;
+    55		u32 release_type;
+    56		u32 _reserved0;
+    57		u32 image_size;
+    58		u32 bootloader_low;
+    59		u32 bootloader_high;
+    60		u32 bootloader_offset;
+    61		u32 bootloader_size;
+    62		u32 uuid_table_offset;
+    63		u32 uuid_table_size;
+    64		u8 version_prefix[8];
+    65		u8 version_string[64];
+    66		u32 section_table_offset;
+    67		u32 section_table_entry_size;
+    68		u32 section_table_entry_count;
+    69		u32 sram_offset;
+    70		u32 repo_info_offset;
+    71		u32 a32_data_offset;
+    72		u32 a32_data_size;
+    73		u32 ff1_data_offset;
+    74		u32 ff1_data_size;
+    75		u32 hifi3z_data_offset;
+    76		u32 hifi3z_data_size;
+    77		u32 crc32;
+    78	} __packed;
+    79	
+    80	struct aoc_image_config {
+    81		union {
+    82			struct {
+    83				uint32_t version;
+    84				struct {
+    85					uint32_t fw_start;
+    86					uint32_t fw_size;
+    87					uint32_t privilege_level;
+    88					uint16_t bl_offset;
+    89					uint16_t bl_size;
+    90					uint16_t iommu_offset;
+    91					uint16_t iommu_size;
+    92				};
+    93			};
+    94			uint8_t raw_bytes[256];
+    95		};
+    96	};
+    97	
+    98	static u32 aoc_img_header_size(const struct firmware *fw)
+    99	{
+   100		if(_aoc_fw_is_signed(fw))
+   101			return AOC_AUTH_HEADER_SIZE;
+   102	
+   103		return 0UL;
+   104	}
+   105	
+   106	static bool region_is_in_firmware(size_t start, size_t length,
+   107					  const struct firmware *fw)
+   108	{
+   109		return ((start + length) < (fw->size - aoc_img_header_size(fw)));
+   110	}
+   111	
+   112	static const struct aoc_superbin_header *superbin_header(const struct firmware* fw) {
+   113		return (const struct aoc_superbin_header *)(fw->data + aoc_img_header_size(fw));
+   114	}
+   115	
+   116	bool _aoc_fw_is_valid(const struct firmware *fw)
+   117	{
+   118		const struct aoc_superbin_header *header;
+   119		u32 bootloader_offset;
+   120		u32 uuid_offset, uuid_size;
+   121	
+   122		if (!fw || !fw->data)
+   123			return false;
+   124	
+   125		if (!region_is_in_firmware(0, sizeof(*header), fw))
+   126			return false;
+   127	
+   128		header = superbin_header(fw);
+   129		if (le32_to_cpu(header->magic) != 0xaabbccdd)
+   130			return false;
+   131	
+   132		/* Validate that the AoC firmware recognizes the messages known at
+   133		 * compile time
+   134		 */
+   135	
+   136		uuid_offset = le32_to_cpu(header->uuid_table_offset);
+   137		uuid_size = le32_to_cpu(header->uuid_table_size);
+   138	
+   139		if (!region_is_in_firmware(uuid_offset, uuid_size, fw)) {
+   140			pr_err("invalid method signature region\n");
+   141			return false;
+   142		}
+   143	
+   144		bootloader_offset = _aoc_fw_bootloader_offset(fw);
+   145	
+   146		/* The bootloader resides within the FW image, so make sure
+   147		 * that value makes sense
+   148		 */
+   149		if (!region_is_in_firmware(bootloader_offset,
+   150					   le32_to_cpu(header->bootloader_size), fw))
+   151			return false;
+   152	
+   153		return true;
+   154	}
+   155	
+   156	bool _aoc_fw_is_release(const struct firmware *fw)
+   157	{
+   158		const struct aoc_superbin_header *header = superbin_header(fw);
+   159	
+   160		return (le32_to_cpu(header->release_type) == 1);
+   161	}
+   162	
+   163	u32 _aoc_fw_get_header_version(const struct firmware *fw)
+   164	{
+   165		const struct aoc_auth_header *header = (const struct aoc_auth_header *)(fw->data);
+   166		if ((le32_to_cpu(header->header_v1.generation) == 1) &&
+   167				le32_to_cpu(header->header_v1.magic) == AOC_AUTH_HEADER_MAGIC_VALUE) {
+   168			return 1;
+   169		}
+   170	
+   171		if ((le32_to_cpu(header->header_v2.generation) == 2) &&
+   172			le32_to_cpu(header->header_v2.magic) == AOC_AUTH_HEADER_MAGIC_VALUE) {
+   173			return 2;
+   174		}
+   175	
+   176		return 0;
+   177	}
+   178	
+   179	bool _aoc_fw_is_signed(const struct firmware *fw)
+   180	{
+   181		return _aoc_fw_get_header_version(fw) != 0;
+   182	}
+   183	
+   184	struct aoc_image_config *_aoc_fw_image_config(const struct firmware *fw)
+   185	{
+   186		const struct aoc_auth_header *header = (const struct aoc_auth_header *)(fw->data);
+   187		u32 header_version = _aoc_fw_get_header_version(fw);
+   188	
+   189		switch (header_version) {
+   190		case 1:
+   191			return (struct aoc_image_config *)&header->header_v1.image_config;
+   192		case 2:
+   193			return (struct aoc_image_config *)&header->header_v2.image_config;
+   194		default:
+   195			return (struct aoc_image_config *)&header->header_v1.image_config;
+   196		}
+   197	}
+   198	
+   199	uint16_t _aoc_fw_iommu_offset(const struct firmware *fw)
+   200	{
+   201		struct aoc_image_config *cfg = _aoc_fw_image_config(fw);
+   202	
+   203		return cfg->iommu_offset;
+   204	}
+   205	
+   206	uint16_t _aoc_fw_iommu_size(const struct firmware *fw)
+   207	{
+   208		struct aoc_image_config *cfg = _aoc_fw_image_config(fw);
+   209	
+   210		return cfg->iommu_size;
+   211	}
+   212	
+   213	bool _aoc_fw_is_valid_iommu_size(const struct firmware *fw)
+   214	{
+   215		struct aoc_image_config *cfg = _aoc_fw_image_config(fw);
+   216	
+   217		return cfg->iommu_offset < sizeof(*cfg) &&
+   218			(cfg->iommu_offset + cfg->iommu_size) <= sizeof(*cfg) &&
+   219			(cfg->iommu_size % sizeof(struct iommu_entry) == 0);
+   220	}
+   221	
+   222	uint16_t _aoc_fw_bl_size(const struct firmware *fw)
+   223	{
+   224		struct aoc_image_config *cfg = _aoc_fw_image_config(fw);
+   225	
+   226		return cfg->bl_size;
+   227	}
+   228	
+   229	u32 *_aoc_fw_bl(const struct firmware *fw)
+   230	{
+   231		struct aoc_image_config *cfg = _aoc_fw_image_config(fw);
+   232	
+   233		return (u32 *)((uint8_t *)cfg + cfg->bl_offset);
+   234	}
+   235	
+   236	struct iommu_entry *_aoc_fw_iommu_entry(const struct firmware *fw)
+   237	{
+   238		struct aoc_image_config *cfg = _aoc_fw_image_config(fw);
+   239	
+   240		return (struct iommu_entry *)((uint8_t *)cfg + cfg->iommu_offset);
+   241	}
+   242	
+   243	bool _aoc_fw_is_compatible(const struct firmware *fw)
+   244	{
+   245		const struct aoc_superbin_header *header = superbin_header(fw);
+   246		u32 uuid_offset, uuid_size;
+   247	
+   248		if (!_aoc_fw_is_release(fw))
+   249			return true;
+   250	
+   251		uuid_offset = le32_to_cpu(header->uuid_table_offset);
+   252		uuid_size = le32_to_cpu(header->uuid_table_size);
+   253	
+   254		if (AocInterfaceCheck(fw->data + aoc_img_header_size(fw) + uuid_offset, uuid_size) != 0) {
+   255			pr_err("failed to validate method signature table\n");
+   256			return false;
+   257		}
+   258	
+   259		return true;
+   260	}
+   261	
+   262	u32 _aoc_fw_bootloader_offset(const struct firmware *fw)
+   263	{
+   264		const struct aoc_superbin_header *header = superbin_header(fw);
+   265		return le32_to_cpu(header->bootloader_offset);
+   266	}
+   267	
+   268	u32 _aoc_fw_ipc_offset(const struct firmware *fw)
+   269	{
+   270		const struct aoc_superbin_header *header = superbin_header(fw);
+   271		return le32_to_cpu(header->image_size);
+   272	}
+   273	
+   274	/* Returns firmware version, or 0 on error */
+   275	const char* _aoc_fw_version(const struct firmware *fw)
+   276	{
+   277		const struct aoc_superbin_header *header = superbin_header(fw);
+   278		size_t maxlen = sizeof(header->version_string);
+   279	
+   280		if (strnlen(header->version_string, maxlen) == maxlen)
+   281			return NULL;
+   282	
+   283		return (const char *)header->version_string;
+   284	}
+   285	
+   286	bool _aoc_fw_commit(const struct firmware *fw, void *dest)
+   287	{
+   288		u32 header_size = aoc_img_header_size(fw);
+   289		if (!_aoc_fw_is_valid(fw))
+   290			return false;
+   291	
+   292		memcpy(dest, fw->data + header_size, fw->size - header_size);
+   293		return true;
+   294	}
+
+===== 6. IPC MESSAGE AND SERVICE STRUCTURES =====
+    60	
+    61	#define AOC_MAGIC 0xA0C00A0C
+    62	struct aoc_control_block {
+    63		u32 magic;
+    64		u32 fw_version;
+    65		u32 hw_version;
+    66		u32 status;
+    67		u64 supported_features;
+    68		u32 services;
+    69		u32 service_size;
+    70		u32 services_offset;
+    71		u8 fw_version_name[AOC_VERSION_LENGTH];
+    72		u8 hw_version_name[AOC_VERSION_LENGTH];
+    73		u64 system_clock_offset;
+    74	} __attribute__((packed, aligned(4)));
+    75	
+    76	struct aoc_ipc_memory_region {
+    77		u32 offset;
+    78		u32 size;
+    79		u32 slots;
+    80		u32 tx;
+    81		u32 rx;
+    82		u32 wp;
+    83		u32 rp;
+    84	} __attribute__((packed, aligned(4)));
+    85	
+    86	enum REGION_COMM {
+    87		REGION_COMM_TX = 0,
+    88		REGION_COMM_RX,
+    89	
+    90		REGION_COMM_TOT = 2
+    91	};
+    92	
+    93	struct aoc_ipc_service_header {
+    94		char name[AOC_SERVICE_NAME_LENGTH];
+    95		u32 flags;
+    96	
+    97		struct aoc_ipc_memory_region regions[2];
+    98	} __attribute__((packed, aligned(4)));
+    99	
+   100	struct aoc_ipc_message_header {
+   101		u16 length;
+   102		u16 r1;
+   103		u16 r2;
+   104		u16 r3;
+   105	} __attribute__((packed));
+   106	
+   107	size_t aoc_service_current_message_size(aoc_service *service, void *base,
+   108						aoc_direction dir);
+   109	
+   110	size_t aoc_ring_bytes_available_to_read(aoc_service *service,
+   111						aoc_direction dir);
+   112	
+   113	/* Returns the amount of data that can be written *without* overwriting any
+   114	 * existing data.  Writes will always succeed, even if this returns 0 */
+   115	size_t aoc_ring_bytes_available_to_write(aoc_service *service,
+   116						 aoc_direction dir);
+   117	
+   118	bool aoc_ring_flush_read_data(aoc_service *service, aoc_direction dir, size_t bytes_to_leave);
+   119	bool aoc_ring_reset_write_pointer(aoc_service *service, aoc_direction dir);
+   120	
+   121	void *aoc_service_current_message_pointer(aoc_service *service, void *base, aoc_direction dir);
+   122	void *aoc_service_current_read_pointer(struct aoc_ipc_service_header *service,
+   123					       void *base, aoc_direction dir);
+   124	void *aoc_service_current_write_pointer(struct aoc_ipc_service_header *service,
+   125						void *base, aoc_direction dir);
+   126	
+   127	/* Convenience function to advance the indexes by 1 */
+   128	bool aoc_service_increment_write_index(aoc_service *service, aoc_direction dir);
+   129	bool aoc_service_increment_read_index(aoc_service *service, aoc_direction dir);
+   130	
+   131	bool aoc_service_advance_write_index(aoc_service *service, aoc_direction dir,
+   132					     u32 amount);
+   133	bool aoc_service_advance_read_index(aoc_service *service, aoc_direction dir,
+   134					    u32 amount);
+   135	
+   136	void *aoc_service_ring_base(aoc_service *service, void *base,
+   137				    aoc_direction dir);
+   138	size_t aoc_service_ring_size(aoc_service *service, aoc_direction dir);
+   139	size_t aoc_service_ring_read_offset(aoc_service *service, aoc_direction dir);
+   140	size_t aoc_service_ring_write_offset(aoc_service *service, aoc_direction dir);
+   141	
+   142	#ifdef __cplusplus
+   143	}
+   144	#endif
+
+===== 7. GIT SOURCE IDENTITY =====
+
+--- /home/builder/omamobile-kernel/linux ---
+omamobile
+9450a2f14af3178b0ff65ff5e1117bf9696dea58
+derekross	https://github.com/derekross/linux-omamobile.git (fetch)
+derekross	https://github.com/derekross/linux-omamobile.git (push)
+mikethi	https://github.com/mikethi/linux-omamobile.git (fetch)
+mikethi	https://github.com/mikethi/linux-omamobile.git (push)
+origin	https://github.com/greenbrettmichael/linux-omarchy-mobile.git (fetch)
+origin	https://github.com/greenbrettmichael/linux-omarchy-mobile.git (push)
+--- Derekross references ---
+  remotes/derekross/omamobile
+
+--- /home/builder/omamobile ---
+main
+a40fced558212ad677437a422678c414f482c5b2
+origin	https://github.com/derekross/omamobile.git (fetch)
+origin	https://github.com/derekross/omamobile.git (push)
+--- Derekross references ---
+
+===== 8. WORKTREE CHANGE SUMMARY =====
+ Documentation/ABI/README                           | 31 ++++++++++++++++++++++
+ Documentation/admin-guide/README.rst               | 31 ++++++++++++++++++++++
+ Documentation/dev-tools/lkmm/docs/explanation.rst  | 31 ++++++++++++++++++++++
+ Documentation/dev-tools/lkmm/docs/readme.rst       | 31 ++++++++++++++++++++++
+ Documentation/dev-tools/lkmm/readme.rst            | 31 ++++++++++++++++++++++
+ .../bindings/iio/chemical/plantower,pms7003.yaml   | 31 ++++++++++++++++++++++
+ Documentation/gpu/intel-display/plane.rst          | 31 ++++++++++++++++++++++
+ Documentation/litmus-tests/README                  | 31 ++++++++++++++++++++++
+ .../translations/it_IT/admin-guide/README.rst      | 31 ++++++++++++++++++++++
+ .../translations/zh_CN/admin-guide/README.rst      | 31 ++++++++++++++++++++++
+ .../translations/zh_TW/admin-guide/README.rst      | 31 ++++++++++++++++++++++
+ .../userspace-api/media/v4l/pixfmt-v4l2-mplane.rst | 31 ++++++++++++++++++++++
+ .../userspace-api/media/v4l/pixfmt-yuv-planar.rst  | 31 ++++++++++++++++++++++
+ .../userspace-api/media/v4l/planar-apis.rst        | 31 ++++++++++++++++++++++
+ Documentation/virt/kvm/devices/README              | 31 ++++++++++++++++++++++
+ README                                             | 31 ++++++++++++++++++++++
+ arch/m68k/fpsp040/README                           | 31 ++++++++++++++++++++++
+ arch/m68k/hp300/README.hp300                       | 31 ++++++++++++++++++++++
+ arch/m68k/ifpsp060/README                          | 31 ++++++++++++++++++++++
+ arch/m68k/ifpsp060/src/README-SRC                  | 31 ++++++++++++++++++++++
+ arch/m68k/q40/README                               | 31 ++++++++++++++++++++++
+ arch/parisc/math-emu/README                        | 31 ++++++++++++++++++++++
+ arch/powerpc/boot/README                           | 31 ++++++++++++++++++++++
+ arch/powerpc/boot/planetcore.c                     | 31 ++++++++++++++++++++++
+ arch/powerpc/boot/planetcore.h                     | 31 ++++++++++++++++++++++
+ drivers/bcma/README                                | 31 ++++++++++++++++++++++
+ drivers/block/rnbd/README                          | 31 ++++++++++++++++++++++
+ drivers/comedi/drivers/ni_routing/README           | 31 ++++++++++++++++++++++
+ .../drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c    | 31 ++++++++++++++++++++++
+ .../drm/amd/display/amdgpu_dm/amdgpu_dm_plane.h    | 31 ++++++++++++++++++++++
+ .../display/amdgpu_dm/tests/amdgpu_dm_plane_test.c | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/amd/display/dc/dc_plane.h          | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/amd/display/dc/dc_plane_priv.h     | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/amd/display/dc/dml2_0/README.md    | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/arm/display/komeda/komeda_plane.c  | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/arm/malidp_planes.c                | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/armada/armada_plane.c              | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/armada/armada_plane.h              | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/atmel-hlcdc/atmel_hlcdc_plane.c    | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/drm_plane.c                        | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/drm_plane_helper.c                 | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/exynos/exynos_drm_plane.c          | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/exynos/exynos_drm_plane.h          | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/fsl-dcu/fsl_dcu_drm_plane.c        | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/fsl-dcu/fsl_dcu_drm_plane.h        | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/i915/display/i9xx_plane.c          | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/i915/display/i9xx_plane.h          | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/i915/display/i9xx_plane_regs.h     | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/i915/display/intel_initial_plane.c | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/i915/display/intel_initial_plane.h | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/i915/display/intel_plane.c         | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/i915/display/intel_plane.h         | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/i915/display/skl_universal_plane.c | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/i915/display/skl_universal_plane.h | 31 ++++++++++++++++++++++
+ .../drm/i915/display/skl_universal_plane_regs.h    | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/i915/gt/shaders/README             | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/i915/i915_initial_plane.c          | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/i915/i915_initial_plane.h          | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/imx/dc/dc-plane.c                  | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/imx/dcss/dcss-plane.c              | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/imx/ipuv3/ipuv3-plane.c            | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/imx/ipuv3/ipuv3-plane.h            | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/kmb/kmb_plane.c                    | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/kmb/kmb_plane.h                    | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/loongson/lsdc_plane.c              | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/mediatek/mtk_plane.c               | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/mediatek/mtk_plane.h               | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/meson/meson_plane.c                | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/meson/meson_plane.h                | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c          | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/msm/disp/dpu1/dpu_plane.h          | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/msm/disp/mdp4/mdp4_plane.c         | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c         | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/omapdrm/omap_plane.c               | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/omapdrm/omap_plane.h               | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/renesas/rcar-du/rcar_du_plane.c    | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/renesas/rcar-du/rcar_du_plane.h    | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/renesas/shmobile/shmob_drm_plane.c | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/renesas/shmobile/shmob_drm_plane.h | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/sti/sti_plane.c                    | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/sti/sti_plane.h                    | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/tegra/plane.c                      | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/tegra/plane.h                      | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/tests/drm_plane_helper_test.c      | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/tidss/tidss_plane.c                | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/tidss/tidss_plane.h                | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/tilcdc/tilcdc_plane.c              | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/vc4/tests/vc4_mock_plane.c         | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/vc4/vc4_plane.c                    | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/verisilicon/vs_cursor_plane.c      | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/verisilicon/vs_cursor_plane_regs.h | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/verisilicon/vs_plane.c             | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/verisilicon/vs_plane.h             | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/verisilicon/vs_primary_plane.c     | 31 ++++++++++++++++++++++
+ .../gpu/drm/verisilicon/vs_primary_plane_regs.h    | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/virtio/virtgpu_plane.c             | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/vkms/vkms_plane.c                  | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c       | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.h       | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/xe/display/xe_initial_plane.c      | 31 ++++++++++++++++++++++
+ drivers/gpu/drm/xe/display/xe_initial_plane.h      | 31 ++++++++++++++++++++++
+ drivers/hid/bpf/progs/README                       | 31 ++++++++++++++++++++++
+ drivers/hid/hid-plantronics.c                      | 31 ++++++++++++++++++++++
+ drivers/infiniband/ulp/rtrs/README                 | 31 ++++++++++++++++++++++
+ drivers/net/ethernet/amd/hplance.c                 | 31 ++++++++++++++++++++++
+ drivers/net/ethernet/amd/hplance.h                 | 31 ++++++++++++++++++++++
+ drivers/net/wireless/marvell/libertas/README       | 31 ++++++++++++++++++++++
+ drivers/net/wireless/marvell/mwifiex/README        | 31 ++++++++++++++++++++++
+ drivers/parisc/README.dino                         | 31 ++++++++++++++++++++++
+ drivers/staging/axis-fifo/README                   | 31 ++++++++++++++++++++++
+ drivers/staging/fbtft/README                       | 31 ++++++++++++++++++++++
+ .../kernels/qplane/qplane_2/ia_css_qplane.host.c   | 31 ++++++++++++++++++++++
+ .../kernels/qplane/qplane_2/ia_css_qplane.host.h   | 31 ++++++++++++++++++++++
+ .../kernels/qplane/qplane_2/ia_css_qplane_param.h  | 31 ++++++++++++++++++++++
+ .../kernels/qplane/qplane_2/ia_css_qplane_types.h  | 31 ++++++++++++++++++++++
+ drivers/staging/nvec/README                        | 31 ++++++++++++++++++++++
+ drivers/staging/sm750fb/readme                     | 31 ++++++++++++++++++++++
+ drivers/video/fbdev/atafb_iplan2p2.c               | 31 ++++++++++++++++++++++
+ drivers/video/fbdev/atafb_iplan2p4.c               | 31 ++++++++++++++++++++++
+ drivers/video/fbdev/atafb_iplan2p8.c               | 31 ++++++++++++++++++++++
+ drivers/video/fbdev/c2p_iplan2.c                   | 31 ++++++++++++++++++++++
+ drivers/video/fbdev/c2p_planar.c                   | 31 ++++++++++++++++++++++
+ fs/cramfs/README                                   | 31 ++++++++++++++++++++++
+ fs/jffs2/README.Locking                            | 31 ++++++++++++++++++++++
+ fs/unicode/README.utf8data                         | 31 ++++++++++++++++++++++
+ include/drm/drm_plane.h                            | 31 ++++++++++++++++++++++
+ include/drm/drm_plane_helper.h                     | 31 ++++++++++++++++++++++
+ kernel/bpf/preload/iterators/README                | 31 ++++++++++++++++++++++
+ rust/pin-init/README.md                            | 31 ++++++++++++++++++++++
+ rust/proc-macro2/README.md                         | 31 ++++++++++++++++++++++
+ rust/quote/README.md                               | 31 ++++++++++++++++++++++
+ rust/syn/README.md                                 | 31 ++++++++++++++++++++++
+ rust/zerocopy-derive/README.md                     | 31 ++++++++++++++++++++++
+ rust/zerocopy/README.md                            | 31 ++++++++++++++++++++++
+ samples/bpf/README.rst                             | 31 ++++++++++++++++++++++
+ samples/pktgen/README.rst                          | 31 ++++++++++++++++++++++
+ samples/vfio-mdev/README.rst                       | 31 ++++++++++++++++++++++
+ scripts/ksymoops/README                            | 31 ++++++++++++++++++++++
+ scripts/selinux/README                             | 31 ++++++++++++++++++++++
+ tools/arch/x86/dell-uart-backlight-emulator/README | 31 ++++++++++++++++++++++
+ tools/include/uapi/README                          | 31 ++++++++++++++++++++++
+ tools/memory-model/Documentation/README            | 31 ++++++++++++++++++++++
+ tools/memory-model/Documentation/explanation.txt   | 31 ++++++++++++++++++++++
+ tools/memory-model/README                          | 31 ++++++++++++++++++++++
+ tools/memory-model/litmus-tests/README             | 31 ++++++++++++++++++++++
+ tools/memory-model/scripts/README                  | 31 ++++++++++++++++++++++
+ tools/net/sunrpc/xdrgen/README                     | 31 ++++++++++++++++++++++
+ tools/perf/pmu-events/README                       | 31 ++++++++++++++++++++++
+ tools/perf/scripts/perl/Perf-Trace-Util/README     | 31 ++++++++++++++++++++++
+ tools/perf/tests/config-fragments/README           | 31 ++++++++++++++++++++++
+ tools/perf/tests/shell/attr/README                 | 31 ++++++++++++++++++++++
+ tools/power/cpupower/README                        | 31 ++++++++++++++++++++++
+ tools/power/cpupower/bench/README-BENCH            | 31 ++++++++++++++++++++++
+ tools/power/cpupower/bindings/python/README        | 31 ++++++++++++++++++++++
+ tools/power/pm-graph/README                        | 31 ++++++++++++++++++++++
+ tools/sched_ext/README.md                          | 31 ++++++++++++++++++++++
+ tools/testing/ktest/examples/README                | 31 ++++++++++++++++++++++
+ .../test_data/test_is_test_passed-missing_plan.log | 31 ++++++++++++++++++++++
+ .../test_is_test_passed-no_tests_no_plan.log       | 31 ++++++++++++++++++++++
+ tools/testing/memblock/README                      | 31 ++++++++++++++++++++++
+ tools/testing/selftests/arm64/README               | 31 ++++++++++++++++++++++
+ tools/testing/selftests/arm64/fp/README            | 31 ++++++++++++++++++++++
+ tools/testing/selftests/arm64/signal/README        | 31 ++++++++++++++++++++++
+ tools/testing/selftests/bpf/README.rst             | 31 ++++++++++++++++++++++
+ tools/testing/selftests/coredump/README.rst        | 31 ++++++++++++++++++++++
+ tools/testing/selftests/drivers/net/README.rst     | 31 ++++++++++++++++++++++
+ tools/testing/selftests/ftrace/README              | 31 ++++++++++++++++++++++
+ tools/testing/selftests/futex/README               | 31 ++++++++++++++++++++++
+ tools/testing/selftests/livepatch/README           | 31 ++++++++++++++++++++++
+ tools/testing/selftests/net/forwarding/README      | 31 ++++++++++++++++++++++
+ tools/testing/selftests/net/rds/README.txt         | 31 ++++++++++++++++++++++
+ tools/testing/selftests/powerpc/nx-gzip/README     | 31 ++++++++++++++++++++++
+ tools/testing/selftests/resctrl/README             | 31 ++++++++++++++++++++++
+ tools/testing/selftests/riscv/README               | 31 ++++++++++++++++++++++
+ tools/testing/selftests/tc-testing/README          | 31 ++++++++++++++++++++++
+ .../selftests/tc-testing/plugin-lib/README-PLUGINS | 31 ++++++++++++++++++++++
+ tools/testing/selftests/zram/README                | 31 ++++++++++++++++++++++
+ tools/testing/vsock/README                         | 31 ++++++++++++++++++++++
+ tools/thermal/tmon/README                          | 31 ++++++++++++++++++++++
+ tools/tracing/rtla/README.txt                      | 31 ++++++++++++++++++++++
+ tools/usb/usbip/README                             | 31 ++++++++++++++++++++++
+ tools/verification/rv/README.txt                   | 31 ++++++++++++++++++++++
+ tools/virtio/ringtest/README                       | 31 ++++++++++++++++++++++
+ tools/virtio/virtio-trace/README                   | 31 ++++++++++++++++++++++
+ 184 files changed, 5704 insertions(+)
+
+Untracked paths:
+Documentation/firmware/zuma-ldfw-aoc-trusty-pinctrl-investigation-draft.md
+linux-omarchy-mobile
+make_flashable_images.sh
+stage_and_validate_husky.sh
+
+===== COMPLETE =====
+Report: /home/builder/zuma-re/reports/lwiz-ldfw-update-20261205T003348Z.txt
+No source, configuration, or firmware files modified.

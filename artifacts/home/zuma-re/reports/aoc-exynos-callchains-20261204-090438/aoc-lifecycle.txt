@@ -1,0 +1,503 @@
+=== aoc-lifecycle ===
+Pattern: platform_driver|of_match_table|MODULE_DEVICE_TABLE|probe[[:space:]]*=|remove[[:space:]]*=|devm_|aoc_channel|channel.*(create|open|send|read|write)
+
+166-   164	static int aoc_configure_iommu(struct aoc_prvdata *p, const struct firmware *fw);
+167-   165	
+168-   166	static struct bus_type aoc_bus_type = {
+169-   167		.name = "aoc",
+170-   168		.match = aoc_bus_match,
+171:   169		.probe = aoc_bus_probe,
+172:   170		.remove = aoc_bus_remove,
+173-   171	};
+174-   172	
+175-   173	struct aoc_client {
+176-   174		int client_id;
+177-   175		int endpoint;
+--
+663-   661		}
+664-   662	
+665-   663		ipc_offset = _aoc_fw_ipc_offset(fw);
+666-   664		version = _aoc_fw_version(fw);
+667-   665	
+668:   666		prvdata->firmware_version = devm_kasprintf(dev, GFP_KERNEL, "%s", version);
+669-   667	
+670-   668		pr_notice("successfully loaded firmware version %s type %s",
+671-   669			  version ? version : "unknown",
+672-   670			  _aoc_fw_is_release(fw) ? "release" : "development");
+673-   671	
+--
+1265-  1263			.data = &gs201_aoc_data,
+1266-  1264		},
+1267-  1265		{ .compatible = "google,zumapro-aoc", .data = &zumapro_aoc_data },
+1268-  1266		{},
+1269-  1267	};
+1270:  1268	MODULE_DEVICE_TABLE(of, aoc_match);
+1271-  1269	
+1272:  1270	static struct platform_driver aoc_driver = {
+1273:  1271		.probe = aoc_platform_probe,
+1274:  1272		.remove = aoc_platform_remove,
+1275-  1273		.shutdown = aoc_platform_shutdown,
+1276-  1274		.driver = {
+1277-  1275				.name = "aoc",
+1278-  1276				.pm = &aoc_core_pm_ops,
+1279:  1277				.of_match_table = of_match_ptr(aoc_match),
+1280-  1278			},
+1281-  1279	};
+1282-  1280	
+1283-  1281	static int aoc_bus_match(struct device *dev, const struct device_driver *drv)
+1284-  1282	{
+--
+1522-  1520				pr_err("service %d invalid\n", i);
+1523-  1521				goto err;
+1524-  1522			}
+1525-  1523		}
+1526-  1524	
+1527:  1525		prvdata->services = devm_kcalloc(prvdata->dev, s, sizeof(struct aoc_service_dev *), GFP_KERNEL);
+1528-  1526		if (!prvdata->services) {
+1529-  1527			dev_err(prvdata->dev, "failed to allocate service array\n");
+1530-  1528			goto err;
+1531-  1529		}
+1532-  1530	
+1533-  1531		prvdata->total_services = s;
+1534-  1532	
+1535-  1533		if (prvdata->read_blocked_mask == NULL) {
+1536:  1534			prvdata->read_blocked_mask = devm_kcalloc(prvdata->dev, BITS_TO_LONGS(s),
+1537-  1535								  sizeof(unsigned long), GFP_KERNEL);
+1538-  1536			if (!prvdata->read_blocked_mask)
+1539-  1537				goto err;
+1540-  1538		}
+1541-  1539	
+1542-  1540		if (prvdata->write_blocked_mask == NULL) {
+1543:  1541			prvdata->write_blocked_mask = devm_kcalloc(prvdata->dev, BITS_TO_LONGS(s),
+1544-  1542								  sizeof(unsigned long), GFP_KERNEL);
+1545-  1543			if (!prvdata->write_blocked_mask)
+1546-  1544				goto err;
+1547-  1545		}
+1548-  1546	
+--
+1664-  1662					(const char **)&prvdata->dmic_power_list,
+1665-  1663					prvdata->dmic_power_count);
+1666-  1664	
+1667-  1665		for (i = 0; i < prvdata->dmic_power_count; i++) {
+1668-  1666			prvdata->dmic_regulator[i] =
+1669:  1667				devm_regulator_get_exclusive(prvdata->dev, prvdata->dmic_power_list[i]);
+1670-  1668			if (IS_ERR_OR_NULL(prvdata->dmic_regulator[i])) {
+1671-  1669				prvdata->dmic_regulator[i] = NULL;
+1672-  1670				pr_err("failed to get %s regulator.", prvdata->dmic_power_list[i]);
+1673-  1671			}
+1674-  1672		}
+--
+1752-  1750	
+1753-  1751			if (aoc_control)
+1754-  1752				aoc_control->magic = 0;
+1755-  1753	
+1756-  1754			if (prvdata->services) {
+1757:  1755				devm_kfree(prvdata->dev, prvdata->services);
+1758-  1756				prvdata->services = NULL;
+1759-  1757				prvdata->total_services = 0;
+1760-  1758			}
+1761-  1759	
+1762-  1760			/* wakeup AOC before calling GSA */
+--
+2415-  2413		struct device *gsa = gsa_get_device(prvdata->dev);
+2416-  2414	
+2417-  2415		if (IS_ERR(gsa))
+2418-  2416			return PTR_ERR(gsa);
+2419-  2417		prvdata->gsa_dev = gsa;
+2420:  2418		return devm_add_action_or_reset(prvdata->dev, release_gsa_device, gsa);
+2421-  2419	}
+2422-  2420	
+2423-  2421	static void release_sysmmu(void *mmu)
+2424-  2422	{
+2425-  2423		aoc_sysmmu_put(mmu);
+--
+2704-  2702			rc = -EEXIST;
+2705-  2703			goto err_platform_not_null;
+2706-  2704		}
+2707-  2705		aoc_node = dev->of_node;
+2708-  2706	
+2709:  2707		prvdata = devm_kzalloc(dev, sizeof(*prvdata), GFP_KERNEL);
+2710-  2708		if (!prvdata) {
+2711-  2709			rc = -ENOMEM;
+2712-  2710			goto err_failed_prvdata_alloc;
+2713-  2711		}
+2714-  2712		prvdata->soc = of_device_get_match_data(dev);
+--
+2720-  2718		if (prvdata->soc->ordered_sensor_supplies) {
+2721-  2719			rc = aoc_sensor_power_init(dev, &prvdata->sensor_power);
+2722-  2720			if (rc)
+2723-  2721				return rc;
+2724-  2722		}
+2725:  2723		rc = devm_clk_bulk_get_all(dev, &prvdata->dvfs_clks);
+2726-  2724		if (rc < 0)
+2727-  2725			return dev_err_probe(dev, rc, "failed to get the DVFS clocks\n");
+2728-  2726		prvdata->num_dvfs_clks = rc;
+2729-  2727		aoc_platform_device = pdev;
+2730-  2728		mem_node = of_parse_phandle(aoc_node, "memory-region", 0);
+--
+2733-  2731		if (platform_probe_parse_dt(dev, aoc_node) < 0) {
+2734-  2732			rc = -EINVAL;
+2735-  2733			goto err_invalid_dt;
+2736-  2734		}
+2737-  2735	
+2738:  2736		prvdata->mbox_channels = devm_kzalloc(dev,
+2739-  2737			sizeof(struct mbox_slot) * prvdata->aoc_mbox_channels, GFP_KERNEL);
+2740-  2738		if (!prvdata->mbox_channels) {
+2741-  2739			rc = -ENOMEM;
+2742-  2740			goto err_failed_prvdata_alloc;
+2743-  2741		}
+--
+2824-  2822			prvdata->mmu = aoc_sysmmu_get(dev);
+2825-  2823			if (IS_ERR(prvdata->mmu)) {
+2826-  2824				rc = PTR_ERR(prvdata->mmu);
+2827-  2825				goto err_watchdog_iommu_irq;
+2828-  2826			}
+2829:  2827			ret = devm_add_action_or_reset(dev, release_sysmmu, prvdata->mmu);
+2830-  2828			if (ret) {
+2831-  2829				rc = ret;
+2832-  2830				goto err_watchdog_iommu_irq;
+2833-  2831			}
+2834-  2832		}
+2835-  2833		if (!prvdata->soc->firmware_managed_mmu) {
+2836-  2834			prvdata->s2mpu_virt =
+2837:  2835				devm_platform_ioremap_resource_byname(pdev, "s2mpu");
+2838-  2836			if (IS_ERR(prvdata->s2mpu_virt)) {
+2839-  2837				rc = PTR_ERR(prvdata->s2mpu_virt);
+2840-  2838				goto err_watchdog_iommu_irq;
+2841-  2839			}
+2842-  2840		}
+2843-  2841		prvdata->chipid_virt =
+2844:  2842			devm_platform_ioremap_resource_byname(pdev, "chipid");
+2845-  2843		if (IS_ERR(prvdata->chipid_virt)) {
+2846-  2844			rc = PTR_ERR(prvdata->chipid_virt);
+2847-  2845			goto err_watchdog_iommu_irq;
+2848-  2846		}
+2849-  2847		aoc_chipid_virt = prvdata->chipid_virt;
+--
+2851-  2849	
+2852-  2850		pr_notice("found aoc with interrupt:%d dram:%pR\n", aoc_irq,
+2853-  2851			  &prvdata->dram_resource);
+2854-  2852	
+2855-  2853		prvdata->dram_size = resource_size(&prvdata->dram_resource);
+2856:  2854		if (!devm_request_mem_region(dev, prvdata->dram_resource.start, prvdata->dram_size, dev_name(dev))) {
+2857-  2855			dev_err(dev, "Failed to claim dram resource %pR\n", &prvdata->dram_resource);
+2858-  2856			rc = -EIO;
+2859-  2857			goto err_sram_dram_map;
+2860-  2858		}
+2861-  2859	
+2862:  2860		aoc_dram_virt_mapping = devm_ioremap_wc(dev, prvdata->dram_resource.start, prvdata->dram_size);
+2863-  2861	
+2864:  2862		/* Change to devm_platform_ioremap_resource_byname when available */
+2865-  2863		rsrc = platform_get_resource_byname(pdev, IORESOURCE_MEM, "aoc_req");
+2866-  2864		if (rsrc) {
+2867:  2865			prvdata->aoc_req_virt = devm_ioremap_resource(dev, rsrc);
+2868-  2866			prvdata->aoc_req_size = resource_size(rsrc);
+2869-  2867	
+2870-  2868			if (IS_ERR(prvdata->aoc_req_virt)) {
+2871-  2869				dev_err(dev, "failed to map aoc_req region at %pR\n",
+2872-  2870					rsrc);
+--
+2925-  2923							    (const char **)&prvdata->sensor_power_list,
+2926-  2924							    prvdata->sensor_power_count);
+2927-  2925	
+2928-  2926			for (i = 0; i < prvdata->sensor_power_count; i++) {
+2929-  2927				prvdata->sensor_regulator[i] =
+2930:  2928					devm_regulator_get_exclusive(dev, prvdata->sensor_power_list[i]);
+2931-  2929				if (IS_ERR_OR_NULL(prvdata->sensor_regulator[i])) {
+2932-  2930					prvdata->sensor_regulator[i] = NULL;
+2933-  2931					pr_err("failed to get %s regulator.",
+2934-  2932					       prvdata->sensor_power_list[i]);
+2935-  2933				}
+--
+3028-  3026		if (bus_register(&aoc_bus_type) != 0) {
+3029-  3027			pr_err("failed to register AoC bus\n");
+3030-  3028			goto err_aoc_bus;
+3031-  3029		}
+3032-  3030	
+3033:  3031		if (platform_driver_register(&aoc_driver) != 0) {
+3034-  3032			pr_err("failed to register platform driver\n");
+3035-  3033			goto err_aoc_driver;
+3036-  3034		}
+3037-  3035	
+3038-  3036		/* No coredump consumer: the sscd device is not registered */
+--
+3046-  3044	
+3047-  3045	static void __exit aoc_exit(void)
+3048-  3046	{
+3049-  3047		pr_debug("system driver exit\n");
+3050-  3048	
+3051:  3049		platform_driver_unregister(&aoc_driver);
+3052-  3050	
+3053-  3051		bus_unregister(&aoc_bus_type);
+3054-  3052	}
+3055-  3053	
+3056-  3054	module_init(aoc_init);
+--
+3129-    66		{
+3130-    67			.compatible = "google,zumapro-aoc-mbox",
+3131-    68		},
+3132-    69		{},
+3133-    70	};
+3134:    71	MODULE_DEVICE_TABLE(of, wc_mbox_match);
+3135-    72	
+3136:    73	static struct platform_driver wc_mbox_driver = {
+3137:    74		.probe = wc_mbox_probe,
+3138:    75		.remove = wc_mbox_remove,
+3139-    76		.suspend = wc_mbox_suspend,
+3140-    77		.resume = wc_mbox_resume,
+3141-    78		.driver = {
+3142-    79			.name = "wc-mbox",
+3143:    80			.of_match_table = of_match_ptr(wc_mbox_match),
+3144-    81		},
+3145-    82	};
+3146-    83	
+3147-    84	static struct mbox_chan_ops wc_mbox_chan_ops = {
+3148-    85		.send_data = wc_mbox_send_data,
+--
+3385-   322		if (!base) {
+3386-   323			dev_err(dev, "No base address for device\n");
+3387-   324			return -EINVAL;
+3388-   325		}
+3389-   326	
+3390:   327		mbox = devm_kzalloc(dev, sizeof(*mbox), GFP_KERNEL);
+3391:   328		channels = devm_kcalloc(dev, MBOX_WC_INTERRUPTS, sizeof(struct mbox_chan), GFP_KERNEL);
+3392:   329		prvdata = devm_kzalloc(dev, sizeof(*prvdata), GFP_KERNEL);
+3393-   330	
+3394-   331		if (!mbox || !channels || !prvdata)
+3395-   332			return -ENOMEM;
+3396-   333	
+3397-   334		region_size = ((base->end - base->start) + 1);
+3398:   335		prvdata->base = devm_ioremap(dev, base->start, region_size);
+3399-   336		prvdata->interrupt = interrupt;
+3400-   337		prvdata->shared_registers = 8;
+3401-   338		prvdata->mbox = mbox;
+3402-   339	
+3403-   340		ret = of_property_read_u32(dev->of_node, DT_NON_WAKE_CHANNEL_KEY, &non_wake_mask);
+--
+3423-   360		platform_set_drvdata(pdev, prvdata);
+3424-   361	
+3425-   362		/* Start with interrupts masked */
+3426-   363		wc_mbox_set_interrupt_mask(prvdata->base, 0xffff);
+3427-   364	
+3428:   365		ret = devm_request_irq(dev, interrupt, wc_int_handler,
+3429-   366				       IRQF_TRIGGER_HIGH, dev_name(dev), dev);
+3430-   367		if (ret != 0) {
+3431-   368			dev_err(dev, "failed to register interrupt handler: %d\n", ret);
+3432-   369			return -ENXIO;
+3433-   370		}
+--
+3454-   391	
+3455-   392		dev_dbg(dev, "removing mailbox\n");
+3456-   393	
+3457-   394		mbox_controller_unregister(prvdata->mbox);
+3458-   395	
+3459:   396		devm_free_irq(dev, prvdata->interrupt, dev);
+3460-   397	
+3461:   398		devm_iounmap(dev, prvdata->base);
+3462-   399	}
+3463-   400	
+3464-   401	/* Module functions */
+3465-   402	static int __init mbox_wc_init(void)
+3466-   403	{
+3467-   404		pr_debug("init\n");
+3468:   405		platform_driver_register(&wc_mbox_driver);
+3469-   406	
+3470-   407		return 0;
+3471-   408	}
+3472-   409	
+3473-   410	static void __exit mbox_wc_exit(void)
+3474-   411	{
+3475-   412		pr_debug("exit\n");
+3476:   413		platform_driver_unregister(&wc_mbox_driver);
+3477-   414	}
+3478-   415	
+3479-   416	module_init(mbox_wc_init);
+3480-   417	module_exit(mbox_wc_exit);
+3481-   418	
+3482-   419	MODULE_DESCRIPTION("Whitechapel Mailbox Driver");
+3483-   420	MODULE_AUTHOR("Craig Dooley (Google)");
+3484-   421	MODULE_LICENSE("GPL v2");
+3485-
+3486:===== drivers/soc/google/aoc/aoc_channel_dev.c =====
+3487-     1	// SPDX-License-Identifier: GPL-2.0-only
+3488-     2	/* Copyright 2019 Google LLC. All Rights Reserved.
+3489-     3	 *
+3490-     4	 * Channelized character IPC device interface for AoC services
+3491-     5	 * AOCC - AoC Channelized Comms
+--
+3505-    19	#include <linux/uaccess.h>
+3506-    20	#include <linux/workqueue.h>
+3507-    21	#include <uapi/linux/sched/types.h>
+3508-    22	
+3509-    23	#include "aoc.h"
+3510:    24	#include "uapi/aoc_channel_dev.h"
+3511-    25	
+3512-    26	#define AOCC_CHARDEV_NAME "aoc_chan"
+3513-    27	
+3514-    28	static int aocc_major = -1;
+3515-    29	static int aocc_major_dev;
+--
+3566-    80	static struct aoc_driver aoc_chan_driver = {
+3567-    81		.drv = {
+3568-    82			.name = "aoc_chan",
+3569-    83		},
+3570-    84		.service_names = channel_service_names,
+3571:    85		.probe = aocc_probe,
+3572:    86		.remove = aocc_remove,
+3573-    87	};
+3574-    88	
+3575-    89	/* Message definitions. */
+3576-    90	/* TODO: These should be synchronized with EFW source. b/140593553 */
+3577-    91	/*
+--
+3579-    93	 * the actual maximum to avoid a race condition where two threads could pass the
+3580-    94	 * maximum channel index check and then each allocate and increment the channel
+3581-    95	 * index and push it over the maximum 31-bit value.
+3582-    96	 */
+3583-    97	#define AOCC_MAX_CHANNEL_INDEX ((1 << 30) - 1)
+3584:    98	struct aoc_channel_message {
+3585-    99		uint32_t channel_index : 31;
+3586-   100		uint32_t non_wake_up : 1;
+3587-   101		char payload[AOCC_MAX_MSG_SIZE - sizeof(uint32_t)];
+3588-   102	} __attribute__((packed));
+3589-   103	
+3590-   104	struct aoc_message_node {
+3591-   105		struct list_head msg_list;
+3592-   106		size_t msg_size;
+3593-   107		union {
+3594-   108			char msg_buffer[AOCC_MAX_MSG_SIZE];
+3595:   109			struct aoc_channel_message msg;
+3596-   110		};
+3597-   111	};
+3598-   112	
+3599-   113	enum aoc_cmd_code {
+3600-   114		AOCC_CMD_OPEN_CHANNEL = 0,
+--
+3915-   429			goto err_aocc_device_entry;
+3916-   430		}
+3917-   431	
+3918-   432		/* Check if our simple allocation scheme has overflowed */
+3919-   433		if (atomic_read(&channel_index_counter) >= AOCC_MAX_CHANNEL_INDEX) {
+3920:   434			pr_err("Too many channels have been opened.");
+3921-   435			rc = -EMFILE;
+3922-   436			mutex_unlock(&aocc_devices_lock);
+3923-   437			goto err_channel_index_counter;
+3924-   438		}
+3925-   439	
+--
+4006-   520			aocc_send_cmd_msg(private->aocc_device_entry->service, AOCC_CMD_CLOSE_CHANNEL,
+4007-   521					  private->channel_index);
+4008-   522		}
+4009-   523	
+4010-   524		if (scrapped)
+4011:   525			pr_warn("Destroyed channel %d with %d unread messages",
+4012-   526				private->channel_index, scrapped);
+4013-   527		else
+4014:   528			pr_debug("Destroyed channel %d with no unread messages",
+4015-   529				 private->channel_index);
+4016-   530	
+4017-   531		put_device(&private->aocc_device_entry->service->dev);
+4018-   532		kref_put(&private->aocc_device_entry->refcount, aocc_device_entry_release);
+4019-   533		mutex_destroy(&private->pending_msg_lock);
+--
+4255-   769	{
+4256-   770		struct chan_prvdata *prvdata;
+4257-   771		int ret = 0;
+4258-   772		pr_notice("probe service with name %s\n", dev_name(&dev->dev));
+4259-   773	
+4260:   774		prvdata = devm_kzalloc(&dev->dev, sizeof(*prvdata), GFP_KERNEL);
+4261-   775		if (!prvdata)
+4262-   776			return -ENOMEM;
+4263-   777	
+4264-   778		/* gs201's values (stock device tree: 0x80 and 0x40) */
+4265-   779		aocc_max_pending_msgs = 0x80;
+--
+4427-     4	
+4428-     5	obj-$(CONFIG_GS201_AOC_MBOX)	+= mailbox-wc.o
+4429-     6	obj-$(CONFIG_GS201_AOC)		+= aoc_core.o
+4430-     7	aoc_core-y := aoc.o aoc_ipc_core.o aoc_firmware.o aoc_service_core.o aoc_v1.o \
+4431-     8		      aoc_sensor_power.o
+4432:     9	obj-$(CONFIG_GS201_AOC_CHAR)	+= aoc_char_dev.o aoc_channel_dev.o
+4433-    10	obj-y				+= alsa/
+4434-
+4435-===== drivers/soc/google/Makefile =====
+4436-     1	# SPDX-License-Identifier: GPL-2.0-only
+4437-     2	obj-$(CONFIG_GOOGLE_GSA)	+= gsa.o
+--
+4526-    80		tristate "gs201 AoC service character devices"
+4527-    81		depends on GS201_AOC
+4528-    82		help
+4529-    83		  /dev/acd-<service> character devices for AoC services
+4530-    84		  (aoc_char_dev), and channelized ones for services such as the
+4531:    85		  sensor framework (aoc_channel_dev).
+4532-    86	
+4533-    87	config GS201_AOC_ALSA
+4534-    88		tristate "gs201 AoC sound card (Google's driver)"
+4535-    89		depends on GS201_AOC && SND_SOC
+4536-    90		select SND_COMPRESS_OFFLOAD
+--
+6808-  2258		.feature_table	= features,
+6809-  2259		.feature_table_size = ARRAY_SIZE(features),
+6810-  2260		.driver.name	= KBUILD_MODNAME,
+6811-  2261		.driver.owner	= THIS_MODULE,
+6812-  2262		.id_table	= tipc_virtio_id_table,
+6813:  2263		.probe		= tipc_virtio_probe,
+6814:  2264		.remove		= tipc_virtio_remove,
+6815-  2265	};
+6816-  2266	
+6817-  2267	static int __init tipc_init(void)
+6818-  2268	{
+6819-  2269		int ret;
+--
+6871-  2321	module_exit(tipc_exit);
+6872-  2322	
+6873-  2323	#define CREATE_TRACE_POINTS
+6874-  2324	#include "trusty-ipc-trace.h"
+6875-  2325	
+6876:  2326	MODULE_DEVICE_TABLE(virtio, tipc_virtio_id_table);
+6877-  2327	MODULE_DESCRIPTION("Trusty IPC driver");
+6878-  2328	MODULE_IMPORT_NS("DMA_BUF");
+6879-  2329	MODULE_LICENSE("GPL v2");
+6880-
+6881-===== drivers/trusty/trusty.c =====
+--
+6910-    29	#include "trusty-trace.h"
+6911-    30	#include "trusty-sched-share-api.h"
+6912-    31	
+6913-    32	
+6914-    33	struct trusty_state;
+6915:    34	static struct platform_driver trusty_driver;
+6916-    35	static int trusty_cpuhp_slot = -1;
+6917-    36	
+6918-    37	static bool use_high_wq;
+6919-    38	module_param(use_high_wq, bool, 0660);
+6920-    39	
+--
+8227-  1346	static const struct of_device_id trusty_of_match[] = {
+8228-  1347		{ .compatible = "android,trusty-smc-v1", },
+8229-  1348		{},
+8230-  1349	};
+8231-  1350	
+8232:  1351	MODULE_DEVICE_TABLE(of, trusty_of_match);
+8233-  1352	
+8234:  1353	static struct platform_driver trusty_driver = {
+8235:  1354		.probe = trusty_probe,
+8236:  1355		.remove = trusty_remove,
+8237-  1356		.driver	= {
+8238-  1357			.name = "trusty",
+8239:  1358			.of_match_table = trusty_of_match,
+8240-  1359			.dev_groups = trusty_groups,
+8241-  1360		},
+8242-  1361	};
+8243-  1362	
+8244-  1363	static int __init trusty_driver_init(void)
+--
+8261-  1380		if (ret < 0)
+8262-  1381			goto err_cpuhp_setup;
+8263-  1382	
+8264-  1383		trusty_cpuhp_slot = ret;
+8265-  1384	
+8266:  1385		ret = platform_driver_register(&trusty_driver);
+8267-  1386		if (ret < 0)
+8268-  1387			goto err_driver_register;
+8269-  1388	

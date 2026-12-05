@@ -1,0 +1,214 @@
+EXISTING REPORT TRIAGE
+Mode: READ ONLY; no source files or evidence files modified.
+
+===== /home/builder/zuma-re/reports/filename-stream-consumer-20261204-072015.txt =====
+Size: 99538987 | Modified: 2026-12-04 07:26:24.029071881 -0500
+--- Report headings and summary markers ---
+3953672:SHA256: b534a519a8488ddd929ff4a98f327fc08e5a8d47d4b07eb4c684a9de1fc93ef5
+3953736:SHA256: 6bf5c8a3738b0ef4ea4324a65959fa7480372fa3d12b0e437dd34c63a53abe4c
+3953800:SHA256: 2ec0de7f778938ba23f990af75a4b1c307307ca4a4f685e7c34bc46c97678737
+3953873:SHA256: fad4fcad41b654a4604c87af6bf4aeab7970a62daf2468363d819e2e9e9c6141
+3953946:SHA256: d1195aa7eaab0ed9c6781617a02d55a7350032c6a7dd4285efa55c5862241d04
+3954016:SHA256: af9b0178b2b484fa3f9f184a90693464e1fd5ab0c15ab5743bd46fa2f73601c3
+3954086:SHA256: ff2fab170f32429e81ce714ad9be4f345e288a9ba8efcfee22917a7bb3b098c9
+3954156:SHA256: 291a4e38db8daacfe6fd6da654f96c13e8e6bcf39a8df635979f0893582cdaa5
+3954226:SHA256: 862cbb3d8f20d8c058e7239adc836ffca589a1beb331c40cc83fc9f4e55004ac
+3954296:SHA256: dee4a89a4db5e0fc5ff55109764c0a4977c8b10e8b7fc5779ad3b9334705d3d6
+3954366:SHA256: ca940247322ac6d6754a6cde2d913eac39976bab725fd981eb2c6f6437d1c64a
+3954439:SHA256: 05c20b195ad42dc259d05b0b94996907cfbc30543c97a41ea437f04829171915
+3954512:SHA256: 5eccb6fc53486f5da7e94b282c97bdbeb89199aafb079a4922ea57250b2670d3
+3954591:SHA256: 0b45fbcb8f0421f171ad3065ba3fa167a4e79d2fdd47bf0355c9c9800753cad5
+3954664:SHA256: ca92fcbd2861ee593d049fa45d71e448bbd662e3b72286d1702fe7325386624a
+3954737:SHA256: 6ab5f4305796d4851c9f5f44ca7f9414bbaacf70a26339e1226ae64ccdaa45f1
+3954810:SHA256: 5b465853e9ea4a22f4d96368e1054810cac8119d15959a58cce1ec01f122ce71
+3954883:SHA256: 99ed21419e260bd892e7ef0966c74b2372798fc80a5524fc1c671d919df0e170
+3954956:SHA256: d36538e7ee56e36d3a7e5573cf62f00a214bb44529750e34335a88cb89b2920f
+3955029:SHA256: 37145e723f3a1a47a9ef1747886e1dfc57ab489223ad372ebfee6c7d5a08c22c
+3955096:SHA256: caa8f2234a130e180b13e36c3d51bc705ad24c2b1486588e589d677dadd58b66
+3955175:SHA256: e1cd222baf465efe1e620e09b741e5bfc7a397a51c48ff338d0cba2e2de17f78
+3955242:SHA256: 42f0502e727512ca48b9769936bcafc385dec21de33312189d9d08c8080453a4
+3955315:SHA256: ee6b0f872f57bfea08949cba74411faa5c9e612ec6e189566a05c031772b3e75
+3955388:SHA256: 7182d31209ace45943b084d4568664db2c33d9fece06f8496bacd03d884213c2
+3955467:SHA256: b619dd5a0223844d24f4fadf414f9109bcde02a25c58428a700e6faa7985e8e3
+3955540:SHA256: 923a0ffbad9cb9024839d2c5d0a34723dc9e3e5539c366074f34a3a4ad87ff06
+3955619:SHA256: 5b1463338caeec0392c9d6909bfb1371124f7f94be230b43bb230dbf1b0d5550
+3955692:SHA256: 61720a8dbfc3d82eca5c0e7f36bf1d24990e24f89ede4047c33ea3a49f538eb7
+3955771:SHA256: 8acf76cd579074f5b4e7a755d9fa786b2308b0e8d13ab3199a6f4689a7ef1d86
+3955844:SHA256: f6d404c43a37c942b86306f6317149575ec3942b44f51ac9d3df90bd9a5bfbe8
+3955923:SHA256: f4288bb210ab6ebc17012414ef1c9ea57714b14f6764a2e705cd357fd04b898d
+3955993:SHA256: 229f481bcb7c80f228f19b399125ef8718b59c9d1fd90d99b0b992d2693024be
+3956057:SHA256: b19f8a98e18648c416e0d41b9eadccf7dcc070fb43fc0822d7c9f96df67fb97b
+3956121:SHA256: fb7491247325c6831fba1eb82b7c890d9382d12f2cb7067dd556bc99b658ce6b
+3956185:SHA256: 1669701f03ef51898dd3b417417fb3932518e8b76eed618ac1b70223ff275982
+3956255:SHA256: fafe7a26500eb55ebdfa842ed1880093cd1106318d0038a5219fef8f06c1e304
+3956325:SHA256: 35ecf970104100a2192134d1e7a1e3ac31f7ac5d60bb834866e53660e77ba742
+3956395:SHA256: 8370233190791586b098b58ff443630ae122c39768a0c83090105955761eb625
+3956468:SHA256: 389b7c86c983714774b6ac11dd50a5d23a59e02046ca0c959b65274f80d7396d
+3956541:SHA256: ed3ad310f1317e99c609b28fab43b3f75b601ce0ce7947e6cca542d7208c1c7a
+3956605:SHA256: d86d453f9912c9388e869540c3ff817f2ac2d4334f261fc6b1a76f93cdf5759b
+3956669:SHA256: 6e56a7eb344d3e68912889a0d8d0356136ded1f97146a2733eb9fd66028ff407
+3956733:SHA256: 67c6dde1468518d860bd84c973e5d27d8d728f0e85fee399d5d44dc3da05a643
+3956797:SHA256: 04b3d6c365ff28b2918e242876ddebfbe22015135925032be64bc2d6184a1ceb
+3956867:SHA256: 416241ecd89dccdc24c0efbe4968a15d648be2dbff5a266209ffb4d7592d10cf
+3956937:SHA256: 23424dcdabe1a2dc303409ef536d41b4c4d41800ca11537e8cb7ee262ec46e44
+3957004:SHA256: 1310e6f4ae07988a557568ae7d45f96535f28a5a4b9a4f53f40b71f11502bbf8
+3957068:SHA256: ab41fd7ad2e914bba59f24862e9a26c7e9010f7f41d3cf48c1c116bca64614b9
+3957132:SHA256: 1e022d9d8d4f0f0047653e30bb4444bef55903da2cc88d2f7c5b5d48176fb28a
+3957196:SHA256: 6950c48e83727dbfe846de526ab0cf9560859797450f1ba179ac21c464e28e88
+3957266:SHA256: 0e041883c5c5f8741a743ae1fda498f6cbc29385b8d27f296ff482e4e31c42f1
+3957336:SHA256: c54eb7e64aeaab41ed2d79e91b8d075d33d8efe2ccec89748793aa6be0dc45b0
+3957400:SHA256: 287a7011b92dba66f8a18fe5f5f95ed0469690d8ec2b20a61f4b1bff338ce8b5
+3957464:SHA256: f2c8a35e369282efcb606b8c25c5eea2e65d057b6a4e0b263c42264bdec0fbfa
+3957528:SHA256: 4a252696bf0a3e42cb38df4f7c2001448f0985fe4f076169ee8c6416db3ebb42
+3957592:SHA256: eb285d1543f4058187901cd98593946b1101d55e831b9d33511b84ba5873fa47
+3957656:SHA256: 4886f9d13ac4abcfa9c18324ec239189030ae115ed67ed79e31dd52e860942c2
+3957720:SHA256: ffaa9f913b8e0166cf006a3cef54f8d424621593cec6c5473e319f98c464591c
+3957784:SHA256: f2c4f3a4b23fe2678b0bc8a2433e2b257d519db2e2ddfa8f154d8d72796defcf
+3957848:SHA256: 99230630311455b08544c322766cb8adc1b543d9bfdf5c71cbf2e87ab257acc1
+3957912:SHA256: 1b0cde16e60818b8889b593be1d8a2bd0d82e6f9f34e19bbd3e9d24a1a8a6389
+3957976:SHA256: ba6817a0afe193639cf6892897d57b8e82aa37c1b799af887b527f2944365e9a
+3958040:SHA256: fa2447735cd233adc47caae6cf156727b27da73eb1ca7bcac706d24c0f9af022
+3958104:SHA256: 19042baefbe995b9449926ac2b08224965d7850538f1facbf4adf9faa3c66aea
+3958168:SHA256: b653721b5ae175f3f6d6203eb7a79e6003f2a1228e68ebb79572706cecfa9408
+3958232:SHA256: 2ff9d87e8d6a6a8f23b18b9fce503c65b4bb49ecde40cb1194fb4aa1594641e1
+3958296:SHA256: cdd16daeab51a9f900f8484783af44aee85bd2dd491bfddb0fdf63250b98fde7
+3958366:SHA256: b6678e630ead0ace0eba53e7db7d8b3dc8ef051cb8682cc59548727bee785908
+3958430:SHA256: 0d919c951fd9c44724673e233115153684297c304fb77062541cb745e2648fdb
+3958494:SHA256: 0acfe2a45f20292f0858370d9d63d74088dd7241bc358058dbc35986f3f6a64e
+3958558:SHA256: dd164dab280a340cc362ef6be5ac24f0ca07774a5748bf9719d2fe3892273871
+3958628:SHA256: 12f5667908817686e11e3b87874994060057e6f2d426328d74d60362f0ed73b2
+3958698:SHA256: fff4b4acc5c7ef56553a8af5dca1944859bf42fb5fbcefed7bb2d36a507c6345
+3958768:SHA256: a9587775719c2c4150322dfbc7a238ef5cfb604766acf872ed600232dd7486da
+3958838:SHA256: 5da5938da0fe08d41a1ec84fd63211a139c922725f081555858dd155d2c67deb
+3958902:SHA256: 98d4549e9f7bfd67bc295c2b711ca5b9b3e9dd1468f9ba87eef1a7095f719bc7
+3958966:SHA256: cf4d33c0c6eec9c2e882665a265330b981aa5efda8c988ec67dd1fc4f66fd432
+3959036:SHA256: 4b5f41ff64639a5554ce380a40e7a872bab2a67505d8fca442d11ec09f153803
+3959106:SHA256: d8245b1e7bafa20742d3978608245fa42ed63fe001fd33f81770c85affb749bd
+3959176:SHA256: 503aa69386d67f458697ffeb96067918434461a06867327f69ef857d8d922713
+3959246:SHA256: 1d501f0e8994bb2ff970d450b720be7e0d31b604d30498b61c3eb9d4781be0e4
+3959310:SHA256: d8b658b133c660e307b5cfe4710cd9c9d18ad0cc2b48dd3bf5510557c1a51f0b
+3959374:SHA256: 2db945b5ac0a3e8b262f0bdcd2b29c34415fe134f7965da980410d1c6e346308
+3959438:SHA256: 9ae45d5718ce04569f2f34eaedc63a0cb35bf474358342d32b9fabd17cdd753c
+3959502:SHA256: 24b0d172b79b0fa41ac4fcf4b3904fe41109545eeda5c0db55cdb49ad71ce52e
+3959572:SHA256: 52b30e829d24feb132a262357013992e17085f0af06be98ae8837e96924295b8
+3959642:SHA256: 6f2bedf316f7c2bc1c877697bf809024b54ed04d656dfba0070a7506009a4643
+3959712:SHA256: b935bca6aa235579ee3014e959861ccdfa24905775e8f952ec16fb10c2593bff
+3959776:SHA256: c6c0fbdfbc43f96407c8b12fd056c3d3cda074ce798e633a4af37e5cb8ca864c
+3959840:SHA256: fb9ac3e80d307f4087ba87261d684811416f3f5e8b873bc0de28d1d6c99c8861
+3959904:SHA256: a5cd6a8a6e9485889c2c2b72aa10f9e69ce6784a19afd98cc2ee39df4b862b8e
+3959974:SHA256: 695d3f580890e6b1d5b10eb6f4016f23a8f43518db79d52a15f9cac76c9c8f84
+3960038:SHA256: 48d70a67c707fb70e7c79025029ff63e64287fade5f73e30a773462c7d5a1489
+3960108:SHA256: 903381810c3451cb25d4ffacd799f554433a2da638bb6c3e663343ee21fb2b40
+3960178:SHA256: 414141c749e6dbb4b740d0dc69b209b05e56f025fbf06dbd5f974864809768a0
+3960242:SHA256: d1078c6140ca28b8b39e57f3efe5382a55eaaa693f336167210289cf0d631957
+3960312:SHA256: c0d83e6ef2bf2f860f0e9e2a4fdf26a0bd3246cb2aad95dc6957aa0cc4698087
+3960382:SHA256: f055d9d89531ad0ba3f9df36b01d0c553c72520b4450119f1f56bdc5cc594047
+3960392:SHA256: d7ea823f308589c40f606fdc25c91dff945274ed6ff2cdf3660450327edf13f2
+--- References to the suspicious filename sequence ---
+9:- stream marker: \bstream\b
+2184:  LINE 4 [stream marker]
+2185:  # Uses HTTP/1.1 and resume support to bypass CDN stream drops.
+6492:  # Creates and publishes the LWIZ documentation workstream.
+6633:      git commit -m "docs: add LWIZ device-tree virtual hardware workstream"
+6892:  git ls-remote --symref "$UPSTREAM" HEAD 2>&1 | tee "$OUT/upstream-head.txt"
+7866:  '(^|/)(drivers|arch|include|firmware|meta-husky|upstream)/.*(trusty|tee|tipc|smc|ffa|mailbox|mbox|acpm|aoc|gsa|secure|lwis)' \
+8395:FILE: /home/builder/update-husky-kernel-upstream.sh
+8911:  find "$CUSTOM/device/downstream" -maxdepth 2 -type f \
+14671:  LINE 73 [stream marker, filename-based reads]
+14672:  with out.open("w", encoding="utf-8") as stream:
+14677:  LINE 79 [stream marker, shell expansion]
+14678:          stream.write(f"\n{'=' * 80}\nFILE: {name}\n{'=' * 80}\n")
+14680:  LINE 80 [stream marker]
+14681:          stream.write(text)
+14683:  LINE 81 [stream marker]
+14684:          stream.write("\n")
+16558:  printf 'Source branch: %s\nSource HEAD: %s\nUpstream: %s\n' \
+19770:  LINE 47 [stream marker, directory listing]
+19771:      printf 'Zstandard stream validation exit status: %s\n' "$?"
+24071:  candidate = out / "mtime-streaming.py"
+25919:  LINE 165 [stream marker, shell expansion]
+25920:              'fetch[[:space:]]*\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|ajax|jsonp|postMessage|MessageChannel|BroadcastChannel|crossorigin|CORS|polling|long.?poll|stream' \
+26824:  LINE 109 [stream marker]
+26825:          'poll|polling|subscribe|subscription|publish|message|command|queue|channel|broadcast|peer|rendezvous|heartbeat|keepalive|long.?poll|stream|listener|onmessage|onopen|onclose|onerror' \
+37546:  printf '%s\n' "The upstream repository was not modified."
+39703:  **Safety boundary:** this catalog authorizes no hardware register access. The upstream AoC plan explicitly warns against casual access to internal AoC, PCU and S2MPU regions. Preserve those restrictions.
+39705:  LINE 223 [stream marker]
+39706:  Do not infer an interconnect connection merely because two devices appear in the same device tree. Preserve initiator, bridge, target, address window, IRQ, DMA/IOMMU stream, clock/reset/power dependency and firmware endpoint.
+39708:  LINE 309 [stream marker]
+39709:  Record the full initiator-to-target path, address window, IRQ, DMA/IOMMU stream, clock/reset/power dependencies, firmware endpoint and evidence scope. Do not infer connectivity from device-tree co-presence."
+40551:FILE: /home/builder/omamobile-initramfs-mtime-check/20261128-071312/mtime-streaming.py
+40565:FILE: /home/builder/omamobile-initramfs-mtime-check/20261128-071350/mtime-streaming.py
+41140:  LINE 1131 [stream marker]
+41141:  logging.basicConfig(stream=sys.stdout)
+66581:      ifs.open(file, std::ifstream::in);
+67015:  LINE 190 [stream marker]
+67016:  # effect when the next stream is set up (hw_params).
+67039:  LINE 33 [stream marker]
+67040:  DTB_OVERLAYS="aoc-core-test audio-amps-test aoc-sound-test gnss-pmic-test gnss-test modem-cpif-test nfc-test suspend-pmic-test camera-stream-link2 fingerprint-sensor modem-cpif-pktproc camera-main camera-front camera-tele camera-uw-lens"
+69312:  LINE 74 [stream marker]
+69313:      default_type application/octet-stream;
+69318:  LINE 78 [stream marker]
+69319:          application/octet-stream  img;
+69413:  LINE 4 [stream marker]
+70504:  LINE 360 [stream marker]
+70505:        if (["cmd", "stream", "file"].indexOf(callName) < 0)
+70507:  LINE 361 [stream marker]
+70508:          this.fail("optional only works on cmd(...), stream(...) and file(...), which need Linux", d.at)
+70510:  LINE 388 [stream marker]
+70511:      if (callName === "cmd" || callName === "stream") {
+70513:  LINE 429 [stream marker]
+70514:      this.fail("a source is cmd(\"...\"), stream(\"...\"), http(\"...\"), file(\"...\"), clock, or android." + ANDROID_SOURCES.join("/"), e.at)
+70534:  LINE 860 [stream marker]
+70535:      if (["cmd", "stream", "http", "file"].indexOf(e.name) >= 0)
+70547:  LINE 84 [stream marker]
+70548:    return "application/octet-stream"
+70550:  LINE 170 [stream marker]
+70551:    // A source's new value: text (cmd, stream, http, file) or a value
+73825:  LINE 12 [stream marker]
+73826:  # then checks this phone at its first speaker stream and falls back to media
+73828:  LINE 46 [stream marker]
+73829:  # written to both DSPs at each stream start by the watchdog (C9b). Default:
+73831:  LINE 72 [stream marker]
+73832:  # than this many degrees above its first measured value in a stream.
+73834:  LINE 81 [stream marker]
+73835:  # after this many seconds of a stream (AOC-PLAN C9d-8, 2026-10-31):
+73837:  LINE 84 [stream marker]
+73838:  # The amplifiers' VMON/IMON stream to the AoC (the hostless capture, PCM 15),
+73840:  LINE 85 [stream marker]
+73841:  # which stock runs with every speaker stream (AOC-PLAN.md C9d-7). Needs the
+73998:  LINE 70 [stream marker]
+73999:  # host-written settings the first-stream check reads (CSPL_ENABLE: the
+74055:  LINE 438 [stream marker]
+74056:  # Seen at every stream stop with this firmware (the pause is not acknowledged);
+74058:  LINE 439 [stream marker]
+74059:  # logged, not fatal: the stream checks catch a DSP that does not come back.
+74070:  LINE 554 [stream marker]
+74071:      OMAMOBILE_SPK_TEMP_SETTLE seconds into a stream; 0 turns it off."""
+74073:  LINE 559 [stream marker]
+74074:      """The jump rule's settle window (C9d-8, 2026-10-31). A stream's first
+74076:  LINE 564 [stream marker]
+74077:      baseline is the estimate once the stream has played for
+74079:  LINE 589 [stream marker]
+74080:      stream after each start: (delay after the grace time, low C, high C),
+74085:  LINE 606 [stream marker]
+74086:      """Problems with this phone at its first c9 stream (empty if none):
+74088:  LINE 609 [stream marker]
+74089:      CAL_R; neither value printed), the heartbeat moving since the stream
+74091:  LINE 611 [stream marker]
+74092:      seconds into a stream (verify's 10 C floor; the ceiling under the 80 C
+74094:  LINE 629 [stream marker]
+74095:              problems.append(f'{amp}: HALO_HEARTBEAT did not move since the stream started')
+74097:  LINE 649 [stream marker]
+74098:      strict, the checks that only hold once the DSP runs a stream are on.
+74103:  LINE 791 [stream marker]
+74104:      stock speaker path loads after the stream starts: "load Bypass FIR"), as
+74112:  LINE 830 [stream marker]
+74113:  # --- the amplifiers' V/I feedback stream (AOC-PLAN C9d-7) ---------------------
+74130:  LINE 929 [stream marker]
+
+===== /home/builder/zuma-re/reports/dec1-filename-creation-20261204-072414.txt =====
+Size: 283 | Modified: 2026-12-04 07:26:24.029071881 -0500
+--- Report headings and summary markers ---
+9:=== FILES CREATED IN TARGET WINDOW ===
+--- References to the suspicious filename sequence ---
+

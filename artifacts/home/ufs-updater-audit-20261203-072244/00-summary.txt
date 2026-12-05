@@ -1,0 +1,26 @@
+HUSKY UFS UPDATER AUDIT
+Generated: 2026-12-03T07:22:44-05:00
+Mode: READ-ONLY
+Output: /home/builder/ufs-updater-audit-20261203-072244
+
+TOOLS
+find         /usr/bin/find
+grep         /usr/bin/grep
+strings      /usr/bin/strings
+readelf      /usr/bin/readelf
+objdump      /usr/bin/objdump
+nm           /usr/bin/nm
+od           /usr/bin/od
+sha256sum    /usr/bin/sha256sum
+
+ROOTS
+PRESENT /mnt/d/husky_native_runtime/firmware
+PRESENT /mnt/d/husky_native_runtime
+PRESENT /home/builder/omamobile
+PRESENT /home/builder/omamobile-kernel/linux
+MISSING /home/builder/android_kernel_google_tensynos
+MISSING /vendor
+MISSING /system
+MISSING /system_ext
+MISSING /product
+MISSING /odm

@@ -1,0 +1,78 @@
+device/akita/NOTES.md:140:- **The same partitions as husky** [V] (R/ `/dev/block/by-name` against H/): four LUNs `sda`-`sdd`; slotted `abl`, `bl1`, `bl2`, `bl31`, `pbl`, `gsa`, `gsa_bl1`, `gcf`, `ldfw`, `tzsw`, `dram_train`, `dpm`, `modem`, `pvmfw`, `vbmeta`, `vbmeta_system`, `vbmeta_vendor` and the five boot images; not slotted `persist`, `efs`, `efs_backup`, `modem_userdata`, `devinfo`, `mfg_data`, `pinfo`, `fips`, `frp`, `klog`, `blenv`, `misc`, `metadata`, `trusty_persist`, `trusty_userdata`, `ufs_internal`, `super`, `userdata`.
+device/bluejay/NOTES.md:152:- **`vbmeta` chains `boot`, `vbmeta_system` and `vbmeta_vendor`, and nothing else** (`avbtool info_image vbmeta.img`): three chain partition descriptors, `boot` at rollback index location 2, `vbmeta_system` at 1, `vbmeta_vendor` at 3, flags 0 on each; the vbmeta itself is SHA256_RSA4096, rollback index 1791158400, flags 0, location 0, release string `avbtool 1.4.0`. `vendor_boot` (32,421,888 bytes) and `dtbo` (978,260 bytes) are hash descriptors inside `vbmeta`, next to the bootloader images (`abl`, `bl1`, `bl2`, `bl31`, `gsa`, `ldfw`, `pbl`, `tzsw`); there is no `init_boot`, as expected. Its props carry the build fingerprint `google/bluejay/bluejay:17/CP3A.261005.002.A1/16269273:user/release-keys` for `dtbo`, `vendor_boot` and `vendor_dlkm`.
+device/bluejay/TOUCH-PLAN.md:21:no firmware update, calibration, production test or repair command is sent.
+device/cheetah/AOC-PLAN.md:133:   `tools/phone-ssh 'mkdir -p /usr/lib/firmware/updates && cat > /usr/lib/firmware/updates/aoc.bin' < V/firmware/aoc.bin`.
+device/cheetah/AOC-PLAN.md:792:     tar -C out/vendor-firmware -cf - usr/lib/firmware/updates/cirrus | tools/phone-ssh 'tar -C / -xf -'
+device/cheetah/AOC-PLAN.md:803:     tools/phone-ssh 'uname -r; ls /usr/lib/firmware/updates/cirrus/; lsmod | grep -c cs35l41; cat /proc/asound/cards;
+device/cheetah/AOC-PLAN.md:1028:        tar -C out/vendor-firmware -cf - usr/lib/firmware/updates/cirrus | tools/phone-ssh 'tar -C / -xf -'
+device/cheetah/AOC-PLAN.md:1982:   `OMAMOBILE_FW_DIRS=<out>/usr/lib/firmware/updates packages/omamobile-audio/bin/omamobile-speaker-protection digest`;
+device/cheetah/AOC-PLAN.md:3069:- **Does:** copies `V/firmware/aoc.bin` to `/usr/lib/firmware/updates/aoc.bin`
+device/cheetah/BLUETOOTH-PLAN.md:140:   first one under `/usr/lib/firmware/updates/brcm/`.
+device/cheetah/BLUETOOTH-PLAN.md:285:tools/phone-ssh 'ls -l "/usr/lib/firmware/updates/brcm/BCM.google,gs201-cheetah.hcd"'
+device/cheetah/HAPTICS-TORCH-PLAN.md:185:  `/usr/lib/firmware/updates/` (format checks: Halo WMFW with
+device/cheetah/HAPTICS-TORCH-PLAN.md:220:tools/phone-ssh 'uname -r; ls /usr/lib/firmware/updates/cs40l26*; pacman -Q i2c-tools || pacman -S --noconfirm i2c-tools'
+device/cheetah/NOTES.md:456:  ldfw, pbl, tzsw and modem match slot A's.
+device/cheetah/RADIOS-CAMERA-PLAN.md:529:  - Never run the firmware updater.
+device/cheetah/WIFI-BATTERY-PLAN.md:274:Files go under `/usr/lib/firmware/updates/brcm/`. The firmware loader looks
+device/cheetah/WIFI-BATTERY-PLAN.md:1039:tools/phone-ssh 'ls -l /usr/lib/firmware/updates/brcm/ | grep cheetah'   # .bin .txt .clm_blob (+ BT .hcd)
+device/cheetah/WIFI-BATTERY-PLAN.md:1040:#       rollback: tools/phone-ssh 'rm /usr/lib/firmware/updates/brcm/*google,gs201-cheetah*'
+device/cheetah/WIFI-BATTERY-PLAN.md:1547:tools/phone-ssh 'uname -r; ls /usr/lib/firmware/updates/brcm/ | grep 4389c1;
+device/cheetah/WIFI-BATTERY-PLAN.md:1615:  the boot images; the firmware files stay in `/usr/lib/firmware/updates/brcm/`
+device/coral/NOTES.md:390:    1. **CRC-error auto-reflash & firmware update (`fts_fw_update()` in `fts.c`):**
+device/felix/COVER-TOUCH-REPORTS-PLAN.md:283:Do not flash `bootloader_a`, `radio_a`, `abl`, `bl1`, `bl2`, `bl31`, `gsa`, `ldfw`, `modem`, `pbl`, or `tzsw`. The image contains those files. They are not in `fastboot-info.txt`. They are not this write. Do not flash `system_other.img`, and do not use `--slot-other`. Do not flash `super`, `userdata`, `misc`, `metadata`, `devinfo`, `persist`, `efs`, `efs_backup`, `modem_userdata`, `modem_a`, or `modem_b`. Do not flash anything unsuffixed, and nothing `_b`. Do not relock. Do not run the image's `flash-all.sh`. It flashes the bootloader and the radio and wipes `userdata`.
+device/felix/COVER-TOUCH-REPORTS-PLAN.md:422:- Step 5 showed no CX CRC event within 100 ms of controller-ready. The four types Google checks, `0xA0`, `0xA1`, `0xA5`, and `0xA6`, did not arrive. The hand-load returned 0 and continued, so that boot does not show the probe stop. The panel CRC types `0x22` and `0x23` did not arrive either. Config CRC types `0x20` and `0x21` are the same class of stop. They were not in that hand-load's fail set. Published head `aa42f8a8c`, `salixp.c` blob `c1752a85`, fails probe on them, and on a missing scan echo. Step 8 booted that head on 2026-10-26. The fold the review asked for is before #48 leaves draft. It was not done before this boot. This phone's header, MP flag, and AFE bytes do not take the repair path, so the stop is still a code fact, not a log line. The stop set is not the whole of stock's write decisions: felix leaves auto firmware update on, and stock would also flash on a version difference with the file.
+device/flame/BRINGUP-M1.md:247:  firmware-update bypass and sensing enabled. A physical tap/swipe capture
+device/flame/GPU-PLAN.md:43:  firmware update and enabled sensing. A later guarded probe captured 320
+device/flame/GPU-PLAN.md:77:| Test touch separately | Registered input device and observed events | Controller error or firmware update attempt | Stop; reboot without the SPI module | Medium |
+device/flame/GPU-PLAN.md:80:FTS driver contains an automatic firmware updater; controller firmware and
+device/husky/NOTES.md:47:Colin's phone, the third unit (Samsung 128 GB UFS 3.1, SKU G1MNW; [2026-11-08](#2026-11-08-a-third-phone-samsung-128-gb-ufs-31-still-locked)), unlocked since, with Google's CP3A.261005.005 on slot A and Omarchy on slot B. Kernel: `omamobile` at `82f31d3a7`, unchanged (`7.3.0-rc6-omamobile-push1-g82f31d3a7a35`, flashed with `bin/omamobile flash` on 2026-11-13). Firmware from the owner's own factory image with `tools/extract-vendor-firmware -d husky -s G1MNW` ([#722](https://github.com/derekross/omamobile/pull/722)), installed under `/usr/lib/firmware/updates`. `omamobile-device-husky` 0.1.13 from [#752](https://github.com/derekross/omamobile/pull/752) (0.1.12 plus the Bluetooth address step; merged 2026-11-15). Each item below was checked by a person at the phone.
+device/husky/NOTES.md:142:- **The U2 probe passes on it** [V] (UFS-PLAN U2: `omamobile.ufs-probe` and `omamobile.initramfs` on the command line, no hand-over to Arch, nothing written to UFS). The existing driver brings the link up 0.28 s into boot (`exynos-ufshc 13200000.ufs: Power mode changed to : FAST series_B G_4 L_2`); SCSI sees `KIOXIA THGJFJT1E45BATPC 0300` on three well-known LUNs and four disks, 62 partitions: `sda` has 34 (`persist` is `sda1`, `userdata` is `sda34`), `sdb` and `sdc` are the boot LUNs with 12 each (`bl1`, `pbl`, `bl2`, `dram_train`, `abl`, `bl31`, `tzsw`, `gsa`, `gsa_bl1`, `ldfw`, `dpm`, `gcf`), `sdd` has `devinfo`, `pinfo`, `blenv` and `mfg_data`. The storage guard held: the allowlist was `boot_b init_boot_b vendor_boot_b vendor_kernel_boot_b dtbo_b userdata`, the whole-disk node `/dev/sda` was removed, and only those six partitions were writable. Both watchdogs said "watchdog inactive, reset disabled" and the phone stayed up.
+device/husky/NOTES.md:242:- **Other slotted partitions**: `abl`, `bl1`, `bl2`, `bl31`, `pbl`, `gsa`, `gsa_bl1` (new against gs201 [I]), `gcf`, `ldfw`, `tzsw`, `dram_train`, `dpm`, `modem`, `pvmfw`, `vbmeta`, `vbmeta_system`, `vbmeta_vendor`.
+device/lynx/NOTES.md:213:- **Firmware on the phone** lives in `/usr/lib/firmware/updates/ath11k/WCN6855/hw2.1`: linux-firmware `amss.bin` and `m3.bin`, plus the phone's own calibration as `board.bin`. Nothing from the vendor image goes into this repo.
+device/lynx/WIFI-PLAN.md:436:  `/usr/lib/firmware/updates/ath11k/WCN6855/hw2.1`: linux-firmware
+device/mustang/NOTES.md:109:  - **New against husky** [V, by comparison with husky's list in its NOTES.md]: `bl_data`, `cap`, `cpm`, `dbc`, `dbl`, `dram_init_0` to `dram_init_9`, `dram_phy`, `gc`, `gdmc`, `gsa_fw`, `rdbl`, `userdata_exp.ai`. Listed on husky but not here: `bl1`, `bl2`, `pbl`, `gcf`, `gsa`, `ldfw`, `fips`. What each one is: I10.
+device/oriole/NOTES.md:230:- **No `init_boot` or `vendor_kernel_boot` partition** [V] (`getvar all`, `/dev/block/by-name`). The A/B partitions are `boot`, `vendor_boot`, `dtbo`, `pvmfw`, `vbmeta`, `vbmeta_system`, `vbmeta_vendor`, `modem`, the bootloader images (`abl`, `bl1`, `bl2`, `bl31`, `pbl`, `tzsw`, `gsa`, `ldfw`, `dram_train`) and `dpm`, plus the dynamic partitions in `super`. `BOOT_IMAGES="boot vendor_boot dtbo"` is right.
+device/panther/BLUETOOTH-PLAN.md:38:- copy the `.hcd` to the phone's `/usr/lib/firmware/updates/brcm/`;
+device/panther/BLUETOOTH-PLAN.md:76:modules, with the firmware copied to `/usr/lib/firmware/updates/brcm/`
+device/panther/NOTES.md:124:- **Haptics (H1).** Kernel `7.3.0-rc6-omamobile-push1-g575bb567ca5f`: the G1 kernel plus local commit `575bb567c`, the same change as [linux-omamobile#130](https://github.com/derekross/linux-omamobile/pull/130). The CS40L26A is on USI8 I2C at 0x43 with the same pins and stock values as the Pixel 7 Pro (read from the live device tree). With `cs40l26.wmfw` and `cs40l26.bin` from this phone's own factory image (`tools/extract-vendor-firmware -d panther`) in `/usr/lib/firmware/updates`, `cs40l26-vibra` finds revision A1, runs firmware 7.2.91 with the wavetable, and registers `cs40l26_vibra`; `tools/ff-rumble` effects of 100-500 ms at 25-80 % were felt.
+device/raven/AUDIO-PLAN.md:142:  `/usr/lib/firmware/updates/cirrus` (not packaged).
+device/raven/HAPTICS-TORCH-PLAN.md:119:image, copied to the phone's `/usr/lib/firmware/updates/` for the test,
+device/tegu/NOTES.md:1302:- Other slotted names: `bl1`, `ldfw`, `dpm`, `gcf`, `pbl`, `bl2`,
+device/tegu/NOTES.md:1428:image writes targeted B; no stock-firmware update or downgrade is recorded
+docs/INSTALL-EXPERIENCE-PLAN.md:38:9. [Firmware updates later](#9-firmware-updates-later)
+docs/INSTALL-EXPERIENCE-PLAN.md:339:  WebAssembly. It uses many GB on the user's computer. And firmware updates
+docs/INSTALL-EXPERIENCE-PLAN.md:348:code later serves firmware updates (§9).
+docs/INSTALL-EXPERIENCE-PLAN.md:576:## 9. Firmware updates later
+docs/INSTALL-EXPERIENCE-PLAN.md:602:   (`/usr/lib/firmware/updates` and the vendor chroots in versioned
+docs/INSTALL-EXPERIENCE-PLAN.md:835:### M5. Firmware updates through the Updater
+docs/INSTALL-LINK-PLAN.md:89:- **Not firmware updates.** M5 reuses §6's extraction package, not the link.
+docs/INSTALL-LINK-PLAN.md:975:| firmware | `/usr/lib/firmware/updates` | merged |
+docs/review/lessons/safety-3.md:177:- **L-90. A touch controller's firmware update can erase its calibration.**
+packages/omamobile-audio/bin/omamobile-speaker-protection:183:FW_DIRS=${OMAMOBILE_FW_DIRS:-/usr/lib/firmware/updates /usr/lib/firmware}
+packages/omamobile-audio/lib/speaker_dsp.py:799:FW_DIRS = os.environ.get('OMAMOBILE_FW_DIRS', '/usr/lib/firmware/updates /usr/lib/firmware').split()
+packages/omamobile-device-cheetah/bin/omamobile-aoc-start:68:for d in /usr/lib/firmware/updates /usr/lib/firmware; do
+packages/omamobile-device-husky/README.md:35:Nothing here is in the package. Wi-Fi needs four files from Google's firmware for the BCM4398 D0, which `tools/extract-vendor-firmware -d husky -s SKU` takes from the owner's own factory image or OTA `vendor.img`. They're installed under `/usr/lib/firmware/updates/brcm`, with the board-suffixed names brcmfmac loads first:
+packages/omamobile-device-husky/bin/omamobile-husky-aoc-start:85:for d in /usr/lib/firmware/updates /usr/lib/firmware; do
+packages/omamobile-device-raven/bin/omamobile-aoc-start:70:for d in /usr/lib/firmware/updates /usr/lib/firmware; do
+packages/omamobile-device-tegu/bin/omamobile-tegu-aoc-start:71:for d in "$root/usr/lib/firmware/updates" "$root/usr/lib/firmware"; do
+packages/omamobile-device-tegu/bin/omamobile-tegu-graphics-start:49:wifi_fw=$root/usr/lib/firmware/updates/brcm/brcmfmac4383-pcie.google,zumapro-tegu.bin
+packages/omamobile-device-tegu/test/graphics-start:215:mkdir -p "$devices/13120000.pcie" "$dt/reserved-memory/wifi-dma-pool" "$OMAMOBILE_TEGU_ROOT/usr/lib/firmware/updates/brcm"
+packages/omamobile-device-tegu/test/graphics-start:216:: > "$OMAMOBILE_TEGU_ROOT/usr/lib/firmware/updates/brcm/brcmfmac4383-pcie.google,zumapro-tegu.bin"
+packages/omamobile-omarchy/lib/update-bin/omarchy-update-firmware:6:echo "Firmware updates (fwupd) are not for the phone." >&2
+tests/extract-vendor-firmware:157:FW=usr/lib/firmware/updates
+tests/phone-provision:456:mkdir -p "$out/usr/lib/firmware/updates" "$out/usr/share/omamobile/sensors/registry"
+tests/phone-provision:457:: > "$out/usr/lib/firmware/updates/fw.bin"
+tests/rootfs-smoke:212:for p in /usr/lib/firmware/updates /usr/lib/omamobile-fp/root /usr/lib/omamobile-vendor/gnss/root \
+tools/aoc-stage:144:  : "${FW:=$HOME/android/vendor-firmware-raven/usr/lib/firmware/updates/aoc.bin}"
+tools/aoc-stage:227:    got=$(phone 'sha256sum < /usr/lib/firmware/updates/aoc.bin 2>/dev/null | cut -d" " -f1')
+tools/aoc-stage:229:      say "copying $(basename "$FW") to /usr/lib/firmware/updates/aoc.bin"
+tools/aoc-stage:230:      phone 'mkdir -p /usr/lib/firmware/updates && cat > /usr/lib/firmware/updates/aoc.bin' < "$FW" ||
+tools/aoc-stage:274:    phone 'test -e /usr/lib/firmware/updates/aoc.bin' || die "no aoc.bin on the phone (run c4a once, or copy it)"
+tools/extract-vendor-firmware:120:# Output is a tree rooted at /, under usr/lib/firmware/updates (searched before
+tools/extract-vendor-firmware:124:# this script owns there (usr/lib/firmware/updates, usr/share/omamobile/sensors,
+tools/extract-vendor-firmware:147:DEST_REL="usr/lib/firmware/updates"
+tools/phone-provision:30:#   firmware     the AoC, Wi-Fi, Bluetooth, haptics, speaker amplifiers -> /usr/lib/firmware/updates
+tools/phone-provision:408:    note "would push the firmware tree to /usr/lib/firmware/updates"
+tools/phone-provision:414:    push_tree "$W/fw/usr/lib/firmware/updates" /usr/lib/firmware/updates merge
+tools/phone-provision:468:    note "would push the firmware tree to /usr/lib/firmware/updates"
+tools/phone-provision:474:    push_tree "$W/fw/usr/lib/firmware/updates" /usr/lib/firmware/updates merge

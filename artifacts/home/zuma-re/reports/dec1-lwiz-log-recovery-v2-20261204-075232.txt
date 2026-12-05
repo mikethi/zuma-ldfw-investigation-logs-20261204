@@ -1,0 +1,5 @@
+=== DECEMBER 1 LWIZ LOG RECOVERY V2 ===
+Mode: READ ONLY
+No scripts executed; no network; no source modifications.
+
+=== EXACT INODE SEARCH ===

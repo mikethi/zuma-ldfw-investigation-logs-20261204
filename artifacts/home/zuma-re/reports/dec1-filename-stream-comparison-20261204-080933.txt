@@ -1,0 +1,103 @@
+=== DECEMBER 1 FILENAME STREAM COMPARISON ===
+READ ONLY: no recovered content executed; no network.
+Scope: direct children of /home/builder only.
+
+=== RECOVERED FILE INVENTORY ===
+inode=5858046 name_hex=2d6f name_repr=b'-o' size=0 birth=unavailable mtime=2026-12-01T17:03:09.421962-05:00 ctime=2026-12-01T17:03:09.421962-05:00
+inode=5858047 name_hex=2d6e6f74 name_repr=b'-not' size=0 birth=unavailable mtime=2026-12-01T17:03:09.421962-05:00 ctime=2026-12-01T17:03:09.421962-05:00
+inode=5858051 name_hex=2d7072696e74 name_repr=b'-print' size=0 birth=unavailable mtime=2026-12-01T17:03:09.421962-05:00 ctime=2026-12-01T17:03:09.421962-05:00
+inode=5858052 name_hex=6563686f name_repr=b'echo' size=0 birth=unavailable mtime=2026-12-01T17:03:09.801961-05:00 ctime=2026-12-01T17:03:09.801961-05:00
+inode=5858053 name_hex=28 name_repr=b'(' size=0 birth=unavailable mtime=2026-12-01T17:03:09.421962-05:00 ctime=2026-12-01T17:03:09.421962-05:00
+inode=5858054 name_hex=42415348 name_repr=b'BASH' size=0 birth=unavailable mtime=2026-12-01T17:03:10.209961-05:00 ctime=2026-12-01T17:03:10.209961-05:00
+inode=5858055 name_hex=8854e7071a9519980bfee7 name_repr=b'\x88T\xe7\x07\x1a\x95\x19\x98\x0b\xfe\xe7' size=0 birth=unavailable mtime=2026-12-01T17:03:59.245962-05:00 ctime=2026-12-01T17:03:59.245962-05:00
+inode=5858056 name_hex=6a6ce7eeb23d40748b40bb729dd548cb90cbb28ca70ea11a168a07d0be32434763a71b65a19c4883b28f75a6c2fa8f736b945dbce1a77918e7de9fd907 name_repr=b'jl\xe7\xee\xb2=@t\x8b@\xbbr\x9d\xd5H\xcb\x90\xcb\xb2\x8c\xa7\x0e\xa1\x1a\x16\x8a\x07\xd0\xbe2CGc\xa7\x1be\xa1\x9cH\x83\xb2\x8fu\xa6\xc2\xfa\x8fsk\x94]\xbc\xe1\xa7y\x18\xe7\xde\x9f\xd9\x07' size=0 birth=unavailable mtime=2026-12-01T17:03:59.417962-05:00 ctime=2026-12-01T17:03:59.417962-05:00
+inode=5858057 name_hex=c025eb9371 name_repr=b'\xc0%\xeb\x93q' size=0 birth=unavailable mtime=2026-12-01T17:03:59.649962-05:00 ctime=2026-12-01T17:03:59.649962-05:00
+inode=5858058 name_hex=e43fe380e962d75058ac47 name_repr=b'\xe4?\xe3\x80\xe9b\xd7PX\xacG' size=0 birth=unavailable mtime=2026-12-01T17:04:00.561962-05:00 ctime=2026-12-01T17:04:00.561962-05:00
+inode=5858059 name_hex=ae6bf38e08f6 name_repr=b'\xaek\xf3\x8e\x08\xf6' size=0 birth=unavailable mtime=2026-12-01T17:04:00.685962-05:00 ctime=2026-12-01T17:04:00.685962-05:00
+inode=5858060 name_hex=38528004 name_repr=b'8R\x80\x04' size=0 birth=unavailable mtime=2026-12-01T17:04:01.081962-05:00 ctime=2026-12-01T17:04:01.081962-05:00
+inode=5858061 name_hex=98e85fb33dde48 name_repr=b'\x98\xe8_\xb3=\xdeH' size=0 birth=unavailable mtime=2026-12-01T17:04:01.305962-05:00 ctime=2026-12-01T17:04:01.305962-05:00
+inode=5858062 name_hex=e9c0e60738c7a71cdfa71b303dc7dacd6963510f7f name_repr=b'\xe9\xc0\xe6\x078\xc7\xa7\x1c\xdf\xa7\x1b0=\xc7\xda\xcdicQ\x0f\x7f' size=0 birth=unavailable mtime=2026-12-01T17:04:01.801962-05:00 ctime=2026-12-01T17:04:01.801962-05:00
+inode=5858063 name_hex=65 name_repr=b'e' size=0 birth=unavailable mtime=2026-12-01T17:04:01.989962-05:00 ctime=2026-12-01T17:04:01.989962-05:00
+inode=5858064 name_hex=6d8eae773d8f name_repr=b'm\x8e\xaew=\x8f' size=0 birth=unavailable mtime=2026-12-01T17:04:01.965962-05:00 ctime=2026-12-01T17:04:01.965962-05:00
+inode=5858065 name_hex=8f6b120c5123ca name_repr=b'\x8fk\x12\x0cQ#\xca' size=0 birth=unavailable mtime=2026-12-01T17:04:05.405962-05:00 ctime=2026-12-01T17:04:05.405962-05:00
+inode=5858066 name_hex=f040755fd1d5 name_repr=b'\xf0@u_\xd1\xd5' size=0 birth=unavailable mtime=2026-12-01T17:04:05.665962-05:00 ctime=2026-12-01T17:04:05.665962-05:00
+inode=5858067 name_hex=52379ab254edd278ea6a974ae0f85a82241701cdd2 name_repr=b'R7\x9a\xb2T\xed\xd2x\xeaj\x97J\xe0\xf8Z\x82$\x17\x01\xcd\xd2' size=0 birth=unavailable mtime=2026-12-01T17:04:06.189962-05:00 ctime=2026-12-01T17:04:06.189962-05:00
+inode=5858068 name_hex=f223f007538ce615522af6990cf099aaf3af name_repr=b'\xf2#\xf0\x07S\x8c\xe6\x15R*\xf6\x99\x0c\xf0\x99\xaa\xf3\xaf' size=0 birth=unavailable mtime=2026-12-01T17:04:07.033962-05:00 ctime=2026-12-01T17:04:07.033962-05:00
+inode=5858069 name_hex=2168b41cbbbce0d12a64 name_repr=b'!h\xb4\x1c\xbb\xbc\xe0\xd1*d' size=0 birth=unavailable mtime=2026-12-01T17:04:07.109962-05:00 ctime=2026-12-01T17:04:07.109962-05:00
+inode=5858070 name_hex=5183a462ea1c7e248377237675fa5d68ac380ff3 name_repr=b'Q\x83\xa4b\xea\x1c~$\x83w#vu\xfa]h\xac8\x0f\xf3' size=0 birth=unavailable mtime=2026-12-01T17:04:08.057962-05:00 ctime=2026-12-01T17:04:08.057962-05:00
+inode=5858071 name_hex=70df48f9239d879da707b99a93efcc4d6ec56a55865f5409a64c9a7ff05b5402edb91439f8a9816bfb133721 name_repr=b'p\xdfH\xf9#\x9d\x87\x9d\xa7\x07\xb9\x9a\x93\xef\xccMn\xc5jU\x86_T\t\xa6L\x9a\x7f\xf0[T\x02\xed\xb9\x149\xf8\xa9\x81k\xfb\x137!' size=0 birth=unavailable mtime=2026-12-01T17:04:08.089962-05:00 ctime=2026-12-01T17:04:08.089962-05:00
+inode=5858072 name_hex=89d0c55fec73c66f name_repr=b'\x89\xd0\xc5_\xecs\xc6o' size=0 birth=unavailable mtime=2026-12-01T17:04:08.285962-05:00 ctime=2026-12-01T17:04:08.285962-05:00
+inode=5858073 name_hex=38ffc4d503c157fc1977bfcb37a2e1c06aea9a name_repr=b'8\xff\xc4\xd5\x03\xc1W\xfc\x19w\xbf\xcb7\xa2\xe1\xc0j\xea\x9a' size=0 birth=unavailable mtime=2026-12-01T17:04:08.353962-05:00 ctime=2026-12-01T17:04:08.353962-05:00
+inode=5858074 name_hex=9d3221e0877f5732330dba4648 name_repr=b'\x9d2!\xe0\x87\x7fW23\r\xbaFH' size=0 birth=unavailable mtime=2026-12-01T17:04:08.441962-05:00 ctime=2026-12-01T17:04:08.441962-05:00
+inode=5858075 name_hex=73747265616d0d name_repr=b'stream\r' size=0 birth=unavailable mtime=2026-12-01T17:04:09.461962-05:00 ctime=2026-12-01T17:04:09.461962-05:00
+inode=5858076 name_hex=49fffc name_repr=b'I\xff\xfc' size=0 birth=unavailable mtime=2026-12-01T17:04:09.821962-05:00 ctime=2026-12-01T17:04:09.821962-05:00
+inode=5858077 name_hex=56236f333d2ae699 name_repr=b'V#o3=*\xe6\x99' size=0 birth=unavailable mtime=2026-12-01T17:04:09.925962-05:00 ctime=2026-12-01T17:04:09.925962-05:00
+inode=5858078 name_hex=73bc080e8ae9eaf0a14143cbba7907af71daf4524ffcbac24970586c67f9b716c4801b418190d2463565696fe1fa9da385ea618d047a98a967cdb83d4f936f0edd090386d120298fdd5037ffeab376c0393c0da495836715125a3061f318c468be49c0cff08d5b0bdfef2cc47cd5bbcc8b99c4f62699ae1471d3b6df03df3395a6a2d461379ea1ae46af921bfe7c17fc688a19 name_repr=b's\xbc\x08\x0e\x8a\xe9\xea\xf0\xa1AC\xcb\xbay\x07\xafq\xda\xf4RO\xfc\xba\xc2IpXlg\xf9\xb7\x16\xc4\x80\x1bA\x81\x90\xd2F5eio\xe1\xfa\x9d\xa3\x85\xeaa\x8d\x04z\x98\xa9g\xcd\xb8=O\x93o\x0e\xdd\t\x03\x86\xd1 )\x8f\xddP7\xff\xea\xb3v\xc09<\r\xa4\x95\x83g\x15\x12Z0a\xf3\x18\xc4h\xbeI\xc0\xcf\xf0\x8d[\x0b\xdf\xef,\xc4|\xd5\xbb\xcc\x8b\x99\xc4\xf6&\x99\xae\x14q\xd3\xb6\xdf\x03\xdf3\x95\xa6\xa2\xd4a7\x9e\xa1\xaeF\xaf\x92\x1b\xfe|\x17\xfch\x8a\x19' size=0 birth=unavailable mtime=2026-12-01T17:04:09.925962-05:00 ctime=2026-12-01T17:04:09.925962-05:00
+inode=5858079 name_hex=d8be6884f7dfd307971d name_repr=b'\xd8\xbeh\x84\xf7\xdf\xd3\x07\x97\x1d' size=0 birth=unavailable mtime=2026-12-01T17:04:09.989962-05:00 ctime=2026-12-01T17:04:09.989962-05:00
+inode=5858080 name_hex=97efa96977ea8d name_repr=b'\x97\xef\xa9iw\xea\x8d' size=0 birth=unavailable mtime=2026-12-01T17:04:10.205962-05:00 ctime=2026-12-01T17:04:10.205962-05:00
+
+=== STREAM COMPARISON ===
+inode-order:
+  length=502
+  sha256=01f6f8f15662e0594d367de3ec4fcb9691b20d4786d705a3444d9a890e3eca4f
+  printable_ascii_ratio=0.3825
+  raw_hex=2d6f2d6e6f742d7072696e746563686f28424153488854e7071a9519980bfee76a6ce7eeb23d40748b40bb729dd548cb90cbb28ca70ea11a168a07d0be32434763a71b65a19c4883b28f75a6c2fa8f736b945dbce1a77918e7de9fd907c025eb9371e43fe380e962d75058ac47ae6bf38e08f63852800498e85fb33dde48e9c0e60738c7a71cdfa71b303dc7dacd6963510f7f656d8eae773d8f8f6b120c5123caf040755fd1d552379ab254edd278ea6a974ae0f85a82241701cdd2f223f007538ce615522af6990cf099aaf3af2168b41cbbbce0d12a645183a462ea1c7e248377237675fa5d68ac380ff370df48f9239d879da707b99a93efcc4d6ec56a55865f5409a64c9a7ff05b5402edb91439f8a9816bfb13372189d0c55fec73c66f38ffc4d503c157fc1977bfcb37a2e1c06aea9a9d3221e0877f5732330dba464873747265616d0d49fffc56236f333d2ae69973bc080e8ae9eaf0a14143cbba7907af71daf4524ffcbac24970586c67f9b716c4801b418190d2463565696fe1fa9da385ea618d047a98a967cdb83d4f936f0edd090386d120298fdd5037ffeab376c0393c0da495836715125a3061f318c468be49c0cff08d5b0bdfef2cc47cd5bbcc8b99c4f62699ae1471d3b6df03df3395a6a2d461379ea1ae46af921bfe7c17fc688a19d8be6884f7dfd307971d97efa96977ea8d
+  matches_saved_candidate=False
+  saved_candidate_length=534
+  saved_candidate_sha256=ee83fa508ef91413c2088f139a8e00309c50c668ef9aa915937df29ec74e17db
+  shell-like token counts={'\\b(find|grep|echo|bash|BASH|stream|xargs|printf|stat)\\b': 1, '(^|[\\s])(-o|-not|-print)([\\s]|$)': 0, '[;&|<>]': 4, '[\\(\\)]': 2, '#!/': 0}
+birthtime-order:
+  length=502
+  sha256=1801d58a6a5b29044ab684384bea1283ad3cdac4bedb909e8861c249b65dbb62
+  printable_ascii_ratio=0.3825
+  raw_hex=2d6f2d6e6f742d7072696e74286563686f424153488854e7071a9519980bfee76a6ce7eeb23d40748b40bb729dd548cb90cbb28ca70ea11a168a07d0be32434763a71b65a19c4883b28f75a6c2fa8f736b945dbce1a77918e7de9fd907c025eb9371e43fe380e962d75058ac47ae6bf38e08f63852800498e85fb33dde48e9c0e60738c7a71cdfa71b303dc7dacd6963510f7f6d8eae773d8f658f6b120c5123caf040755fd1d552379ab254edd278ea6a974ae0f85a82241701cdd2f223f007538ce615522af6990cf099aaf3af2168b41cbbbce0d12a645183a462ea1c7e248377237675fa5d68ac380ff370df48f9239d879da707b99a93efcc4d6ec56a55865f5409a64c9a7ff05b5402edb91439f8a9816bfb13372189d0c55fec73c66f38ffc4d503c157fc1977bfcb37a2e1c06aea9a9d3221e0877f5732330dba464873747265616d0d49fffc56236f333d2ae69973bc080e8ae9eaf0a14143cbba7907af71daf4524ffcbac24970586c67f9b716c4801b418190d2463565696fe1fa9da385ea618d047a98a967cdb83d4f936f0edd090386d120298fdd5037ffeab376c0393c0da495836715125a3061f318c468be49c0cff08d5b0bdfef2cc47cd5bbcc8b99c4f62699ae1471d3b6df03df3395a6a2d461379ea1ae46af921bfe7c17fc688a19d8be6884f7dfd307971d97efa96977ea8d
+  matches_saved_candidate=False
+  saved_candidate_length=534
+  saved_candidate_sha256=ee83fa508ef91413c2088f139a8e00309c50c668ef9aa915937df29ec74e17db
+  shell-like token counts={'\\b(find|grep|echo|bash|BASH|stream|xargs|printf|stat)\\b': 0, '(^|[\\s])(-o|-not|-print)([\\s]|$)': 0, '[;&|<>]': 4, '[\\(\\)]': 2, '#!/': 0}
+
+=== EARLY FILENAMES: BYTE-EXACT SEQUENCE ===
+5858046: b'-o' hex=2d6f
+5858047: b'-not' hex=2d6e6f74
+5858051: b'-print' hex=2d7072696e74
+5858053: b'(' hex=28
+5858052: b'echo' hex=6563686f
+5858054: b'BASH' hex=42415348
+
+=== TIMESTAMP GROUPS ===
+2026-12-01T17:03:09.421000-05:00 count=4 inodes=[5858046, 5858047, 5858051, 5858053]
+2026-12-01T17:03:09.801000-05:00 count=1 inodes=[5858052]
+2026-12-01T17:03:10.209000-05:00 count=1 inodes=[5858054]
+2026-12-01T17:03:59.245000-05:00 count=1 inodes=[5858055]
+2026-12-01T17:03:59.417000-05:00 count=1 inodes=[5858056]
+2026-12-01T17:03:59.649000-05:00 count=1 inodes=[5858057]
+2026-12-01T17:04:00.561000-05:00 count=1 inodes=[5858058]
+2026-12-01T17:04:00.685000-05:00 count=1 inodes=[5858059]
+2026-12-01T17:04:01.081000-05:00 count=1 inodes=[5858060]
+2026-12-01T17:04:01.305000-05:00 count=1 inodes=[5858061]
+2026-12-01T17:04:01.801000-05:00 count=1 inodes=[5858062]
+2026-12-01T17:04:01.965000-05:00 count=1 inodes=[5858064]
+2026-12-01T17:04:01.989000-05:00 count=1 inodes=[5858063]
+2026-12-01T17:04:05.405000-05:00 count=1 inodes=[5858065]
+2026-12-01T17:04:05.665000-05:00 count=1 inodes=[5858066]
+2026-12-01T17:04:06.189000-05:00 count=1 inodes=[5858067]
+2026-12-01T17:04:07.033000-05:00 count=1 inodes=[5858068]
+2026-12-01T17:04:07.109000-05:00 count=1 inodes=[5858069]
+2026-12-01T17:04:08.057000-05:00 count=1 inodes=[5858070]
+2026-12-01T17:04:08.089000-05:00 count=1 inodes=[5858071]
+2026-12-01T17:04:08.285000-05:00 count=1 inodes=[5858072]
+2026-12-01T17:04:08.353000-05:00 count=1 inodes=[5858073]
+2026-12-01T17:04:08.441000-05:00 count=1 inodes=[5858074]
+2026-12-01T17:04:09.461000-05:00 count=1 inodes=[5858075]
+2026-12-01T17:04:09.821000-05:00 count=1 inodes=[5858076]
+2026-12-01T17:04:09.925000-05:00 count=2 inodes=[5858077, 5858078]
+2026-12-01T17:04:09.989000-05:00 count=1 inodes=[5858079]
+2026-12-01T17:04:10.205000-05:00 count=1 inodes=[5858080]
+
+=== INTERPRETATION LIMITS ===
+Filename concatenation is a hypothesis, not proof of a script.
+No separators are inserted between filename byte strings.
+Birth-time ordering is not proof of original write order.
+Matching a reconstructed stream does not identify its creator.
+Token matches do not establish execution or consumption.
+No candidate bytes were evaluated as shell code.

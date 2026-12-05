@@ -1,0 +1,792 @@
+
+===== /mnt/d/husky_native_runtime/husky_native_runtime/lib/modules/6.1-husky/cdc-acm.ko =====
+416:acm_write_buffers_free
+431:acm_write_buffers_alloc
+741:acm_write_buffers_alloc
+743:acm_write_buffers_free
+
+===== /mnt/d/husky_native_runtime/husky_native_runtime/lib/modules/6.1-husky/ftdi_sio.ko =====
+1096:ftdi_prepare_write_buffer
+2176:prepare_write_buffer
+2266:ftdi_prepare_write_buffer
+
+===== /mnt/d/husky_native_runtime/husky_native_runtime/lib/modules/6.1-husky/lwis.ko =====
+496:Failed to copy write buffer from userspace
+628:Failed to allocate register write buffer
+667:Failed to copy io write buffer from userspace
+791:Failed to allocate io write buffer
+
+===== /mnt/d/husky_native_runtime/husky_native_runtime/lib/modules/6.1-husky/mali_kbase.ko =====
+5259:kbase_csf_firmware_update_core_attr
+
+===== /mnt/d/husky_native_runtime/husky_native_runtime/lib/modules/6.1-husky/max77779-fwupdate.ko =====
+58:complete_firmware_update: %d %d %d (%d)
+61:failed to set fg_enable_firmware_update
+91:perform_firmware_update: %s
+188:max77779_fg_enable_firmware_update
+285:firmware_update_work
+305:perform_firmware_update
+306:max77779_fg_enable_firmware_update
+
+===== /mnt/d/husky_native_runtime/husky_native_runtime/lib/modules/6.1-husky/panel-boe-nt37290.ko =====
+117:exynos_dsi_dcs_write_buffer
+235:exynos_dsi_dcs_write_buffer
+
+===== /mnt/d/husky_native_runtime/husky_native_runtime/lib/modules/6.1-husky/sec_touch.ko =====
+127:sec_ts_firmware_update_bl
+128:sec_ts_firmware_update
+409:sec_ts_firmware_update_on_hidden_menu
+625:sec_ts_firmware_update_on_probe
+1001:sec_ts_firmware_update_on_hidden_menu
+1261:__kstrtabns_sec_ts_firmware_update_on_hidden_menu
+1262:__crc_sec_ts_firmware_update_on_hidden_menu
+1263:__kstrtab_sec_ts_firmware_update_on_hidden_menu
+1264:__ksymtab_sec_ts_firmware_update_on_hidden_menu
+1455:sec_ts_firmware_update_bl
+1509:sec_ts_firmware_update_on_hidden_menu.input_log_buf
+1578:sec_ts_firmware_update_bl.input_log_buf
+1604:sec_ts_firmware_update.input_log_buf
+1656:sec_ts_firmware_update_on_probe.input_log_buf
+1701:sec_ts_firmware_update
+1799:sec_ts_firmware_update_on_probe
+1883:sec_ts_firmware_update.input_log_buf.79
+1890:sec_ts_firmware_update.input_log_buf.69
+1900:sec_ts_firmware_update.input_log_buf.59
+1907:sec_ts_firmware_update_on_probe.input_log_buf.49
+2008:sec_ts_firmware_update_bl.input_log_buf.28
+2066:sec_ts_firmware_update.input_log_buf.77
+2074:sec_ts_firmware_update.input_log_buf.67
+2082:sec_ts_firmware_update.input_log_buf.57
+2091:sec_ts_firmware_update_on_probe.input_log_buf.47
+2184:sec_ts_firmware_update_on_probe.input_log_buf.46
+2204:sec_ts_firmware_update_bl.input_log_buf.26
+2246:sec_ts_firmware_update.input_log_buf.85
+2257:sec_ts_firmware_update.input_log_buf.75
+2265:sec_ts_firmware_update.input_log_buf.65
+2274:sec_ts_firmware_update.input_log_buf.55
+2378:sec_ts_firmware_update_on_probe.input_log_buf.44
+2440:sec_ts_firmware_update.input_log_buf.83
+2450:sec_ts_firmware_update.input_log_buf.73
+2457:sec_ts_firmware_update.input_log_buf.63
+2465:sec_ts_firmware_update.input_log_buf.53
+2570:sec_ts_firmware_update_on_probe.input_log_buf.42
+2636:sec_ts_firmware_update.input_log_buf.81
+2645:sec_ts_firmware_update.input_log_buf.71
+2655:sec_ts_firmware_update.input_log_buf.61
+2766:sec_ts_firmware_update_on_probe.input_log_buf.40
+
+===== /mnt/d/husky_native_runtime/husky_native_runtime/lib/modules/6.1-husky/usbserial.ko =====
+343:__kcfi_typeid_usb_serial_generic_prepare_write_buffer
+731:prepare_write_buffer
+810:usb_serial_generic_prepare_write_buffer
+
+===== /mnt/d/husky_native_runtime/lib/modules/6.1-husky/cdc-acm.ko =====
+416:acm_write_buffers_free
+431:acm_write_buffers_alloc
+741:acm_write_buffers_alloc
+743:acm_write_buffers_free
+
+===== /mnt/d/husky_native_runtime/lib/modules/6.1-husky/ftdi_sio.ko =====
+1096:ftdi_prepare_write_buffer
+2176:prepare_write_buffer
+2266:ftdi_prepare_write_buffer
+
+===== /mnt/d/husky_native_runtime/lib/modules/6.1-husky/lwis.ko =====
+496:Failed to copy write buffer from userspace
+628:Failed to allocate register write buffer
+667:Failed to copy io write buffer from userspace
+791:Failed to allocate io write buffer
+
+===== /mnt/d/husky_native_runtime/lib/modules/6.1-husky/mali_kbase.ko =====
+5259:kbase_csf_firmware_update_core_attr
+
+===== /mnt/d/husky_native_runtime/lib/modules/6.1-husky/max77779-fwupdate.ko =====
+58:complete_firmware_update: %d %d %d (%d)
+61:failed to set fg_enable_firmware_update
+91:perform_firmware_update: %s
+188:max77779_fg_enable_firmware_update
+285:firmware_update_work
+305:perform_firmware_update
+306:max77779_fg_enable_firmware_update
+
+===== /mnt/d/husky_native_runtime/lib/modules/6.1-husky/panel-boe-nt37290.ko =====
+117:exynos_dsi_dcs_write_buffer
+235:exynos_dsi_dcs_write_buffer
+
+===== /mnt/d/husky_native_runtime/lib/modules/6.1-husky/sec_touch.ko =====
+127:sec_ts_firmware_update_bl
+128:sec_ts_firmware_update
+409:sec_ts_firmware_update_on_hidden_menu
+625:sec_ts_firmware_update_on_probe
+1001:sec_ts_firmware_update_on_hidden_menu
+1261:__kstrtabns_sec_ts_firmware_update_on_hidden_menu
+1262:__crc_sec_ts_firmware_update_on_hidden_menu
+1263:__kstrtab_sec_ts_firmware_update_on_hidden_menu
+1264:__ksymtab_sec_ts_firmware_update_on_hidden_menu
+1455:sec_ts_firmware_update_bl
+1509:sec_ts_firmware_update_on_hidden_menu.input_log_buf
+1578:sec_ts_firmware_update_bl.input_log_buf
+1604:sec_ts_firmware_update.input_log_buf
+1656:sec_ts_firmware_update_on_probe.input_log_buf
+1701:sec_ts_firmware_update
+1799:sec_ts_firmware_update_on_probe
+1883:sec_ts_firmware_update.input_log_buf.79
+1890:sec_ts_firmware_update.input_log_buf.69
+1900:sec_ts_firmware_update.input_log_buf.59
+1907:sec_ts_firmware_update_on_probe.input_log_buf.49
+2008:sec_ts_firmware_update_bl.input_log_buf.28
+2066:sec_ts_firmware_update.input_log_buf.77
+2074:sec_ts_firmware_update.input_log_buf.67
+2082:sec_ts_firmware_update.input_log_buf.57
+2091:sec_ts_firmware_update_on_probe.input_log_buf.47
+2184:sec_ts_firmware_update_on_probe.input_log_buf.46
+2204:sec_ts_firmware_update_bl.input_log_buf.26
+2246:sec_ts_firmware_update.input_log_buf.85
+2257:sec_ts_firmware_update.input_log_buf.75
+2265:sec_ts_firmware_update.input_log_buf.65
+2274:sec_ts_firmware_update.input_log_buf.55
+2378:sec_ts_firmware_update_on_probe.input_log_buf.44
+2440:sec_ts_firmware_update.input_log_buf.83
+2450:sec_ts_firmware_update.input_log_buf.73
+2457:sec_ts_firmware_update.input_log_buf.63
+2465:sec_ts_firmware_update.input_log_buf.53
+2570:sec_ts_firmware_update_on_probe.input_log_buf.42
+2636:sec_ts_firmware_update.input_log_buf.81
+2645:sec_ts_firmware_update.input_log_buf.71
+2655:sec_ts_firmware_update.input_log_buf.61
+2766:sec_ts_firmware_update_on_probe.input_log_buf.40
+
+===== /mnt/d/husky_native_runtime/lib/modules/6.1-husky/usbserial.ko =====
+343:__kcfi_typeid_usb_serial_generic_prepare_write_buffer
+731:prepare_write_buffer
+810:usb_serial_generic_prepare_write_buffer
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/.tmp_vmlinux.kallsyms2 =====
+20486:get_sg_io_hdr
+21591:mipi_dsi_dcs_write_buffer
+22651:put_sg_io_hdr
+24267:ufshcd_alloc_host
+24268:ufshcd_auto_hibern8_update
+24269:ufshcd_bkops_ctrl
+24270:ufshcd_config_pwr_mode
+24271:ufshcd_dealloc_host
+24272:ufshcd_delay_us
+24273:ufshcd_dme_configure_adapt
+24274:ufshcd_dme_get_attr
+24275:ufshcd_dme_set_attr
+24276:ufshcd_dump_regs
+24277:ufshcd_fixup_dev_quirks
+24278:ufshcd_get_local_unipro_ver
+24279:ufshcd_get_pwr_dev_param
+24280:ufshcd_hba_enable
+24281:ufshcd_hba_stop
+24282:ufshcd_hold
+24283:ufshcd_init_pwr_dev_param
+24284:ufshcd_link_recovery
+24285:ufshcd_make_hba_operational
+24286:ufshcd_mcq_config_esi
+24287:ufshcd_mcq_config_mac
+24288:ufshcd_mcq_enable_esi
+24289:ufshcd_mcq_make_queues_operational
+24290:ufshcd_mcq_poll_cqe_lock
+24291:ufshcd_mcq_poll_cqe_nolock
+24292:ufshcd_mcq_read_cqis
+24293:ufshcd_mcq_write_cqis
+24294:ufshcd_pltfrm_init
+24295:ufshcd_pltfrm_shutdown
+24296:ufshcd_query_attr
+24297:ufshcd_query_attr_retry
+24298:ufshcd_query_descriptor_retry
+24299:ufshcd_query_flag
+24300:ufshcd_query_flag_retry
+24301:ufshcd_read_desc_param
+24302:ufshcd_release
+24303:ufshcd_remove
+24304:ufshcd_resume_complete
+24305:ufshcd_runtime_resume
+24306:ufshcd_runtime_suspend
+24307:ufshcd_shutdown
+24308:ufshcd_suspend_prepare
+24309:ufshcd_system_freeze
+24310:ufshcd_system_restore
+24311:ufshcd_system_resume
+24312:ufshcd_system_suspend
+24313:ufshcd_system_thaw
+24314:ufshcd_uic_change_pwr_mode
+24315:ufshcd_uic_hibern8_enter
+24316:ufshcd_uic_hibern8_exit
+24317:ufshcd_update_evt_hist
+46594:ufshcd_core.use_mcq_mode
+46595:ufshcd_core.uic_cmd_timeout
+46596:ufshcd_core.rw_queues
+46597:ufshcd_core.read_queues
+46598:ufshcd_core.poll_queues
+55399:4program %s is using a deprecated SCSI ioctl, please convert it to SG_IO
+55617:ufshcd_write_ee_control
+55678:4OF: fdt: not creating '/sys/firmware/fdt': CRC check failed
+56171:bsg_ioctl
+56563:ufshcd_exception_event_handler
+56565:ufshcd_check_errors
+57512:ufshcd_query_flag_retry
+57515:ufshcd_wait_for_doorbell_clr
+57516:ufshcd_init_clocks
+57532:drivers/firmware/arm_scmi/bus.c
+58487:ufshcd_wb_toggle_buf_flush
+58490:ufshcd_probe_hba
+58496:ufshcd_wb_force_disable
+58504:ufshcd_get_pwr_dev_param
+58511:drivers/firmware/arm_scmi/driver.c
+59424:ufshcd_uic_change_pwr_mode
+60401:ufshcd_disable_tx_lcc
+60408:ufs-bsg%u
+60413:drivers/firmware/arm_scmi/notify.c
+61357:ufshcd_set_active_icc_lvl
+61358:ufshcd_link_state_transition
+62321:ufshcd_hold
+62323:ufshcd_init
+62325:ufshcd_clear_cmd
+62327:ufshcd_setup_clocks
+62328:ufshcd_intr
+62329:ufshcd_wb_need_flush
+62338:field "cfg.crypto_key" at drivers/ufs/core/ufshcd-crypto.c:88
+63308:ufshcd_device_params_init
+64046:/lib/firmware/6.1.145
+64257:ufshcd_issue_tm_cmd
+64258:ufshcd_link_startup
+64260:ufshcd_config_vreg_load
+64261:ufshcd_eh_host_reset_handler
+64262:ufshcd_wl_runtime_resume
+65232:drivers/ufs/core/ufshcd.c
+65234:ufshcd_uic_hibern8_enter
+65235:ufshcd_get_max_icc_level
+65236:ufshcd_abort
+65239:ufshcd_variant_hba_init
+65241:ufshcd_gate_work
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/gpu/drm/drm_mipi_dsi.o =====
+26:mipi_dsi_dcs_write_buffer
+144:__kstrtabns_mipi_dsi_dcs_write_buffer
+145:__kstrtab_mipi_dsi_dcs_write_buffer
+146:__ksymtab_mipi_dsi_dcs_write_buffer
+147:.rela___ksymtab+mipi_dsi_dcs_write_buffer
+326:__UNIQUE_ID___addressable_mipi_dsi_dcs_write_buffer366
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/ufs/host/ufshcd-pltfrm.o =====
+3:ufshcd_populate_vreg
+4:ufshcd_pltfrm_shutdown
+5:ufshcd_get_pwr_dev_param
+6:ufshcd_init_pwr_dev_param
+7:ufshcd_pltfrm_init
+9:ufshcd_populate_vreg
+15:ufshcd_get_pwr_dev_param
+18:ufshcd_pltfrm_init
+23:ufshcd_parse_clock_info
+33:ufshcd_pltfrm.author=Santosh Yaragnavi <santosh.sy@samsung.com>
+34:ufshcd_pltfrm.author=Vinayak Holikatti <h.vinayak@samsung.com>
+35:ufshcd_pltfrm.description=UFS host controller Platform bus based glue driver
+36:ufshcd_pltfrm.file=drivers/ufs/host/ufshcd-pltfrm
+37:ufshcd_pltfrm.license=GPL
+45:ufshcd_dealloc_host
+46:ufshcd_alloc_host
+48:__kstrtabns_ufshcd_pltfrm_init
+49:__kstrtab_ufshcd_pltfrm_init
+50:__ksymtab_ufshcd_pltfrm_init
+51:.rela___ksymtab_gpl+ufshcd_pltfrm_init
+52:ufshcd_init
+64:__kstrtabns_ufshcd_pltfrm_shutdown
+65:__kstrtab_ufshcd_pltfrm_shutdown
+66:__ksymtab_ufshcd_pltfrm_shutdown
+67:.rela___ksymtab_gpl+ufshcd_pltfrm_shutdown
+68:ufshcd_shutdown
+69:__kstrtabns_ufshcd_init_pwr_dev_param
+70:__kstrtab_ufshcd_init_pwr_dev_param
+71:__ksymtab_ufshcd_init_pwr_dev_param
+72:.rela___ksymtab_gpl+ufshcd_init_pwr_dev_param
+73:__kstrtabns_ufshcd_get_pwr_dev_param
+74:__kstrtab_ufshcd_get_pwr_dev_param
+75:__ksymtab_ufshcd_get_pwr_dev_param
+76:.rela___ksymtab_gpl+ufshcd_get_pwr_dev_param
+81:__kstrtabns_ufshcd_populate_vreg
+82:__kstrtab_ufshcd_populate_vreg
+83:__ksymtab_ufshcd_populate_vreg
+84:.rela___ksymtab_gpl+ufshcd_populate_vreg
+92:ufshcd-pltfrm.c
+97:__UNIQUE_ID___addressable_ufshcd_pltfrm_init467
+98:__UNIQUE_ID___addressable_ufshcd_init_pwr_dev_param466
+99:__UNIQUE_ID___addressable_ufshcd_get_pwr_dev_param465
+101:__UNIQUE_ID___addressable_ufshcd_pltfrm_shutdown452
+103:__UNIQUE_ID___addressable_ufshcd_populate_vreg451
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/ufs/host/tc-dwc-g210.o =====
+25:ufshcd_dwc_dme_set_attrs
+31:ufshcd_dme_set_attr
+32:ufshcd_dme_get_attr
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/ufs/host/ufs-hisi.o =====
+3:include/ufs/ufshcd.h
+4:include/ufs/ufshcd.h
+5:include/ufs/ufshcd.h
+7:include/ufs/ufshcd.h
+8:include/ufs/ufshcd.h
+9:include/ufs/ufshcd.h
+10:include/ufs/ufshcd.h
+11:include/ufs/ufshcd.h
+12:include/ufs/ufshcd.h
+15:ufs_hisi.alias=platform:ufshcd-hisi
+17:ufshcd-hisi
+53:ufshcd_pltfrm_init
+66:ufshcd_dme_set_attr
+67:ufshcd_dme_get_attr
+75:__kcfi_typeid_ufshcd_pltfrm_shutdown
+78:ufshcd_init_pwr_dev_param
+79:ufshcd_get_pwr_dev_param
+86:ufshcd_remove
+87:__kcfi_typeid_ufshcd_resume_complete
+90:__ufshcd_suspend_prepare
+91:__kcfi_typeid_ufshcd_system_resume
+93:__kcfi_typeid_ufshcd_runtime_resume
+100:__kcfi_typeid_ufshcd_system_suspend
+102:__kcfi_typeid_ufshcd_runtime_suspend
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/ufs/host/ufshcd-dwc.o =====
+1:ufshcd_dwc_dme_set_attrs
+2:ufshcd_dwc_link_startup_notify
+6:ufshcd_dwc.author=Joao Pinto <Joao.Pinto@synopsys.com>
+7:ufshcd_dwc.description=UFS Host driver for Synopsys Designware Core
+8:ufshcd_dwc.file=drivers/ufs/host/ufshcd-dwc
+9:ufshcd_dwc.license=Dual BSD/GPL
+13:__kstrtabns_ufshcd_dwc_link_startup_notify
+14:__kstrtab_ufshcd_dwc_link_startup_notify
+15:__ksymtab_ufshcd_dwc_link_startup_notify
+16:.rela___ksymtab+ufshcd_dwc_link_startup_notify
+19:__kstrtabns_ufshcd_dwc_dme_set_attrs
+20:__kstrtab_ufshcd_dwc_dme_set_attrs
+21:__ksymtab_ufshcd_dwc_dme_set_attrs
+22:.rela___ksymtab+ufshcd_dwc_dme_set_attrs
+23:ufshcd_dwc_connection_setup.setup_attrs
+26:ufshcd_dme_set_attr
+27:ufshcd_dme_get_attr
+35:ufshcd-dwc.c
+43:__UNIQUE_ID___addressable_ufshcd_dwc_link_startup_notify452
+44:__UNIQUE_ID___addressable_ufshcd_dwc_dme_set_attrs451
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/ufs/host/ufshcd-pci.o =====
+3:include/ufs/ufshcd.h
+4:include/ufs/ufshcd.h
+5:include/ufs/ufshcd.h
+6:include/ufs/ufshcd.h
+7:include/ufs/ufshcd.h
+8:include/ufs/ufshcd.h
+9:ufshcd_pci.author=Santosh Yaragnavi <santosh.sy@samsung.com>
+10:ufshcd_pci.author=Vinayak Holikatti <h.vinayak@samsung.com>
+11:ufshcd_pci.description=UFS host controller PCI glue driver
+12:ufshcd_pci.file=drivers/ufs/host/ufshcd-pci
+13:ufshcd_pci.license=GPL
+14:ufshcd_pci
+15:ufshcd
+43:ufshcd_dealloc_host
+44:ufshcd_alloc_host
+46:__exitcall_ufshcd_pci_driver_exit
+48:ufshcd_uic_hibern8_exit
+50:ufshcd_pci_driver_init
+57:ufshcd_init
+66:ufshcd_pci_pm_ops
+71:ufshcd_dme_set_attr
+72:ufshcd_dme_get_attr
+77:ufshcd_pci_driver
+81:ufshcd_pci_shutdown
+82:ufshcd_shutdown
+84:ufshcd_pci_tbl
+88:ufshcd_pci_remove
+89:ufshcd_remove
+90:__kcfi_typeid_ufshcd_resume_complete
+92:ufshcd_pci_restore
+93:__kcfi_typeid_ufshcd_suspend_prepare
+94:__kcfi_typeid_ufshcd_system_resume
+97:__kcfi_typeid_ufshcd_runtime_resume
+103:ufshcd_config_pwr_mode
+107:ufshcd_pci_probe
+108:__kcfi_typeid_ufshcd_system_suspend
+109:__kcfi_typeid_ufshcd_runtime_suspend
+112:ufshcd-pci.c
+118:__UNIQUE_ID___addressable_ufshcd_pci_driver_init458
+119:__initcall__kmod_ufshcd_pci__457_627_ufshcd_pci_driver_init6
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/ufs/host/tc-dwc-g210-pltfrm.o =====
+7:ufshcd_pltfrm_init() failed %d
+14:__kcfi_typeid_ufshcd_dwc_link_startup_notify
+22:ufshcd_pltfrm_init
+35:__kcfi_typeid_ufshcd_pltfrm_shutdown
+40:ufshcd_remove
+41:__kcfi_typeid_ufshcd_system_resume
+43:__kcfi_typeid_ufshcd_runtime_resume
+48:__kcfi_typeid_ufshcd_system_suspend
+49:__kcfi_typeid_ufshcd_runtime_suspend
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/ufs/core/ufs-sysfs.o =====
+275:ffu_status
+292:ufshcd_query_descriptor_retry
+319:ffu_status_show
+516:dev_attr_ffu_status
+537:ufs_sysfs_ufshcd_attrs
+564:ufshcd_query_attr
+612:ufshcd_read_desc_param
+629:ufshcd_wb_toggle_buf_flush
+636:ufshcd_query_flag
+668:ufshcd_auto_hibern8_update
+670:ufshcd_release
+692:ufshcd_wb_toggle
+708:ufshcd_hold
+715:ufshcd_read_string_desc
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/ufs/core/ufs-mcq.o =====
+1:ufshcd_mcq_config_mac
+2:ufshcd_mcq_read_cqis
+3:ufshcd_mcq_write_cqis
+4:ufshcd_mcq_poll_cqe_nolock
+5:ufshcd_mcq_poll_cqe_lock
+6:ufshcd_mcq_make_queues_operational
+7:ufshcd_mcq_enable_esi
+8:ufshcd_mcq_config_esi
+10:ufshcd_core.rw_queues
+11:ufshcd_core.read_queues
+12:ufshcd_core.poll_queues
+13:ufshcd_core.parm=rw_queues:Number of interrupt driven I/O queues used for rw. Default value is nr_cpus
+14:ufshcd_core.parm=read_queues:Number of interrupt driven read queues used for read. Default value is 0
+15:ufshcd_core.parm=poll_queues:Number of poll queues used for r/w. Default value is 1
+23:ufshcd_mcq_sq_cleanup
+25:ufshcd_mcq_abort
+31:ufshcd_mcq_sq_stop
+32:ufshcd_mcq_sq_start
+38:ufshcd_mcq_init.__key
+41:ufshcd_mcq_abort
+42:ufshcd_mcq_sq_start
+46:ufshcd_mcq_init
+47:ufshcd_cmd_inflight
+57:__kstrtabns_ufshcd_mcq_write_cqis
+58:__kstrtab_ufshcd_mcq_write_cqis
+59:__ksymtab_ufshcd_mcq_write_cqis
+60:.rela___ksymtab_gpl+ufshcd_mcq_write_cqis
+61:__kstrtabns_ufshcd_mcq_read_cqis
+62:__kstrtab_ufshcd_mcq_read_cqis
+63:__ksymtab_ufshcd_mcq_read_cqis
+64:.rela___ksymtab_gpl+ufshcd_mcq_read_cqis
+75:ufshcd_mcq_req_to_hwq
+76:ufshcd_mcq_sq_cleanup
+77:ufshcd_mcq_sq_stop
+80:__kstrtabns_ufshcd_mcq_make_queues_operational
+81:__kstrtab_ufshcd_mcq_make_queues_operational
+82:__ksymtab_ufshcd_mcq_make_queues_operational
+83:.rela___ksymtab_gpl+ufshcd_mcq_make_queues_operational
+84:ufshcd_try_to_abort_task
+86:__kstrtabns_ufshcd_mcq_poll_cqe_nolock
+87:__kstrtab_ufshcd_mcq_poll_cqe_nolock
+88:__ksymtab_ufshcd_mcq_poll_cqe_nolock
+89:.rela___ksymtab_gpl+ufshcd_mcq_poll_cqe_nolock
+92:ufshcd_mcq_compl_all_cqes_lock
+93:__kstrtabns_ufshcd_mcq_poll_cqe_lock
+94:__kstrtab_ufshcd_mcq_poll_cqe_lock
+95:__ksymtab_ufshcd_mcq_poll_cqe_lock
+96:.rela___ksymtab_gpl+ufshcd_mcq_poll_cqe_lock
+98:__kstrtabns_ufshcd_mcq_config_esi
+99:__kstrtab_ufshcd_mcq_config_esi
+100:__ksymtab_ufshcd_mcq_config_esi
+101:.rela___ksymtab_gpl+ufshcd_mcq_config_esi
+102:__kstrtabns_ufshcd_mcq_enable_esi
+103:__kstrtab_ufshcd_mcq_enable_esi
+104:__ksymtab_ufshcd_mcq_enable_esi
+105:.rela___ksymtab_gpl+ufshcd_mcq_enable_esi
+106:ufshcd_mcq_decide_queue_depth
+111:ufshcd_compl_one_cqe
+115:ufshcd_release_scsi_cmd
+117:ufshcd_mcq_memory_alloc
+118:__kstrtabns_ufshcd_mcq_config_mac
+119:__kstrtab_ufshcd_mcq_config_mac
+120:__ksymtab_ufshcd_mcq_config_mac
+121:.rela___ksymtab_gpl+ufshcd_mcq_config_mac
+127:__UNIQUE_ID___addressable_ufshcd_mcq_make_queues_operational479
+128:__UNIQUE_ID___addressable_ufshcd_mcq_poll_cqe_lock478
+129:__UNIQUE_ID___addressable_ufshcd_mcq_poll_cqe_nolock477
+130:__UNIQUE_ID___addressable_ufshcd_mcq_write_cqis475
+132:__UNIQUE_ID___addressable_ufshcd_mcq_read_cqis474
+136:__UNIQUE_ID___addressable_ufshcd_mcq_config_esi481
+137:__UNIQUE_ID___addressable_ufshcd_mcq_config_mac461
+139:__UNIQUE_ID___addressable_ufshcd_mcq_enable_esi480
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/ufs/core/ufshcd.o =====
+94:ufshcd_dump_regs
+95:ufshcd_delay_us
+96:ufshcd_get_local_unipro_ver
+97:ufshcd_hold
+98:ufshcd_release
+99:ufshcd_clkgate_delay_set
+100:ufshcd_query_flag_retry
+101:ufshcd_query_flag
+102:ufshcd_query_attr
+103:ufshcd_query_attr_retry
+104:ufshcd_query_descriptor_retry
+105:ufshcd_read_desc_param
+106:ufshcd_dme_configure_adapt
+107:ufshcd_dme_set_attr
+108:ufshcd_dme_get_attr
+109:ufshcd_uic_change_pwr_mode
+110:ufshcd_link_recovery
+111:ufshcd_uic_hibern8_enter
+112:ufshcd_uic_hibern8_exit
+113:ufshcd_auto_hibern8_update
+114:ufshcd_config_pwr_mode
+115:ufshcd_make_hba_operational
+116:ufshcd_hba_stop
+117:ufshcd_hba_enable
+118:ufshcd_update_evt_hist
+119:ufshcd_bkops_ctrl
+120:ufshcd_fixup_dev_quirks
+121:ufshcd_get_vreg
+122:ufshcd_system_suspend
+123:ufshcd_system_resume
+124:ufshcd_runtime_suspend
+125:ufshcd_runtime_resume
+126:ufshcd_shutdown
+127:ufshcd_remove
+128:ufshcd_system_freeze
+129:ufshcd_system_restore
+130:ufshcd_system_thaw
+131:ufshcd_dealloc_host
+132:ufshcd_alloc_host
+133:ufshcd_init
+134:ufshcd_resume_complete
+135:__ufshcd_suspend_prepare
+136:ufshcd_suspend_prepare
+137:	drivers/ufs/core/ufshcd.c
+138:drivers/ufs/core/ufshcd.c
+139:drivers/ufs/core/ufshcd.c
+140:drivers/ufs/core/ufshcd.c
+141:drivers/ufs/core/ufshcd.c
+142:drivers/ufs/core/ufshcd.c
+143:drivers/ufs/core/ufshcd.c
+144:drivers/ufs/core/ufshcd.c
+145:drivers/ufs/core/ufshcd.c
+146:drivers/ufs/core/ufshcd.c
+147:drivers/ufs/core/ufshcd.c
+148:drivers/ufs/core/ufshcd.c
+149:drivers/ufs/core/ufshcd.c
+150:drivers/ufs/core/ufshcd.c
+151:drivers/ufs/core/ufshcd.c
+152:drivers/ufs/core/ufshcd.c
+153:drivers/ufs/core/ufshcd.c
+158:ufshcd_core.use_mcq_mode
+159:ufshcd_core.uic_cmd_timeout
+160:ufshcd_core.parm=use_mcq_mode:Control MCQ mode for controllers starting from UFSHCI 4.0. 1 - enable MCQ, 0 - disable MCQ. MCQ is enabled by default
+161:ufshcd_core.parm=uic_cmd_timeout:UFS UIC command timeout in milliseconds. Defaults to 500ms. Supported values range from 500ms to 2 seconds inclusively
+162:ufshcd_core.author=Santosh Yaragnavi <santosh.sy@samsung.com>
+163:ufshcd_core.author=Vinayak Holikatti <h.vinayak@samsung.com>
+164:ufshcd_core.description=Generic UFS host controller driver Core
+165:ufshcd_core.softdep=pre: governor_simpleondemand
+166:ufshcd_core.file=drivers/ufs/core/ufshcd-core
+167:ufshcd_core.license=GPL
+169:ufshcd_hold
+171:ufshcd_query_flag_retry
+173:ufshcd_query_flag
+177:ufshcd_query_attr
+181:ufshcd_query_attr_retry
+183:ufshcd_read_desc_param
+194:ufshcd_uic_change_pwr_mode
+196:ufshcd_link_recovery
+198:ufshcd_uic_hibern8_enter
+200:ufshcd_uic_hibern8_exit
+203:ufshcd_hba_stop
+207:ufshcd_write_ee_control
+209:ufshcd_bkops_ctrl
+212:ufshcd_wb_toggle
+216:ufshcd_wb_toggle_buf_flush
+218:ufshcd_exec_raw_upiu_cmd
+220:ufshcd_try_to_abort_task
+230:ufshcd_get_vreg
+238:ufshcd_init
+245:ufshcd
+253:ufshcd_wait_for_uic_cmd
+255:__ufshcd_query_descriptor
+261:ufshcd_uic_pwr_ctrl
+264:ufshcd_change_power_mode
+285:ufshcd_enable_auto_bkops
+288:ufshcd_disable_auto_bkops
+291:ufshcd_issue_devman_upiu_cmd
+294:__ufshcd_issue_tm_cmd
+301:ufshcd_wait_for_dev_cmd
+303:ufshcd_dev_cmd_completion
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/ufs/core/ufshcd-crypto.o =====
+1:		drivers/ufs/core/ufshcd-crypto.c
+2:drivers/ufs/core/ufshcd-crypto.c
+3:drivers/ufs/core/ufshcd-crypto.c
+6:field "cfg.crypto_key" at drivers/ufs/core/ufshcd-crypto.c:88
+7:field "cfg.crypto_key + 64/2" at drivers/ufs/core/ufshcd-crypto.c:90
+12:ufshcd_program_key
+16:ufshcd_crypto_keyslot_evict
+20:ufshcd_crypto_ops
+24:ufshcd_hba_init_crypto_capabilities
+27:ufshcd_crypto_register
+28:ufshcd_init_crypto
+29:ufshcd_crypto_keyslot_program
+34:ufshcd_release
+35:ufshcd_crypto_keyslot_program.__already_done
+39:ufshcd_crypto_enable
+41:ufshcd_hold
+44:ufshcd-crypto.c
+48:ufshcd_crypto_keyslot_program.__already_done.3
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/ufs/core/ufs_bsg.o =====
+3:ufs-bsg%u
+20:ufshcd_advanced_rpmb_req_handler
+42:ufshcd_exec_raw_upiu_cmd
+43:ufshcd_send_uic_cmd
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/of/base.o =====
+56:/sys/firmware/devicetree/base
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/of/fdt.o =====
+48:4OF: fdt: not creating '/sys/firmware/fdt': CRC check failed
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/scsi/scsi_ioctl.o =====
+7:put_sg_io_hdr
+8:get_sg_io_hdr
+12:4program %s is using a deprecated SCSI ioctl, please convert it to SG_IO
+45:__kstrtabns_put_sg_io_hdr
+46:__kstrtab_put_sg_io_hdr
+47:__ksymtab_put_sg_io_hdr
+48:.rela___ksymtab+put_sg_io_hdr
+49:__kstrtabns_get_sg_io_hdr
+50:__kstrtab_get_sg_io_hdr
+51:__ksymtab_get_sg_io_hdr
+52:.rela___ksymtab+get_sg_io_hdr
+57:sg_io
+98:__UNIQUE_ID___addressable_get_sg_io_hdr471
+100:__UNIQUE_ID___addressable_put_sg_io_hdr470
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/scsi/scsi_bsg.o =====
+22:scsi_bsg_sg_io_fn
+28:scsi_bsg_sg_io_fn.__already_done
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/base/firmware_loader/main.o =====
+31:/lib/firmware/updates/6.1.145
+32:/lib/firmware/updates
+33:/lib/firmware/6.1.145
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/firmware/arm_scpi.o =====
+13:arm_scpi.file=drivers/firmware/arm_scpi
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/firmware/efi/memmap.o =====
+1:	drivers/firmware/efi/memmap.c
+2:drivers/firmware/efi/memmap.c
+3:drivers/firmware/efi/memmap.c
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/firmware/efi/efi-pstore.o =====
+6:efi_pstore.file=drivers/firmware/efi/efi-pstore
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/firmware/efi/efi-init.o =====
+1:		drivers/firmware/efi/efi-init.c
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/firmware/efi/memattr.o =====
+1:	drivers/firmware/efi/memattr.c
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/firmware/efi/efi.o =====
+3:	drivers/firmware/efi/efi.c
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/firmware/efi/runtime-wrappers.o =====
+3:	drivers/firmware/efi/runtime-wrappers.c
+4:drivers/firmware/efi/runtime-wrappers.c
+5:drivers/firmware/efi/runtime-wrappers.c
+6:drivers/firmware/efi/runtime-wrappers.c
+7:drivers/firmware/efi/runtime-wrappers.c
+8:drivers/firmware/efi/runtime-wrappers.c
+9:drivers/firmware/efi/runtime-wrappers.c
+10:drivers/firmware/efi/runtime-wrappers.c
+11:drivers/firmware/efi/runtime-wrappers.c
+12:drivers/firmware/efi/runtime-wrappers.c
+13:drivers/firmware/efi/runtime-wrappers.c
+14:drivers/firmware/efi/runtime-wrappers.c
+15:drivers/firmware/efi/runtime-wrappers.c
+16:drivers/firmware/efi/runtime-wrappers.c
+17:drivers/firmware/efi/runtime-wrappers.c
+18:drivers/firmware/efi/runtime-wrappers.c
+19:drivers/firmware/efi/runtime-wrappers.c
+20:drivers/firmware/efi/runtime-wrappers.c
+21:drivers/firmware/efi/runtime-wrappers.c
+22:drivers/firmware/efi/runtime-wrappers.c
+23:drivers/firmware/efi/runtime-wrappers.c
+24:drivers/firmware/efi/runtime-wrappers.c
+25:drivers/firmware/efi/runtime-wrappers.c
+26:drivers/firmware/efi/runtime-wrappers.c
+27:drivers/firmware/efi/runtime-wrappers.c
+28:drivers/firmware/efi/runtime-wrappers.c
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/firmware/tegra/ivc.o =====
+11:		drivers/firmware/tegra/ivc.c
+12:drivers/firmware/tegra/ivc.c
+13:drivers/firmware/tegra/ivc.c
+14:drivers/firmware/tegra/ivc.c
+15:drivers/firmware/tegra/ivc.c
+16:drivers/firmware/tegra/ivc.c
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/firmware/tegra/bpmp-tegra186.o =====
+4:	drivers/firmware/tegra/bpmp-tegra186.c
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/firmware/tegra/bpmp.o =====
+9:	drivers/firmware/tegra/bpmp.c
+10:drivers/firmware/tegra/bpmp.c
+11:drivers/firmware/tegra/bpmp.c
+12:drivers/firmware/tegra/bpmp.c
+13:drivers/firmware/tegra/bpmp.c
+14:drivers/firmware/tegra/bpmp.c
+15:drivers/firmware/tegra/bpmp.c
+16:drivers/firmware/tegra/bpmp.c
+17:drivers/firmware/tegra/bpmp.c
+18:drivers/firmware/tegra/bpmp.c
+19:drivers/firmware/tegra/bpmp.c
+20:drivers/firmware/tegra/bpmp.c
+21:drivers/firmware/tegra/bpmp.c
+22:drivers/firmware/tegra/bpmp.c
+23:drivers/firmware/tegra/bpmp.c
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/firmware/arm_scmi/virtio.o =====
+2:	drivers/firmware/arm_scmi/virtio.c
+3:drivers/firmware/arm_scmi/virtio.c
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/firmware/arm_scmi/driver.o =====
+8:	drivers/firmware/arm_scmi/driver.c
+9:drivers/firmware/arm_scmi/driver.c
+10:drivers/firmware/arm_scmi/driver.c
+11:drivers/firmware/arm_scmi/driver.c
+12:drivers/firmware/arm_scmi/driver.c
+13:drivers/firmware/arm_scmi/driver.c
+14:drivers/firmware/arm_scmi/driver.c
+15:drivers/firmware/arm_scmi/driver.c
+65:scmi_module.file=drivers/firmware/arm_scmi/scmi-module
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/firmware/arm_scmi/shmem.o =====
+2:	drivers/firmware/arm_scmi/shmem.c
+3:drivers/firmware/arm_scmi/shmem.c
+4:drivers/firmware/arm_scmi/shmem.c
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/firmware/arm_scmi/notify.o =====
+7:	drivers/firmware/arm_scmi/notify.c
+8:drivers/firmware/arm_scmi/notify.c
+9:drivers/firmware/arm_scmi/notify.c
+10:drivers/firmware/arm_scmi/notify.c
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/firmware/arm_scmi/bus.o =====
+5:	drivers/firmware/arm_scmi/bus.c
+6:drivers/firmware/arm_scmi/bus.c
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/usb/class/cdc-acm.o =====
+187:acm_write_buffers_free
+202:acm_write_buffers_alloc
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/usb/serial/generic.o =====
+71:usb_serial_generic_prepare_write_buffer
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/usb/serial/usb-serial.o =====
+133:__kcfi_typeid_usb_serial_generic_prepare_write_buffer
+
+===== /home/builder/android_kernel_google_tensynos-16.0.0/.output/drivers/usb/serial/ftdi_sio.o =====
+140:ftdi_prepare_write_buffer

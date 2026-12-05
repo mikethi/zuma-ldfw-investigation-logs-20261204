@@ -1,0 +1,325 @@
+Documentation/ABI/testing/sysfs-class-firmware:21:		progress) or (ENODEV) if there is no firmware update in progress.
+Documentation/ABI/testing/sysfs-firmware-efi-esrt:75:Description:	The result of the last firmware update attempt for the
+Documentation/ABI/testing/sysfs-platform-intel-wmi-sbl-fw-update:1:What:		/sys/bus/wmi/devices/44FADEB1-B204-40F2-8581-394BBDC1B651[-X]/firmware_update_request
+Documentation/ABI/testing/sysfs-platform-intel-wmi-sbl-fw-update:12:		    * 0 -> Skip firmware update while rebooting
+Documentation/ABI/testing/sysfs-platform-intel-wmi-sbl-fw-update:13:		    * 1 -> Attempt firmware update on next reboot
+Documentation/admin-guide/media/si476x.rst:17:  the said firmware update for the old chips that I tested the driver
+Documentation/admin-guide/thunderbolt.rst:248:Manual firmware update can be done with 'dd' tool. To update firmware
+Documentation/arch/x86/amd-debugging.rst:223:receive any more platform firmware updates.
+Documentation/arch/x86/tdx.rst:118:   Note that this is the generic kernel firmware update ABI. It is
+Documentation/driver-api/cxl/maturity-map.rst:123:* [3] Firmware update
+Documentation/driver-api/firmware/fw_search_path.rst:9:* /lib/firmware/updates/UTS_RELEASE/
+Documentation/driver-api/firmware/fw_search_path.rst:10:* /lib/firmware/updates/
+Documentation/driver-api/firmware/fw_upload.rst:8:persistent sysfs nodes to enable users to initiate firmware updates for
+Documentation/driver-api/firmware/fw_upload.rst:124:* status - provides an indication of the progress of a firmware update
+Documentation/driver-api/firmware/fw_upload.rst:125:* error - provides error information for a failed firmware update
+Documentation/driver-api/nfc/nfc-pn544.rst:18:In the normal (HCI) mode and in the firmware update mode read and
+Documentation/driver-api/nfc/nfc-pn544.rst:29:checksum. Firmware update messages have the length in the second (MSB)
+Documentation/driver-api/nvdimm/firmware-activate.rst:55:assume the risk of racing firmware update with in-flight device and
+Documentation/driver-api/pldmfw/index.rst:8:the PLDM for Firmware Update standard
+Documentation/driver-api/pldmfw/index.rst:9:<https://www.dmtf.org/documents/pmci/pldm-firmware-update-specification-100>.
+Documentation/gpu/nova/core/fsp.rst:119:querying and modifying device configuration without firmware updates.
+Documentation/hid/hid-bpf.rst:90:device? (think a possibly broken firmware update entry point)
+Documentation/misc-devices/tps6594-pfsm.rst:51:Triggers a firmware update.
+Documentation/networking/device_drivers/ethernet/amd/pds_core.rst:42:          fw.goldfw 1.15.9-C-22
+Documentation/networking/device_drivers/ethernet/amd/pds_core.rst:60:   * - ``fw.goldfw``
+Documentation/networking/device_drivers/ethernet/amd/pds_core.rst:62:     - Version of firmware stored in the goldfw slot
+Documentation/networking/device_drivers/ethernet/amd/pds_core.rst:124:name (e.g., ``fw`` for ``fw.gold``) with a goldfw package file when the
+Documentation/networking/device_drivers/ethernet/intel/ice.rst:157:or ``/lib/firmware/updates/``) and checks that it contains a valid DDP package
+Documentation/networking/device_drivers/ethernet/intel/ice.rst:210:   ``/lib/firmware/updates/intel/ice/ddp/``. If the directory does not yet
+Documentation/networking/device_drivers/wifi/intel/ipw2100.rst:248:to try and find a firmware update for your AP, or disable power
+Documentation/networking/devlink/devlink-flash.rst:68:automated firmware update facilities.
+Documentation/networking/devlink/devlink-flash.rst:74:design, e.g. for looking up applicable firmware updates. This is why
+Documentation/networking/devlink/devlink-flash.rst:83:The firmware update agent is supposed to be able to follow this simple
+Documentation/networking/ethtool-netlink.rst:2312:The firmware update process consists of three logical steps:
+Documentation/networking/ethtool-netlink.rst:2331:that might be required as part of the transceiver module firmware update
+Documentation/networking/ethtool-netlink.rst:2334:The firmware update process can take several minutes to complete. Therefore,
+Documentation/networking/ethtool-netlink.rst:2355:of the firmware update process. Possible values are:
+Documentation/nvme/feature-and-quirk-policy.rst:72:firmware updates or other workarounds are available from the vendor.
+Documentation/process/embargoed-hardware-issues.rst:17:issues, software mitigations can depend on microcode or firmware updates,
+Documentation/scsi/ChangeLog.arcmsr:34:**						and firmware update notify for hardware bug fix
+Documentation/scsi/FlashPoint.rst:138:  including smart termination and a flash PROM for easy firmware updates, and
+Documentation/wmi/devices/alienware-wmi.rst:247:| 0            | Device Firmware Update (DFU)  | **HIGH**: Enables DFU mode   |
+MAINTAINERS:13615:INTEL WMI SLIM BOOTLOADER (SBL) FIRMWARE UPDATE DRIVER
+MAINTAINERS:13617:W:	https://slimbootloader.github.io/security/firmware-update.html
+arch/arm/boot/dts/ti/davinci/da850-lego-ev3.dts:198:		 * boot normally or boot into a firmware update mode.
+arch/arm64/boot/dts/amd/elba-flash-parts.dtsi:48:			label = "goldfw";
+arch/powerpc/kernel/rtas.c:1683: * to maintain the ability to perform live firmware updates. It's not
+arch/powerpc/kernel/rtas_flash.c:25:#define FIRMWARE_UPDATE_NAME "firmware_update"
+arch/powerpc/kernel/rtas_flash.c:641:		.filename	= "powerpc/rtas/" FIRMWARE_UPDATE_NAME,
+arch/powerpc/kvm/book3s_paired_singles.c:48:#define OP_31_LWIZX		887
+arch/powerpc/platforms/powernv/opal-flash.c:3: * PowerNV OPAL Firmware Update Interface
+arch/powerpc/platforms/powernv/opal-flash.c:523:	/* Firmware update is not supported by firmware */
+arch/x86/crypto/aesni-intel_glue.c:1370:	 * incremental updates cleanly), to reduce overhead we try to do all
+drivers/ata/libahci_platform.c:844:		dev_err(dev, "firmware update required for suspend/resume\n");
+drivers/ata/libata-core.c:3309:		ata_dev_warn(dev, "WARNING: device requires firmware update to be fully functional\n");
+drivers/ata/sata_highbank.c:569:		dev_err(dev, "firmware update required for suspend/resume\n");
+drivers/base/firmware_loader/Kconfig:14:		o /lib/firmware/updates/UTS_RELEASE
+drivers/base/firmware_loader/Kconfig:15:		o /lib/firmware/updates
+drivers/base/firmware_loader/Kconfig:225:	bool "Enable users to initiate firmware updates using sysfs"
+drivers/base/firmware_loader/Kconfig:230:	  sysfs interface that allows firmware updates to be initiated from
+drivers/base/firmware_loader/main.c:474:	"/lib/firmware/updates/" UTS_RELEASE,
+drivers/base/firmware_loader/main.c:475:	"/lib/firmware/updates",
+drivers/base/firmware_loader/sysfs_upload.h:15: * @FW_UPLOAD_PROG_PROGRAMMING: device is performing the firmware update
+drivers/char/hw_random/exynos-trng.c:178:		dev_info(trng->dev, "Make sure LDFW is loaded by your BL\n");
+drivers/char/ipmi/ipmi_si_intf.c:1082:			 * possible to allow firmware updates to
+drivers/crypto/ccp/sev-dev.c:3078:		dev_info(sev->dev, "SEV firmware updated from %d.%d.%d to %d.%d.%d\n",
+drivers/firmware/efi/esrt.c:9: * what firmware updates can be applied to this system, and potentially arrange
+drivers/gpio/gpiolib-acpi-quirks.c:379:		 * Found in touchpad firmware, installed by Dell Touchpad Firmware Update Utility version 1160.4196.9, A01
+drivers/gpio/gpiolib-acpi-quirks.c:380:		 * ( Dell-Touchpad-Firmware-Update-Utility_VYGNN_WIN64_1160.4196.9_A00.EXE ),
+drivers/gpu/drm/amd/display/dc/core/dc.c:1339:	 * avoid conflicting with firmware updates.
+drivers/gpu/drm/bridge/lontium-lt8713sx.c:383:static int lt8713sx_firmware_update(struct lt8713sx *lt8713sx)
+drivers/gpu/drm/bridge/lontium-lt8713sx.c:489:	ret = lt8713sx_firmware_update(lt8713sx);
+drivers/gpu/drm/bridge/lontium-lt9611uxc.c:628:static int lt9611uxc_firmware_update(struct lt9611uxc *lt9611uxc)
+drivers/gpu/drm/bridge/lontium-lt9611uxc.c:694:		dev_err(lt9611uxc->dev, "Firmware update failed\n");
+drivers/gpu/drm/bridge/lontium-lt9611uxc.c:698:		dev_info(lt9611uxc->dev, "Firmware updates successfully\n");
+drivers/gpu/drm/bridge/lontium-lt9611uxc.c:716:	ret = lt9611uxc_firmware_update(lt9611uxc);
+drivers/gpu/drm/bridge/lontium-lt9611uxc.c:807:			dev_err(dev, "FW version 0, enforcing firmware update\n");
+drivers/gpu/drm/bridge/lontium-lt9611uxc.c:808:			ret = lt9611uxc_firmware_update(lt9611uxc);
+drivers/gpu/drm/xe/xe_device_sysfs.c:191: * initiated firmware updates. It has been observed that devices configured with
+drivers/gpu/drm/xe/xe_device_sysfs.c:195: * firmware updates rather risky on such setups. It is required to ensure that
+drivers/gpu/drm/xe/xe_device_sysfs.c:210: * making further firmware updates impossible with RMA being the only last
+drivers/gpu/drm/xe/xe_ras.c:253:		 * runtime survivability mode which notifies userspace that a firmware update
+drivers/hid/hid-roccat-kone.h:217:	 * firmware doesn't change unless firmware update is implemented,
+drivers/hid/i2c-hid/i2c-hid-acpi-prp0001.c:57:		 "hid-descr-addr device property NOT found, using ACPI _DSM fallback. Contact vendor for firmware update!\n");
+drivers/iio/proximity/hx9023s.c:1062:		dev_warn(dev, "Firmware update failed: %d\n", ret);
+drivers/input/misc/ims-pcu.c:799: *             Firmware Update handling                              *
+drivers/input/misc/ims-pcu.c:940:static int ims_pcu_handle_firmware_update(struct ims_pcu *pcu,
+drivers/input/misc/ims-pcu.c:988:		ims_pcu_handle_firmware_update(pcu, fw);
+drivers/input/misc/ims-pcu.c:1238:			error = ims_pcu_handle_firmware_update(pcu, fw);
+drivers/input/mouse/cyapa.c:1036:	/* Require IRQ support for firmware update commands. */
+drivers/input/mouse/cyapa.c:1113:		dev_err(dev, "firmware update failed: %d\n", error);
+drivers/input/mouse/cyapa.c:1115:		dev_dbg(dev, "firmware update successfully done.\n");
+drivers/input/mouse/cyapa.c:1118:	 * Re-detect trackpad device states because firmware update process
+drivers/input/mouse/elan_i2c_core.c:381:			 "unexpected iap version %#04x (ic type: %#04x), firmware update will not work\n",
+drivers/input/mouse/elan_i2c_core.c:485: * IAP firmware updater related routines
+drivers/input/mouse/elan_i2c_core.c:573:	dev_dbg(&client->dev, "Starting firmware update....\n");
+drivers/input/mouse/elan_i2c_core.c:581:		dev_err(&client->dev, "firmware update failed: %d\n", retval);
+drivers/input/rmi4/rmi_f34.c:344:static int rmi_firmware_update(struct rmi_driver_data *data,
+drivers/input/rmi4/rmi_f34.c:405:	/* Perform firmware update */
+drivers/input/rmi4/rmi_f34.c:414:			"Firmware update failed, status: %d\n", ret);
+drivers/input/rmi4/rmi_f34.c:416:		dev_info(&f34->fn->dev, "Firmware update complete\n");
+drivers/input/rmi4/rmi_f34.c:473:	error = rmi_firmware_update(data, fw);
+drivers/input/touchscreen/atmel_mxt_ts.c:3037:		dev_err(dev, "The firmware update failed(%d)\n", error);
+drivers/input/touchscreen/atmel_mxt_ts.c:3040:		dev_info(dev, "The firmware update succeeded\n");
+drivers/input/touchscreen/elants_i2c.c:681: * Firmware update interface.
+drivers/input/touchscreen/elants_i2c.c:900:	dev_info(&client->dev, "firmware update completed\n");
+drivers/input/touchscreen/elants_i2c.c:935:			dev_err(&client->dev, "firmware update failed: %d\n",
+drivers/input/touchscreen/elants_i2c.c:941:					"failed to initialize device after firmware update: %d\n",
+drivers/input/touchscreen/goodix_berlin_core.c:19: * - Firmware update/flashing
+drivers/input/touchscreen/hideep.c:634:	dev_dbg(&ts->client->dev, "starting firmware update");
+drivers/input/touchscreen/hideep.c:644:			"firmware update failed: %d\n", error);
+drivers/input/touchscreen/hideep.c:646:		dev_dbg(&ts->client->dev, "firmware updated successfully\n");
+drivers/input/touchscreen/hideep.c:653:			"failed to load dwz after firmware update: %d\n",
+drivers/input/touchscreen/ili210x.c:375:static int ili251x_firmware_update_resolution(struct device *dev)
+drivers/input/touchscreen/ili210x.c:383:	/* The firmware update blob might have changed the resolution. */
+drivers/input/touchscreen/ili210x.c:396:	 * e.g. after a failed firmware update. Set maximum resolution, but
+drivers/input/touchscreen/ili210x.c:414:static ssize_t ili251x_firmware_update_firmware_version(struct device *dev)
+drivers/input/touchscreen/ili210x.c:430:static ssize_t ili251x_firmware_update_kernel_version(struct device *dev)
+drivers/input/touchscreen/ili210x.c:446:static ssize_t ili251x_firmware_update_protocol_version(struct device *dev)
+drivers/input/touchscreen/ili210x.c:462:static ssize_t ili251x_firmware_update_ic_mode(struct device *dev)
+drivers/input/touchscreen/ili210x.c:477:static int ili251x_firmware_update_cached_state(struct device *dev)
+drivers/input/touchscreen/ili210x.c:490:	error = ili251x_firmware_update_resolution(dev);
+drivers/input/touchscreen/ili210x.c:494:	error = ili251x_firmware_update_firmware_version(dev);
+drivers/input/touchscreen/ili210x.c:498:	error = ili251x_firmware_update_kernel_version(dev);
+drivers/input/touchscreen/ili210x.c:502:	error = ili251x_firmware_update_protocol_version(dev);
+drivers/input/touchscreen/ili210x.c:506:	error = ili251x_firmware_update_ic_mode(dev);
+drivers/input/touchscreen/ili210x.c:783:static int ili210x_do_firmware_update(struct ili210x *priv,
+drivers/input/touchscreen/ili210x.c:811:		dev_err(dev, "DF firmware update failed, error=%d\n", error);
+drivers/input/touchscreen/ili210x.c:819:		dev_err(dev, "AC firmware update failed, error=%d\n", error);
+drivers/input/touchscreen/ili210x.c:837:	error = ili251x_firmware_update_cached_state(dev);
+drivers/input/touchscreen/ili210x.c:844:static ssize_t ili210x_firmware_update(struct device *dev, const u8 *fwbuf,
+drivers/input/touchscreen/ili210x.c:852:	dev_dbg(dev, "Firmware update started, firmware=%s\n", fwname);
+drivers/input/touchscreen/ili210x.c:856:	error = ili210x_do_firmware_update(priv, fwbuf, ac_end, df_end);
+drivers/input/touchscreen/ili210x.c:860:	dev_dbg(dev, "Firmware update ended, error=%i\n", error);
+drivers/input/touchscreen/ili210x.c:865:static ssize_t ili210x_firmware_update_store(struct device *dev,
+drivers/input/touchscreen/ili210x.c:890:	 * interrupt during firmware update, and so that the IRQ handler won't
+drivers/input/touchscreen/ili210x.c:891:	 * trigger and interfere with the firmware update. There is no bit in
+drivers/input/touchscreen/ili210x.c:897:		error = ili210x_firmware_update(dev, fwbuf, ac_end, df_end);
+drivers/input/touchscreen/ili210x.c:899:		error = ili210x_firmware_update(dev, fwbuf, ac_end, df_end);
+drivers/input/touchscreen/ili210x.c:905:static DEVICE_ATTR(firmware_update, 0200, NULL, ili210x_firmware_update_store);
+drivers/input/touchscreen/ili210x.c:909:	&dev_attr_firmware_update.attr,
+drivers/input/touchscreen/ili210x.c:1012:	error = ili251x_firmware_update_cached_state(dev);
+drivers/input/touchscreen/melfas_mip4.c:653: * Firmware update
+drivers/input/touchscreen/melfas_mip4.c:1311:			"Firmware update failed: %d\n", error);
+drivers/input/touchscreen/melfas_mip4.c:1327:	/* Take lock to prevent racing with firmware update */
+drivers/input/touchscreen/melfas_mip4.c:1344:	/* Take lock to prevent racing with firmware update */
+drivers/input/touchscreen/raydium_i2c_ts.c:346:		 * then the size changed (due to firmware update?) and keep
+drivers/input/touchscreen/raydium_i2c_ts.c:836:		dev_err(&client->dev, "firmware update failed: %d\n", error);
+drivers/input/touchscreen/raydium_i2c_ts.c:844:			"failed to initialize device after firmware update: %d\n",
+drivers/media/dvb-core/Kconfig:25:	  standard. It is used, for example, by automatic firmware updates used
+drivers/media/i2c/cvs/icvs.h:125: * @ICVS_SKIP_FW_RESET:  Skip issuing a post firmware-update reset sequence.
+drivers/media/i2c/cvs/icvs.h:135: * @ICVS_NO_FW_UPDATE:   Device does not support firmware update.
+drivers/media/i2c/thp7312.c:104: * Firmware update registers. Those use a different address space than the
+drivers/media/i2c/thp7312.c:1366: * Firmware Update
+drivers/message/fusion/lsi/mpi_log_sas.h:299:/* Device Firmware Update: DFU can only be started once */
+drivers/message/fusion/lsi/mpi_log_sas.h:301:/* Device Firmware Update: Volume must be Optimal/Active/non-Quiesced */
+drivers/message/fusion/lsi/mpi_log_sas.h:303:/* Device Firmware Update: DFU Timeout cannot be zero */
+drivers/message/fusion/lsi/mpi_log_sas.h:305:/* Device Firmware Update: CREATE TIMER FAILED */
+drivers/message/fusion/lsi/mpi_log_sas.h:307:/* Device Firmware Update: Failed to read SAS_IO_UNIT_PG_1 */
+drivers/message/fusion/lsi/mpi_log_sas.h:309:/* Device Firmware Update: Invalid SAS_IO_UNIT_PG_1 value(s) */
+drivers/message/fusion/lsi/mpi_log_sas.h:311:/* Device Firmware Update: Unable to allocate memory for page */
+drivers/mfd/cs42l43.c:711: * Callback to load firmware updates.
+drivers/misc/keba/cp500.c:304:	 * In case of a firmware update of the FPGA, the configuration stream
+drivers/misc/mei/Kconfig:59:	  tasks such as graphics card firmware update and security
+drivers/misc/mei/Kconfig:70:	  tasks such as graphics card firmware update and security
+drivers/misc/mei/Kconfig:103:	  Late Binding is a method for applying firmware updates at runtime,
+drivers/misc/mei/Kconfig:105:	  fan controller or voltage regulator. These firmware updates are
+drivers/misc/mei/mei_lb.c:20: * DOC: Late Binding Firmware Update/Upload
+drivers/misc/mei/mei_lb.c:22: * Late Binding is a firmware update/upload mechanism that allows configuration
+drivers/misc/mei/mei_lb.c:505:MODULE_DESCRIPTION("MEI Late Binding Firmware Update/Upload");
+drivers/mmc/core/block.c:3186:	 * will change due to firmware updates.
+drivers/mtd/devices/powernv_flash.c:109:	 * During firmware updates by the service processor OPAL may
+drivers/net/can/usb/peak_usb/pcan_usb.c:922:			 "Firmware update available. Please contact support.peak@hms-networks.com\n");
+drivers/net/ethernet/amd/pds_core/core.h:359:int pdsc_firmware_update(struct pdsc *pdsc,
+drivers/net/ethernet/amd/pds_core/devlink.c:93:	return pdsc_firmware_update(pdsc, params, extack);
+drivers/net/ethernet/amd/pds_core/devlink.c:202:	"fw.goldfw",
+drivers/net/ethernet/amd/pds_core/fw.c:154:pdsc_legacy_firmware_update(struct pdsc *pdsc,
+drivers/net/ethernet/amd/pds_core/fw.c:259:	dev_info(pdsc->dev, "Firmware update completed, slot %d\n", fw_slot);
+drivers/net/ethernet/amd/pds_core/fw.c:933:static int pdsc_pldm_firmware_update(struct pdsc *pdsc,
+drivers/net/ethernet/amd/pds_core/fw.c:977:int pdsc_firmware_update(struct pdsc *pdsc,
+drivers/net/ethernet/amd/pds_core/fw.c:986:		err = pdsc_pldm_firmware_update(pdsc, params, extack,
+drivers/net/ethernet/amd/pds_core/fw.c:989:		err = pdsc_legacy_firmware_update(pdsc, params, extack);
+drivers/net/ethernet/broadcom/bnxt/bnxt_ethtool.c:3739:	if (rc == 0)	/* Firmware update successful */
+drivers/net/ethernet/huawei/hinic/hinic_devlink.c:242:static int hinic_firmware_update(struct hinic_devlink_priv *priv,
+drivers/net/ethernet/huawei/hinic/hinic_devlink.c:287:	return hinic_firmware_update(priv, params->fw, extack);
+drivers/net/ethernet/ibm/ibmvnic.c:5433:		return "firmware updated";
+drivers/net/ethernet/intel/i40e/i40e_main.c:2300: * the normal firmware update path.
+drivers/net/ethernet/intel/i40e/i40e_main.c:10862:		/* The following delay is necessary for firmware update. */
+drivers/net/ethernet/intel/ice/devlink/devlink.c:429:		NL_SET_ERR_MSG_MOD(extack, "No pending firmware update");
+drivers/net/ethernet/intel/ixgbe/devlink/devlink.c:414:		NL_SET_ERR_MSG_MOD(extack, "No pending firmware update");
+drivers/net/ethernet/meta/fbnic/fbnic_pci.c:385:	  * firmware updates for fixes.
+drivers/net/ethernet/pensando/ionic/ionic_devlink.c:18:	return ionic_firmware_update(ionic->lif, params->fw, extack);
+drivers/net/ethernet/pensando/ionic/ionic_devlink.h:9:int ionic_firmware_update(struct ionic_lif *lif, const struct firmware *fw,
+drivers/net/ethernet/pensando/ionic/ionic_fw.c:94:int ionic_firmware_update(struct ionic_lif *lif, const struct firmware *fw,
+drivers/net/ethernet/pensando/ionic/ionic_fw.c:193:	netdev_info(netdev, "Firmware update completed\n");
+drivers/net/ethernet/sfc/fw_formats.h:14:/* Header layouts of firmware update images recognised by Efx NICs.
+drivers/net/ethernet/sfc/mcdi_pcol.h:3889: * by the driver to manage selection of appropriate firmware updates. Unused on
+drivers/net/ethernet/sfc/siena/mcdi_pcol.h:3013: * by the driver to manage selection of appropriate firmware updates. Unused on
+drivers/net/pse-pd/pd692x0.c:407:		dev_err(&priv->client->dev, "Firmware update in progress!\n");
+drivers/net/pse-pd/si3474.c:23: * - Global I2C Address (0x7F) used for firmware updates.
+drivers/net/pse-pd/si3474.c:69: * |  - Global I2C Addr (0x7F) for Firmware Update       |
+drivers/net/wan/Makefile:46:quiet_cmd_build_wanxlfw = BLDFW   $@
+drivers/net/wireless/ath/ath11k/mac.c:8279:			/* If firmware updated max tx power is non zero, then take
+drivers/net/wireless/ath/ath11k/mac.c:8280:			 * the min of firmware updated ap tx power
+drivers/net/wireless/ath/ath11k/mac.c:8303:			/* If firmware updated max tx power is non zero, then take
+drivers/net/wireless/ath/ath11k/mac.c:8304:			 * the min of firmware updated ap tx power
+drivers/net/wireless/ath/ath12k/mac.c:12183:			/* If firmware updated max tx power is non zero, then take
+drivers/net/wireless/ath/ath12k/mac.c:12184:			 * the min of firmware updated ap tx power
+drivers/net/wireless/ath/ath12k/mac.c:12207:			/* If firmware updated max tx power is non zero, then take
+drivers/net/wireless/ath/ath12k/mac.c:12208:			 * the min of firmware updated ap tx power
+drivers/net/wireless/broadcom/brcm80211/brcmsmac/main.c:4587:		 * keeping wlc_hw->band->pi as well for incremental update of
+drivers/net/wireless/mediatek/mt76/mt7915/mcu.c:1538:		/* firmware updates only TXCMD but doesn't take WTBL into
+drivers/net/wireless/mediatek/mt76/mt7996/mcu.c:2406:		/* firmware updates only TXCMD but doesn't take WTBL into
+drivers/nfc/fdp/fdp.c:509:			nfc_err(dev, "Firmware update failed");
+drivers/nfc/s3fwrn5/core.c:38:static int s3fwrn5_firmware_update(struct s3fwrn5_info *info)
+drivers/nfc/s3fwrn5/core.c:135:	ret = s3fwrn5_firmware_update(info);
+drivers/nfc/s3fwrn5/firmware.c:421:	/* Firmware update process */
+drivers/nfc/s3fwrn5/firmware.c:423:	dev_info(dev, "Firmware update: %s\n", fw_info->fw_name);
+drivers/nfc/s3fwrn5/firmware.c:436:			dev_err(dev, "Firmware update error (code=%d)\n", ret);
+drivers/nfc/s3fwrn5/firmware.c:447:	dev_info(dev, "Firmware update: success\n");
+drivers/nfc/st-nci/st-nci.h:87: * @HCI_DM_FWUPD_START: Allow to put CLF into firmware update mode. It is a
+drivers/nfc/st-nci/st-nci.h:89: * @HCI_DM_FWUPD_END:  Allow to complete firmware update.
+drivers/pci/hotplug/pci_hotplug_core.c:499: * D3cold transition, firmware update or FPGA reconfiguration.
+drivers/pci/hotplug/pciehp_hpc.c:767:	 * suspend to D3cold, firmware update, FPGA reconfiguration, etc.
+drivers/pci/vpd.c:151:	pci_warn(dev, "VPD access failed.  This is likely a firmware bug on this device.  Contact the card vendor for a firmware update\n");
+drivers/platform/arm64/qcom-hamoa-ec.c:380:		dev_warn(dev, FW_BUG "Failed to get fan count, firmware update required\n");
+drivers/platform/chrome/cros_ec.c:9: * battery charging and regulator control, firmware update.
+drivers/platform/mellanox/mlxreg-dpu.c:77:/* Voltage regulator firmware update status mask. */
+drivers/platform/surface/surface_aggregator_registry.c:212:/* HID device instance 5 (KIP hub, type-cover firmware update). */
+drivers/platform/x86/intel/wmi/Kconfig:10:	tristate "Intel WMI Slim Bootloader firmware update signaling driver"
+drivers/platform/x86/intel/wmi/sbl-fw-update.c:3: * Slim Bootloader(SBL) firmware update signaling driver
+drivers/platform/x86/intel/wmi/sbl-fw-update.c:9: * This driver further adds "firmware_update_request" device attribute.
+drivers/platform/x86/intel/wmi/sbl-fw-update.c:13: * More details of SBL firmware update process is available at:
+drivers/platform/x86/intel/wmi/sbl-fw-update.c:14: * https://slimbootloader.github.io/security/firmware-update.html
+drivers/platform/x86/intel/wmi/sbl-fw-update.c:53:static ssize_t firmware_update_request_show(struct device *dev,
+drivers/platform/x86/intel/wmi/sbl-fw-update.c:67:static ssize_t firmware_update_request_store(struct device *dev,
+drivers/platform/x86/intel/wmi/sbl-fw-update.c:88:static DEVICE_ATTR_RW(firmware_update_request);
+drivers/platform/x86/intel/wmi/sbl-fw-update.c:90:static struct attribute *firmware_update_attrs[] = {
+drivers/platform/x86/intel/wmi/sbl-fw-update.c:91:	&dev_attr_firmware_update_request.attr,
+drivers/platform/x86/intel/wmi/sbl-fw-update.c:94:ATTRIBUTE_GROUPS(firmware_update);
+drivers/platform/x86/intel/wmi/sbl-fw-update.c:117:		.dev_groups = firmware_update_groups,
+drivers/platform/x86/intel/wmi/sbl-fw-update.c:127:MODULE_DESCRIPTION("Slim Bootloader firmware update signaling driver");
+drivers/s390/scsi/zfcp_fsf.c:176:	case FSF_PSQ_LINK_FIRMWARE_UPDATE:
+drivers/s390/scsi/zfcp_fsf.c:179:			 "firmware update\n");
+drivers/s390/scsi/zfcp_fsf.c:239:	case FSF_STATUS_READ_SUB_FIRMWARE_UPDATE:
+drivers/s390/scsi/zfcp_fsf.h:104:#define FSF_PSQ_LINK_FIRMWARE_UPDATE		0x00000020
+drivers/s390/scsi/zfcp_fsf.h:142:#define FSF_STATUS_READ_SUB_FIRMWARE_UPDATE	0x00000002
+drivers/scsi/csiostor/csio_hw.c:2530:			/* Do firmware update */
+drivers/scsi/device_handler/scsi_dh_alua.c:575:		 * an error during things like firmware update etc.
+drivers/scsi/elx/efct/efct_driver.c:124:static int efct_request_firmware_update(struct efct *efct);
+drivers/scsi/elx/efct/efct_driver.c:191:		efct_request_firmware_update(efct);
+drivers/scsi/elx/efct/efct_driver.c:327:efct_request_firmware_update(struct efct *efct)
+drivers/scsi/elx/efct/efct_driver.c:351:	efc_log_info(efct, "Firmware update is initiated. %s -> %s\n",
+drivers/scsi/elx/efct/efct_driver.c:356:		efc_log_err(efct, "Firmware update failed. rc = %d\n", rc);
+drivers/scsi/elx/efct/efct_driver.c:360:	efc_log_info(efct, "Firmware updated successfully\n");
+drivers/scsi/hpsa.c:7352:				"Soft reset not supported. Firmware update is required.\n");
+drivers/scsi/lpfc/lpfc_attr.c:4721:	rc = lpfc_sli4_request_firmware_update(phba, RUN_FW_UPGRADE);
+drivers/scsi/lpfc/lpfc_crtn.h:586:int lpfc_sli4_request_firmware_update(struct lpfc_hba *, uint8_t);
+drivers/scsi/lpfc/lpfc_init.c:2117:					"3143 Port Down: Firmware Update "
+drivers/scsi/lpfc/lpfc_init.c:14636:			     "3029 Skipped Firmware update, Current "
+drivers/scsi/lpfc/lpfc_init.c:14651:			     "3062 Firmware update error, status %d.\n", rc);
+drivers/scsi/lpfc/lpfc_init.c:14654:			     "3024 Firmware update success: size %d.\n", rc);
+drivers/scsi/lpfc/lpfc_init.c:14658: * lpfc_sli4_request_firmware_update - Request linux generic firmware upgrade
+drivers/scsi/lpfc/lpfc_init.c:14666:lpfc_sli4_request_firmware_update(struct lpfc_hba *phba, uint8_t fw_upgrade)
+drivers/scsi/lpfc/lpfc_init.c:14856:		lpfc_sli4_request_firmware_update(phba, INT_FW_UPGRADE);
+drivers/scsi/megaraid/megaraid_sas.h:1444:		/* FW supports dual firmware update feature */
+drivers/scsi/pm8001/pm8001_ctl.c:828:			   "controller in fatal error state, firmware update rejected\n");
+drivers/scsi/pm8001/pm8001_hwi.c:687:	/* notify firmware update finished and check initialization status */
+drivers/scsi/pm8001/pm8001_hwi.c:4540: * pm8001_chip_fw_flash_update_build - support the firmware update operation
+drivers/scsi/pm8001/pm80xx_hwi.c:1474:	/* notify firmware update finished and check initialization status */
+drivers/scsi/qla2xxx/qla_mbx.c:4604:				    "Firmware update failed. Retrying "
+drivers/scsi/qla2xxx/qla_mbx.c:4612:			    "Firmware updated to %x.\n",
+drivers/staging/greybus/Documentation/firmware/firmware.c:129:	/* Try Backend Firmware Update over Unipro */
+drivers/staging/greybus/Documentation/firmware/firmware.c:145:		printf("Retrying firmware update: %d\n", backend_update.status);
+drivers/staging/greybus/Documentation/firmware/firmware.c:187:	printf("Trying Firmware update: fwdev: %s, type: %s, tag: %s, timeout: %u\n",
+drivers/staging/greybus/fw-management.c:319:			"backend %s firmware update request failed (%d)\n", tag,
+drivers/staging/greybus/fw-management.c:335:		dev_err(fw_mgmt->parent, "unexpected backend firmware updated request received\n");
+drivers/staging/greybus/fw-management.c:340:		dev_err(fw_mgmt->parent, "illegal size of backend firmware updated request (%zu != %zu)\n",
+drivers/staging/greybus/fw-management.c:349:		dev_err(fw_mgmt->parent, "invalid request id for backend firmware updated request (%02u != %02u)\n",
+drivers/staging/greybus/fw-management.c:467:			dev_err(fw_mgmt->parent, "timed out waiting for backend firmware update to finish\n");
+drivers/tty/serial/atmel_serial.c:2974: * For example, a connected device can require a specific firmware update
+drivers/usb/class/cdc-acm.c:2015:	/*Samsung phone in firmware update mode */
+drivers/usb/serial/io_ti.c:800:/* Build firmware header used for firmware update */
+drivers/usb/serial/io_ti.c:1361:			dev_dbg(dev, "%s - Start firmware update\n", __func__);
+drivers/usb/serial/iuu_phoenix.c:829:	/*  magic number here:  ENTER_FIRMWARE_UPDATE; */
+drivers/usb/storage/unusual_devs.h:855: * to change with firmware updates, I changed the range to maximum for all
+drivers/usb/typec/tcpm/tcpm.c:179:	S(FIRMWARE_UPDATE),			\
+drivers/usb/typec/tcpm/tcpm.c:1851:	case FIRMWARE_UPDATE:
+drivers/usb/typec/tipd/core.c:1671:	dev_info(tps->dev, "Firmware update succeeded\n");
+drivers/usb/typec/ucsi/ucsi_ccg.c:1324: * USB PD and Type-C functionality while a firmware update is in progress.
+drivers/watchdog/ziirave_wdt.c:234:	 * of firmware update
+drivers/watchdog/ziirave_wdt.c:527:		dev_err(&client->dev, "The firmware update failed: %d\n", err);
+drivers/watchdog/ziirave_wdt.c:541:		 "Firmware updated to version 02.%02u.%02u\n",
+fs/smb/common/smb2status.h:135:#define STATUS_FIRMWARE_UPDATED			cpu_to_le32(0x4000002C) // -EIO
+include/crypto/internal/aead.h:149: * you still need to provide incremental updates in multiples of
+include/crypto/skcipher.h:466: * you still need to provide incremental updates in multiples of
+include/crypto/skcipher.h:483: * you still need to provide incremental updates in multiples of
+include/linux/greybus/greybus_protocols.h:311:/* firmware management backend firmware update request */
+include/linux/greybus/greybus_protocols.h:316:/* firmware management backend firmware update response has no payload */
+include/linux/greybus/greybus_protocols.h:318:/* firmware management backend firmware updated request */
+include/linux/greybus/greybus_protocols.h:323:/* firmware management backend firmware updated response has no payload */
+include/linux/libata.h:63:	__ATA_QUIRK_FIRMWARE_WARN,	/* Firmware update warning */
+include/linux/pds/pds_core_if.h:289: * @PDS_CORE_FW_UPDATE_CLEANUP:    Cleanup any firmware update leftovers
+include/linux/platform_data/cros_ec_commands.h:4521: * Smart Battery Firmware Update Commands
+include/linux/platform_data/cros_ec_commands.h:5778:	/* In download (a.k.a. firmware update) mode */
+include/linux/pldmfw.h:123:/* Main entry point to the PLDM firmware update engine. Device drivers
+include/linux/pldmfw.h:143:/* Operations invoked by the generic PLDM firmware update engine. Used to
+include/net/devlink.h:469: * to show current activity in a firmware update process.
+lib/crypto/tests/aead-test-template.h:509:static void test_aead_incremental_updates(struct kunit *test)
+lib/crypto/tests/aead-test-template.h:1033:	KUNIT_CASE(test_aead_incremental_updates),	\
+lib/crypto/tests/hash-test-template.h:65:static void test_hash_incremental_updates(struct kunit *test)
+lib/crypto/tests/hash-test-template.h:398:	KUNIT_CASE(test_hash_incremental_updates),   \
+lib/pldmfw/pldmfw.c:834: * @context: ops and data for firmware update
+lib/pldmfw/pldmfw_private.h:8: * following the "PLDM For Firmware Update Specification", DMTF standard
+lib/pldmfw/pldmfw_private.h:12: * a fw binary file in this format and perform a firmware update for a given
+net/ethtool/module_fw.h:30: * struct ethtool_cmis_fw_update_params - CMIS firmware update specific
+net/ethtool/module_fw.h:49: * @fw_update: CMIS firmware update specific parameters.
+net/mac80211/rc80211_minstrel_ht.c:871: * Incremental update rates:
+sound/pci/asihpi/hpi.h:436:May be used as a filter for firmware update images.
+sound/soc/codecs/rt722-sdca.c:1072:	/* CAE firmware update */
+sound/soc/codecs/sigmadsp.c:236:	 * firmware updates the control value without driver interaction. Mark
+sound/usb/6fire/chip.c:99:	else if (ret == FW_NOT_READY) /* firmware update performed */
+sound/usb/mixer_scarlett2.c:73: * Support for firmware updates added in Dec 2023.
+sound/usb/mixer_scarlett2.c:8680: * config_set is selected anyway so firmware updates can still be done
+sound/usb/quirks-table.h:4130:			{ QUIRK_DATA_IGNORE(3) }, /* Firmware update */

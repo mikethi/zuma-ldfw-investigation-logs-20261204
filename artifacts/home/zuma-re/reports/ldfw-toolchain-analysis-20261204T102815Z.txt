@@ -1,0 +1,142 @@
+=== LDFW TOOLCHAIN ANALYSIS ===
+Mode: READ ONLY
+Input: /home/builder/mikethi/linux-omamobile/ldfw.bin
+No source/firmware modifications, builds, commits, flashes, or device operations.
+
+298d59475ead31078d4286ab3429c95ae6dc9de13b7bdc700b04aad6884b9a2e  /home/builder/mikethi/linux-omamobile/ldfw.bin
+Size: 2392064 bytes
+
+=== NATIVE TOOLCHAIN ===
+llvm-objdump                     /usr/bin/llvm-objdump
+llvm-readelf                     /usr/bin/llvm-readelf
+riscv64-linux-gnu-objdump        /usr/bin/riscv64-linux-gnu-objdump
+aarch64-linux-gnu-objdump        /usr/bin/aarch64-linux-gnu-objdump
+readelf                          /usr/bin/readelf
+
+=== PROJECT PYTHON ENVIRONMENT ===
+Python: /home/builder/zuma-re/.venv/bin/python
+capstone: AVAILABLE 5.0.7
+elftools: AVAILABLE 0.33
+zstandard: AVAILABLE 0.25.0
+lz4: AVAILABLE 4.4.5
+
+=== GNU RISC-V RAW-BINARY DISASSEMBLY ===
+Attempting RV64 disassembly from payload offset 0x1000.
+
+/home/builder/mikethi/linux-omamobile/ldfw.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000001000 <.data>:
+    1000:	6f89                	lui	t6,0x2
+    1002:	17d0                	addi	a2,sp,996
+    1004:	1a7a                	slli	s4,s4,0x3e
+    1006:	e032                	sd	a2,0(sp)
+    1008:	752c                	ld	a1,104(a0)
+    100a:	75a4                	ld	s1,104(a1)
+    100c:	c802                	sw	zero,16(sp)
+    100e:	de60a8b3          	.insn	4, 0xde60a8b3
+    1012:	a14bd137          	lui	sp,0xa14bd
+    1016:	85c5                	srai	a1,a1,0x11
+    1018:	c336                	sw	a3,132(sp)
+    101a:	ec29bd77          	.insn	4, 0xec29bd77
+    101e:	4490                	lw	a2,8(s1)
+    1020:	1cc2                	slli	s9,s9,0x30
+    1022:	4cc155d3          	.insn	4, 0x4cc155d3
+    1026:	5542c9d7          	.insn	4, 0x5542c9d7
+    102a:	688a                	ld	a7,128(sp)
+    102c:	8a80                	.insn	2, 0x8a80
+    102e:	28ea                	fld	fa7,152(sp)
+    1030:	79bc                	ld	a5,112(a1)
+    1032:	8a79cb3b          	.insn	4, 0x8a79cb3b
+    1036:	582c                	lw	a1,112(s0)
+    1038:	866d                	srai	a2,a2,0x1b
+    103a:	4216                	lw	tp,68(sp)
+    103c:	5cc6                	lw	s9,112(sp)
+    103e:	03a8                	addi	a0,sp,456
+    1040:	7476                	ld	s0,376(sp)
+    1042:	689d                	lui	a7,0x7
+    1044:	fe1d                	bnez	a2,0xf82
+    1046:	48daa0eb          	.insn	4, 0x48daa0eb
+    104a:	1e0e                	slli	t3,t3,0x23
+    104c:	9e52                	add	t3,t3,s4
+    104e:	09affb77          	.insn	4, 0x09affb77
+    1052:	313c32eb          	.insn	4, 0x313c32eb
+    1056:	c8e8                	sw	a0,84(s1)
+    1058:	649eedaf          	.insn	4, 0x649eedaf
+    105c:	51d8                	lw	a4,36(a1)
+    105e:	a676                	fsd	ft9,264(sp)
+	...
+    1200:	b8fc                	fsd	fa5,240(s1)
+    1202:	b2ec                	fsd	fa1,224(a3)
+    1204:	4daa                	lw	s11,136(sp)
+    1206:	9c00                	.insn	2, 0x9c00
+    1208:	8321                	srli	a4,a4,0x8
+    120a:	96d6                	add	a3,a3,s5
+    120c:	3c86                	fld	fs9,96(sp)
+    120e:	94d8                	.insn	2, 0x94d8
+    1210:	d816                	sw	t0,48(sp)
+    1212:	8d7f 8e66 85f9 49c8 	.insn	10, 0xa9f949c885f98e668d7f
+    121a:	a9f9 
+    121c:	5ae6                	lw	s5,120(sp)
+    121e:	7e15                	lui	t3,0xfffe5
+    1220:	428838ff f65eea15 	.insn	16, 0xfd1236e81b13b5e3f65eea15428838ff
+    1228:	1b13b5e3 fd1236e8 
+    1230:	4046                	.insn	2, 0x4046
+    1232:	0174                	addi	a3,sp,140
+    1234:	26bc                	fld	fa5,72(a3)
+    1236:	c7d4                	sw	a3,12(a5)
+    1238:	b178                	fsd	fa4,224(a0)
+    123a:	68d6                	ld	a7,336(sp)
+    123c:	edfba54b          	.insn	4, 0xedfba54b
+    1240:	92418047          	fmsub.d	ft0,ft3,ft4,fs2,rne
+    1244:	b6935ff7          	.insn	4, 0xb6935ff7
+    1248:	2eb4                	fld	fa3,88(a3)
+    124a:	00691ecb          	fnmsub.s	ft9,fs2,ft6,ft0,rtz
+    124e:	f43e                	sd	a5,40(sp)
+    1250:	b399                	j	0xf96
+    1252:	9dfc                	.insn	2, 0x9dfc
+    1254:	0b4d                	addi	s6,s6,19
+    1256:	0b56                	slli	s6,s6,0x15
+    1258:	6c82adcb          	.insn	4, 0x6c82adcb
+    125c:	1f576483          	lwu	s1,501(a4)
+	...
+    1400:	444c                	lw	a1,12(s0)
+    1402:	5746                	lw	a4,112(sp)
+    1404:	0002                	c.slli	zero,0x0
+    1406:	0000                	unimp
+    1408:	00000003          	lb	zero,0(zero) # 0x0
+    140c:	7000                	ld	s0,32(s0)
+    140e:	0024                	addi	s1,sp,8
+    1410:	0212                	slli	tp,tp,0x4
+	...
+    141e:	0000                	unimp
+    1420:	28d9                	addiw	a7,a7,22 # 0x7016
+    1422:	0939                	addi	s2,s2,14
+    1424:	d289                	beqz	a3,0x1326
+    1426:	e7c2                	sd	a6,456(sp)
+    1428:	2412                	fld	fs0,256(sp)
+    142a:	fb2a                	sd	a0,432(sp)
+    142c:	d669                	beqz	a2,0x13f6
+    142e:	66f8                	ld	a4,200(a3)
+    1430:	5471                	li	s0,-4
+    1432:	0f966903          	lwu	s2,249(a2)
+GNU objdump returned a non-zero status or unsupported target syntax.
+
+=== CAPSTONE RISC-V RAW-BINARY DISASSEMBLY ===
+Capstone version: 5.0.7
+Architecture: RISC-V 64-bit
+Payload file offset: 0x1000
+Payload bytes: 2387968
+Decoded instructions in first 0x400 payload bytes: 0
+Mnemonic frequency: []
+
+First decoded instructions:
+
+Alignment comparison:
+Start +0: 0 decoded instructions
+Start +2: 0 decoded instructions
+
+=== COMPLETE ===
+Report: /home/builder/zuma-re/reports/ldfw-toolchain-analysis-20261204T102815Z.txt

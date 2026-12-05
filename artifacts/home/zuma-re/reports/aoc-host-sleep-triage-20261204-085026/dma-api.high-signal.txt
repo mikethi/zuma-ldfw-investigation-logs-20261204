@@ -1,0 +1,500 @@
+2:PATTERN: dmaengine|dma_request_chan|dma_async|dma_map_|dma_unmap_|dma_alloc_|dma_free_|dma_buf|dma_buf_get|dma_buf_attach|dma_buf_map_attachment|dma_sync_|dma_set_mask|dma-ranges|iommu
+5:drivers/dma-buf/dma-buf-mapping.c:66: * struct dma_buf_dma - holds DMA mapping information
+6:drivers/dma-buf/dma-buf-mapping.c:71:struct dma_buf_dma {
+7:drivers/dma-buf/dma-buf-mapping.c:78: * dma_buf_phys_vec_to_sgt - Returns the scatterlist table of the attachment
+8:drivers/dma-buf/dma-buf-mapping.c:94: * A mapping must be unmapped by using dma_buf_free_sgt().
+9:drivers/dma-buf/dma-buf-mapping.c:97: * mandatory exporter should call routing pci_p2pdma_map_type() before calling
+10:drivers/dma-buf/dma-buf-mapping.c:100:struct sg_table *dma_buf_phys_vec_to_sgt(struct dma_buf_attachment *attach,
+11:drivers/dma-buf/dma-buf-mapping.c:106:	struct dma_buf_dma *dma;
+12:drivers/dma-buf/dma-buf-mapping.c:124:	switch (pci_p2pdma_map_type(provider, attach->dev)) {
+13:drivers/dma-buf/dma-buf-mapping.c:167:			addr = dma_map_phys(attach->dev, phys_vec[i].paddr,
+15:drivers/dma-buf/dma-buf-mapping.c:222:EXPORT_SYMBOL_NS_GPL(dma_buf_phys_vec_to_sgt, "DMA_BUF");
+16:drivers/dma-buf/dma-buf-mapping.c:225: * dma_buf_free_sgt- unmaps the buffer
+17:drivers/dma-buf/dma-buf-mapping.c:231: * by dma_buf_phys_vec_to_sgt().
+18:drivers/dma-buf/dma-buf-mapping.c:233:void dma_buf_free_sgt(struct dma_buf_attachment *attach, struct sg_table *sgt,
+19:drivers/dma-buf/dma-buf-mapping.c:236:	struct dma_buf_dma *dma = container_of(sgt, struct dma_buf_dma, sgt);
+21:drivers/dma-buf/dma-buf-mapping.c:259:EXPORT_SYMBOL_NS_GPL(dma_buf_free_sgt, "DMA_BUF");
+22:drivers/dma-buf/dma-buf.c:37:#include <trace/events/dma_buf.h>
+23:drivers/dma-buf/dma-buf.c:57:struct dma_buf_sg_table_wrapper {
+24:drivers/dma-buf/dma-buf.c:62:static inline int is_dma_buf_file(struct file *);
+25:drivers/dma-buf/dma-buf.c:67:static void __dma_buf_list_add(struct dma_buf *dmabuf)
+26:drivers/dma-buf/dma-buf.c:74:static void __dma_buf_list_del(struct dma_buf *dmabuf)
+27:drivers/dma-buf/dma-buf.c:85: * dma_buf_iter_begin - begin iteration through global list of all DMA buffers
+28:drivers/dma-buf/dma-buf.c:90: * continuing iteration with dma_buf_iter_next(), or with dma_buf_put().
+29:drivers/dma-buf/dma-buf.c:96:struct dma_buf *dma_buf_iter_begin(void)
+30:drivers/dma-buf/dma-buf.c:98:	struct dma_buf *ret = NULL, *dmabuf;
+31:drivers/dma-buf/dma-buf.c:102:	 * zeroed while we are iterating. We cannot call get_dma_buf() since the
+32:drivers/dma-buf/dma-buf.c:117: * dma_buf_iter_next - continue iteration through global list of all DMA buffers
+33:drivers/dma-buf/dma-buf.c:118: * @dmabuf:	[in]	pointer to dma_buf
+34:drivers/dma-buf/dma-buf.c:123: * iteration with dma_buf_iter_next(), or with dma_buf_put().
+35:drivers/dma-buf/dma-buf.c:129:struct dma_buf *dma_buf_iter_next(struct dma_buf *dmabuf)
+36:drivers/dma-buf/dma-buf.c:131:	struct dma_buf *ret = NULL;
+37:drivers/dma-buf/dma-buf.c:135:	 * zeroed while we are iterating. We cannot call get_dma_buf() since the
+38:drivers/dma-buf/dma-buf.c:139:	dma_buf_put(dmabuf);
+39:drivers/dma-buf/dma-buf.c:152:	struct dma_buf *dmabuf;
+40:drivers/dma-buf/dma-buf.c:166:static void dma_buf_release(struct dentry *dentry)
+41:drivers/dma-buf/dma-buf.c:168:	struct dma_buf *dmabuf;
+42:drivers/dma-buf/dma-buf.c:178:	 * * There's a file reference imbalance in dma_buf_poll / dma_buf_poll_cb or somewhere else
+43:drivers/dma-buf/dma-buf.c:194:static int dma_buf_file_release(struct inode *inode, struct file *file)
+44:drivers/dma-buf/dma-buf.c:196:	if (!is_dma_buf_file(file))
+45:drivers/dma-buf/dma-buf.c:199:	__dma_buf_list_del(file->private_data);
+46:drivers/dma-buf/dma-buf.c:204:static const struct dentry_operations dma_buf_dentry_ops = {
+47:drivers/dma-buf/dma-buf.c:206:	.d_release = dma_buf_release,
+48:drivers/dma-buf/dma-buf.c:209:static struct vfsmount *dma_buf_mnt;
+49:drivers/dma-buf/dma-buf.c:211:static int dma_buf_fs_init_context(struct fs_context *fc)
+50:drivers/dma-buf/dma-buf.c:218:	ctx->dops = &dma_buf_dentry_ops;
+51:drivers/dma-buf/dma-buf.c:222:static struct file_system_type dma_buf_fs_type = {
+52:drivers/dma-buf/dma-buf.c:224:	.init_fs_context = dma_buf_fs_init_context,
+53:drivers/dma-buf/dma-buf.c:228:static int dma_buf_mmap_internal(struct file *file, struct vm_area_struct *vma)
+54:drivers/dma-buf/dma-buf.c:230:	struct dma_buf *dmabuf;
+55:drivers/dma-buf/dma-buf.c:232:	if (!is_dma_buf_file(file))
+56:drivers/dma-buf/dma-buf.c:246:	DMA_BUF_TRACE(trace_dma_buf_mmap_internal, dmabuf);
+57:drivers/dma-buf/dma-buf.c:251:static loff_t dma_buf_llseek(struct file *file, loff_t offset, int whence)
+58:drivers/dma-buf/dma-buf.c:253:	struct dma_buf *dmabuf;
+59:drivers/dma-buf/dma-buf.c:256:	if (!is_dma_buf_file(file))
+60:drivers/dma-buf/dma-buf.c:283: * can be attached to a &dma_buf. The glue for that and a few related things are
+61:drivers/dma-buf/dma-buf.c:300: * exported as a &sync_file using &dma_buf_sync_file_export.
+62:drivers/dma-buf/dma-buf.c:303:static void dma_buf_poll_cb(struct dma_fence *fence, struct dma_fence_cb *cb)
+63:drivers/dma-buf/dma-buf.c:305:	struct dma_buf_poll_cb_t *dcb = (struct dma_buf_poll_cb_t *)cb;
+64:drivers/dma-buf/dma-buf.c:306:	struct dma_buf *dmabuf = container_of(dcb->poll, struct dma_buf, poll);
+65:drivers/dma-buf/dma-buf.c:314:	/* Paired with get_file in dma_buf_poll */
+66:drivers/dma-buf/dma-buf.c:318:static bool dma_buf_poll_add_cb(struct dma_resv *resv, bool write,
+67:drivers/dma-buf/dma-buf.c:319:				struct dma_buf_poll_cb_t *dcb)
+68:drivers/dma-buf/dma-buf.c:328:		r = dma_fence_add_callback(fence, &dcb->cb, dma_buf_poll_cb);
+69:drivers/dma-buf/dma-buf.c:337:static __poll_t dma_buf_poll(struct file *file, poll_table *poll)
+70:drivers/dma-buf/dma-buf.c:339:	struct dma_buf *dmabuf;
+71:drivers/dma-buf/dma-buf.c:358:		struct dma_buf_poll_cb_t *dcb = &dmabuf->cb_out;
+72:drivers/dma-buf/dma-buf.c:369:			/* Paired with fput in dma_buf_poll_cb */
+73:drivers/dma-buf/dma-buf.c:372:			if (!dma_buf_poll_add_cb(resv, true, dcb))
+74:drivers/dma-buf/dma-buf.c:374:				dma_buf_poll_cb(NULL, &dcb->cb);
+75:drivers/dma-buf/dma-buf.c:381:		struct dma_buf_poll_cb_t *dcb = &dmabuf->cb_in;
+76:drivers/dma-buf/dma-buf.c:392:			/* Paired with fput in dma_buf_poll_cb */
+77:drivers/dma-buf/dma-buf.c:395:			if (!dma_buf_poll_add_cb(resv, false, dcb))
+78:drivers/dma-buf/dma-buf.c:397:				dma_buf_poll_cb(NULL, &dcb->cb);
+79:drivers/dma-buf/dma-buf.c:408: * dma_buf_set_name - Set a name to a specific dma_buf to track the usage.
+80:drivers/dma-buf/dma-buf.c:420:static long dma_buf_set_name(struct dma_buf *dmabuf, const char __user *buf)
+81:drivers/dma-buf/dma-buf.c:436:static long dma_buf_export_sync_file(struct dma_buf *dmabuf,
+82:drivers/dma-buf/dma-buf.c:439:	struct dma_buf_export_sync_file arg;
+83:drivers/dma-buf/dma-buf.c:492:static long dma_buf_import_sync_file(struct dma_buf *dmabuf,
+84:drivers/dma-buf/dma-buf.c:495:	struct dma_buf_import_sync_file arg;
+85:drivers/dma-buf/dma-buf.c:540:static long dma_buf_ioctl(struct file *file,
+86:drivers/dma-buf/dma-buf.c:543:	struct dma_buf *dmabuf;
+87:drivers/dma-buf/dma-buf.c:544:	struct dma_buf_sync sync;
+88:drivers/dma-buf/dma-buf.c:573:			ret = dma_buf_end_cpu_access(dmabuf, direction);
+89:drivers/dma-buf/dma-buf.c:575:			ret = dma_buf_begin_cpu_access(dmabuf, direction);
+90:drivers/dma-buf/dma-buf.c:581:		return dma_buf_set_name(dmabuf, (const char __user *)arg);
+91:drivers/dma-buf/dma-buf.c:585:		return dma_buf_export_sync_file(dmabuf, (void __user *)arg);
+92:drivers/dma-buf/dma-buf.c:587:		return dma_buf_import_sync_file(dmabuf, (const void __user *)arg);
+93:drivers/dma-buf/dma-buf.c:595:static void dma_buf_show_fdinfo(struct seq_file *m, struct file *file)
+94:drivers/dma-buf/dma-buf.c:597:	struct dma_buf *dmabuf = file->private_data;
+95:drivers/dma-buf/dma-buf.c:609:static const struct file_operations dma_buf_fops = {
+96:drivers/dma-buf/dma-buf.c:610:	.release	= dma_buf_file_release,
+97:drivers/dma-buf/dma-buf.c:611:	.mmap		= dma_buf_mmap_internal,
+98:drivers/dma-buf/dma-buf.c:612:	.llseek		= dma_buf_llseek,
+99:drivers/dma-buf/dma-buf.c:613:	.poll		= dma_buf_poll,
+100:drivers/dma-buf/dma-buf.c:614:	.unlocked_ioctl	= dma_buf_ioctl,
+101:drivers/dma-buf/dma-buf.c:616:	.show_fdinfo	= dma_buf_show_fdinfo,
+102:drivers/dma-buf/dma-buf.c:620: * is_dma_buf_file - Check if struct file* is associated with dma_buf
+103:drivers/dma-buf/dma-buf.c:622:static inline int is_dma_buf_file(struct file *file)
+104:drivers/dma-buf/dma-buf.c:624:	return file->f_op == &dma_buf_fops;
+105:drivers/dma-buf/dma-buf.c:627:static struct file *dma_buf_getfile(size_t size, int flags)
+106:drivers/dma-buf/dma-buf.c:630:	struct inode *inode = alloc_anon_inode(dma_buf_mnt->mnt_sb);
+107:drivers/dma-buf/dma-buf.c:647:	file = alloc_file_pseudo(inode, dma_buf_mnt, "dmabuf",
+108:drivers/dma-buf/dma-buf.c:648:				 flags, &dma_buf_fops);
+109:drivers/dma-buf/dma-buf.c:666: *    DEFINE_DMA_BUF_EXPORT_INFO() and calls dma_buf_export() to wrap a private
+110:drivers/dma-buf/dma-buf.c:667: *    buffer object into a &dma_buf. It then exports that &dma_buf to userspace
+111:drivers/dma-buf/dma-buf.c:668: *    as a file descriptor by calling dma_buf_fd().
+112:drivers/dma-buf/dma-buf.c:671: *    to share with: First the file descriptor is converted to a &dma_buf using
+113:drivers/dma-buf/dma-buf.c:672: *    dma_buf_get(). Then the buffer is attached to the device using
+114:drivers/dma-buf/dma-buf.c:673: *    dma_buf_attach().
+115:drivers/dma-buf/dma-buf.c:680: *    dma_buf_map_attachment() and dma_buf_unmap_attachment().
+116:drivers/dma-buf/dma-buf.c:683: *    dma_buf_detach() (after cleaning up any mappings) and then release the
+117:drivers/dma-buf/dma-buf.c:684: *    reference acquired with dma_buf_get() by calling dma_buf_put().
+118:drivers/dma-buf/dma-buf.c:687: * &dma_buf_ops.
+119:drivers/dma-buf/dma-buf.c:691: * dma_buf_export - Creates a new dma_buf, and associates an anon file
+120:drivers/dma-buf/dma-buf.c:697: *			by the exporter. see &struct dma_buf_export_info
+121:drivers/dma-buf/dma-buf.c:700: * Returns, on success, a newly created struct dma_buf object, which wraps the
+122:drivers/dma-buf/dma-buf.c:701: * supplied private data and operations for struct dma_buf_ops. On either
+123:drivers/dma-buf/dma-buf.c:702: * missing ops, or error in allocating struct dma_buf, will return negative
+124:drivers/dma-buf/dma-buf.c:708:struct dma_buf *dma_buf_export(const struct dma_buf_export_info *exp_info)
+125:drivers/dma-buf/dma-buf.c:710:	struct dma_buf *dmabuf;
+126:drivers/dma-buf/dma-buf.c:713:	size_t alloc_size = sizeof(struct dma_buf);
+127:drivers/dma-buf/dma-buf.c:717:		    || !exp_info->ops->map_dma_buf
+128:drivers/dma-buf/dma-buf.c:718:		    || !exp_info->ops->unmap_dma_buf
+129:drivers/dma-buf/dma-buf.c:728:	file = dma_buf_getfile(exp_info->size, exp_info->flags);
+130:drivers/dma-buf/dma-buf.c:737:		/* prevent &dma_buf[1] == dma_buf->resv */
+131:drivers/dma-buf/dma-buf.c:767:	__dma_buf_list_add(dmabuf);
+132:drivers/dma-buf/dma-buf.c:769:	DMA_BUF_TRACE(trace_dma_buf_export, dmabuf);
+133:drivers/dma-buf/dma-buf.c:779:EXPORT_SYMBOL_NS_GPL(dma_buf_export, "DMA_BUF");
+134:drivers/dma-buf/dma-buf.c:782: * dma_buf_fd - returns a file descriptor for the given struct dma_buf
+135:drivers/dma-buf/dma-buf.c:783: * @dmabuf:	[in]	pointer to dma_buf for which fd is required.
+136:drivers/dma-buf/dma-buf.c:788:int dma_buf_fd(struct dma_buf *dmabuf, int flags)
+137:drivers/dma-buf/dma-buf.c:799:	DMA_BUF_TRACE(trace_dma_buf_fd, dmabuf, fd);
+138:drivers/dma-buf/dma-buf.c:804:EXPORT_SYMBOL_NS_GPL(dma_buf_fd, "DMA_BUF");
+139:drivers/dma-buf/dma-buf.c:807: * dma_buf_fd_install - install a reserved fd for a dma-buf
+140:drivers/dma-buf/dma-buf.c:808: * @dmabuf:	[in]	pointer to dma_buf
+141:drivers/dma-buf/dma-buf.c:816: * (via dma_buf_fd() or get_unused_fd_flags() + this function)
+142:drivers/dma-buf/dma-buf.c:819:void dma_buf_fd_install(struct dma_buf *dmabuf, int fd)
+143:drivers/dma-buf/dma-buf.c:821:	DMA_BUF_TRACE(trace_dma_buf_fd, dmabuf, fd);
+144:drivers/dma-buf/dma-buf.c:824:EXPORT_SYMBOL_NS_GPL(dma_buf_fd_install, "DMA_BUF");
+145:drivers/dma-buf/dma-buf.c:827: * dma_buf_get - returns the struct dma_buf related to an fd
+146:drivers/dma-buf/dma-buf.c:828: * @fd:	[in]	fd associated with the struct dma_buf to be returned
+147:drivers/dma-buf/dma-buf.c:830: * On success, returns the struct dma_buf associated with an fd; uses
+148:drivers/dma-buf/dma-buf.c:834:struct dma_buf *dma_buf_get(int fd)
+149:drivers/dma-buf/dma-buf.c:837:	struct dma_buf *dmabuf;
+150:drivers/dma-buf/dma-buf.c:844:	if (!is_dma_buf_file(file)) {
+151:drivers/dma-buf/dma-buf.c:851:	DMA_BUF_TRACE(trace_dma_buf_get, dmabuf, fd);
+152:drivers/dma-buf/dma-buf.c:855:EXPORT_SYMBOL_NS_GPL(dma_buf_get, "DMA_BUF");
+153:drivers/dma-buf/dma-buf.c:858: * dma_buf_put - decreases refcount of the buffer
+154:drivers/dma-buf/dma-buf.c:864: * operation related to this fd is called. It calls &dma_buf_ops.release vfunc
+155:drivers/dma-buf/dma-buf.c:867:void dma_buf_put(struct dma_buf *dmabuf)
+156:drivers/dma-buf/dma-buf.c:872:	DMA_BUF_TRACE(trace_dma_buf_put, dmabuf);
+157:drivers/dma-buf/dma-buf.c:875:EXPORT_SYMBOL_NS_GPL(dma_buf_put, "DMA_BUF");
+158:drivers/dma-buf/dma-buf.c:877:static int dma_buf_wrap_sg_table(struct sg_table **sg_table)
+159:drivers/dma-buf/dma-buf.c:881:	struct dma_buf_sg_table_wrapper *to;
+160:drivers/dma-buf/dma-buf.c:919:static void dma_buf_unwrap_sg_table(struct sg_table **sg_table)
+161:drivers/dma-buf/dma-buf.c:921:	struct dma_buf_sg_table_wrapper *copy;
+162:drivers/dma-buf/dma-buf.c:933:dma_buf_attachment_is_dynamic(struct dma_buf_attachment *attach)
+163:drivers/dma-buf/dma-buf.c:939:dma_buf_pin_on_map(struct dma_buf_attachment *attach)
+164:drivers/dma-buf/dma-buf.c:942:	       !dma_buf_attachment_is_dynamic(attach);
+165:drivers/dma-buf/dma-buf.c:956: *     - dma_buf_pin()
+166:drivers/dma-buf/dma-buf.c:957: *     - dma_buf_unpin()
+167:drivers/dma-buf/dma-buf.c:958: *     - dma_buf_map_attachment()
+168:drivers/dma-buf/dma-buf.c:959: *     - dma_buf_unmap_attachment()
+169:drivers/dma-buf/dma-buf.c:960: *     - dma_buf_vmap()
+170:drivers/dma-buf/dma-buf.c:961: *     - dma_buf_vunmap()
+171:drivers/dma-buf/dma-buf.c:966: *     - dma_buf_attach()
+172:drivers/dma-buf/dma-buf.c:967: *     - dma_buf_dynamic_attach()
+173:drivers/dma-buf/dma-buf.c:968: *     - dma_buf_detach()
+174:drivers/dma-buf/dma-buf.c:969: *     - dma_buf_export()
+175:drivers/dma-buf/dma-buf.c:970: *     - dma_buf_fd()
+176:drivers/dma-buf/dma-buf.c:971: *     - dma_buf_get()
+177:drivers/dma-buf/dma-buf.c:972: *     - dma_buf_put()
+178:drivers/dma-buf/dma-buf.c:973: *     - dma_buf_mmap()
+179:drivers/dma-buf/dma-buf.c:974: *     - dma_buf_begin_cpu_access()
+180:drivers/dma-buf/dma-buf.c:975: *     - dma_buf_end_cpu_access()
+181:drivers/dma-buf/dma-buf.c:976: *     - dma_buf_map_attachment_unlocked()
+182:drivers/dma-buf/dma-buf.c:977: *     - dma_buf_unmap_attachment_unlocked()
+183:drivers/dma-buf/dma-buf.c:978: *     - dma_buf_vmap_unlocked()
+184:drivers/dma-buf/dma-buf.c:979: *     - dma_buf_vunmap_unlocked()
+185:drivers/dma-buf/dma-buf.c:983: * 1. These &dma_buf_ops callbacks are invoked with unlocked dma-buf
+186:drivers/dma-buf/dma-buf.c:986: *     - &dma_buf_ops.attach()
+187:drivers/dma-buf/dma-buf.c:987: *     - &dma_buf_ops.detach()
+188:drivers/dma-buf/dma-buf.c:988: *     - &dma_buf_ops.release()
+189:drivers/dma-buf/dma-buf.c:989: *     - &dma_buf_ops.begin_cpu_access()
+190:drivers/dma-buf/dma-buf.c:990: *     - &dma_buf_ops.end_cpu_access()
+191:drivers/dma-buf/dma-buf.c:991: *     - &dma_buf_ops.mmap()
+192:drivers/dma-buf/dma-buf.c:993: * 2. These &dma_buf_ops callbacks are invoked with locked dma-buf
+193:drivers/dma-buf/dma-buf.c:996: *     - &dma_buf_ops.pin()
+194:drivers/dma-buf/dma-buf.c:997: *     - &dma_buf_ops.unpin()
+195:drivers/dma-buf/dma-buf.c:998: *     - &dma_buf_ops.map_dma_buf()
+196:drivers/dma-buf/dma-buf.c:999: *     - &dma_buf_ops.unmap_dma_buf()
+197:drivers/dma-buf/dma-buf.c:1000: *     - &dma_buf_ops.vmap()
+198:drivers/dma-buf/dma-buf.c:1001: *     - &dma_buf_ops.vunmap()
+199:drivers/dma-buf/dma-buf.c:1006: *     - dma_buf_invalidate_mappings()
+200:drivers/dma-buf/dma-buf.c:1010: * dma_buf_dynamic_attach - Add the device to dma_buf's attachments list
+201:drivers/dma-buf/dma-buf.c:1016: * Returns struct dma_buf_attachment pointer for this attachment. Attachments
+202:drivers/dma-buf/dma-buf.c:1017: * must be cleaned up by calling dma_buf_detach().
+203:drivers/dma-buf/dma-buf.c:1019: * Optionally this calls &dma_buf_ops.attach to allow device-specific attach
+204:drivers/dma-buf/dma-buf.c:1024: * A pointer to newly created &dma_buf_attachment on success, or a negative
+205:drivers/dma-buf/dma-buf.c:1031:struct dma_buf_attachment *
+206:drivers/dma-buf/dma-buf.c:1032:dma_buf_dynamic_attach(struct dma_buf *dmabuf, struct device *dev,
+207:drivers/dma-buf/dma-buf.c:1033:		       const struct dma_buf_attach_ops *importer_ops,
+208:drivers/dma-buf/dma-buf.c:1036:	struct dma_buf_attachment *attach;
+209:drivers/dma-buf/dma-buf.c:1062:	DMA_BUF_TRACE(trace_dma_buf_dynamic_attach, dmabuf, attach,
+210:drivers/dma-buf/dma-buf.c:1063:		dma_buf_attachment_is_dynamic(attach), dev);
+211:drivers/dma-buf/dma-buf.c:1071:EXPORT_SYMBOL_NS_GPL(dma_buf_dynamic_attach, "DMA_BUF");
+212:drivers/dma-buf/dma-buf.c:1074: * dma_buf_attach - Wrapper for dma_buf_dynamic_attach
+213:drivers/dma-buf/dma-buf.c:1078: * Wrapper to call dma_buf_dynamic_attach() for drivers which still use a static
+214:drivers/dma-buf/dma-buf.c:1081:struct dma_buf_attachment *dma_buf_attach(struct dma_buf *dmabuf,
+215:drivers/dma-buf/dma-buf.c:1084:	return dma_buf_dynamic_attach(dmabuf, dev, NULL, NULL);
+216:drivers/dma-buf/dma-buf.c:1086:EXPORT_SYMBOL_NS_GPL(dma_buf_attach, "DMA_BUF");
+217:drivers/dma-buf/dma-buf.c:1089: * dma_buf_detach - Remove the given attachment from dmabuf's attachments list
+218:drivers/dma-buf/dma-buf.c:1093: * Clean up a device attachment obtained by calling dma_buf_attach().
+219:drivers/dma-buf/dma-buf.c:1095: * Optionally this calls &dma_buf_ops.detach for device-specific detach.
+220:drivers/dma-buf/dma-buf.c:1097:void dma_buf_detach(struct dma_buf *dmabuf, struct dma_buf_attachment *attach)
+221:drivers/dma-buf/dma-buf.c:1109:	DMA_BUF_TRACE(trace_dma_buf_detach, dmabuf, attach,
+222:drivers/dma-buf/dma-buf.c:1110:		dma_buf_attachment_is_dynamic(attach), attach->dev);
+223:drivers/dma-buf/dma-buf.c:1114:EXPORT_SYMBOL_NS_GPL(dma_buf_detach, "DMA_BUF");
+224:drivers/dma-buf/dma-buf.c:1117: * dma_buf_pin - Lock down the DMA-buf
+225:drivers/dma-buf/dma-buf.c:1120: * Only dynamic importers (who set up @attach with dma_buf_dynamic_attach()) may
+226:drivers/dma-buf/dma-buf.c:1125: * Buffers must be unpinned by calling dma_buf_unpin().
+227:drivers/dma-buf/dma-buf.c:1130:int dma_buf_pin(struct dma_buf_attachment *attach)
+228:drivers/dma-buf/dma-buf.c:1132:	struct dma_buf *dmabuf = attach->dmabuf;
+229:drivers/dma-buf/dma-buf.c:1144:EXPORT_SYMBOL_NS_GPL(dma_buf_pin, "DMA_BUF");
+230:drivers/dma-buf/dma-buf.c:1147: * dma_buf_unpin - Unpin a DMA-buf
+231:drivers/dma-buf/dma-buf.c:1150: * This unpins a buffer pinned by dma_buf_pin() and allows the exporter to move
+232:drivers/dma-buf/dma-buf.c:1152: * &dma_buf_attach_ops.invalidate_mappings.
+233:drivers/dma-buf/dma-buf.c:1154:void dma_buf_unpin(struct dma_buf_attachment *attach)
+234:drivers/dma-buf/dma-buf.c:1156:	struct dma_buf *dmabuf = attach->dmabuf;
+235:drivers/dma-buf/dma-buf.c:1165:EXPORT_SYMBOL_NS_GPL(dma_buf_unpin, "DMA_BUF");
+236:drivers/dma-buf/dma-buf.c:1168: * dma_buf_map_attachment - Returns the scatterlist table of the attachment;
+237:drivers/dma-buf/dma-buf.c:1169: * mapped into _device_ address space. Is a wrapper for map_dma_buf() of the
+238:drivers/dma-buf/dma-buf.c:1170: * dma_buf_ops.
+239:drivers/dma-buf/dma-buf.c:1180: * A mapping must be unmapped by using dma_buf_unmap_attachment(). Note that
+240:drivers/dma-buf/dma-buf.c:1188:struct sg_table *dma_buf_map_attachment(struct dma_buf_attachment *attach,
+241:drivers/dma-buf/dma-buf.c:1201:	if (dma_buf_pin_on_map(attach)) {
+242:drivers/dma-buf/dma-buf.c:1212:	sg_table = attach->dmabuf->ops->map_dma_buf(attach, direction);
+243:drivers/dma-buf/dma-buf.c:1221:	if (!dma_buf_attachment_is_dynamic(attach)) {
+244:drivers/dma-buf/dma-buf.c:1228:	ret = dma_buf_wrap_sg_table(&sg_table);
+245:drivers/dma-buf/dma-buf.c:1251:	attach->dmabuf->ops->unmap_dma_buf(attach, sg_table, direction);
+246:drivers/dma-buf/dma-buf.c:1255:	if (dma_buf_pin_on_map(attach))
+247:drivers/dma-buf/dma-buf.c:1260:EXPORT_SYMBOL_NS_GPL(dma_buf_map_attachment, "DMA_BUF");
+248:drivers/dma-buf/dma-buf.c:1263: * dma_buf_map_attachment_unlocked - Returns the scatterlist table of the attachment;
+249:drivers/dma-buf/dma-buf.c:1264: * mapped into _device_ address space. Is a wrapper for map_dma_buf() of the
+250:drivers/dma-buf/dma-buf.c:1265: * dma_buf_ops.
+251:drivers/dma-buf/dma-buf.c:1269: * Unlocked variant of dma_buf_map_attachment().
+252:drivers/dma-buf/dma-buf.c:1272:dma_buf_map_attachment_unlocked(struct dma_buf_attachment *attach,
+253:drivers/dma-buf/dma-buf.c:1283:	sg_table = dma_buf_map_attachment(attach, direction);
+254:drivers/dma-buf/dma-buf.c:1288:EXPORT_SYMBOL_NS_GPL(dma_buf_map_attachment_unlocked, "DMA_BUF");
+255:drivers/dma-buf/dma-buf.c:1291: * dma_buf_unmap_attachment - unmaps and decreases usecount of the buffer;might
+256:drivers/dma-buf/dma-buf.c:1292: * deallocate the scatterlist associated. Is a wrapper for unmap_dma_buf() of
+257:drivers/dma-buf/dma-buf.c:1293: * dma_buf_ops.
+258:drivers/dma-buf/dma-buf.c:1298: * This unmaps a DMA mapping for @attached obtained by dma_buf_map_attachment().
+259:drivers/dma-buf/dma-buf.c:1300:void dma_buf_unmap_attachment(struct dma_buf_attachment *attach,
+260:drivers/dma-buf/dma-buf.c:1311:	dma_buf_unwrap_sg_table(&sg_table);
+261:drivers/dma-buf/dma-buf.c:1312:	attach->dmabuf->ops->unmap_dma_buf(attach, sg_table, direction);
+262:drivers/dma-buf/dma-buf.c:1314:	if (dma_buf_pin_on_map(attach))
+263:drivers/dma-buf/dma-buf.c:1317:EXPORT_SYMBOL_NS_GPL(dma_buf_unmap_attachment, "DMA_BUF");
+264:drivers/dma-buf/dma-buf.c:1320: * dma_buf_unmap_attachment_unlocked - unmaps and decreases usecount of the buffer;might
+265:drivers/dma-buf/dma-buf.c:1321: * deallocate the scatterlist associated. Is a wrapper for unmap_dma_buf() of
+266:drivers/dma-buf/dma-buf.c:1322: * dma_buf_ops.
+267:drivers/dma-buf/dma-buf.c:1327: * Unlocked variant of dma_buf_unmap_attachment().
+268:drivers/dma-buf/dma-buf.c:1329:void dma_buf_unmap_attachment_unlocked(struct dma_buf_attachment *attach,
+269:drivers/dma-buf/dma-buf.c:1339:	dma_buf_unmap_attachment(attach, sg_table, direction);
+270:drivers/dma-buf/dma-buf.c:1342:EXPORT_SYMBOL_NS_GPL(dma_buf_unmap_attachment_unlocked, "DMA_BUF");
+271:drivers/dma-buf/dma-buf.c:1345: * dma_buf_attach_revocable - check if a DMA-buf importer implements
+272:drivers/dma-buf/dma-buf.c:1350: * explained in dma_buf_invalidate_mappings() within bounded time. Meaning the
+273:drivers/dma-buf/dma-buf.c:1354:bool dma_buf_attach_revocable(struct dma_buf_attachment *attach)
+274:drivers/dma-buf/dma-buf.c:1359:EXPORT_SYMBOL_NS_GPL(dma_buf_attach_revocable, "DMA_BUF");
+275:drivers/dma-buf/dma-buf.c:1362: * dma_buf_invalidate_mappings - notify attachments that DMA-buf is moving
+276:drivers/dma-buf/dma-buf.c:1385: * A caller wishing to use dma_buf_invalidate_mappings() to fully stop access to
+277:drivers/dma-buf/dma-buf.c:1393: * ubounded time from calling this function. dma_buf_attach_revocable() can be
+278:drivers/dma-buf/dma-buf.c:1399:void dma_buf_invalidate_mappings(struct dma_buf *dmabuf)
+279:drivers/dma-buf/dma-buf.c:1401:	struct dma_buf_attachment *attach;
+280:drivers/dma-buf/dma-buf.c:1410:EXPORT_SYMBOL_NS_GPL(dma_buf_invalidate_mappings, "DMA_BUF");
+281:drivers/dma-buf/dma-buf.c:1420: *   with calls to dma_buf_begin_cpu_access() and dma_buf_end_cpu_access()
+282:drivers/dma-buf/dma-buf.c:1431: *     void *dma_buf_vmap(struct dma_buf *dmabuf, struct iosys_map *map)
+283:drivers/dma-buf/dma-buf.c:1432: *     void dma_buf_vunmap(struct dma_buf *dmabuf, struct iosys_map *map)
+284:drivers/dma-buf/dma-buf.c:1438: *   concurrent vmap/vunmap calls is provided by taking the &dma_buf.lock mutex.
+285:drivers/dma-buf/dma-buf.c:1493: *     int dma_buf_mmap(struct dma_buf *, struct vm_area_struct *, unsigned long);
+286:drivers/dma-buf/dma-buf.c:1496: *   set up a mapping in userspace, calling do_mmap with &dma_buf.file will
+287:drivers/dma-buf/dma-buf.c:1500:static int __dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
+288:drivers/dma-buf/dma-buf.c:1518: * dma_buf_begin_cpu_access - Must be called before accessing a dma_buf from the
+289:drivers/dma-buf/dma-buf.c:1526: * dma_buf_end_cpu_access(). Only when cpu access is bracketed by both calls is
+290:drivers/dma-buf/dma-buf.c:1530: * implicit synchronization in &dma_buf.resv. For DMA transactions with explicit
+291:drivers/dma-buf/dma-buf.c:1536:int dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
+292:drivers/dma-buf/dma-buf.c:1554:		ret = __dma_buf_begin_cpu_access(dmabuf, direction);
+293:drivers/dma-buf/dma-buf.c:1558:EXPORT_SYMBOL_NS_GPL(dma_buf_begin_cpu_access, "DMA_BUF");
+294:drivers/dma-buf/dma-buf.c:1561: * dma_buf_end_cpu_access - Must be called after accessing a dma_buf from the
+295:drivers/dma-buf/dma-buf.c:1568: * This terminates CPU access started with dma_buf_begin_cpu_access().
+296:drivers/dma-buf/dma-buf.c:1572:int dma_buf_end_cpu_access(struct dma_buf *dmabuf,
+297:drivers/dma-buf/dma-buf.c:1586:EXPORT_SYMBOL_NS_GPL(dma_buf_end_cpu_access, "DMA_BUF");
+298:drivers/dma-buf/dma-buf.c:1590: * dma_buf_mmap - Setup up a userspace mmap with the given vma
+299:drivers/dma-buf/dma-buf.c:1597: * dma_buf operation. It also adjusts the starting pgoff and does bounds
+300:drivers/dma-buf/dma-buf.c:1603:int dma_buf_mmap(struct dma_buf *dmabuf, struct vm_area_struct *vma,
+301:drivers/dma-buf/dma-buf.c:1626:	DMA_BUF_TRACE(trace_dma_buf_mmap, dmabuf);
+302:drivers/dma-buf/dma-buf.c:1630:EXPORT_SYMBOL_NS_GPL(dma_buf_mmap, "DMA_BUF");
+303:drivers/dma-buf/dma-buf.c:1633: * dma_buf_vmap - Create virtual mapping for the buffer object into kernel
+304:drivers/dma-buf/dma-buf.c:1642: * To ensure coherency users must call dma_buf_begin_cpu_access() and
+305:drivers/dma-buf/dma-buf.c:1643: * dma_buf_end_cpu_access() around any cpu access performed through this
+306:drivers/dma-buf/dma-buf.c:1648:int dma_buf_vmap(struct dma_buf *dmabuf, struct iosys_map *map)
+307:drivers/dma-buf/dma-buf.c:1683:EXPORT_SYMBOL_NS_GPL(dma_buf_vmap, "DMA_BUF");
+308:drivers/dma-buf/dma-buf.c:1686: * dma_buf_vmap_unlocked - Create virtual mapping for the buffer object into kernel
+309:drivers/dma-buf/dma-buf.c:1691: * Unlocked version of dma_buf_vmap()
+310:drivers/dma-buf/dma-buf.c:1695:int dma_buf_vmap_unlocked(struct dma_buf *dmabuf, struct iosys_map *map)
+311:drivers/dma-buf/dma-buf.c:1705:	ret = dma_buf_vmap(dmabuf, map);
+312:drivers/dma-buf/dma-buf.c:1710:EXPORT_SYMBOL_NS_GPL(dma_buf_vmap_unlocked, "DMA_BUF");
+313:drivers/dma-buf/dma-buf.c:1713: * dma_buf_vunmap - Unmap a vmap obtained by dma_buf_vmap.
+314:drivers/dma-buf/dma-buf.c:1717:void dma_buf_vunmap(struct dma_buf *dmabuf, struct iosys_map *map)
+315:drivers/dma-buf/dma-buf.c:1734:EXPORT_SYMBOL_NS_GPL(dma_buf_vunmap, "DMA_BUF");
+316:drivers/dma-buf/dma-buf.c:1737: * dma_buf_vunmap_unlocked - Unmap a vmap obtained by dma_buf_vmap.
+317:drivers/dma-buf/dma-buf.c:1741:void dma_buf_vunmap_unlocked(struct dma_buf *dmabuf, struct iosys_map *map)
+318:drivers/dma-buf/dma-buf.c:1747:	dma_buf_vunmap(dmabuf, map);
+319:drivers/dma-buf/dma-buf.c:1750:EXPORT_SYMBOL_NS_GPL(dma_buf_vunmap_unlocked, "DMA_BUF");
+320:drivers/dma-buf/dma-buf.c:1753:static int dma_buf_debug_show(struct seq_file *s, void *unused)
+321:drivers/dma-buf/dma-buf.c:1755:	struct dma_buf *buf_obj;
+322:drivers/dma-buf/dma-buf.c:1756:	struct dma_buf_attachment *attach_obj;
+323:drivers/dma-buf/dma-buf.c:1815:DEFINE_SHOW_ATTRIBUTE(dma_buf_debug);
+324:drivers/dma-buf/dma-buf.c:1817:static struct dentry *dma_buf_debugfs_dir;
+325:drivers/dma-buf/dma-buf.c:1819:static int dma_buf_init_debugfs(void)
+326:drivers/dma-buf/dma-buf.c:1824:	d = debugfs_create_dir("dma_buf", NULL);
+327:drivers/dma-buf/dma-buf.c:1828:	dma_buf_debugfs_dir = d;
+328:drivers/dma-buf/dma-buf.c:1830:	d = debugfs_create_file("bufinfo", 0444, dma_buf_debugfs_dir,
+329:drivers/dma-buf/dma-buf.c:1831:				NULL, &dma_buf_debug_fops);
+330:drivers/dma-buf/dma-buf.c:1833:		pr_debug("dma_buf: debugfs: failed to create node bufinfo\n");
+331:drivers/dma-buf/dma-buf.c:1834:		debugfs_remove_recursive(dma_buf_debugfs_dir);
+332:drivers/dma-buf/dma-buf.c:1835:		dma_buf_debugfs_dir = NULL;
+333:drivers/dma-buf/dma-buf.c:1842:static void dma_buf_uninit_debugfs(void)
+334:drivers/dma-buf/dma-buf.c:1844:	debugfs_remove_recursive(dma_buf_debugfs_dir);
+335:drivers/dma-buf/dma-buf.c:1847:static inline int dma_buf_init_debugfs(void)
+336:drivers/dma-buf/dma-buf.c:1851:static inline void dma_buf_uninit_debugfs(void)
+337:drivers/dma-buf/dma-buf.c:1856:static int __init dma_buf_init(void)
+338:drivers/dma-buf/dma-buf.c:1858:	dma_buf_mnt = kern_mount(&dma_buf_fs_type);
+339:drivers/dma-buf/dma-buf.c:1859:	if (IS_ERR(dma_buf_mnt))
+340:drivers/dma-buf/dma-buf.c:1860:		return PTR_ERR(dma_buf_mnt);
+341:drivers/dma-buf/dma-buf.c:1862:	dma_buf_init_debugfs();
+342:drivers/dma-buf/dma-buf.c:1865:subsys_initcall(dma_buf_init);
+343:drivers/dma-buf/dma-buf.c:1867:static void __exit dma_buf_deinit(void)
+344:drivers/dma-buf/dma-buf.c:1869:	dma_buf_uninit_debugfs();
+345:drivers/dma-buf/dma-buf.c:1870:	kern_unmount(dma_buf_mnt);
+346:drivers/dma-buf/dma-buf.c:1872:__exitcall(dma_buf_deinit);
+347:drivers/dma-buf/dma-fence.c:62: *   implicitly passed around as part of shared &dma_buf instances. Such
+348:drivers/dma-buf/dma-fence.c:64: *   &dma_buf.resv pointer.
+349:drivers/dma-buf/dma-heap.c:76:static struct dma_buf *dma_heap_ioctl_allocate(struct file *file, void *data)
+350:drivers/dma-buf/dma-heap.c:80:	struct dma_buf *dmabuf;
+351:drivers/dma-buf/dma-heap.c:105:		dma_buf_put(dmabuf);
+352:drivers/dma-buf/dma-heap.c:128:	struct dma_buf *dmabuf;
+353:drivers/dma-buf/dma-heap.c:175:			dma_buf_put(dmabuf);
+354:drivers/dma-buf/dma-heap.c:178:			dma_buf_fd_install(dmabuf, fd);
+355:drivers/dma-buf/heaps/cma_heap.c:56:static int cma_heap_attach(struct dma_buf *dmabuf,
+356:drivers/dma-buf/heaps/cma_heap.c:57:			   struct dma_buf_attachment *attachment)
+357:drivers/dma-buf/heaps/cma_heap.c:89:static void cma_heap_detach(struct dma_buf *dmabuf,
+358:drivers/dma-buf/heaps/cma_heap.c:90:			    struct dma_buf_attachment *attachment)
+359:drivers/dma-buf/heaps/cma_heap.c:103:static struct sg_table *cma_heap_map_dma_buf(struct dma_buf_attachment *attachment,
+360:drivers/dma-buf/heaps/cma_heap.c:110:	ret = dma_map_sgtable(attachment->dev, table, direction, 0);
+361:drivers/dma-buf/heaps/cma_heap.c:117:static void cma_heap_unmap_dma_buf(struct dma_buf_attachment *attachment,
+363:drivers/dma-buf/heaps/cma_heap.c:127:static int cma_heap_dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
+364:drivers/dma-buf/heaps/cma_heap.c:141:		dma_sync_sgtable_for_cpu(a->dev, &a->table, direction);
+365:drivers/dma-buf/heaps/cma_heap.c:148:static int cma_heap_dma_buf_end_cpu_access(struct dma_buf *dmabuf,
+366:drivers/dma-buf/heaps/cma_heap.c:162:		dma_sync_sgtable_for_device(a->dev, &a->table, direction);
+367:drivers/dma-buf/heaps/cma_heap.c:184:static int cma_heap_mmap(struct dma_buf *dmabuf, struct vm_area_struct *vma)
+368:drivers/dma-buf/heaps/cma_heap.c:210:static int cma_heap_vmap(struct dma_buf *dmabuf, struct iosys_map *map)
+369:drivers/dma-buf/heaps/cma_heap.c:237:static void cma_heap_vunmap(struct dma_buf *dmabuf, struct iosys_map *map)
+370:drivers/dma-buf/heaps/cma_heap.c:250:static void cma_heap_dma_buf_release(struct dma_buf *dmabuf)
+371:drivers/dma-buf/heaps/cma_heap.c:268:static const struct dma_buf_ops cma_heap_buf_ops = {
+372:drivers/dma-buf/heaps/cma_heap.c:271:	.map_dma_buf = cma_heap_map_dma_buf,
+373:drivers/dma-buf/heaps/cma_heap.c:272:	.unmap_dma_buf = cma_heap_unmap_dma_buf,
+374:drivers/dma-buf/heaps/cma_heap.c:273:	.begin_cpu_access = cma_heap_dma_buf_begin_cpu_access,
+375:drivers/dma-buf/heaps/cma_heap.c:274:	.end_cpu_access = cma_heap_dma_buf_end_cpu_access,
+376:drivers/dma-buf/heaps/cma_heap.c:278:	.release = cma_heap_dma_buf_release,
+377:drivers/dma-buf/heaps/cma_heap.c:281:static struct dma_buf *cma_heap_allocate(struct dma_heap *heap,
+378:drivers/dma-buf/heaps/cma_heap.c:293:	struct dma_buf *dmabuf;
+379:drivers/dma-buf/heaps/cma_heap.c:351:	dmabuf = dma_buf_export(&exp_info);
+380:drivers/dma-buf/heaps/system_heap.c:114:static int system_heap_attach(struct dma_buf *dmabuf,
+381:drivers/dma-buf/heaps/system_heap.c:115:			      struct dma_buf_attachment *attachment)
+382:drivers/dma-buf/heaps/system_heap.c:145:static void system_heap_detach(struct dma_buf *dmabuf,
+383:drivers/dma-buf/heaps/system_heap.c:146:			       struct dma_buf_attachment *attachment)
+384:drivers/dma-buf/heaps/system_heap.c:159:static struct sg_table *system_heap_map_dma_buf(struct dma_buf_attachment *attachment,
+385:drivers/dma-buf/heaps/system_heap.c:168:	ret = dma_map_sgtable(attachment->dev, table, direction, attrs);
+386:drivers/dma-buf/heaps/system_heap.c:176:static void system_heap_unmap_dma_buf(struct dma_buf_attachment *attachment,
+388:drivers/dma-buf/heaps/system_heap.c:186:static int system_heap_dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
+389:drivers/dma-buf/heaps/system_heap.c:200:		dma_sync_sgtable_for_cpu(a->dev, &a->table, direction);
+390:drivers/dma-buf/heaps/system_heap.c:207:static int system_heap_dma_buf_end_cpu_access(struct dma_buf *dmabuf,
+391:drivers/dma-buf/heaps/system_heap.c:221:		dma_sync_sgtable_for_device(a->dev, &a->table, direction);
+392:drivers/dma-buf/heaps/system_heap.c:228:static int system_heap_mmap(struct dma_buf *dmabuf, struct vm_area_struct *vma)
+393:drivers/dma-buf/heaps/system_heap.c:299:static int system_heap_vmap(struct dma_buf *dmabuf, struct iosys_map *map)
+394:drivers/dma-buf/heaps/system_heap.c:327:static void system_heap_vunmap(struct dma_buf *dmabuf, struct iosys_map *map)
+395:drivers/dma-buf/heaps/system_heap.c:340:static void system_heap_dma_buf_release(struct dma_buf *dmabuf)
+396:drivers/dma-buf/heaps/system_heap.c:365:static const struct dma_buf_ops system_heap_buf_ops = {
+397:drivers/dma-buf/heaps/system_heap.c:368:	.map_dma_buf = system_heap_map_dma_buf,
+398:drivers/dma-buf/heaps/system_heap.c:369:	.unmap_dma_buf = system_heap_unmap_dma_buf,
+399:drivers/dma-buf/heaps/system_heap.c:370:	.begin_cpu_access = system_heap_dma_buf_begin_cpu_access,
+400:drivers/dma-buf/heaps/system_heap.c:371:	.end_cpu_access = system_heap_dma_buf_end_cpu_access,
+401:drivers/dma-buf/heaps/system_heap.c:375:	.release = system_heap_dma_buf_release,
+402:drivers/dma-buf/heaps/system_heap.c:401:static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+403:drivers/dma-buf/heaps/system_heap.c:412:	struct dma_buf *dmabuf;
+404:drivers/dma-buf/heaps/system_heap.c:476:	dmabuf = dma_buf_export(&exp_info);
+405:drivers/dma-buf/udmabuf.c:94:static int mmap_udmabuf(struct dma_buf *buf, struct vm_area_struct *vma)
+406:drivers/dma-buf/udmabuf.c:107:static int vmap_udmabuf(struct dma_buf *buf, struct iosys_map *map)
+407:drivers/dma-buf/udmabuf.c:122:static void vunmap_udmabuf(struct dma_buf *buf, struct iosys_map *map)
+408:drivers/dma-buf/udmabuf.c:131:static struct sg_table *get_sg_table(struct device *dev, struct dma_buf *buf,
+409:drivers/dma-buf/udmabuf.c:148:	ret = dma_map_sgtable(dev, sg, direction, DMA_ATTR_SKIP_CPU_SYNC);
+411:drivers/dma-buf/udmabuf.c:168:static struct sg_table *map_udmabuf(struct dma_buf_attachment *at,
+412:drivers/dma-buf/udmabuf.c:174:static void unmap_udmabuf(struct dma_buf_attachment *at,
+413:drivers/dma-buf/udmabuf.c:210:static void release_udmabuf(struct dma_buf *buf)
+414:drivers/dma-buf/udmabuf.c:222:static int begin_cpu_udmabuf(struct dma_buf *buf,
+415:drivers/dma-buf/udmabuf.c:241:	dma_sync_sgtable_for_cpu(dev, ubuf->sg, direction);
+416:drivers/dma-buf/udmabuf.c:245:static int end_cpu_udmabuf(struct dma_buf *buf,
+417:drivers/dma-buf/udmabuf.c:254:	dma_sync_sgtable_for_device(dev, ubuf->sg, direction);
+418:drivers/dma-buf/udmabuf.c:258:static const struct dma_buf_ops udmabuf_ops = {
+419:drivers/dma-buf/udmabuf.c:259:	.map_dma_buf	   = map_udmabuf,
+420:drivers/dma-buf/udmabuf.c:260:	.unmap_dma_buf	   = unmap_udmabuf,
+421:drivers/dma-buf/udmabuf.c:290:static struct dma_buf *export_udmabuf(struct udmabuf *ubuf,
+422:drivers/dma-buf/udmabuf.c:301:	return dma_buf_export(&exp_info);
+423:drivers/dma-buf/udmabuf.c:358:	struct dma_buf *dmabuf;
+424:drivers/dma-buf/udmabuf.c:430:	 * If the following dma_buf_fd() fails, dma_buf_put() cleans up both the
+425:drivers/dma-buf/udmabuf.c:434:	ret = dma_buf_fd(dmabuf, flags);
+426:drivers/dma-buf/udmabuf.c:436:		dma_buf_put(dmabuf);
+456:drivers/dma/altera-msgdma.c:655: * msgdma_alloc_chan_resources - Allocate channel resources
+457:drivers/dma/altera-msgdma.c:660:static int msgdma_alloc_chan_resources(struct dma_chan *dchan)
+459:drivers/dma/altera-msgdma.c:892:	dma_dev->device_alloc_chan_resources = msgdma_alloc_chan_resources;
+480:drivers/dma/amd/ptdma/ptdma-dev.c:207:	cmd_q->qbase = dma_alloc_coherent(dev, cmd_q->qsize,
+507:drivers/dma/amd/qdma/qdma.c:435:static int qdma_alloc_queues(struct qdma_device *qdev,
+509:drivers/dma/amd/qdma/qdma.c:522:	ret = qdma_alloc_queues(qdev, DMA_MEM_TO_DEV);
+510:drivers/dma/amd/qdma/qdma.c:528:	ret = qdma_alloc_queues(qdev, DMA_DEV_TO_MEM);
+514:drivers/dma/amd/qdma/qdma.c:555: * qdma_alloc_queue_resources() - Allocate queue resources
+515:drivers/dma/amd/qdma/qdma.c:558:static int qdma_alloc_queue_resources(struct dma_chan *chan)
+516:drivers/dma/amd/qdma/qdma.c:573:	queue->desc_base = dma_alloc_coherent(pdata->dma_dev, size,
+522:drivers/dma/amd/qdma/qdma.c:1106:	qdev->dma_dev.device_alloc_chan_resources = qdma_alloc_queue_resources;
+563:drivers/dma/at_hdmac.c:1196:		goto err_free_dma_buf;
+564:drivers/dma/at_hdmac.c:1234:err_free_dma_buf:
+599:drivers/dma/at_xdmac.c:2215:			 * suspend state of channels set though dmaengine API.
+614:drivers/dma/bcm-sba-raid.c:1469:	sba->resp_base = dma_alloc_coherent(sba->mbox_dev,
+615:drivers/dma/bcm-sba-raid.c:1475:	sba->cmds_base = dma_alloc_coherent(sba->mbox_dev,
+629:drivers/dma/bcm2835-dma.c:483:static int bcm2835_dma_alloc_chan_resources(struct dma_chan *chan)
+637:drivers/dma/bcm2835-dma.c:918:	od->ddev.device_alloc_chan_resources = bcm2835_dma_alloc_chan_resources;
+639:drivers/dma/bcm2835-dma.c:939:	od->zero_page = dma_map_page_attrs(od->ddev.dev, ZERO_PAGE(0), 0,
+657:drivers/dma/dma-jz4780.c:759:static int jz4780_dma_alloc_chan_resources(struct dma_chan *chan)
+660:drivers/dma/dma-jz4780.c:928:	dd->device_alloc_chan_resources = jz4780_dma_alloc_chan_resources;
+687:drivers/dma/dmaengine.c:533:enum dma_status dma_sync_wait(struct dma_chan *chan, dma_cookie_t cookie)
+688:drivers/dma/dmaengine.c:536:	unsigned long dma_sync_wait_timeout = jiffies + msecs_to_jiffies(5000);
+691:drivers/dma/dmaengine.c:541:		if (time_after_eq(jiffies, dma_sync_wait_timeout)) {
+692:drivers/dma/dmaengine.c:552:EXPORT_SYMBOL(dma_sync_wait);
+707:drivers/dma/dmaengine.c:952: * devm_dma_request_chan - try to allocate an exclusive slave channel
+708:drivers/dma/dmaengine.c:961:struct dma_chan *devm_dma_request_chan(struct device *dev, const char *name)
+710:drivers/dma/dmaengine.c:970:	ret = devm_add_action_or_reset(dev, dmaenginem_release_channel, chan);
+711:drivers/dma/dmaengine.c:976:EXPORT_SYMBOL_GPL(devm_dma_request_chan);
+748:drivers/dma/dmaengine.c:1361:	return devm_add_action_or_reset(device->dev, dmaenginem_async_device_unregister, device);
+783:drivers/dma/dmaengine.c:1584:	unsigned long dma_sync_wait_timeout = jiffies + msecs_to_jiffies(5000);
+784:drivers/dma/dmaengine.c:1590:		if (time_after_eq(jiffies, dma_sync_wait_timeout)) {
+785:drivers/dma/dmaengine.c:1598:	return dma_sync_wait(tx->chan, tx->cookie);
+821:drivers/dma/dmatest.c:766:			um->addr[i] = dma_map_page(dma_dev, pg, pg_off,
+822:drivers/dma/dmatest.c:784:			dsts[i] = dma_map_page(dma_dev, pg, pg_off, um->len,
+823:drivers/dma/dmatest.c:839:			status = dma_sync_wait(chan, cookie);
+842:drivers/dma/dw-edma/dw-edma-core.c:50:dw_edma_alloc_desc(struct dw_edma_chan *chan, size_t nburst)
+844:drivers/dma/dw-edma/dw-edma-core.c:459:	desc = dw_edma_alloc_desc(chan, cnt);
+852:drivers/dma/dw-edma/dw-edma-core.c:859:static int dw_edma_alloc_chan_resources(struct dma_chan *dchan)
+854:drivers/dma/dw-edma/dw-edma-core.c:1008:	dma->device_alloc_chan_resources = dw_edma_alloc_chan_resources;
+858:drivers/dma/dw-edma/dw-edma-pcie.c:73:	enum dw_edma_map_format		mf;
+892:drivers/dma/ep93xx_dma.c:916: * ep93xx_dma_alloc_chan_resources - allocate resources for the channel
+893:drivers/dma/ep93xx_dma.c:923:static int ep93xx_dma_alloc_chan_resources(struct dma_chan *chan)
+903:drivers/dma/ep93xx_dma.c:1518:	dma_dev->device_alloc_chan_resources = ep93xx_dma_alloc_chan_resources;
+908:drivers/dma/fsl-dpaa2-qdma/dpaa2-qdma.c:29:static int dpaa2_qdma_alloc_chan_resources(struct dma_chan *chan)
+915:drivers/dma/fsl-dpaa2-qdma/dpaa2-qdma.c:735:		dpaa2_qdma_alloc_chan_resources;
+922:drivers/dma/fsl-edma-common.c:324:	fsl_chan->dma_dev_addr = dma_map_resource(dev, addr, size, dma_dir, 0);
+923:drivers/dma/fsl-edma-common.c:562:static struct fsl_edma_desc *fsl_edma_alloc_desc(struct fsl_edma_chan *fsl_chan,
+925:drivers/dma/fsl-edma-common.c:597:	dma_addr_t dma_buf_next;
+926:drivers/dma/fsl-edma-common.c:611:	fsl_desc = fsl_edma_alloc_desc(fsl_chan, sg_len);
+927:drivers/dma/fsl-edma-common.c:617:	dma_buf_next = dma_addr;
+928:drivers/dma/fsl-edma-common.c:639:		if (dma_buf_next >= dma_addr + buf_len)
+929:drivers/dma/fsl-edma-common.c:640:			dma_buf_next = dma_addr;
+930:drivers/dma/fsl-edma-common.c:646:			src_addr = dma_buf_next;
+931:drivers/dma/fsl-edma-common.c:654:			dst_addr = dma_buf_next;
+932:drivers/dma/fsl-edma-common.c:670:		dma_buf_next += period_len;
+934:drivers/dma/fsl-edma-common.c:695:	fsl_desc = fsl_edma_alloc_desc(fsl_chan, sg_len);
+936:drivers/dma/fsl-edma-common.c:790:	fsl_desc = fsl_edma_alloc_desc(fsl_chan, 1);
+937:drivers/dma/fsl-edma-common.c:842:int fsl_edma_alloc_chan_resources(struct dma_chan *chan)
+943:drivers/dma/fsl-edma-common.h:508:int fsl_edma_alloc_chan_resources(struct dma_chan *chan);
+947:drivers/dma/fsl-edma-main.c:842:		= fsl_edma_alloc_chan_resources;
+951:drivers/dma/fsl-qdma.c:486:*fsl_qdma_alloc_queue_resources(struct platform_device *pdev,
+954:drivers/dma/fsl-qdma.c:1069:static int fsl_qdma_alloc_chan_resources(struct dma_chan *chan)
+955:drivers/dma/fsl-qdma.c:1194:	fsl_qdma->queue = fsl_qdma_alloc_queue_resources(pdev, fsl_qdma);
+958:drivers/dma/fsl-qdma.c:1221:		fsl_qdma_alloc_chan_resources;
+982:drivers/dma/fsldma.c:454: * fsl_dma_alloc_descriptor - Allocate descriptor from channel's DMA pool.
+983:drivers/dma/fsldma.c:459:static struct fsl_desc_sw *fsl_dma_alloc_descriptor(struct fsldma_chan *chan)
+988:drivers/dma/fsldma.c:683: * fsl_dma_alloc_chan_resources - Allocate resources for DMA channel.
+989:drivers/dma/fsldma.c:690:static int fsl_dma_alloc_chan_resources(struct dma_chan *dchan)
+1001:drivers/dma/fsldma.c:779:		new = fsl_dma_alloc_descriptor(chan);
+1007:drivers/dma/fsldma.c:1245:	fdev->common.device_alloc_chan_resources = fsl_dma_alloc_chan_resources;
+1018:drivers/dma/hisi_dma.c:583:static int hisi_dma_alloc_qps_mem(struct hisi_dma_dev *hdma_dev)
+1019:drivers/dma/hisi_dma.c:778:	ret = hisi_dma_alloc_qps_mem(hdma_dev);
+1024:drivers/dma/hsu/hsu.c:244:static struct hsu_dma_desc *hsu_dma_alloc_desc(unsigned int nents)
+1026:drivers/dma/hsu/hsu.c:279:	desc = hsu_dma_alloc_desc(sg_len);
+1046:drivers/dma/idxd/device.c:126:	wq->compls = dma_alloc_coherent(dev, wq->compls_size, &wq->compls_addr, GFP_KERNEL);
+1049:drivers/dma/idxd/device.c:785:	 * Address needs to be page aligned. However, dma_alloc_coherent() provides
+1050:drivers/dma/idxd/device.c:788:	addr = dma_alloc_coherent(dev, size, &dma_addr, GFP_KERNEL);
+1060:drivers/dma/idxd/dma.c:135:static int idxd_dma_alloc_chan_resources(struct dma_chan *chan)
+1063:drivers/dma/idxd/dma.c:241:	dma->device_alloc_chan_resources = idxd_dma_alloc_chan_resources;
+1073:drivers/dma/idxd/dma.c:378:	.probe = idxd_dmaengine_drv_probe,
+1074:drivers/dma/idxd/dma.c:379:	.remove = idxd_dmaengine_drv_remove,

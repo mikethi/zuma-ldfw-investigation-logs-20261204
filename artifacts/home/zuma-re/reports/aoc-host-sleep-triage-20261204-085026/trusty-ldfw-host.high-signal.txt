@@ -1,0 +1,500 @@
+1:SECTION: trusty-ldfw-host
+2:PATTERN: ldfw|lwiz|win32t|secure_camera|trusty|TIPC|tipc|smc_read_response|smc.*call|riscv|RISC-V
+8:arch/arm64/boot/dts/amd/elba-flash-parts.dtsi:48:			label = "goldfw";
+10:arch/arm64/boot/dts/exynos/google/gs201.dtsi:917:	trusty: trusty {
+11:arch/arm64/boot/dts/exynos/google/gs201.dtsi:918:		compatible = "android,trusty-smc-v1";
+12:arch/arm64/boot/dts/exynos/google/gs201.dtsi:922:			compatible = "android,trusty-irq-v1";
+13:arch/arm64/boot/dts/exynos/google/gs201.dtsi:928:			compatible = "android,trusty-log-v1";
+14:arch/arm64/boot/dts/exynos/google/gs201.dtsi:932:			compatible = "android,trusty-virtio-v1";
+15:arch/arm64/boot/dts/exynos/google/zumapro-tegu.dts:885:&trusty {
+16:arch/arm64/boot/dts/exynos/google/zumapro.dtsi:599:	trusty: trusty {
+17:arch/arm64/boot/dts/exynos/google/zumapro.dtsi:600:		compatible = "android,trusty-smc-v1";
+18:arch/arm64/boot/dts/exynos/google/zumapro.dtsi:604:			compatible = "android,trusty-irq-v1";
+19:arch/arm64/boot/dts/exynos/google/zumapro.dtsi:610:			compatible = "android,trusty-log-v1";
+20:arch/arm64/boot/dts/exynos/google/zumapro.dtsi:614:			compatible = "android,trusty-virtio-v1";
+29:drivers/Kconfig:233:source "drivers/trusty/Kconfig"
+30:drivers/Makefile:186:obj-$(CONFIG_TRUSTY)		+= trusty/
+39:drivers/acpi/riscv/cpuidle.c:55:		if (!riscv_sbi_suspend_state_is_valid(state)) {
+40:drivers/acpi/riscv/cpuidle.c:74:		return CPU_PM_CPU_IDLE_ENTER_PARAM(riscv_sbi_hart_suspend,
+41:drivers/acpi/riscv/cpuidle.c:78:		return CPU_PM_CPU_IDLE_ENTER_RETENTION_PARAM(riscv_sbi_hart_suspend,
+234:drivers/cpuidle/cpuidle-riscv-sbi.c:85:		return CPU_PM_CPU_IDLE_ENTER_PARAM(riscv_sbi_hart_suspend, idx, state);
+235:drivers/cpuidle/cpuidle-riscv-sbi.c:87:		return CPU_PM_CPU_IDLE_ENTER_RETENTION_PARAM(riscv_sbi_hart_suspend,
+236:drivers/cpuidle/cpuidle-riscv-sbi.c:118:	ret = riscv_sbi_hart_suspend(state) ? -1 : idx;
+238:drivers/cpuidle/cpuidle-riscv-sbi.c:193:	int err = of_property_read_u32(np, "riscv,sbi-suspend-param", state);
+239:drivers/cpuidle/cpuidle-riscv-sbi.c:196:		pr_warn("%pOF missing riscv,sbi-suspend-param property\n", np);
+240:drivers/cpuidle/cpuidle-riscv-sbi.c:200:	if (!riscv_sbi_suspend_state_is_valid(*state)) {
+267:drivers/firmware/qcom/qcom_scm-smc.c:61:static void fill_wq_resume_args(struct arm_smccc_args *resume, u32 smc_call_ctx)
+268:drivers/firmware/qcom/qcom_scm-smc.c:71:	resume->args[2] = smc_call_ctx;
+272:drivers/firmware/qcom/qcom_scm-smc.c:118:			trace_scm_waitq_resume(smc_call_ctx);
+273:drivers/firmware/qcom/qcom_scm-smc.c:119:			fill_wq_resume_args(&resume, smc_call_ctx);
+300:drivers/gpu/drm/i915/gt/intel_execlists_submission.c:2838:	/* Once more for luck and our trusty paranoia */
+472:drivers/infiniband/ulp/ipoib/ipoib_main.c:1156:		    (header->proto != htons(ETH_P_TIPC))) {
+473:drivers/infiniband/ulp/ipoib/ipoib_main.c:1177:	case htons(ETH_P_TIPC):
+537:drivers/iommu/msm_iommu_hw-8xxx.h:438:#define SET_TIPCF(b, c, v)	 SET_CONTEXT_FIELD(b, c, ACTLR, TIPCF, v)
+538:drivers/iommu/msm_iommu_hw-8xxx.h:628:#define GET_TIPCF(b, c)	        GET_CONTEXT_FIELD(b, c, ACTLR, TIPCF)
+539:drivers/iommu/msm_iommu_hw-8xxx.h:997:#define TIPCF              (TIPCF_MASK              << TIPCF_SHIFT)
+540:drivers/iommu/msm_iommu_hw-8xxx.h:1458:#define TIPCF_MASK                       0x01
+541:drivers/iommu/msm_iommu_hw-8xxx.h:1662:#define TIPCF_SHIFT                    15
+609:drivers/iommu/riscv/iommu-pci.c:120:	.probe = riscv_iommu_pci_probe,
+610:drivers/iommu/riscv/iommu-pci.c:121:	.remove = riscv_iommu_pci_remove,
+638:drivers/iommu/riscv/iommu-platform.c:172:static struct platform_driver riscv_iommu_platform_driver = {
+639:drivers/iommu/riscv/iommu-platform.c:173:	.probe = riscv_iommu_platform_probe,
+640:drivers/iommu/riscv/iommu-platform.c:174:	.remove = riscv_iommu_platform_remove,
+643:drivers/iommu/riscv/iommu-platform.c:178:		.of_match_table = riscv_iommu_of_match,
+645:drivers/iommu/riscv/iommu-platform.c:184:builtin_platform_driver(riscv_iommu_platform_driver);
+1097:drivers/net/bonding/bond_main.c:232:		.key_id = FLOW_DISSECTOR_KEY_TIPC,
+1098:drivers/net/bonding/bond_main.c:233:		.offset = offsetof(struct flow_keys, addrs.tipckey),
+1099:drivers/net/ethernet/amd/pds_core/devlink.c:202:	"fw.goldfw",
+1100:drivers/net/ethernet/microsoft/mana/shm_channel.c:91:static int mana_smc_read_response(struct shm_channel *sc, u32 msg_type,
+1101:drivers/net/ethernet/microsoft/mana/shm_channel.c:240:	err = mana_smc_read_response(sc, SMC_MSG_TYPE_ESTABLISH_HWC,
+1102:drivers/net/ethernet/microsoft/mana/shm_channel.c:278:	err = mana_smc_read_response(sc, SMC_MSG_TYPE_DESTROY_HWC,
+1291:drivers/soc/google/gsa.c:15: * com.android.trusty.gsa.hwmgr.aoc, as in Google's kernels, when the
+1292:drivers/soc/google/gsa.c:63:#include <linux/trusty/trusty_ipc.h>
+1293:drivers/soc/google/gsa.c:116:#define HWMGR_AOC_PORT			"com.android.trusty.gsa.hwmgr.aoc"
+1294:drivers/soc/google/gsa.c:127:	struct tipc_chan *chan;
+1295:drivers/soc/google/gsa.c:406:static struct tipc_msg_buf *gsa_tz_handle_msg(void *data,
+1296:drivers/soc/google/gsa.c:407:					      struct tipc_msg_buf *rxbuf)
+1297:drivers/soc/google/gsa.c:436:static const struct tipc_chan_ops gsa_tz_ops = {
+1298:drivers/soc/google/gsa.c:444:		tipc_chan_shutdown(tz->chan);
+1299:drivers/soc/google/gsa.c:445:		tipc_chan_destroy(tz->chan);
+1300:drivers/soc/google/gsa.c:452:	struct tipc_chan *chan;
+1301:drivers/soc/google/gsa.c:455:	chan = tipc_create_channel(NULL, &gsa_tz_ops, tz);
+1302:drivers/soc/google/gsa.c:460:	ret = tipc_chan_connect(chan, HWMGR_AOC_PORT);
+1303:drivers/soc/google/gsa.c:468:		tipc_chan_shutdown(chan);
+1304:drivers/soc/google/gsa.c:476:	tipc_chan_destroy(chan);
+1305:drivers/soc/google/gsa.c:484:	struct tipc_msg_buf *txbuf;
+1306:drivers/soc/google/gsa.c:498:	txbuf = tipc_chan_get_txbuf_timeout(tz->chan,
+1307:drivers/soc/google/gsa.c:513:	ret = tipc_chan_queue_msg(tz->chan, txbuf);
+1308:drivers/soc/google/gsa.c:515:		tipc_chan_put_txbuf(tz->chan, txbuf);
+1320:drivers/trusty/Kconfig:21:	  If you build this as a module, it will be called trusty-core.
+1321:drivers/trusty/Kconfig:33:	  If you build the trusty core driver as a module, this will be part of the
+1322:drivers/trusty/Kconfig:34:	  trusty-core module.
+1323:drivers/trusty/Kconfig:47:	  If you build this as a module, it will be called trusty-log.
+1324:drivers/trusty/Kconfig:59:	  If you build this as a module, it will be called trusty-virtio.
+1325:drivers/trusty/Kconfig:68:	  If you build this as a module, it will be called trusty-ipc.
+1326:drivers/trusty/Kconfig:71:	bool "Availability of trusty_dma_buf_get_ffa_tag"
+1327:drivers/trusty/Kconfig:74:	  Whether trusty_dma_buf_get_ffa_tag is provided on this platform.
+1328:drivers/trusty/Kconfig:83:	bool "Availability of trusty_dma_buf_get_shared_mem_id"
+1329:drivers/trusty/Kconfig:86:	  Whether trusty_dma_buf_get_shared_mem_id is provided on this platform.
+1330:drivers/trusty/Kconfig:89:	  The latter can query trusty_shared_mem_id_t value allocated for a
+1331:drivers/trusty/Kconfig:90:	  given DMA buf using trusty_dma_buf_get_shared_mem_id interface.
+1332:drivers/trusty/Kconfig:96:	bool "When trusty panics, then panic the kernel"
+1333:drivers/trusty/Kconfig:102:	 If N, it will contine to run the kernel, but trusty operations will
+1334:drivers/trusty/Makefile:3:# Makefile for trusty components
+1335:drivers/trusty/Makefile:9:obj-$(CONFIG_TRUSTY)		+= trusty-core.o
+1336:drivers/trusty/Makefile:10:trusty-core-objs		+= trusty.o trusty-mem.o trusty-sched-share.o
+1337:drivers/trusty/Makefile:11:trusty-core-$(CONFIG_ARM64)	+= trusty-smc-arm64.o
+1338:drivers/trusty/Makefile:12:trusty-core-$(CONFIG_TRUSTY_IRQ)+= trusty-irq.o
+1339:drivers/trusty/Makefile:13:obj-$(CONFIG_TRUSTY_LOG)	+= trusty-log.o
+1340:drivers/trusty/Makefile:14:obj-$(CONFIG_TRUSTY_VIRTIO)	+= trusty-virtio.o
+1341:drivers/trusty/Makefile:15:obj-$(CONFIG_TRUSTY_VIRTIO_IPC)	+= trusty-ipc.o
+1342:drivers/trusty/trusty-ipc-trace.h:7:#define TRACE_SYSTEM trusty
+1343:drivers/trusty/trusty-ipc-trace.h:13:#include <uapi/linux/trusty/ipc.h>
+1344:drivers/trusty/trusty-ipc-trace.h:14:#include <linux/trusty/trusty_ipc.h>
+1345:drivers/trusty/trusty-ipc-trace.h:29:#define TIPC_CHANNEL_STATE_LIST (	\
+1346:drivers/trusty/trusty-ipc-trace.h:30:	tipc_state(DISCONNECTED)	\
+1347:drivers/trusty/trusty-ipc-trace.h:31:	tipc_state(CONNECTING)		\
+1348:drivers/trusty/trusty-ipc-trace.h:32:	tipc_state(CONNECTED)		\
+1349:drivers/trusty/trusty-ipc-trace.h:33:	tipc_state_end(STALE)		\
+1350:drivers/trusty/trusty-ipc-trace.h:36:#undef tipc_state
+1351:drivers/trusty/trusty-ipc-trace.h:37:#undef tipc_state_end
+1352:drivers/trusty/trusty-ipc-trace.h:39:#define tipc_state_define_enum(x)	(TRACE_DEFINE_ENUM(TIPC_##x);)
+1353:drivers/trusty/trusty-ipc-trace.h:40:#define tipc_state(x)			DELETE_PAREN(tipc_state_define_enum(x))
+1354:drivers/trusty/trusty-ipc-trace.h:41:#define tipc_state_end(x)		DELETE_PAREN(tipc_state_define_enum(x))
+1355:drivers/trusty/trusty-ipc-trace.h:43:DELETE_PAREN(TIPC_CHANNEL_STATE_LIST)
+1356:drivers/trusty/trusty-ipc-trace.h:45:#undef tipc_state
+1357:drivers/trusty/trusty-ipc-trace.h:46:#undef tipc_state_end
+1358:drivers/trusty/trusty-ipc-trace.h:48:#define tipc_state(x)		{ TIPC_##x, #x },
+1359:drivers/trusty/trusty-ipc-trace.h:49:#define tipc_state_end(x)	{ TIPC_##x, #x }
+1360:drivers/trusty/trusty-ipc-trace.h:51:#define tipc_channel_state_name(x)	\
+1361:drivers/trusty/trusty-ipc-trace.h:52:	__print_symbolic(x, DELETE_PAREN(TIPC_CHANNEL_STATE_LIST))
+1362:drivers/trusty/trusty-ipc-trace.h:54:TRACE_EVENT(trusty_ipc_connect,
+1363:drivers/trusty/trusty-ipc-trace.h:55:	TP_PROTO(struct tipc_chan *chan, const char *port),
+1364:drivers/trusty/trusty-ipc-trace.h:68:		tipc_channel_state_name(__entry->state))
+1365:drivers/trusty/trusty-ipc-trace.h:71:TRACE_EVENT(trusty_ipc_connect_end,
+1366:drivers/trusty/trusty-ipc-trace.h:72:	TP_PROTO(struct tipc_chan *chan, int err),
+1367:drivers/trusty/trusty-ipc-trace.h:85:		tipc_channel_state_name(__entry->state))
+1368:drivers/trusty/trusty-ipc-trace.h:88:#define TIPC_CHANNEL_EVENT_LIST (	\
+1369:drivers/trusty/trusty-ipc-trace.h:89:	tipc_event(CONNECTED)		\
+1370:drivers/trusty/trusty-ipc-trace.h:90:	tipc_event(DISCONNECTED)	\
+1371:drivers/trusty/trusty-ipc-trace.h:91:	tipc_event_end(SHUTDOWN)	\
+1372:drivers/trusty/trusty-ipc-trace.h:94:#undef tipc_event
+1373:drivers/trusty/trusty-ipc-trace.h:95:#undef tipc_event_end
+1374:drivers/trusty/trusty-ipc-trace.h:97:#define tipc_event_define_enum(x)	(TRACE_DEFINE_ENUM(TIPC_CHANNEL_##x);)
+1375:drivers/trusty/trusty-ipc-trace.h:98:#define tipc_event(x)			DELETE_PAREN(tipc_event_define_enum(x))
+1376:drivers/trusty/trusty-ipc-trace.h:99:#define tipc_event_end(x)		DELETE_PAREN(tipc_event_define_enum(x))
+1377:drivers/trusty/trusty-ipc-trace.h:101:DELETE_PAREN(TIPC_CHANNEL_EVENT_LIST)
+1378:drivers/trusty/trusty-ipc-trace.h:103:#undef tipc_event
+1379:drivers/trusty/trusty-ipc-trace.h:104:#undef tipc_event_end
+1380:drivers/trusty/trusty-ipc-trace.h:106:#define tipc_event(x)		{ TIPC_CHANNEL_##x, #x },
+1381:drivers/trusty/trusty-ipc-trace.h:107:#define tipc_event_end(x)	{ TIPC_CHANNEL_##x, #x }
+1382:drivers/trusty/trusty-ipc-trace.h:109:#define tipc_channel_event_name(x)	\
+1383:drivers/trusty/trusty-ipc-trace.h:110:	__print_symbolic(x, DELETE_PAREN(TIPC_CHANNEL_EVENT_LIST))
+1384:drivers/trusty/trusty-ipc-trace.h:112:TRACE_EVENT(trusty_ipc_handle_event,
+1385:drivers/trusty/trusty-ipc-trace.h:113:	TP_PROTO(struct tipc_chan *chan, u32 event_id),
+1386:drivers/trusty/trusty-ipc-trace.h:126:		tipc_channel_event_name(__entry->event_id))
+1387:drivers/trusty/trusty-ipc-trace.h:129:TRACE_EVENT(trusty_ipc_write,
+1388:drivers/trusty/trusty-ipc-trace.h:130:	TP_PROTO(struct tipc_chan *chan,
+1389:drivers/trusty/trusty-ipc-trace.h:132:		struct tipc_msg_buf *txbuf,
+1390:drivers/trusty/trusty-ipc-trace.h:133:		struct trusty_shm *shm),
+1391:drivers/trusty/trusty-ipc-trace.h:162:TRACE_EVENT(trusty_ipc_read,
+1392:drivers/trusty/trusty-ipc-trace.h:163:	TP_PROTO(struct tipc_chan *chan),
+1393:drivers/trusty/trusty-ipc-trace.h:176:TRACE_EVENT(trusty_ipc_read_end,
+1394:drivers/trusty/trusty-ipc-trace.h:177:	TP_PROTO(struct tipc_chan *chan,
+1395:drivers/trusty/trusty-ipc-trace.h:179:		trusty_shared_mem_id_t buf_id,
+1396:drivers/trusty/trusty-ipc-trace.h:201:TRACE_EVENT(trusty_ipc_poll,
+1397:drivers/trusty/trusty-ipc-trace.h:202:	TP_PROTO(struct tipc_chan *chan,
+1398:drivers/trusty/trusty-ipc-trace.h:220: * tracepoint when a message buffer is received from trusty
+1399:drivers/trusty/trusty-ipc-trace.h:223:TRACE_EVENT(trusty_ipc_rx,
+1400:drivers/trusty/trusty-ipc-trace.h:224:	TP_PROTO(struct tipc_chan *chan, struct tipc_msg_buf *rxbuf),
+1401:drivers/trusty/trusty-ipc-trace.h:244:#define TRACE_INCLUDE_FILE trusty-ipc-trace
+1402:drivers/trusty/trusty-ipc.c:27:#include <linux/trusty/trusty.h>
+1403:drivers/trusty/trusty-ipc.c:28:#include <linux/trusty/trusty_ipc.h>
+1404:drivers/trusty/trusty-ipc.c:30:#include <uapi/linux/trusty/ipc.h>
+1405:drivers/trusty/trusty-ipc.c:32:#include "trusty-ipc-trace.h"
+1406:drivers/trusty/trusty-ipc.c:45:#define TIPC_CTRL_ADDR			53
+1407:drivers/trusty/trusty-ipc.c:46:#define TIPC_ANY_ADDR			0xFFFFFFFF
+1408:drivers/trusty/trusty-ipc.c:48:#define TIPC_MIN_LOCAL_ADDR		1024
+1409:drivers/trusty/trusty-ipc.c:51:#define TIPC_IOC32_CONNECT	_IOW(TIPC_IOC_MAGIC, 0x80, compat_uptr_t)
+1410:drivers/trusty/trusty-ipc.c:54:struct tipc_virtio_dev;
+1411:drivers/trusty/trusty-ipc.c:56:struct tipc_dev_config {
+1412:drivers/trusty/trusty-ipc.c:62:struct tipc_shm {
+1413:drivers/trusty/trusty-ipc.c:63:	trusty_shared_mem_id_t obj_id;
+1414:drivers/trusty/trusty-ipc.c:68:struct tipc_msg_hdr {
+1415:drivers/trusty/trusty-ipc.c:78:enum tipc_ctrl_msg_types {
+1416:drivers/trusty/trusty-ipc.c:79:	TIPC_CTRL_MSGTYPE_GO_ONLINE = 1,
+1417:drivers/trusty/trusty-ipc.c:80:	TIPC_CTRL_MSGTYPE_GO_OFFLINE,
+1418:drivers/trusty/trusty-ipc.c:81:	TIPC_CTRL_MSGTYPE_CONN_REQ,
+1419:drivers/trusty/trusty-ipc.c:82:	TIPC_CTRL_MSGTYPE_CONN_RSP,
+1420:drivers/trusty/trusty-ipc.c:83:	TIPC_CTRL_MSGTYPE_DISC_REQ,
+1421:drivers/trusty/trusty-ipc.c:84:	TIPC_CTRL_MSGTYPE_RELEASE,
+1422:drivers/trusty/trusty-ipc.c:87:struct tipc_ctrl_msg {
+1423:drivers/trusty/trusty-ipc.c:93:struct tipc_conn_req_body {
+1424:drivers/trusty/trusty-ipc.c:97:struct tipc_conn_rsp_body {
+1425:drivers/trusty/trusty-ipc.c:105:struct tipc_disc_req_body {
+1426:drivers/trusty/trusty-ipc.c:109:struct tipc_release_body {
+1427:drivers/trusty/trusty-ipc.c:110:	trusty_shared_mem_id_t id;
+1428:drivers/trusty/trusty-ipc.c:113:struct tipc_cdev_node {
+1429:drivers/trusty/trusty-ipc.c:119:enum tipc_device_state {
+1430:drivers/trusty/trusty-ipc.c:125:struct tipc_virtio_dev {
+1431:drivers/trusty/trusty-ipc.c:138:	enum tipc_device_state state;
+1432:drivers/trusty/trusty-ipc.c:139:	struct tipc_cdev_node cdev_node;
+1433:drivers/trusty/trusty-ipc.c:146:enum tipc_chan_state {
+1434:drivers/trusty/trusty-ipc.c:147:	TIPC_DISCONNECTED = 0,
+1435:drivers/trusty/trusty-ipc.c:148:	TIPC_CONNECTING,
+1436:drivers/trusty/trusty-ipc.c:149:	TIPC_CONNECTED,
+1437:drivers/trusty/trusty-ipc.c:150:	TIPC_STALE,
+1438:drivers/trusty/trusty-ipc.c:153:struct tipc_chan {
+1439:drivers/trusty/trusty-ipc.c:156:	enum tipc_chan_state state;
+1440:drivers/trusty/trusty-ipc.c:157:	struct tipc_virtio_dev *vds;
+1441:drivers/trusty/trusty-ipc.c:158:	const struct tipc_chan_ops *ops;
+1442:drivers/trusty/trusty-ipc.c:167:struct tipc_shared_handle {
+1443:drivers/trusty/trusty-ipc.c:169:	struct tipc_shm tipc;
+1444:drivers/trusty/trusty-ipc.c:170:	struct tipc_virtio_dev *vds;
+1445:drivers/trusty/trusty-ipc.c:175:	 * trusty_shared_mem_id_t.
+1446:drivers/trusty/trusty-ipc.c:181:static struct class *tipc_class;
+1447:drivers/trusty/trusty-ipc.c:182:static unsigned int tipc_major;
+1448:drivers/trusty/trusty-ipc.c:186:static DEFINE_IDR(tipc_devices);
+1449:drivers/trusty/trusty-ipc.c:187:static DEFINE_MUTEX(tipc_devices_lock);
+1450:drivers/trusty/trusty-ipc.c:191:	trusty_shared_mem_id_t *id) = NULL;
+1451:drivers/trusty/trusty-ipc.c:193:static inline u64 trusty_dma_buf_get_ffa_tag(struct dma_buf *dma_buf)
+1452:drivers/trusty/trusty-ipc.c:198:static int trusty_dma_buf_get_shared_mem_id(struct dma_buf *dma_buf,
+1453:drivers/trusty/trusty-ipc.c:199:					    trusty_shared_mem_id_t *id)
+1454:drivers/trusty/trusty-ipc.c:225:static struct tipc_msg_buf *vds_alloc_msg_buf(struct tipc_virtio_dev *vds,
+1455:drivers/trusty/trusty-ipc.c:229:	struct tipc_msg_buf *mb;
+1456:drivers/trusty/trusty-ipc.c:234:	mb = kzalloc(sizeof(struct tipc_msg_buf), GFP_KERNEL);
+1457:drivers/trusty/trusty-ipc.c:244:	ret = trusty_share_memory_compat(vds->vdev->dev.parent->parent,
+1458:drivers/trusty/trusty-ipc.c:247:		dev_err(&vds->vdev->dev, "trusty_share_memory failed: %d\n",
+1459:drivers/trusty/trusty-ipc.c:264:static void vds_free_msg_buf(struct tipc_virtio_dev *vds,
+1460:drivers/trusty/trusty-ipc.c:265:			     struct tipc_msg_buf *mb)
+1461:drivers/trusty/trusty-ipc.c:269:	ret = trusty_reclaim_memory(vds->vdev->dev.parent->parent, mb->buf_id,
+1462:drivers/trusty/trusty-ipc.c:273:			"trusty_revoke_memory failed: %d txbuf %lld\n",
+1463:drivers/trusty/trusty-ipc.c:277:		 * It is not safe to free this memory if trusty_revoke_memory
+1464:drivers/trusty/trusty-ipc.c:286:static void vds_free_msg_buf_list(struct tipc_virtio_dev *vds,
+1465:drivers/trusty/trusty-ipc.c:289:	struct tipc_msg_buf *mb = NULL;
+1466:drivers/trusty/trusty-ipc.c:291:	mb = list_first_entry_or_null(list, struct tipc_msg_buf, node);
+1467:drivers/trusty/trusty-ipc.c:295:		mb = list_first_entry_or_null(list, struct tipc_msg_buf, node);
+1468:drivers/trusty/trusty-ipc.c:299:static inline void mb_reset(struct tipc_msg_buf *mb)
+1469:drivers/trusty/trusty-ipc.c:305:static inline void mb_reset_read(struct tipc_msg_buf *mb)
+1470:drivers/trusty/trusty-ipc.c:312:	struct tipc_virtio_dev *vds =
+1471:drivers/trusty/trusty-ipc.c:313:		container_of(kref, struct tipc_virtio_dev, refcount);
+1472:drivers/trusty/trusty-ipc.c:327:	struct tipc_chan *ch = container_of(kref, struct tipc_chan, refcount);
+1473:drivers/trusty/trusty-ipc.c:336:static bool _put_txbuf_locked(struct tipc_virtio_dev *vds,
+1474:drivers/trusty/trusty-ipc.c:337:			      struct tipc_msg_buf *mb)
+1475:drivers/trusty/trusty-ipc.c:343:static struct tipc_msg_buf *_get_txbuf_locked(struct tipc_virtio_dev *vds)
+1476:drivers/trusty/trusty-ipc.c:345:	struct tipc_msg_buf *mb;
+1477:drivers/trusty/trusty-ipc.c:353:				      struct tipc_msg_buf, node);
+1478:drivers/trusty/trusty-ipc.c:371:static struct tipc_msg_buf *_vds_get_txbuf(struct tipc_virtio_dev *vds)
+1479:drivers/trusty/trusty-ipc.c:373:	struct tipc_msg_buf *mb;
+1480:drivers/trusty/trusty-ipc.c:382:static void vds_put_txbuf(struct tipc_virtio_dev *vds, struct tipc_msg_buf *mb)
+1481:drivers/trusty/trusty-ipc.c:390:static struct tipc_msg_buf *vds_get_txbuf(struct tipc_virtio_dev *vds,
+1482:drivers/trusty/trusty-ipc.c:393:	struct tipc_msg_buf *mb;
+1483:drivers/trusty/trusty-ipc.c:430:	mb_put_data(mb, sizeof(struct tipc_msg_hdr));
+1484:drivers/trusty/trusty-ipc.c:435:static int vds_queue_txbuf(struct tipc_virtio_dev *vds,
+1485:drivers/trusty/trusty-ipc.c:436:			   struct tipc_msg_buf *mb)
+1486:drivers/trusty/trusty-ipc.c:458:static int vds_add_channel(struct tipc_virtio_dev *vds,
+1487:drivers/trusty/trusty-ipc.c:459:			   struct tipc_chan *chan)
+1488:drivers/trusty/trusty-ipc.c:466:				TIPC_MIN_LOCAL_ADDR, TIPC_ANY_ADDR - 1,
+1489:drivers/trusty/trusty-ipc.c:481:static void vds_del_channel(struct tipc_virtio_dev *vds,
+1490:drivers/trusty/trusty-ipc.c:482:			    struct tipc_chan *chan)
+1491:drivers/trusty/trusty-ipc.c:494:static struct tipc_chan *vds_lookup_channel(struct tipc_virtio_dev *vds,
+1492:drivers/trusty/trusty-ipc.c:498:	struct tipc_chan *chan = NULL;
+1493:drivers/trusty/trusty-ipc.c:501:	if (addr == TIPC_ANY_ADDR) {
+1494:drivers/trusty/trusty-ipc.c:515:static struct tipc_chan *vds_create_channel(struct tipc_virtio_dev *vds,
+1495:drivers/trusty/trusty-ipc.c:516:					    const struct tipc_chan_ops *ops,
+1496:drivers/trusty/trusty-ipc.c:520:	struct tipc_chan *chan = NULL;
+1497:drivers/trusty/trusty-ipc.c:538:	chan->state = TIPC_DISCONNECTED;
+1498:drivers/trusty/trusty-ipc.c:550:static void fill_msg_hdr(struct tipc_msg_buf *mb, u32 src, u32 dst)
+1499:drivers/trusty/trusty-ipc.c:552:	struct tipc_msg_hdr *hdr = mb_get_data(mb, sizeof(*hdr));
+1500:drivers/trusty/trusty-ipc.c:562:static int tipc_shared_handle_new(struct tipc_shared_handle **shared_handle,
+1501:drivers/trusty/trusty-ipc.c:563:				  struct tipc_virtio_dev *vds)
+1502:drivers/trusty/trusty-ipc.c:565:	struct tipc_shared_handle *out = kzalloc(sizeof(*out), GFP_KERNEL);
+1503:drivers/trusty/trusty-ipc.c:576:static struct device *tipc_shared_handle_dev(struct tipc_shared_handle
+1504:drivers/trusty/trusty-ipc.c:582:static bool is_same_memory_region(struct tipc_shared_handle *h1,
+1505:drivers/trusty/trusty-ipc.c:583:				  struct tipc_shared_handle *h2)
+1506:drivers/trusty/trusty-ipc.c:585:	return h1->tipc.obj_id == h2->tipc.obj_id &&
+1507:drivers/trusty/trusty-ipc.c:586:			h1->tipc.size == h2->tipc.size &&
+1508:drivers/trusty/trusty-ipc.c:587:			h1->tipc.tag == h2->tipc.tag &&
+1509:drivers/trusty/trusty-ipc.c:592:static bool dma_buf_owns_shared_mem_id(struct tipc_shared_handle *h)
+1510:drivers/trusty/trusty-ipc.c:598:static void tipc_shared_handle_register(struct tipc_shared_handle
+1511:drivers/trusty/trusty-ipc.c:601:	struct tipc_virtio_dev *vds = new_handle->vds;
+1512:drivers/trusty/trusty-ipc.c:609:		struct tipc_shared_handle *handle =
+1513:drivers/trusty/trusty-ipc.c:610:			rb_entry(*new, struct tipc_shared_handle, node);
+1514:drivers/trusty/trusty-ipc.c:617:		if (handle->tipc.obj_id == new_handle->tipc.obj_id) {
+1515:drivers/trusty/trusty-ipc.c:627:		if (handle->tipc.obj_id > new_handle->tipc.obj_id)
+1516:drivers/trusty/trusty-ipc.c:640:static struct tipc_shared_handle *tipc_shared_handle_take(struct tipc_virtio_dev
+1517:drivers/trusty/trusty-ipc.c:642:							  trusty_shared_mem_id_t
+1518:drivers/trusty/trusty-ipc.c:646:	struct tipc_shared_handle *out = NULL;
+1519:drivers/trusty/trusty-ipc.c:652:		struct tipc_shared_handle *handle =
+1520:drivers/trusty/trusty-ipc.c:653:			rb_entry(node, struct tipc_shared_handle, node);
+1521:drivers/trusty/trusty-ipc.c:654:		if (obj_id == handle->tipc.obj_id) {
+1522:drivers/trusty/trusty-ipc.c:658:		} else if (obj_id < handle->tipc.obj_id) {
+1523:drivers/trusty/trusty-ipc.c:670:static int tipc_shared_handle_drop(struct tipc_shared_handle *shared_handle)
+1524:drivers/trusty/trusty-ipc.c:673:	struct tipc_virtio_dev *vds = shared_handle->vds;
+1525:drivers/trusty/trusty-ipc.c:674:	struct device *dev = tipc_shared_handle_dev(shared_handle);
+1526:drivers/trusty/trusty-ipc.c:690:		WARN_ON(tipc_shared_handle_take(vds,
+1527:drivers/trusty/trusty-ipc.c:691:						shared_handle->tipc.obj_id));
+1528:drivers/trusty/trusty-ipc.c:693:		ret = trusty_reclaim_mapped_memory(dev,
+1529:drivers/trusty/trusty-ipc.c:694:						   shared_handle->tipc.obj_id);
+1530:drivers/trusty/trusty-ipc.c:720:struct tipc_chan *tipc_create_channel(struct device *dev,
+1531:drivers/trusty/trusty-ipc.c:721:				      const struct tipc_chan_ops *ops,
+1532:drivers/trusty/trusty-ipc.c:725:	struct tipc_chan *chan;
+1533:drivers/trusty/trusty-ipc.c:726:	struct tipc_virtio_dev *vds;
+1534:drivers/trusty/trusty-ipc.c:728:	mutex_lock(&tipc_devices_lock);
+1535:drivers/trusty/trusty-ipc.c:734:			mutex_unlock(&tipc_devices_lock);
+1536:drivers/trusty/trusty-ipc.c:740:	mutex_unlock(&tipc_devices_lock);
+1537:drivers/trusty/trusty-ipc.c:746:EXPORT_SYMBOL(tipc_create_channel);
+1538:drivers/trusty/trusty-ipc.c:748:struct tipc_msg_buf *tipc_chan_get_rxbuf(struct tipc_chan *chan)
+1539:drivers/trusty/trusty-ipc.c:752:EXPORT_SYMBOL(tipc_chan_get_rxbuf);
+1540:drivers/trusty/trusty-ipc.c:754:void tipc_chan_put_rxbuf(struct tipc_chan *chan, struct tipc_msg_buf *mb)
+1541:drivers/trusty/trusty-ipc.c:758:EXPORT_SYMBOL(tipc_chan_put_rxbuf);
+1542:drivers/trusty/trusty-ipc.c:760:struct tipc_msg_buf *tipc_chan_get_txbuf_timeout(struct tipc_chan *chan,
+1543:drivers/trusty/trusty-ipc.c:765:EXPORT_SYMBOL(tipc_chan_get_txbuf_timeout);
+1544:drivers/trusty/trusty-ipc.c:767:void tipc_chan_put_txbuf(struct tipc_chan *chan, struct tipc_msg_buf *mb)
+1545:drivers/trusty/trusty-ipc.c:771:EXPORT_SYMBOL(tipc_chan_put_txbuf);
+1546:drivers/trusty/trusty-ipc.c:773:int tipc_chan_queue_msg(struct tipc_chan *chan, struct tipc_msg_buf *mb)
+1547:drivers/trusty/trusty-ipc.c:779:	case TIPC_CONNECTED:
+1548:drivers/trusty/trusty-ipc.c:789:	case TIPC_DISCONNECTED:
+1549:drivers/trusty/trusty-ipc.c:790:	case TIPC_CONNECTING:
+1550:drivers/trusty/trusty-ipc.c:793:	case TIPC_STALE:
+1551:drivers/trusty/trusty-ipc.c:805:EXPORT_SYMBOL(tipc_chan_queue_msg);
+1552:drivers/trusty/trusty-ipc.c:808:int tipc_chan_connect(struct tipc_chan *chan, const char *name)
+1553:drivers/trusty/trusty-ipc.c:811:	struct tipc_ctrl_msg *msg;
+1554:drivers/trusty/trusty-ipc.c:812:	struct tipc_conn_req_body *body;
+1555:drivers/trusty/trusty-ipc.c:813:	struct tipc_msg_buf *txbuf;
+1556:drivers/trusty/trusty-ipc.c:815:	trace_trusty_ipc_connect(chan, name);
+1557:drivers/trusty/trusty-ipc.c:823:	body = (struct tipc_conn_req_body *)msg->body;
+1558:drivers/trusty/trusty-ipc.c:826:	msg->type = TIPC_CTRL_MSGTYPE_CONN_REQ;
+1559:drivers/trusty/trusty-ipc.c:834:	case TIPC_DISCONNECTED:
+1560:drivers/trusty/trusty-ipc.c:838:		fill_msg_hdr(txbuf, chan->local, TIPC_CTRL_ADDR);
+1561:drivers/trusty/trusty-ipc.c:846:			chan->state = TIPC_CONNECTING;
+1562:drivers/trusty/trusty-ipc.c:850:	case TIPC_CONNECTED:
+1563:drivers/trusty/trusty-ipc.c:851:	case TIPC_CONNECTING:
+1564:drivers/trusty/trusty-ipc.c:856:			if (chan->state == TIPC_CONNECTING)
+1565:drivers/trusty/trusty-ipc.c:862:	case TIPC_STALE:
+1566:drivers/trusty/trusty-ipc.c:875:		tipc_chan_put_txbuf(chan, txbuf); /* discard it */
+1567:drivers/trusty/trusty-ipc.c:879:EXPORT_SYMBOL(tipc_chan_connect);
+1568:drivers/trusty/trusty-ipc.c:881:int tipc_chan_shutdown(struct tipc_chan *chan)
+1569:drivers/trusty/trusty-ipc.c:884:	struct tipc_ctrl_msg *msg;
+1570:drivers/trusty/trusty-ipc.c:885:	struct tipc_disc_req_body *body;
+1571:drivers/trusty/trusty-ipc.c:886:	struct tipc_msg_buf *txbuf = NULL;
+1572:drivers/trusty/trusty-ipc.c:894:	if (chan->state == TIPC_CONNECTED || chan->state == TIPC_CONNECTING) {
+1573:drivers/trusty/trusty-ipc.c:897:		body = (struct tipc_disc_req_body *)msg->body;
+1574:drivers/trusty/trusty-ipc.c:899:		msg->type = TIPC_CTRL_MSGTYPE_DISC_REQ;
+1575:drivers/trusty/trusty-ipc.c:903:		fill_msg_hdr(txbuf, chan->local, TIPC_CTRL_ADDR);
+1576:drivers/trusty/trusty-ipc.c:914:	chan->state = TIPC_STALE;
+1577:drivers/trusty/trusty-ipc.c:919:		tipc_chan_put_txbuf(chan, txbuf);
+1578:drivers/trusty/trusty-ipc.c:924:EXPORT_SYMBOL(tipc_chan_shutdown);
+1579:drivers/trusty/trusty-ipc.c:926:void tipc_chan_destroy(struct tipc_chan *chan)
+1580:drivers/trusty/trusty-ipc.c:931:EXPORT_SYMBOL(tipc_chan_destroy);
+1581:drivers/trusty/trusty-ipc.c:935:struct tipc_dn_chan {
+1582:drivers/trusty/trusty-ipc.c:938:	struct tipc_chan *chan;
+1583:drivers/trusty/trusty-ipc.c:944:static int dn_wait_for_reply(struct tipc_dn_chan *dn, int timeout)
+1584:drivers/trusty/trusty-ipc.c:956:		dn->state = TIPC_STALE;
+1585:drivers/trusty/trusty-ipc.c:960:		if (dn->state == TIPC_CONNECTED)
+1586:drivers/trusty/trusty-ipc.c:962:		else if (dn->state == TIPC_DISCONNECTED)
+1587:drivers/trusty/trusty-ipc.c:975:static struct tipc_msg_buf *dn_handle_msg(void *data,
+1588:drivers/trusty/trusty-ipc.c:976:					  struct tipc_msg_buf *rxbuf)
+1589:drivers/trusty/trusty-ipc.c:978:	struct tipc_dn_chan *dn = data;
+1590:drivers/trusty/trusty-ipc.c:979:	struct tipc_msg_buf *newbuf = rxbuf;
+1591:drivers/trusty/trusty-ipc.c:982:	if (dn->state == TIPC_CONNECTED) {
+1592:drivers/trusty/trusty-ipc.c:983:		/* buffer received from trusty */
+1593:drivers/trusty/trusty-ipc.c:984:		trace_trusty_ipc_rx(dn->chan, rxbuf);
+1594:drivers/trusty/trusty-ipc.c:986:		newbuf = tipc_chan_get_rxbuf(dn->chan);
+1595:drivers/trusty/trusty-ipc.c:1006:static void dn_connected(struct tipc_dn_chan *dn)
+1596:drivers/trusty/trusty-ipc.c:1009:	dn->state = TIPC_CONNECTED;
+1597:drivers/trusty/trusty-ipc.c:1017:static void dn_disconnected(struct tipc_dn_chan *dn)
+1598:drivers/trusty/trusty-ipc.c:1020:	dn->state = TIPC_DISCONNECTED;
+1599:drivers/trusty/trusty-ipc.c:1031:static void dn_shutdown(struct tipc_dn_chan *dn)
+1600:drivers/trusty/trusty-ipc.c:1036:	dn->state = TIPC_STALE;
+1601:drivers/trusty/trusty-ipc.c:1049:	struct tipc_dn_chan *dn = data;
+1602:drivers/trusty/trusty-ipc.c:1050:	trace_trusty_ipc_handle_event(dn->chan, event);
+1603:drivers/trusty/trusty-ipc.c:1053:	case TIPC_CHANNEL_SHUTDOWN:
+1604:drivers/trusty/trusty-ipc.c:1057:	case TIPC_CHANNEL_DISCONNECTED:
+1605:drivers/trusty/trusty-ipc.c:1061:	case TIPC_CHANNEL_CONNECTED:
+1606:drivers/trusty/trusty-ipc.c:1077:static const struct tipc_chan_ops _dn_ops = {
+1607:drivers/trusty/trusty-ipc.c:1083:#define cdev_to_cdn(c) container_of((c), struct tipc_cdev_node, cdev)
+1608:drivers/trusty/trusty-ipc.c:1084:#define cdn_to_vds(cdn) container_of((cdn), struct tipc_virtio_dev, cdev_node)
+1609:drivers/trusty/trusty-ipc.c:1086:static struct tipc_virtio_dev *_dn_lookup_vds(struct tipc_cdev_node *cdn)
+1610:drivers/trusty/trusty-ipc.c:1089:	struct tipc_virtio_dev *vds = NULL;
+1611:drivers/trusty/trusty-ipc.c:1091:	mutex_lock(&tipc_devices_lock);
+1612:drivers/trusty/trusty-ipc.c:1092:	ret = idr_for_each(&tipc_devices, _match_data, cdn);
+1613:drivers/trusty/trusty-ipc.c:1097:	mutex_unlock(&tipc_devices_lock);
+1614:drivers/trusty/trusty-ipc.c:1101:static int tipc_open(struct inode *inode, struct file *filp)
+1615:drivers/trusty/trusty-ipc.c:1104:	struct tipc_virtio_dev *vds;
+1616:drivers/trusty/trusty-ipc.c:1105:	struct tipc_dn_chan *dn;
+1617:drivers/trusty/trusty-ipc.c:1106:	struct tipc_cdev_node *cdn = cdev_to_cdn(inode->i_cdev);
+1618:drivers/trusty/trusty-ipc.c:1125:	dn->state = TIPC_DISCONNECTED;
+1619:drivers/trusty/trusty-ipc.c:1146:static int dn_connect_ioctl(struct tipc_dn_chan *dn, char __user *usr_name)
+1620:drivers/trusty/trusty-ipc.c:1159:	ret = tipc_chan_connect(dn->chan, name);
+1621:drivers/trusty/trusty-ipc.c:1167:	trace_trusty_ipc_connect_end(dn->chan, ret);
+1622:drivers/trusty/trusty-ipc.c:1171:static int dn_share_fd(struct tipc_dn_chan *dn, int fd,
+1623:drivers/trusty/trusty-ipc.c:1173:		       struct tipc_shared_handle **out)
+1624:drivers/trusty/trusty-ipc.c:1176:	struct tipc_shared_handle *shared_handle = NULL;
+1625:drivers/trusty/trusty-ipc.c:1182:	trusty_shared_mem_id_t mem_id;
+1626:drivers/trusty/trusty-ipc.c:1185:	if (dn->state != TIPC_CONNECTED) {
+1627:drivers/trusty/trusty-ipc.c:1207:	ret = tipc_shared_handle_new(&shared_handle, dn->chan->vds);
+1628:drivers/trusty/trusty-ipc.c:1219:	tag = trusty_dma_buf_get_ffa_tag(shared_handle->dma_buf);
+1629:drivers/trusty/trusty-ipc.c:1220:	ret = trusty_dma_buf_get_shared_mem_id(shared_handle->dma_buf, &mem_id);
+1630:drivers/trusty/trusty-ipc.c:1266:	 * The attachment's table is already mapped, for the tipc device that
+1631:drivers/trusty/trusty-ipc.c:1271:	ret = trusty_transfer_mapped_memory(tipc_shared_handle_dev(shared_handle),
+1632:drivers/trusty/trusty-ipc.c:1286:	shared_handle->tipc.obj_id = mem_id;
+1633:drivers/trusty/trusty-ipc.c:1287:	shared_handle->tipc.size = shared_handle->dma_buf->size;
+1634:drivers/trusty/trusty-ipc.c:1288:	shared_handle->tipc.tag = tag;
+1635:drivers/trusty/trusty-ipc.c:1293:	tipc_shared_handle_drop(shared_handle);
+1636:drivers/trusty/trusty-ipc.c:1297:static ssize_t txbuf_write_iter(struct tipc_msg_buf *txbuf,
+1637:drivers/trusty/trusty-ipc.c:1315:static ssize_t txbuf_write_handles(struct tipc_msg_buf *txbuf,
+1638:drivers/trusty/trusty-ipc.c:1316:				   struct tipc_shared_handle **shm_handles,
+1639:drivers/trusty/trusty-ipc.c:1322:	size_t len = shm_cnt * sizeof(struct tipc_shm);
+1640:drivers/trusty/trusty-ipc.c:1330:		memcpy(mb_put_data(txbuf, sizeof(struct tipc_shm)),
+1641:drivers/trusty/trusty-ipc.c:1331:		       &shm_handles[idx]->tipc,
+1642:drivers/trusty/trusty-ipc.c:1332:		       sizeof(struct tipc_shm));
+1643:drivers/trusty/trusty-ipc.c:1341:			    const struct tipc_send_msg_req __user *arg)
+1644:drivers/trusty/trusty-ipc.c:1343:	struct tipc_send_msg_req req;
+1645:drivers/trusty/trusty-ipc.c:1347:	struct trusty_shm *shm = NULL;
+1646:drivers/trusty/trusty-ipc.c:1348:	struct tipc_shared_handle **shm_handles = NULL;
+1647:drivers/trusty/trusty-ipc.c:1351:	struct tipc_dn_chan *dn = filp->private_data;
+1648:drivers/trusty/trusty-ipc.c:1352:	struct tipc_virtio_dev *vds = dn->chan->vds;
+1649:drivers/trusty/trusty-ipc.c:1355:	struct tipc_msg_buf *txbuf = NULL;
+1650:drivers/trusty/trusty-ipc.c:1378:			   req.shm_cnt * sizeof(struct trusty_shm))) {
+1651:drivers/trusty/trusty-ipc.c:1413:	txbuf = tipc_chan_get_txbuf_timeout(dn->chan, timeout);
+1652:drivers/trusty/trusty-ipc.c:1439:		tipc_shared_handle_register(shm_handles[shm_idx]);
+1653:drivers/trusty/trusty-ipc.c:1441:	trace_trusty_ipc_write(dn->chan, ret, NULL, NULL);
+1654:drivers/trusty/trusty-ipc.c:1443:	ret = tipc_chan_queue_msg(dn->chan, txbuf);
+1655:drivers/trusty/trusty-ipc.c:1459:		trace_trusty_ipc_write(dn->chan, ret, txbuf, shm);
+1656:drivers/trusty/trusty-ipc.c:1464:		tipc_shared_handle_take(vds,
+1657:drivers/trusty/trusty-ipc.c:1465:					shm_handles[release_idx]->tipc.obj_id);
+1658:drivers/trusty/trusty-ipc.c:1467:	tipc_chan_put_txbuf(dn->chan, txbuf);
+1659:drivers/trusty/trusty-ipc.c:1471:		tipc_shared_handle_drop(shm_handles[shm_idx]);
+1660:drivers/trusty/trusty-ipc.c:1476:static long tipc_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+1661:drivers/trusty/trusty-ipc.c:1478:	struct tipc_dn_chan *dn = filp->private_data;
+1662:drivers/trusty/trusty-ipc.c:1481:	case TIPC_IOC_CONNECT:
+1663:drivers/trusty/trusty-ipc.c:1483:	case TIPC_IOC_SEND_MSG:
+1664:drivers/trusty/trusty-ipc.c:1485:				       (const struct tipc_send_msg_req __user *)
+1665:drivers/trusty/trusty-ipc.c:1495:static long tipc_compat_ioctl(struct file *filp,
+1666:drivers/trusty/trusty-ipc.c:1498:	struct tipc_dn_chan *dn = filp->private_data;
+1667:drivers/trusty/trusty-ipc.c:1501:	case TIPC_IOC32_CONNECT:
+1668:drivers/trusty/trusty-ipc.c:1502:		cmd = TIPC_IOC_CONNECT;
+1669:drivers/trusty/trusty-ipc.c:1509:	return tipc_ioctl(filp, cmd, (unsigned long)compat_ptr(arg));
+1670:drivers/trusty/trusty-ipc.c:1513:static inline bool _got_rx(struct tipc_dn_chan *dn)
+1671:drivers/trusty/trusty-ipc.c:1515:	if (dn->state != TIPC_CONNECTED)
+1672:drivers/trusty/trusty-ipc.c:1524:static ssize_t tipc_read_iter(struct kiocb *iocb, struct iov_iter *iter)
+1673:drivers/trusty/trusty-ipc.c:1528:	trusty_shared_mem_id_t buf_id = ~0ULL;
+1674:drivers/trusty/trusty-ipc.c:1530:	struct tipc_msg_buf *mb = NULL;
+1675:drivers/trusty/trusty-ipc.c:1532:	struct tipc_dn_chan *dn = filp->private_data;
+1676:drivers/trusty/trusty-ipc.c:1536:	trace_trusty_ipc_read(dn->chan);
+1677:drivers/trusty/trusty-ipc.c:1539:		if (dn->state != TIPC_CONNECTED) {
+1678:drivers/trusty/trusty-ipc.c:1540:			if (dn->state == TIPC_CONNECTING)
+1679:drivers/trusty/trusty-ipc.c:1542:			else if (dn->state == TIPC_DISCONNECTED)
+1680:drivers/trusty/trusty-ipc.c:1544:			else if (dn->state == TIPC_STALE)
+1681:drivers/trusty/trusty-ipc.c:1562:	mb = list_first_entry(&dn->rx_msg_queue, struct tipc_msg_buf, node);
+1682:drivers/trusty/trusty-ipc.c:1579:	tipc_chan_put_rxbuf(dn->chan, mb);
+1683:drivers/trusty/trusty-ipc.c:1582:	trace_trusty_ipc_read_end(dn->chan, ret, buf_id, shm_cnt);
+1684:drivers/trusty/trusty-ipc.c:1587:static ssize_t tipc_write_iter(struct kiocb *iocb, struct iov_iter *iter)
+1685:drivers/trusty/trusty-ipc.c:1590:	struct tipc_dn_chan *dn = filp->private_data;
+1686:drivers/trusty/trusty-ipc.c:1592:	struct tipc_msg_buf *txbuf = NULL;
+1687:drivers/trusty/trusty-ipc.c:1599:	txbuf = tipc_chan_get_txbuf_timeout(dn->chan, timeout);
+1688:drivers/trusty/trusty-ipc.c:1613:	ret = tipc_chan_queue_msg(dn->chan, txbuf);
+1689:drivers/trusty/trusty-ipc.c:1617:	trace_trusty_ipc_write(dn->chan, len, txbuf, NULL);
+1690:drivers/trusty/trusty-ipc.c:1622:	tipc_chan_put_txbuf(dn->chan, txbuf);
+1691:drivers/trusty/trusty-ipc.c:1624:	trace_trusty_ipc_write(dn->chan, ret, NULL, NULL);
+1692:drivers/trusty/trusty-ipc.c:1628:static __poll_t tipc_poll(struct file *filp, poll_table *wait)
+1693:drivers/trusty/trusty-ipc.c:1631:	struct tipc_dn_chan *dn = filp->private_data;
+1694:drivers/trusty/trusty-ipc.c:1643:	if (dn->state != TIPC_CONNECTED)
+1695:drivers/trusty/trusty-ipc.c:1648:	trace_trusty_ipc_poll(dn->chan, mask);
+1696:drivers/trusty/trusty-ipc.c:1653:static int tipc_release(struct inode *inode, struct file *filp)
+1697:drivers/trusty/trusty-ipc.c:1655:	struct tipc_dn_chan *dn = filp->private_data;
+1698:drivers/trusty/trusty-ipc.c:1663:	tipc_chan_shutdown(dn->chan);
+1699:drivers/trusty/trusty-ipc.c:1666:	tipc_chan_destroy(dn->chan);
+1700:drivers/trusty/trusty-ipc.c:1671:static const struct file_operations tipc_fops = {
+1701:drivers/trusty/trusty-ipc.c:1672:	.open		= tipc_open,
+1702:drivers/trusty/trusty-ipc.c:1673:	.release	= tipc_release,
+1703:drivers/trusty/trusty-ipc.c:1674:	.unlocked_ioctl	= tipc_ioctl,
+1704:drivers/trusty/trusty-ipc.c:1676:	.compat_ioctl	= tipc_compat_ioctl,
+1705:drivers/trusty/trusty-ipc.c:1678:	.read_iter	= tipc_read_iter,
+1706:drivers/trusty/trusty-ipc.c:1679:	.write_iter	= tipc_write_iter,
+1707:drivers/trusty/trusty-ipc.c:1680:	.poll		= tipc_poll,
+1708:drivers/trusty/trusty-ipc.c:1686:static void chan_trigger_event(struct tipc_chan *chan, int event)
+1709:drivers/trusty/trusty-ipc.c:1694:static void _cleanup_vq(struct tipc_virtio_dev *vds, struct virtqueue *vq)
+1710:drivers/trusty/trusty-ipc.c:1696:	struct tipc_msg_buf *mb;
+1711:drivers/trusty/trusty-ipc.c:1703:			     struct tipc_cdev_node *cdn,
+1712:drivers/trusty/trusty-ipc.c:1716:	ret = idr_alloc(&tipc_devices, cdn, 0, MAX_DEVICES, GFP_KERNEL);
+1713:drivers/trusty/trusty-ipc.c:1724:	cdev_init(&cdn->cdev, &tipc_fops);
+1714:drivers/trusty/trusty-ipc.c:1728:	devt = MKDEV(tipc_major, cdn->minor);
+1715:drivers/trusty/trusty-ipc.c:1737:	cdn->dev = device_create(tipc_class, parent,
+1716:drivers/trusty/trusty-ipc.c:1738:				 devt, NULL, "trusty-ipc-%s", name);
+1717:drivers/trusty/trusty-ipc.c:1752:	idr_remove(&tipc_devices, cdn->minor);
+1718:drivers/trusty/trusty-ipc.c:1756:static void create_cdev_node(struct tipc_virtio_dev *vds,
+1719:drivers/trusty/trusty-ipc.c:1757:			     struct tipc_cdev_node *cdn)
+1720:drivers/trusty/trusty-ipc.c:1761:	mutex_lock(&tipc_devices_lock);
+1721:drivers/trusty/trusty-ipc.c:1777:	mutex_unlock(&tipc_devices_lock);
+1722:drivers/trusty/trusty-ipc.c:1780:static void destroy_cdev_node(struct tipc_virtio_dev *vds,
+1723:drivers/trusty/trusty-ipc.c:1781:			      struct tipc_cdev_node *cdn)
+1724:drivers/trusty/trusty-ipc.c:1783:	mutex_lock(&tipc_devices_lock);
+1725:drivers/trusty/trusty-ipc.c:1785:		device_destroy(tipc_class, MKDEV(tipc_major, cdn->minor));
+1726:drivers/trusty/trusty-ipc.c:1787:		idr_remove(&tipc_devices, cdn->minor);
+1727:drivers/trusty/trusty-ipc.c:1797:	mutex_unlock(&tipc_devices_lock);
+1728:drivers/trusty/trusty-ipc.c:1800:static void _go_online(struct tipc_virtio_dev *vds)
+1729:drivers/trusty/trusty-ipc.c:1812:static void _go_offline(struct tipc_virtio_dev *vds)
+1730:drivers/trusty/trusty-ipc.c:1814:	struct tipc_chan *chan;
+1731:drivers/trusty/trusty-ipc.c:1829:	while ((chan = vds_lookup_channel(vds, TIPC_ANY_ADDR))) {
+1732:drivers/trusty/trusty-ipc.c:1831:		chan->state = TIPC_STALE;
+1733:drivers/trusty/trusty-ipc.c:1833:		chan_trigger_event(chan, TIPC_CHANNEL_SHUTDOWN);
+1734:drivers/trusty/trusty-ipc.c:1844:static void _handle_conn_rsp(struct tipc_virtio_dev *vds,
+1735:drivers/trusty/trusty-ipc.c:1845:			     struct tipc_conn_rsp_body *rsp, size_t len)
+1736:drivers/trusty/trusty-ipc.c:1847:	struct tipc_chan *chan;
+1737:drivers/trusty/trusty-ipc.c:1863:		if (chan->state == TIPC_CONNECTING) {
+1738:drivers/trusty/trusty-ipc.c:1865:				chan->state = TIPC_CONNECTED;
+1739:drivers/trusty/trusty-ipc.c:1870:						   TIPC_CHANNEL_CONNECTED);
+1740:drivers/trusty/trusty-ipc.c:1872:				chan->state = TIPC_DISCONNECTED;
+1741:drivers/trusty/trusty-ipc.c:1875:						   TIPC_CHANNEL_DISCONNECTED);
+1742:drivers/trusty/trusty-ipc.c:1883:static void _handle_disc_req(struct tipc_virtio_dev *vds,
+1743:drivers/trusty/trusty-ipc.c:1884:			     struct tipc_disc_req_body *req, size_t len)
+1744:drivers/trusty/trusty-ipc.c:1886:	struct tipc_chan *chan;
+1745:drivers/trusty/trusty-ipc.c:1900:		if (chan->state == TIPC_CONNECTED ||
+1746:drivers/trusty/trusty-ipc.c:1901:			chan->state == TIPC_CONNECTING) {
+1747:drivers/trusty/trusty-ipc.c:1902:			chan->state = TIPC_DISCONNECTED;
+1748:drivers/trusty/trusty-ipc.c:1904:			chan_trigger_event(chan, TIPC_CHANNEL_DISCONNECTED);
+1749:drivers/trusty/trusty-ipc.c:1911:static void _handle_release(struct tipc_virtio_dev *vds,
+1750:drivers/trusty/trusty-ipc.c:1912:			    struct tipc_release_body *req, size_t len)
+1751:drivers/trusty/trusty-ipc.c:1914:	struct tipc_shared_handle *handle = NULL;

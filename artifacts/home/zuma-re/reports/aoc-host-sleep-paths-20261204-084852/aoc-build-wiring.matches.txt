@@ -1,0 +1,22 @@
+SECTION: aoc-build-wiring
+PATTERN: CONFIG_.*AOC|AOC.*CONFIG|obj-[ym].*aoc|aoc.*\.o|usf.*\.o|USF
+PATHS: drivers/soc/google drivers/mailbox drivers/firmware arch/arm64/configs
+
+drivers/soc/google/Makefile:3:obj-$(CONFIG_GS201_AOC_SYSMMU)	+= gs201-aoc-sysmmu.o
+drivers/soc/google/Makefile:4:obj-$(CONFIG_GS201_AOC_BOOT)	+= gs201-aoc-boot.o
+drivers/soc/google/Makefile:5:obj-$(CONFIG_GS201_AOC_RAILS)	+= gs201-aoc-rails.o
+drivers/soc/google/Makefile:7:obj-y				+= aoc/
+drivers/soc/google/aoc/Makefile:5:obj-$(CONFIG_GS201_AOC_MBOX)	+= mailbox-wc.o
+drivers/soc/google/aoc/Makefile:6:obj-$(CONFIG_GS201_AOC)		+= aoc_core.o
+drivers/soc/google/aoc/Makefile:7:aoc_core-y := aoc.o aoc_ipc_core.o aoc_firmware.o aoc_service_core.o aoc_v1.o \
+drivers/soc/google/aoc/Makefile:8:	      aoc_sensor_power.o
+drivers/soc/google/aoc/Makefile:9:obj-$(CONFIG_GS201_AOC_CHAR)	+= aoc_char_dev.o aoc_channel_dev.o
+drivers/soc/google/aoc/alsa/Makefile:5:obj-$(CONFIG_GS201_AOC_ALSA)	+= aoc_alsa_dev.o aoc_alsa_dev_util.o
+drivers/soc/google/aoc/alsa/Makefile:6:aoc_alsa_dev_util-y := aoc_alsa_path.o aoc_alsa_drv.o aoc_alsa_pcm.o \
+drivers/soc/google/aoc/alsa/Makefile:7:		       aoc_alsa_voice.o aoc_alsa_compr.o aoc_alsa_ctl.o \
+drivers/soc/google/aoc/alsa/Makefile:8:		       aoc_alsa_hw.o aoc_alsa_nohost.o aoc_alsa_incall.o \
+drivers/soc/google/aoc/alsa/Makefile:9:		       aoc_alsa_voip.o aoc_alsa_stubs.o
+drivers/soc/google/aoc/alsa/Makefile:10:aoc_alsa_dev-y := aoc_alsa_card.o
+drivers/soc/google/aoc/alsa/aoc_alsa_path.c:1257:		aoc_audio_path_open(chip, ep_id, hw_id, port_array[hw_idx].on);
+drivers/soc/google/aoc/alsa/aoc_alsa_path.c:1262:		aoc_audio_path_close(chip, ep_id, hw_id, port_array[hw_idx].on);
+drivers/soc/google/gsa.c:32: *   aoc_state_tz  GSA_AOC_GET_STATE through Trusty (CONFIG_GOOGLE_GSA_TRUSTY)

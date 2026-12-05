@@ -1,0 +1,425 @@
+]3008;end=6aa209bd-eded-41e1-bf40-babf0d1dbbef;exit=success\]3008;start=326c3b6a-ab4e-44e1-9e5c-c632b8cb4b7e;type=shell;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\[?2004h]0;builder@herenow: ~[01;32mbuilder@herenow[00m:[01;34m~[00m$ 
+[?2004l]3008;end=b530db3b-389b-4300-8636-4fd4284796de;exit=success\]3008;start=326c3b6a-ab4e-44e1-9e5c-c632b8cb4b7e;type=shell;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\[?2004h]0;builder@herenow: ~[01;32mbuilder@herenow[00m:[01;34m~[00m$ section() {
+[?2004l[?2004h>     printf '\n\n========== %s ==========\n' "$1"
+[?2004l[?2004h> }
+[?2004l]3008;start=a534aa4f-4b36-4cfa-9532-1d833f8f889a;type=command;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\]3008;end=a534aa4f-4b36-4cfa-9532-1d833f8f889a;exit=success\]3008;start=326c3b6a-ab4e-44e1-9e5c-c632b8cb4b7e;type=shell;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\[?2004h]0;builder@herenow: ~[01;32mbuilder@herenow[00m:[01;34m~[00m$ 
+[?2004l]3008;end=41850db8-0e56-478f-b169-6c53712915b7;exit=success\]3008;start=326c3b6a-ab4e-44e1-9e5c-c632b8cb4b7e;type=shell;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\[?2004h]0;builder@herenow: ~[01;32mbuilder@herenow[00m:[01;34m~[00m$ search_tree() {
+[?2004l[?2004h>     local root="$1"
+[?2004l[?2004h>     shift
+[?2004l[?2004h>     [[ -d "$root" ]] || return 0
+[?2004l[?2004h> 
+[?2004l[?2004h>     printf '\n--- SEARCH ROOT: %s ---\n' "$root"
+[?2004l[?2004h> 
+[?2004l[?2004h>     if command -v rg >/dev/null 2>&1; then
+[?2004l[?2004h>         rg -n -i --hidden \
+[?2004l[?2004h>             --glob '!*.git/**' \
+[?2004l[?2004h>             --glob '!*.png' --glob '!*.jpg' \
+[?2004l[?2004h>             --glob '!*.ko' --glob '!*.so' \
+[?2004l[?2004h>             --glob '!*.img' --glob '!*.bin' \
+[?2004l[?2004h>             "$@" "$root" 2>/dev/null | head -n 1200 || true
+[?2004l[?2004h>     else
+[?2004l[?2004h>         grep -RInE \
+[?2004l[?2004h>             --exclude-dir=.git \
+[?2004l[?2004h>             --exclude='*.png' --exclude='*.jpg' \
+[?2004l[?2004h>             --exclude='*.ko' --exclude='*.so' \
+[?2004l[?2004h>             --exclude='*.img' --exclude='*.bin' \
+[?2004l[?2004h>             "$@" "$root" 2>/dev/null | head -n 1200 || true
+[?2004l[?2004h>     fi
+[?2004l[?2004h> }
+[?2004l]3008;start=2ee6ff72-4ab2-4ae4-8842-d72836d2182a;type=command;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\]3008;end=2ee6ff72-4ab2-4ae4-8842-d72836d2182a;exit=success\]3008;start=326c3b6a-ab4e-44e1-9e5c-c632b8cb4b7e;type=shell;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\[?2004h]0;builder@herenow: ~[01;32mbuilder@herenow[00m:[01;34m~[00m$ 
+[?2004l]3008;end=91e4dbf8-2878-46a3-a810-f68eb7355abb;exit=success\]3008;start=326c3b6a-ab4e-44e1-9e5c-c632b8cb4b7e;type=shell;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\[?2004h]0;builder@herenow: ~[01;32mbuilder@herenow[00m:[01;34m~[00m$ section "AUDIT IDENTITY"
+[?2004l]3008;start=c7d7521e-4fce-4d6f-b6a0-ea003e1369fd;type=command;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\
+
+========== AUDIT IDENTITY ==========
+]3008;end=c7d7521e-4fce-4d6f-b6a0-ea003e1369fd;exit=success\]3008;start=326c3b6a-ab4e-44e1-9e5c-c632b8cb4b7e;type=shell;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\[?2004h]0;builder@herenow: ~[01;32mbuilder@herenow[00m:[01;34m~[00m$ date --iso-8601=seconds
+[?2004l]3008;start=3a158458-2930-4fa4-bcd9-72d3e794eb56;type=command;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\2026-12-03T08:19:54-05:00
+]3008;end=3a158458-2930-4fa4-bcd9-72d3e794eb56;exit=success\]3008;start=326c3b6a-ab4e-44e1-9e5c-c632b8cb4b7e;type=shell;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\[?2004h]0;builder@herenow: ~[01;32mbuilder@herenow[00m:[01;34m~[00m$ printf 'Kernel: %s\n' "$KERNEL"
+[?2004l]3008;start=de035dcd-bc68-424a-9d0d-942615429d6c;type=command;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\Kernel: /home/builder/omamobile-kernel/linux
+]3008;end=de035dcd-bc68-424a-9d0d-942615429d6c;exit=success\]3008;start=326c3b6a-ab4e-44e1-9e5c-c632b8cb4b7e;type=shell;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\[?2004h]0;builder@herenow: ~[01;32mbuilder@herenow[00m:[01;34m~[00m$ printf 'Omamobile: %s\n' "$OMAMOBILE"
+[?2004l]3008;start=f9e85d47-f983-4e73-8de8-31c30e800bc9;type=command;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\Omamobile: /home/builder/omamobile
+]3008;end=f9e85d47-f983-4e73-8de8-31c30e800bc9;exit=success\]3008;start=326c3b6a-ab4e-44e1-9e5c-c632b8cb4b7e;type=shell;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\[?2004h]0;builder@herenow: ~[01;32mbuilder@herenow[00m:[01;34m~[00m$ printf 'Firmware: %s\n' "$FIRMWARE"
+[?2004l]3008;start=fb66fd8d-8fcd-4718-b488-4072c714d0a4;type=command;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\Firmware: /mnt/d/husky_native_runtime/husky_native_runtime/firmware
+]3008;end=fb66fd8d-8fcd-4718-b488-4072c714d0a4;exit=success\]3008;start=326c3b6a-ab4e-44e1-9e5c-c632b8cb4b7e;type=shell;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\[?2004h]0;builder@herenow: ~[01;32mbuilder@herenow[00m:[01;34m~[00m$ printf 'Output: %s\n' "$OUT"
+[?2004l]3008;start=e18e67b3-1747-4277-8938-ee1d5d9ddb68;type=command;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\Output: /home/builder/husky-qm35-uwb-deep-audit-20261203-081954
+]3008;end=e18e67b3-1747-4277-8938-ee1d5d9ddb68;exit=success\]3008;start=326c3b6a-ab4e-44e1-9e5c-c632b8cb4b7e;type=shell;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\[?2004h]0;builder@herenow: ~[01;32mbuilder@herenow[00m:[01;34m~[00m$ printf 'READ ONLY: no build, commit, push, flash, reboot or source modifications\n'
+[?2004l]3008;start=eef83f5e-11dd-4f63-9cee-6bc3cb017af4;type=command;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\READ ONLY: no build, commit, push, flash, reboot or source modifications
+]3008;end=eef83f5e-11dd-4f63-9cee-6bc3cb017af4;exit=success\]3008;start=326c3b6a-ab4e-44e1-9e5c-c632b8cb4b7e;type=shell;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\[?2004h]0;builder@herenow: ~[01;32mbuilder@herenow[00m:[01;34m~[00m$ 
+[?2004l]3008;end=dea319e3-d2a1-40fe-9281-c80e1adb37f9;exit=success\]3008;start=326c3b6a-ab4e-44e1-9e5c-c632b8cb4b7e;type=shell;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\[?2004h]0;builder@herenow: ~[01;32mbuilder@herenow[00m:[01;34m~[00m$ section "REPOSITORY STATE"
+[?2004l]3008;start=72374699-43c1-4066-ae85-a62b2adb2fdc;type=command;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\
+
+========== REPOSITORY STATE ==========
+]3008;end=72374699-43c1-4066-ae85-a62b2adb2fdc;exit=success\]3008;start=326c3b6a-ab4e-44e1-9e5c-c632b8cb4b7e;type=shell;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\[?2004h]0;builder@herenow: ~[01;32mbuilder@herenow[00m:[01;34m~[00m$ for repo in "$KERNEL" "$OMAMOBILE"; do
+[?2004l[?2004h>     [[ -d "$repo/.git" ]] || continue
+[?2004l[?2004h>     echo "--- $repo ---"
+[?2004l[?2004h>     git -C "$repo" rev-parse --show-toplevel
+[?2004l[?2004h>     git -C "$repo" rev-parse HEAD
+[?2004l[?2004h>     git -C "$repo" status --short
+[?2004l[?2004h>     git -C "$repo" remote -v | head -n 10
+[?2004l[?2004h> done
+[?2004l]3008;start=822d7be1-2d65-4b31-b3e3-df6503fcc7cf;type=command;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\--- /home/builder/omamobile-kernel/linux ---
+/home/builder/omamobile-kernel/linux
+9450a2f14af3178b0ff65ff5e1117bf9696dea58
+ M Documentation/ABI/README
+ M Documentation/admin-guide/README.rst
+ M Documentation/dev-tools/lkmm/docs/explanation.rst
+ M Documentation/dev-tools/lkmm/docs/readme.rst
+ M Documentation/dev-tools/lkmm/readme.rst
+ M Documentation/devicetree/bindings/iio/chemical/plantower,pms7003.yaml
+ M Documentation/gpu/intel-display/plane.rst
+ M Documentation/litmus-tests/README
+ M Documentation/translations/it_IT/admin-guide/README.rst
+ M Documentation/translations/zh_CN/admin-guide/README.rst
+ M Documentation/translations/zh_TW/admin-guide/README.rst
+ M Documentation/userspace-api/media/v4l/pixfmt-v4l2-mplane.rst
+ M Documentation/userspace-api/media/v4l/pixfmt-yuv-planar.rst
+ M Documentation/userspace-api/media/v4l/planar-apis.rst
+ M Documentation/virt/kvm/devices/README
+ M README
+ M arch/m68k/fpsp040/README
+ M arch/m68k/hp300/README.hp300
+ M arch/m68k/ifpsp060/README
+ M arch/m68k/ifpsp060/src/README-SRC
+ M arch/m68k/q40/README
+ M arch/parisc/math-emu/README
+ M arch/powerpc/boot/README
+ M arch/powerpc/boot/planetcore.c
+ M arch/powerpc/boot/planetcore.h
+ M drivers/bcma/README
+ M drivers/block/rnbd/README
+ M drivers/comedi/drivers/ni_routing/README
+ M drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
+ M drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.h
+ M drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_plane_test.c
+ M drivers/gpu/drm/amd/display/dc/dc_plane.h
+ M drivers/gpu/drm/amd/display/dc/dc_plane_priv.h
+ M drivers/gpu/drm/amd/display/dc/dml2_0/README.md
+ M drivers/gpu/drm/arm/display/komeda/komeda_plane.c
+ M drivers/gpu/drm/arm/malidp_planes.c
+ M drivers/gpu/drm/armada/armada_plane.c
+ M drivers/gpu/drm/armada/armada_plane.h
+ M drivers/gpu/drm/atmel-hlcdc/atmel_hlcdc_plane.c
+ M drivers/gpu/drm/drm_plane.c
+ M drivers/gpu/drm/drm_plane_helper.c
+ M drivers/gpu/drm/exynos/exynos_drm_plane.c
+ M drivers/gpu/drm/exynos/exynos_drm_plane.h
+ M drivers/gpu/drm/fsl-dcu/fsl_dcu_drm_plane.c
+ M drivers/gpu/drm/fsl-dcu/fsl_dcu_drm_plane.h
+ M drivers/gpu/drm/i915/display/i9xx_plane.c
+ M drivers/gpu/drm/i915/display/i9xx_plane.h
+ M drivers/gpu/drm/i915/display/i9xx_plane_regs.h
+ M drivers/gpu/drm/i915/display/intel_initial_plane.c
+ M drivers/gpu/drm/i915/display/intel_initial_plane.h
+ M drivers/gpu/drm/i915/display/intel_plane.c
+ M drivers/gpu/drm/i915/display/intel_plane.h
+ M drivers/gpu/drm/i915/display/skl_universal_plane.c
+ M drivers/gpu/drm/i915/display/skl_universal_plane.h
+ M drivers/gpu/drm/i915/display/skl_universal_plane_regs.h
+ M drivers/gpu/drm/i915/gt/shaders/README
+ M drivers/gpu/drm/i915/i915_initial_plane.c
+ M drivers/gpu/drm/i915/i915_initial_plane.h
+ M drivers/gpu/drm/imx/dc/dc-plane.c
+ M drivers/gpu/drm/imx/dcss/dcss-plane.c
+ M drivers/gpu/drm/imx/ipuv3/ipuv3-plane.c
+ M drivers/gpu/drm/imx/ipuv3/ipuv3-plane.h
+ M drivers/gpu/drm/kmb/kmb_plane.c
+ M drivers/gpu/drm/kmb/kmb_plane.h
+ M drivers/gpu/drm/loongson/lsdc_plane.c
+ M drivers/gpu/drm/mediatek/mtk_plane.c
+ M drivers/gpu/drm/mediatek/mtk_plane.h
+ M drivers/gpu/drm/meson/meson_plane.c
+ M drivers/gpu/drm/meson/meson_plane.h
+ M drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c
+ M drivers/gpu/drm/msm/disp/dpu1/dpu_plane.h
+ M drivers/gpu/drm/msm/disp/mdp4/mdp4_plane.c
+ M drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c
+ M drivers/gpu/drm/omapdrm/omap_plane.c
+ M drivers/gpu/drm/omapdrm/omap_plane.h
+ M drivers/gpu/drm/renesas/rcar-du/rcar_du_plane.c
+ M drivers/gpu/drm/renesas/rcar-du/rcar_du_plane.h
+ M drivers/gpu/drm/renesas/shmobile/shmob_drm_plane.c
+ M drivers/gpu/drm/renesas/shmobile/shmob_drm_plane.h
+ M drivers/gpu/drm/sti/sti_plane.c
+ M drivers/gpu/drm/sti/sti_plane.h
+ M drivers/gpu/drm/tegra/plane.c
+ M drivers/gpu/drm/tegra/plane.h
+ M drivers/gpu/drm/tests/drm_plane_helper_test.c
+ M drivers/gpu/drm/tidss/tidss_plane.c
+ M drivers/gpu/drm/tidss/tidss_plane.h
+ M drivers/gpu/drm/tilcdc/tilcdc_plane.c
+ M drivers/gpu/drm/vc4/tests/vc4_mock_plane.c
+ M drivers/gpu/drm/vc4/vc4_plane.c
+ M drivers/gpu/drm/verisilicon/vs_cursor_plane.c
+ M drivers/gpu/drm/verisilicon/vs_cursor_plane_regs.h
+ M drivers/gpu/drm/verisilicon/vs_plane.c
+ M drivers/gpu/drm/verisilicon/vs_plane.h
+ M drivers/gpu/drm/verisilicon/vs_primary_plane.c
+ M drivers/gpu/drm/verisilicon/vs_primary_plane_regs.h
+ M drivers/gpu/drm/virtio/virtgpu_plane.c
+ M drivers/gpu/drm/vkms/vkms_plane.c
+ M drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c
+ M drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.h
+ M drivers/gpu/drm/xe/display/xe_initial_plane.c
+ M drivers/gpu/drm/xe/display/xe_initial_plane.h
+ M drivers/hid/bpf/progs/README
+ M drivers/hid/hid-plantronics.c
+ M drivers/infiniband/ulp/rtrs/README
+ M drivers/net/ethernet/amd/hplance.c
+ M drivers/net/ethernet/amd/hplance.h
+ M drivers/net/wireless/marvell/libertas/README
+ M drivers/net/wireless/marvell/mwifiex/README
+ M drivers/parisc/README.dino
+ M drivers/staging/axis-fifo/README
+ M drivers/staging/fbtft/README
+ M drivers/staging/media/atomisp/pci/isp/kernels/qplane/qplane_2/ia_css_qplane.host.c
+ M drivers/staging/media/atomisp/pci/isp/kernels/qplane/qplane_2/ia_css_qplane.host.h
+ M drivers/staging/media/atomisp/pci/isp/kernels/qplane/qplane_2/ia_css_qplane_param.h
+ M drivers/staging/media/atomisp/pci/isp/kernels/qplane/qplane_2/ia_css_qplane_types.h
+ M drivers/staging/nvec/README
+ M drivers/staging/sm750fb/readme
+ M drivers/video/fbdev/atafb_iplan2p2.c
+ M drivers/video/fbdev/atafb_iplan2p4.c
+ M drivers/video/fbdev/atafb_iplan2p8.c
+ M drivers/video/fbdev/c2p_iplan2.c
+ M drivers/video/fbdev/c2p_planar.c
+ M fs/cramfs/README
+ M fs/jffs2/README.Locking
+ M fs/unicode/README.utf8data
+ M include/drm/drm_plane.h
+ M include/drm/drm_plane_helper.h
+ M kernel/bpf/preload/iterators/README
+ M rust/pin-init/README.md
+ M rust/proc-macro2/README.md
+ M rust/quote/README.md
+ M rust/syn/README.md
+ M rust/zerocopy-derive/README.md
+ M rust/zerocopy/README.md
+ M samples/bpf/README.rst
+ M samples/pktgen/README.rst
+ M samples/vfio-mdev/README.rst
+ M scripts/ksymoops/README
+ M scripts/selinux/README
+ M tools/arch/x86/dell-uart-backlight-emulator/README
+ M tools/include/uapi/README
+ M tools/memory-model/Documentation/README
+ M tools/memory-model/Documentation/explanation.txt
+ M tools/memory-model/README
+ M tools/memory-model/litmus-tests/README
+ M tools/memory-model/scripts/README
+ M tools/net/sunrpc/xdrgen/README
+ M tools/perf/pmu-events/README
+ M tools/perf/scripts/perl/Perf-Trace-Util/README
+ M tools/perf/tests/config-fragments/README
+ M tools/perf/tests/shell/attr/README
+ M tools/power/cpupower/README
+ M tools/power/cpupower/bench/README-BENCH
+ M tools/power/cpupower/bindings/python/README
+ M tools/power/pm-graph/README
+ M tools/sched_ext/README.md
+ M tools/testing/ktest/examples/README
+ M tools/testing/kunit/test_data/test_is_test_passed-missing_plan.log
+ M tools/testing/kunit/test_data/test_is_test_passed-no_tests_no_plan.log
+ M tools/testing/memblock/README
+ M tools/testing/selftests/arm64/README
+ M tools/testing/selftests/arm64/fp/README
+ M tools/testing/selftests/arm64/signal/README
+ M tools/testing/selftests/bpf/README.rst
+ M tools/testing/selftests/coredump/README.rst
+ M tools/testing/selftests/drivers/net/README.rst
+ M tools/testing/selftests/ftrace/README
+ M tools/testing/selftests/futex/README
+ M tools/testing/selftests/livepatch/README
+ M tools/testing/selftests/net/forwarding/README
+ M tools/testing/selftests/net/rds/README.txt
+ M tools/testing/selftests/powerpc/nx-gzip/README
+ M tools/testing/selftests/resctrl/README
+ M tools/testing/selftests/riscv/README
+ M tools/testing/selftests/tc-testing/README
+ M tools/testing/selftests/tc-testing/plugin-lib/README-PLUGINS
+ M tools/testing/selftests/zram/README
+ M tools/testing/vsock/README
+ M tools/thermal/tmon/README
+ M tools/tracing/rtla/README.txt
+ M tools/usb/usbip/README
+ M tools/verification/rv/README.txt
+ M tools/virtio/ringtest/README
+ M tools/virtio/virtio-trace/README
+?? linux-omarchy-mobile
+?? make_flashable_images.sh
+?? stage_and_validate_husky.sh
+derekross	https://github.com/derekross/linux-omamobile.git (fetch)
+derekross	https://github.com/derekross/linux-omamobile.git (push)
+mikethi	https://github.com/mikethi/linux-omamobile.git (fetch)
+mikethi	https://github.com/mikethi/linux-omamobile.git (push)
+origin	https://github.com/greenbrettmichael/linux-omarchy-mobile.git (fetch)
+origin	https://github.com/greenbrettmichael/linux-omarchy-mobile.git (push)
+--- /home/builder/omamobile ---
+/home/builder/omamobile
+a40fced558212ad677437a422678c414f482c5b2
+ M README.md
+ M device/bluejay/DISPLAY-PLAN.md
+ M device/bluejay/GPU-PLAN.md
+ M device/bluejay/MEMORY-PLAN.md
+ M device/bluejay/PERSISTENCE-PLAN.md
+ M device/bluejay/TOUCH-PLAN.md
+ M device/bluejay/WIFI-PLAN.md
+ M device/bluejay/bringup/README.md
+ M device/cheetah/ACPM-PLAN.md
+ M device/cheetah/AOC-PLAN.md
+ M device/cheetah/AUDIO-PLAN.md
+ M device/cheetah/BLUETOOTH-PLAN.md
+ M device/cheetah/CAMERA-PLAN.md
+ M device/cheetah/CPUFREQ-PLAN.md
+ M device/cheetah/DISPLAY-PLAN.md
+ M device/cheetah/FINGERPRINT-PLAN.md
+ M device/cheetah/GNSS-PLAN.md
+ M device/cheetah/GPU-PLAN.md
+ M device/cheetah/HAPTICS-TORCH-PLAN.md
+ M device/cheetah/KERNEL-UPDATE-PLAN.md
+ M device/cheetah/MODEM-PLAN.md
+ M device/cheetah/POWER-PLAN.md
+ M device/cheetah/RADIOS-CAMERA-PLAN.md
+ M device/cheetah/SUSPEND-PLAN.md
+ M device/cheetah/USB-C-PLAN.md
+ M device/cheetah/WAYDROID-PLAN.md
+ M device/cheetah/WIFI-BATTERY-PLAN.md
+ M device/dodge/bluetooth/README.md
+ M device/dodge/chainload/README.md
+ M device/dodge/modem/README.md
+ M device/dodge/sensors/README.md
+ M device/felix/COVER-TOUCH-PLAN.md
+ M device/felix/COVER-TOUCH-REPORTS-PLAN.md
+ M device/flame/BLUETOOTH-PLAN.md
+ M device/flame/GPU-PLAN.md
+ M device/flame/WIFI-PLAN.md
+ M device/husky/AOC-PLAN.md
+ M device/husky/GNSS-PLAN.md
+ M device/husky/MODEM-PLAN.md
+ M device/husky/ROADMAP.md
+ M device/husky/SENSORS-PLAN.md
+ M device/husky/SUSPEND-PLAN.md
+ M device/husky/UFS-PLAN.md
+ M device/lynx/AOC-WIFI-PLAN.md
+ M device/lynx/WIFI-PLAN.md
+ M device/panther/BATTERY-PLAN.md
+ M device/panther/BLUETOOTH-PLAN.md
+ M device/panther/DISPLAY-PLAN.md
+ M device/panther/FINGERPRINT-PLAN.md
+ M device/panther/SUSPEND-PLAN.md
+ M device/panther/TOUCH-PLAN.md
+ M device/raven/AUDIO-PLAN.md
+ M device/raven/BLUETOOTH-PLAN.md
+ M device/raven/DISPLAY-PLAN.md
+ M device/raven/GNSS-PLAN.md
+ M device/raven/GPU-PLAN.md
+ M device/raven/HAPTICS-TORCH-PLAN.md
+ M device/raven/MODEM-PLAN.md
+ M device/raven/POWER-PLAN.md
+ M device/raven/SUSPEND-PLAN.md
+ M device/raven/USB-PLAN.md
+ M device/raven/WIFI-PLAN.md
+ M device/tegu/FAR-ALIVE-PLAN.md
+ M device/tegu/FINGERPRINT-PLAN.md
+ M device/tegu/MODEM-PLAN.md
+ M device/tegu/SLEEP-PLAN.md
+ M device/tegu/TELEPHONY-APPS-PLAN.md
+ M device/tegu/TELEPHONY-PLAN.md
+ M device/tegu/USB-HOST-PLAN.md
+ M device/tegu/bringup/hsi0-usi/README.md
+ M docs/ACTIVE-SLOT-PLAN.md
+ M docs/CAMERA-APP-PLAN.md
+ M docs/CAMERA-QUALITY-PLAN.md
+ M docs/INSTALL-EXPERIENCE-PLAN.md
+ M docs/INSTALL-LINK-PLAN.md
+ M docs/ROADMAP.md
+ M docs/SECURITY-PLAN.md
+ M docs/TELEPHONY-APPS-PLAN.md
+ M docs/TOUCH-PLAN.md
+ M docs/VOICE-PLAN.md
+ M docs/WIDGET-INTEROP-PLAN.md
+ M docs/owl-review/README.md
+ M packages/hyprland/README.md
+ M packages/libcamera/README.md
+ M packages/mesa/README.md
+ M packages/neard/README.md
+ M packages/omacam/README.md
+ M packages/omamessages/README.md
+ M packages/omamobile-apps/README.md
+ M packages/omamobile-audio/README.md
+ M packages/omamobile-boot-update/README.md
+ M packages/omamobile-device-akita/README.md
+ M packages/omamobile-device-cheetah/README.md
+ M packages/omamobile-device-felix/README.md
+ M packages/omamobile-device-husky/README.md
+ M packages/omamobile-device-lynx/README.md
+ M packages/omamobile-device-oriole/README.md
+ M packages/omamobile-device-panther/README.md
+ M packages/omamobile-device-raven/README.md
+ M packages/omamobile-device-tegu/README.md
+ M packages/omamobile-install-link/README.md
+ M packages/omamobile-keyring/README.md
+ M packages/omamobile-mirror/README.md
+ M packages/omamobile-modem/README.md
+ M packages/omamobile-omarchy/test/upstream45/migrations/README.md
+ M packages/omamobile-owl-widgets/README.md
+ M packages/omamobile-remote/README.md
+ M packages/omamobile-sensors/README.md
+ M packages/omamobile-settings/README.md
+ M packages/omamobile-shell/README.md
+ M packages/omamobile-shell/plugins/README.md
+ M packages/omamobile-shell/test/qml-stubs/README
+ M packages/omamobile-telephony-tegu/README.md
+ M packages/omaphone/README.md
+ M packages/omatel/README.md
+ M packages/wlrctl/README.md
+ M phone/README.md
+ M vendor/omamobile/README.md
+origin	https://github.com/derekross/omamobile.git (fetch)
+origin	https://github.com/derekross/omamobile.git (push)
+]3008;end=822d7be1-2d65-4b31-b3e3-df6503fcc7cf;exit=success\]3008;start=326c3b6a-ab4e-44e1-9e5c-c632b8cb4b7e;type=shell;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\[?2004h]0;builder@herenow: ~[01;32mbuilder@herenow[00m:[01;34m~[00m$ 
+[?2004l]3008;end=0b1d0258-6628-4728-aa5d-6eb761a2ab65;exit=success\]3008;start=326c3b6a-ab4e-44e1-9e5c-c632b8cb4b7e;type=shell;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\[?2004h]0;builder@herenow: ~[01;32mbuilder@herenow[00m:[01;34m~[00m$ section "QM35 FIRMWARE INVENTORY AND HASHES"
+[?2004l]3008;start=4f653efc-13a0-4c65-868b-3c16c495fc8f;type=command;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\
+
+========== QM35 FIRMWARE INVENTORY AND HASHES ==========
+]3008;end=4f653efc-13a0-4c65-868b-3c16c495fc8f;exit=success\]3008;start=326c3b6a-ab4e-44e1-9e5c-c632b8cb4b7e;type=shell;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\[?2004h]0;builder@herenow: ~[01;32mbuilder@herenow[00m:[01;34m~[00m$ if [[ -d "$FIRMWARE" ]]; then
+[?2004l[?2004h>     find "$FIRMWARE" -maxdepth 3 -type f \
+[?2004l[?2004h>         \( -iname '*qm35*' -o -iname '*uwb*' -o -iname '*fira*' \) \
+[?2004l[?2004h>         -printf '%p | %s bytes\n' | sort
+[?2004l[?2004h> 
+[?2004l[?2004h>     find "$FIRMWARE" -maxdepth 3 -type f \
+[?2004l[?2004h>         \( -iname '*qm35*' -o -iname '*uwb*' \) -print0 |
+[?2004l[?2004h>     while IFS= read -r -d '' f; do
+[?2004l[?2004h>         sha256sum "$f"
+[?2004l[?2004h>         od -An -tx1 -N128 "$f"
+[?2004l[?2004h>     done
+[?2004l[?2004h> else
+[?2004l[?2004h>     echo "Firmware root missing"
+[?2004l[?2004h> fi
+[?2004l]3008;start=db7c7aee-fd6a-4550-b50c-9c51cf4db2e2;type=command;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\/mnt/d/husky_native_runtime/husky_native_runtime/firmware/qm35_fw_pkg.bin | 462916 bytes
+/mnt/d/husky_native_runtime/husky_native_runtime/firmware/qm35_fw_pkg_prod.bin | 462980 bytes
+9a49d0213fc65ec61598461efba3fe87d9cf7e0df17f4379f57b6912189372db  /mnt/d/husky_native_runtime/husky_native_runtime/firmware/qm35_fw_pkg.bin
+ 50 4d 57 46 00 00 01 00 02 00 00 00 3c 00 00 00
+ 34 6d 00 00 70 6d 00 00 d4 a2 06 00 07 1d 9a 69
+ 6f 9d e1 10 45 89 b8 b7 fc d4 86 b7 ee 53 33 b4
+ a2 86 14 ee 4d a6 18 21 d9 bd f3 29 50 57 46 43
+ 00 00 01 00 03 00 00 00 b8 35 36 48 df 9b 4a 19
+ 45 e6 48 6d 09 22 b2 10 00 00 00 00 00 00 00 00
+ 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+*
+dedc2f30d6872a5d7e449e01981b2578ec9b8f2fabc6f95d3d1760b303e798ff  /mnt/d/husky_native_runtime/husky_native_runtime/firmware/qm35_fw_pkg_prod.bin
+ 50 4d 57 46 00 00 01 00 02 00 00 00 3c 00 00 00
+ 54 6d 00 00 90 6d 00 00 f4 a2 06 00 d6 bf ec 81
+ 3f 8e 5b 27 b0 0b 64 60 22 df f6 02 59 67 46 1a
+ 0e 98 c1 3a 33 50 3c bb 85 ff 08 1f 50 57 46 43
+ 00 00 01 00 03 00 00 00 5f 1c b7 98 8d 96 bd 85
+ f3 47 84 c0 82 de d1 25 00 00 00 00 00 00 00 00
+ 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+*
+]3008;end=db7c7aee-fd6a-4550-b50c-9c51cf4db2e2;exit=success\]3008;start=326c3b6a-ab4e-44e1-9e5c-c632b8cb4b7e;type=shell;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\[?2004h]0;builder@herenow: ~[01;32mbuilder@herenow[00m:[01;34m~[00m$ 
+[?2004l]3008;end=2d8a910e-aac0-4701-a8ed-350230724428;exit=success\]3008;start=326c3b6a-ab4e-44e1-9e5c-c632b8cb4b7e;type=shell;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\[?2004h]0;builder@herenow: ~[01;32mbuilder@herenow[00m:[01;34m~[00m$ section "KERNEL QM35 / UWB / AOC SEARCH"
+[?2004l]3008;start=b0896536-4829-4c2c-82a0-336e98c4569d;type=command;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\
+
+========== KERNEL QM35 / UWB / AOC SEARCH ==========
+]3008;end=b0896536-4829-4c2c-82a0-336e98c4569d;exit=success\]3008;start=326c3b6a-ab4e-44e1-9e5c-c632b8cb4b7e;type=shell;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\[?2004h]0;builder@herenow: ~[01;32mbuilder@herenow[00m:[01;34m~[00m$ search_tree "$KERNEL" \
+[?2004l[?2004h>     'qm35|uwb|fira|aoc_uwb|uwb_.*(reset|gpio|firmware)|CMD_UWB|UWB_.*(RESET|GPIO)'
+[?2004l]3008;start=bfa1bd59-4ecb-4b39-98c2-17290d0db598;type=command;machineid=8781823f47f2473a8bbae8f02a459785;user=builder;hostname=herenow;bootid=94f29a43-71e6-4222-8968-021d82b8991a;pid=4131372;cwd=/home/builder\
+--- SEARCH ROOT: /home/builder/omamobile-kernel/linux ---

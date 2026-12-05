@@ -1,0 +1,1123 @@
+=== AOC ===
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/aoc.bin
+------------------------------------------------------------
+7286-USF: Malformed USF message.
+7287:USF: Failed to create USF DMA manager instance.
+7288:USF: Failed to create USF DMA manager mutex with error %d.
+7289:USF: Failed to create a USF DMA server.
+7290:USF: Failed to create USF DMA buffer object.
+7291:USF: Failed to find DMA buffer with error %d.
+7292:USF: Failed to find USF DMA buffer with handle %llu.
+7293:USF: Invalid USF DMA write request message.
+7294:USF: USF DMA write request destination out of range.
+7295-USF: Failed to create USF event listener.
+--
+7531-USF: Cannot initialize a USF direct sample event channel from a USF request of type %d.
+7532:USF: Failed to create a USF server shared memory map.
+7533-USF: USF Direct Channel shmem map is null
+--
+7774-USF: Failed to create transmit message FIFO mutex with error %d.
+7775:USF: Failed to create a USF server shared memory map.
+7776:USF: Failed to create USF shared memory transport  manager instance.
+7777:USF: Failed to create USF shared memory transport manager mutex with error %d.
+7778:USF: Failed to create a USF shared memory transport manager server.
+7779:USF: Failed to find shared memory transport %p.
+7780:USF: Failed to find shared memory transport %p.
+7781-USF: Failed to create SPI controller list mutex with error %d.
+--
+7877-gti: Failed to register ap2aoc interrupt, error = %d.
+7878:gti: Skip sending response because tbn_ipc_link_ is nullptr
+7879-gti: Send TBN event response id: %u, op: %u
+--
+7881-gti: Receive unknown operation: %u
+7882:gti: Skip sending response because tbn_ipc_link_ is nullptr
+7883-gti: Send LPTW event to AP.
+7884-gti: Failed to find the TBN registry node. %d
+7885:gti: Failed to create the TBN ipc_link.
+7886:gti: Failed to connect the TBN ipc_link.
+7887-gti: Failed to create USF TBN event type.
+--
+8210-USF: Failed to allocate buffer for incoming message.
+8211:USF: IPC service returned %d.
+8212:USF: Failed to create IPC operation mutex with error %d.
+8213-USF: Could not find channel %s.
+--
+8220-USF: No channel name provided.
+8221:USF: Creating IpcLink for: %s, %s
+8222:USF: Could not create IpcLink.
+8223:USF: Not enough slots to add a new ipc_link.
+8224:USF: ipc_link: name=%s max_tx_pld=%lu max_rx_pld=%lu
+8225-USF: Error (%d) creating stat row for %s.
+--
+8230-USF: Failed to initialize the transport manager.
+8231:USF: Failed to create the ipc_link.
+8232:USF: Failed to connect the ipc_link.
+8233-USF: Deinitializing EFW USF PAL.
+--
+8254-USF: Received hangup for channel %u but it is not open.
+8255:USF: Unable to allocate IPC tx message from pool.
+8256:USF: Unable to allocate IPC tx message of size %zu.
+8257-USF: EFW environment not available.
+--
+8291-USF: Failed to map AOC handle (0x%x) to buffer address.
+8292:USF: Mapped shared memory buffer (%zuB) smaller than requested (%zuB)
+8293-USF: Invalid memory range, offset = %d, size = %zu.
+--
+9257-USF: MMC56X3X%d: Process sample event error (%d).
+9258:USF: MMC56X3X%d: DeferredMagConfig failed with error %d
+9259-USF: MMC56X3X%d: Failed to update charging current compensation factors.
+--
+23884-aJO&v
+23885:DMA/S
+23886-GvNq
+--
+37807-com.google.chre.non_wake_up
+37808:usf_sh_mem_doorbell
+37809-com.google.umfw_stat
+--
+42597-  Bad parameters
+42598:ipc_command_buffer_size_
+42599:ring_buffer_ipc_
+42600:i < ipc_notif_tot_
+42601-Filter
+--
+42604-  posted = %zu
+42605:doorbellCallbackList_
+42606-descr->inuse == false
+--
+42631-  Processed notifications = %zu
+42632:  dma = %p
+42633-InputUnbind
+42634:IpcStats
+42635-entry_tmp->id < ID_TOT
+--
+42640-Write
+42641:ipc_handle
+42642-shared_buffer
+42643:SpoolerOutputterIpc
+42644-  Disable %s:%s -> audio_tap%d [RAW]
+--
+42666-  Argument too long
+42667:  Shared memory base = %p
+42668-fsm.cc
+--
+42672-count
+42673:pipe_ipc.cc
+42674-entryTable_
+42675:  Doorbells = %d - First fake = %d -  Max clients = %d (%d used)
+42676-    %02zu: ptr: %p, bytes read: %u, read address: %u
+--
+42704-%s: cmd ID = 0x%04x:%04x doesn't exist
+42705:CmdOverIpc
+42706:  Shared memory size = %#zx
+42707-CONTROLLER
+--
+42733-help [-d | --detail] [<command_name>]
+42734:ipcs
+42735-list uarts
+--
+42745-  [%02u] : %s - %u, %d, %s, %s
+42746:ring_buffer_ipc_[i]
+42747-     builder : %s - RTOS: %s %s
+--
+42764-[BPM]  %-15s  TOT: %-11llu%-11llu%-11llu%-11llu
+
+------------------------------------------------------------
+
+=== GOOGLE EDGETPU ===
+3460:00049ca8 A dma_mrrs_tx_burstlen
+3461:00049ca8 A dma_mrrs_tx_burstlen__bcmromfn
+3462:00049d00 A dma_param_set
+3463:00049d00 A dma_param_set__bcmromfn
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/google/edgetpu-rio.fw
+------------------------------------------------------------
+7763-./third_party/darwinn/firmware/rio/context_manager.h
+7764:./third_party/darwinn/firmware/driver/dma/dma330_programs.h
+7765-./third_party/darwinn/firmware/datastruct/array.h
+--
+7775-./third_party/darwinn/firmware/common/statusor.h
+7776:Mailbox interrupt does not exist.
+7777-Unsupported atomic cluster ID: %d
+--
+7789-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::rio::GsocCmu]
+7790:constexpr auto platforms::darwinn::GetTypename() [with T = silicon::common::driver::mailbox::IrqBasedGsocSyncClientMailbox]
+7791-constexpr auto platforms::darwinn::GetTypename() [with T = silicon::common::power::ApmDriverImpl]
+--
+7795-./third_party/darwinn/firmware/datastruct/create_array.h
+7796:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::dma::Dma330::ChannelData]
+7797:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::dma::Dma330]
+7798-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::tpu::TileSram]
+--
+7826-Cannot do shutdown from follower core.
+7827:EnterPowerSaving with core_idle/dma_idle information should not be called.
+7828-Cannot change bus speed from follower core.
+--
+7834-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::tpu::DriverImpl*]
+7835:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::HardwareContextManager]
+7836-./third_party/darwinn/firmware/os/app_allocator.h
+--
+7849-Usage flush failure
+7850:Intercore response mailbox is full
+7851-GcbPeripheralsManagerThread: no action
+--
+7858-PriorityQueue has no available allocations for Enqueue()
+7859:Reverse control mailbox full.
+7860-Failed to enqueue item (status code %d).
+--
+7869-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::scheduler::ScSchedulerInterface*]
+7870:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::ClientMailboxManager]
+7871-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::scheduler::McScheduler]
+--
+7883-IsVirtualized() not implemented
+7884:./third_party/darwinn/firmware/driver/mailbox/generic_mailbox.h
+7885-GenerateInterrupt() not implemented
+--
+7889-ContextId() not implemented
+7890:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::IccMailbox<firmware::scheduler::ScWorkCommand, firmware::scheduler::ScWorkResponse>]
+7891:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::IccMailbox<firmware::scheduler::ScControlCommand, firmware::scheduler::ScControlResponse>]
+7892:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::IccMailbox<firmware::scheduler::ScReverseClientResetCommand, firmware::common::error::Code>]
+7893:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::IccMailbox<std::variant<firmware::common::multicore_cpu::command::Usage, firmware::common::multicore_cpu::command::Tracing>, std::variant<firmware::common::multicore_cpu::response::Usage, firmware::common::multicore_cpu::response::Tracing> >]
+7894-./third_party/darwinn/firmware/common/mobile/app_context_data.h
+--
+7902-./third_party/darwinn/firmware/stats/usage_tracker_impl.h
+7903:./third_party/darwinn/firmware/driver/mailbox/vii_handler_layer.h
+7904-./third_party/darwinn/firmware/os/pipeline.h
+--
+7975-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::common::mobile::MobilePipeline<16>]
+7976:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::dma::DmaManager]
+7977:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::ViiHandlerLayer<3>]
+7978-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::tpu::PreallocatedScalarCoreContextData<2>]
+--
+7994-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::common::PreAllocatedAllocator]
+7995:Invalid DMA ID (%d)
+7996:third_party/darwinn/firmware/driver/dma/dma_manager.cc
+7997:Attempt to allocate crypto DMA channel on non-crypto-enabled design.
+7998:Unable to allocate a channel for DMA.
+7999:Buffer [%s, %s] is not accessible for DMA.
+8000-Buffer [%s, %s] crosses a 32 bit boundary.
+--
+8004-Destination buffer [%s, %s] is invalid.
+8005:DMA channel %d is not valid or already in use.
+8006-Cryptographic Random Number Generation driver is not present
+8007-Multiple downstream graph layers are not supported by base ViiHandler.
+8008:third_party/darwinn/firmware/driver/mailbox/vii_handler_layer.cc
+8009-Core-sets are not supported by base ViiHandler.
+--
+8021-Cannot create a valid buffer with address %s and size %u
+8022:VII CopyData commands (DMA) are not supported on this platform
+8023-Graph memory cannot be reached by firmware.
+--
+8057-third_party/darwinn/firmware/os/layers/tpu_driver_layer.cc
+8058:Failed to clear shared memory.
+8059-Failing inference command ID %lu since TPU driver is halted.
+--
+8113-third_party/darwinn/firmware/common/mobile/tpu_kci_handler_thread.cc
+8114:Attempting to open NS mailbox with invalid VCID %d.
+8115:Attempting to open NS mailbox with TZ VCID
+8116-Received lower min frequency %lu than min available frequency %lu.
+--
+8123-Follower core failed to change tracing level
+8124:Invalid KCI DMA descriptor address.
+8125:Invalid KCI DMA descriptor size %lu.
+8126:DMA descriptor is invalid
+8127:DMA Buffer is not large enough to receive metrics
+8128-Leader Core could not process flush internal metrics
+--
+8136-Suspending TPU due to severe thermal throttling event.
+8137:Invalid KCI DMA descriptor address : %s
+8138:Invalid KCI DMA descriptor size : %lu
+8139-third_party/darwinn/firmware/common/multicore_cpu/intercore_controller.cc
+8140:Dropping response for mailbox index %u with sequence id %s.
+8141:third_party/darwinn/firmware/driver/mailbox/client_mailbox_manager.cc
+8142:Timed out on pushing response to mailbox %u. Dropping response with sequence id %s.
+8143-App context manager does not exist, unable to send workload timeout callback.
+8144-Client %lu is not open
+8145:Cannot register a mailbox with invalid id.
+8146:Cannot have two mailboxes with the same mailbox id %u.
+8147-Closing client %lu with %u outstanding commands.
+--
+8151-Client aborted notify callback not set.
+8152:Mailbox index %u out of expected range [0, %u).
+8153:Trying to open the already-open mailbox %u
+8154:Mailbox id %u not found.
+8155:Mailbox %lu / id %u is not open.
+8156:There are no clients attached to virtual mailbox %u.
+8157:Client %lu not found on shared mailbox %lu / id %u.
+8158:Mailbox %lu / id %u is already open as non-shared. Cannot open shared client %lu on it.
+8159:Trying to open the already-open mailbox %lu / id %u.
+8160-Trying to open the already-open client %lu.
+8161:Cannot close a client on a virtualized mailbox.
+8162-Trying to close client %lu not found.
+8163-Cannot activate Hardware Context while a Hardware Context is already active.
+8164:third_party/darwinn/firmware/driver/mailbox/hardware_context_manager.cc
+8165-Unexpected QoS Class %u during Activate.
+
+------------------------------------------------------------
+
+=== GOOGLE GXP ===
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/google/gxp-callisto.fw
+------------------------------------------------------------
+1752-GetCoreCsrOffset not supported.
+1753:GetDoorbellCoreBaseAttributes not supported.
+1754-GetCoreStreamIdCsrOffsets not supported.
+1755-GetMbaHostCsrOffsets not supported.
+1756:GetMbaClientMailboxCsrOffsets not supported.
+1757-GetMbaHostMboxDataRegisterOffsets not supported.
+--
+1771-IsVirtualized() not implemented
+1772:./third_party/darwinn/firmware/driver/mailbox/generic_mailbox.h
+1773-GenerateInterrupt() not implemented
+--
+1797-TRCIDR13:      0x%08x
+1798:./third_party/silicon/aurora/control/driver/doorbell/doorbell.h
+1799-TCB is null
+--
+1801-MCU in abnormal state. Forced powering down.
+1802:Spurious MCU doorbell triggered
+1803-./third_party/silicon/aurora/control/driver/core/context_manager_impl.h
+--
+1862-./third_party/silicon/aurora/control/callisto/callisto_power_manager.h
+1863:EnterPowerSaving with core_idle/dma_idle information should not be called.
+1864-./third_party/silicon/aurora/control/driver/power/power_manager.h
+--
+1870-Invalid frequency for power state - %d
+1871:./third_party/silicon/common/drivers/mailbox/cpm_mailbox.h
+1872-third_party/silicon/aurora/control/driver/power/power_manager.cc
+1873:Cannot register more than 1 callback per mailbox.
+1874-CPM responds error to the command sent.
+--
+1878-Unsupported PF State: %u
+1879:Invalid max PF state received in response mailbox: %lu. No throttling in this case.
+1880-Status::OK is not a valid constructor argument to StatusOr<T>
+--
+1887-Failed (error code %x) to respond for invalid message
+1888:./third_party/silicon/aurora/control/driver/mailbox/tpu_mailbox.h
+1889-IsSecure() not implemented
+--
+1897-GenerateInterrupt is unimplemented
+1898:./third_party/silicon/aurora/control/callisto/mailbox/host_simplex_commander_mailbox.h
+1899-RegisterRspReceivedCb() not implemented.
+--
+1904-CmdFull() not implemented.
+1905:ExecuteSignalReceivedCb not required for Host mailbox.
+1906:./third_party/silicon/aurora/control/callisto/mailbox/host_duplex_mailbox.h
+1907-Exceeded %d ms timeout while checking host ready to communicate
+1908:Client ID 0x%08x is invalid for mailbox Id %lu
+1909:Client ID 0x%08x is already open for mailbox Id %lu
+1910-./third_party/darwinn/firmware/datastruct/hashtable.h
+1911:third_party/silicon/aurora/control/callisto/mailbox_bank.cc
+1912-Bad region number
+--
+1971-Security Realm invalid for client id 0x%08x
+1972:Client Id 0x%08x Invalid for mailbox %lu
+1973-Invalid core_id: %u
+1974-client_fatal_error_notification_queue_ is full, Fatal error notification of client 0x%08x is dropped
+1975:Invalid KCI DMA descriptor address : %s
+1976:Invalid KCI DMA descriptor size : %lu
+1977-Invalid slice index %lu for client 0x%08x
+--
+1982-Unsupported offload type %d received in link offload KCI
+1983:Link offload for Client Id = 0x%08x, Offload client Id = 0x%08x Invalid for mailbox %lu
+1984-Unsupported offload type %d received in unlink offload KCI
+--
+1994-./third_party/darwinn/firmware/datastruct/atomic_bitset.h
+1995:Malformed packet detected, mailbox %u may not be initialized.
+1996-./third_party/silicon/aurora/control/platform/iif_manager.h
+--
+2002-Error code : %lu from client %lu command_seq: %lx signal_fence_id: %lu 
+2003:Uci response mailbox id %u is full. Cannot send response command seq %lx.
+2004-Failed to insert client %lu into clients_pending_reset_
+2005-Invalid tracked command for command_id: %lu.
+2006:Skipping mailbox %u which has commands but no credits!
+2007-./third_party/silicon/common/litebuf/litebuf.h
+--
+2014-Invalid KCI Client ID
+2015:Command's mailbox_id %u is equal or larger than uci mailbox size.
+2016-active_clients_ is full.
+--
+2064-third_party/darwinn/firmware/power/power_administrator_impl.cc
+2065:DmaDescriptor flags is invalid. it must be 0 or 1, but it is %lu.
+2066-User max policy cannot be less than kActiveMinPower.
+--
+2112-third_party/silicon/aurora/control/driver/core/core_driver.cc
+2113:Core mailbox response queue is full. (core %u)
+2114-Core command credits exhausted. (core %u)
+--
+2116-Dropping DVFS request. (core %u)
+2117:Retried control mailbox command push, but timeout occured. (core %u)
+2118-command_run_duration_ms=%lu, per_command_timeout_ms_=%lu (core_id=%u, command_id=%u)
+--
+2136-boot_control: %lu, boot_status: %lu, reset_vector: 0x%lx
+2137:instruction_client_id: %lu, data_client_id: %lu, idma_client_id: %lu
+2138:[Control Mailbox] remaining Cmd: %lu, remaining Rsp: %lu
+2139:[Core Mailbox] remaining Cmd: %lu, remaining Rsp: %lu
+2140-[Runtime Debug Keys] pid: %lu, device_id: %lu, job_id= %lu
+--
+2218-Sequence number %s is already in the map.
+2219:TPU mailbox is full, this is a credit violation.
+2220-Client id = %lu has no TPU VMBox linked
+--
+2222-Client %lu has no tpu client id linked
+2223:TPU mailbox is full, Not pushing command until mailbox credits are freed
+2224-DSP core sent a interop request without any registered interop client. Command id = %lu, Client id = %lu
+--
+2240-third_party/silicon/common/crash_impl.cc
+2241:third_party/silicon/common/drivers/mailbox/gsoc_async_mailbox.cc
+2242-Invalid register index %u.
+2243:third_party/silicon/common/drivers/mailbox/gsoc_mailbox_base.cc
+2244:Invalid mailbox channel %lu.
+2245-Cannot register more than 1 channel callback.
+--
+2253-Cannot resolve PM QoS settings of an undefined memory power state.
+2254:third_party/darwinn/firmware/driver/mailbox/kci_handler_thread.cc
+2255-Unexpected RKCI response received with code:%d, seq:%s
+--
+2260-RKCI resp is not in the queue
+2261:Failed to close mailbox id: %d
+2262:third_party/darwinn/firmware/driver/mailbox/kci_handler.cc
+2263:Invalid KCI DMA descriptor address
+2264:Invalid KCI DMA descriptor size
+
+------------------------------------------------------------
+
+=== GXP CORE 0 ===
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/gxp_callisto_fw_core0
+------------------------------------------------------------
+2445-A :"_
+2446:DMaU
+2447-Q$^Q
+--
+3523-N8hardware6gchips3gxp8firmware6system17EtmControllerImplE
+3524:N8hardware6gchips3gxp8firmware6system27MailboxMessageProcessorImplE
+3525-N8hardware6gchips3gxp8firmware6system13SemaphoreImplE
+--
+3568-Failed to initialize the system!
+3569:iDMA initialization failed
+3570-Failed to allocate GXP stack memory.
+--
+3586-Load lib argument type don't match.
+3587:%d blocks of shared memory leaks in library: %s
+3588-Error: Insufficient space for allocator header. Needed %u bytes, received %u bytes.
+--
+3601-Setting default stack parameter failed with error: %d
+3602:Could not create allocator for non-cacheable shared memory.
+3603:Could not create allocator for cacheable shared memory.
+3604-Failed to set cache attributes for session descriptor: %d
+--
+3606-Failed to set cache attributes for private memory: %d
+3607:Failed to set cache attributes for cacheable shared memory: %d
+3608-Private memory size is not sufficient to hold session descriptor.
+--
+3625-Global memory free failed with error: %d
+3626:Free is called more than malloc for shared memory.
+3627-Invalid address to free: %p
+--
+3704-N8hardware6gchips3gxp8firmware6system13EtmControllerE
+3705:mailbox_impl.cc
+3706:Failed to setup the core-to-core mailbox for FW %d
+3707-core_to_core_cmd_rx_thread
+--
+3710-Can't push to my own port
+3711:Could not find mailbox for FW %d
+3712:N8hardware6gchips3gxp8firmware6system23MailboxMessageProcessorE
+3713-semaphore_impl.cc
+--
+3733-Failed to start the telemetry tracker
+3734:Failed to initialize TPU Mailbox
+3735:control_mailbox_mcu_rx_thread
+3736-suspend_thread
+--
+3746-Was printf called from an IRQ context?
+3747:./third_party/darwinn/firmware/driver/mailbox/generic_mailbox.h
+3748-ContextId() not implemented
+--
+3753-N8hardware6gchips3gxp8firmware6system6SystemE
+3754:N8hardware6gchips3gxp8firmware14ControlMailboxIN7silicon6aurora7control6driver7mailbox14ControlCommandENS8_15ControlResponseEEE
+3755:N8hardware6gchips3gxp8firmware23ControlMailboxInterfaceIN7silicon6aurora7control6driver7mailbox14ControlCommandENS8_15ControlResponseEEE
+3756:N9platforms7darwinn8firmware6driver7mailbox14GenericMailboxIN7silicon6aurora7control6driver7mailbox14ControlCommandENS9_15ControlResponseEEE
+3757:N9platforms7darwinn8firmware6driver7mailbox8internal18GenericMailboxBaseIN7silicon6aurora7control6driver7mailbox14ControlCommandENSA_15ControlResponseEEE
+3758:N7silicon6common6driver7mailbox16MailboxInterfaceINS_6aurora7control6driver7mailbox14ControlCommandENS7_15ControlResponseEEE
+3759:N7silicon6aurora6common6driver7mailbox16ResponderMailboxINS0_7control6driver7mailbox14ControlCommandENS7_15ControlResponseEEE
+3760-telemetry_tracker.cc
+--
+3762-ERROR: notified of disabling telemetry tracker but the buffer info is not cleared out.
+3763:tpu_mailbox.cc
+3764:ERROR: TpuMailboxIrqHandler could not signal waiters.
+3765:ERROR: TpuMailbox::ReleaseMailbox: Sent %lu requests but received %lu responses.
+3766:ERROR: TpuMailbox::PushRequest called without creating a Dsp-Tpu connection.
+3767:ERROR: TpuMailbox::PushRequest setup TpuMailbox failed.
+3768:ERROR: TpuMailbox::PushRequest ran out of tracker entries. Request number: %llu
+3769:ERROR: TpuMailbox::PushRequest queue full.
+3770:ERROR: TpuMailbox::PopResponse: Invalid handle %llu.
+3771:ERROR: TpuMailbox::PopResponse: Handle mismatch. Expected %llu but received %llu.
+3772:ERROR: TpuMailbox::PopResponse: Failed waiting for response.
+3773:ERROR: TpuMailbox::UpdateResponseTracker: Invalid tracker index %d. Handle: %llu, resp: %d.
+3774:ERROR: TpuMailbox::UpdateResponseTracker: Expected handle %llu but received %llu at tracker index %d.
+3775:core_mailbox_manager.cc
+3776-Error : Semaphore creation failed with error: %d
+--
+3779-Semaphore wait failed with error %d for seq = 0x%08x
+3780:core_mailbox_mcu_rx_thread
+3781-WaitForCoreResponses failed: error %d
+--
+3786-Response sequence number 0x%08x has no notifier
+3787:N8hardware6gchips3gxp8firmware11CoreMailboxIN7silicon6aurora7control6driver7mailbox11CoreCommandENS8_12CoreResponseEEE
+3788:N8hardware6gchips3gxp8firmware20CoreMailboxInterfaceIN7silicon6aurora7control6driver7mailbox11CoreCommandENS8_12CoreResponseEEE
+3789:N9platforms7darwinn8firmware6driver7mailbox14GenericMailboxIN7silicon6aurora7control6driver7mailbox11CoreCommandENS9_12CoreResponseEEE
+3790:N9platforms7darwinn8firmware6driver7mailbox8internal18GenericMailboxBaseIN7silicon6aurora7control6driver7mailbox11CoreCommandENSA_12CoreResponseEEE
+3791:N7silicon6common6driver7mailbox16MailboxInterfaceINS_6aurora7control6driver7mailbox11CoreCommandENS7_12CoreResponseEEE
+3792:N7silicon6aurora6common6driver7mailbox16CommanderMailboxINS0_7control6driver7mailbox11CoreCommandENS7_12CoreResponseEEE
+3793-xtensa_mutex.cc
+--
+3803-ERROR: State restoration failed with code %d. Halting.
+3804:TCM save encountered DMA error: %x. Halting.
+3805-dsp_to_control_signal.cc
+--
+3841-N8hardware6gchips3gxp8firmware13HeapAllocatorE
+3842:N8hardware6gchips3gxp8firmware9ApMailboxE
+3843-Failed to get the worker ID for this FW
+--
+3889-N8hardware6gchips3gxp8firmware10GxptBufferE
+3890:idma_wrapper.cc
+3891:Failed to allocate %d DMA descriptors on TCM (size: %d bytes)
+3892:Dma initialization failed with error: %d
+3893:iDMA ERROR: 0x%x at desc:%p, src:0x%x, dst:0x%x.
+3894-debug_etm.cc
+--
+3938-bad_array_new_length
+3939:idma_chan_buf_set
+3940-idle
+
+------------------------------------------------------------
+
+=== GXP CORE 1 ===
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/gxp_callisto_fw_core1
+------------------------------------------------------------
+2450-A :"_
+2451:DMaU
+2452-Q$^Q
+--
+3528-N8hardware6gchips3gxp8firmware6system17EtmControllerImplE
+3529:N8hardware6gchips3gxp8firmware6system27MailboxMessageProcessorImplE
+3530-N8hardware6gchips3gxp8firmware6system13SemaphoreImplE
+--
+3573-Failed to initialize the system!
+3574:iDMA initialization failed
+3575-Failed to allocate GXP stack memory.
+--
+3591-Load lib argument type don't match.
+3592:%d blocks of shared memory leaks in library: %s
+3593-Error: Insufficient space for allocator header. Needed %u bytes, received %u bytes.
+--
+3606-Setting default stack parameter failed with error: %d
+3607:Could not create allocator for non-cacheable shared memory.
+3608:Could not create allocator for cacheable shared memory.
+3609-Failed to set cache attributes for session descriptor: %d
+--
+3611-Failed to set cache attributes for private memory: %d
+3612:Failed to set cache attributes for cacheable shared memory: %d
+3613-Private memory size is not sufficient to hold session descriptor.
+--
+3630-Global memory free failed with error: %d
+3631:Free is called more than malloc for shared memory.
+3632-Invalid address to free: %p
+--
+3709-N8hardware6gchips3gxp8firmware6system13EtmControllerE
+3710:mailbox_impl.cc
+3711:Failed to setup the core-to-core mailbox for FW %d
+3712-core_to_core_cmd_rx_thread
+--
+3715-Can't push to my own port
+3716:Could not find mailbox for FW %d
+3717:N8hardware6gchips3gxp8firmware6system23MailboxMessageProcessorE
+3718-semaphore_impl.cc
+--
+3738-Failed to start the telemetry tracker
+3739:Failed to initialize TPU Mailbox
+3740:control_mailbox_mcu_rx_thread
+3741-suspend_thread
+--
+3751-Was printf called from an IRQ context?
+3752:./third_party/darwinn/firmware/driver/mailbox/generic_mailbox.h
+3753-ContextId() not implemented
+--
+3758-N8hardware6gchips3gxp8firmware6system6SystemE
+3759:N8hardware6gchips3gxp8firmware14ControlMailboxIN7silicon6aurora7control6driver7mailbox14ControlCommandENS8_15ControlResponseEEE
+3760:N8hardware6gchips3gxp8firmware23ControlMailboxInterfaceIN7silicon6aurora7control6driver7mailbox14ControlCommandENS8_15ControlResponseEEE
+3761:N9platforms7darwinn8firmware6driver7mailbox14GenericMailboxIN7silicon6aurora7control6driver7mailbox14ControlCommandENS9_15ControlResponseEEE
+3762:N9platforms7darwinn8firmware6driver7mailbox8internal18GenericMailboxBaseIN7silicon6aurora7control6driver7mailbox14ControlCommandENSA_15ControlResponseEEE
+3763:N7silicon6common6driver7mailbox16MailboxInterfaceINS_6aurora7control6driver7mailbox14ControlCommandENS7_15ControlResponseEEE
+3764:N7silicon6aurora6common6driver7mailbox16ResponderMailboxINS0_7control6driver7mailbox14ControlCommandENS7_15ControlResponseEEE
+3765-telemetry_tracker.cc
+--
+3767-ERROR: notified of disabling telemetry tracker but the buffer info is not cleared out.
+3768:tpu_mailbox.cc
+3769:ERROR: TpuMailboxIrqHandler could not signal waiters.
+3770:ERROR: TpuMailbox::ReleaseMailbox: Sent %lu requests but received %lu responses.
+3771:ERROR: TpuMailbox::PushRequest called without creating a Dsp-Tpu connection.
+3772:ERROR: TpuMailbox::PushRequest setup TpuMailbox failed.
+3773:ERROR: TpuMailbox::PushRequest ran out of tracker entries. Request number: %llu
+3774:ERROR: TpuMailbox::PushRequest queue full.
+3775:ERROR: TpuMailbox::PopResponse: Invalid handle %llu.
+3776:ERROR: TpuMailbox::PopResponse: Handle mismatch. Expected %llu but received %llu.
+3777:ERROR: TpuMailbox::PopResponse: Failed waiting for response.
+3778:ERROR: TpuMailbox::UpdateResponseTracker: Invalid tracker index %d. Handle: %llu, resp: %d.
+3779:ERROR: TpuMailbox::UpdateResponseTracker: Expected handle %llu but received %llu at tracker index %d.
+3780:core_mailbox_manager.cc
+3781-Error : Semaphore creation failed with error: %d
+--
+3784-Semaphore wait failed with error %d for seq = 0x%08x
+3785:core_mailbox_mcu_rx_thread
+3786-WaitForCoreResponses failed: error %d
+--
+3791-Response sequence number 0x%08x has no notifier
+3792:N8hardware6gchips3gxp8firmware11CoreMailboxIN7silicon6aurora7control6driver7mailbox11CoreCommandENS8_12CoreResponseEEE
+3793:N8hardware6gchips3gxp8firmware20CoreMailboxInterfaceIN7silicon6aurora7control6driver7mailbox11CoreCommandENS8_12CoreResponseEEE
+3794:N9platforms7darwinn8firmware6driver7mailbox14GenericMailboxIN7silicon6aurora7control6driver7mailbox11CoreCommandENS9_12CoreResponseEEE
+3795:N9platforms7darwinn8firmware6driver7mailbox8internal18GenericMailboxBaseIN7silicon6aurora7control6driver7mailbox11CoreCommandENSA_12CoreResponseEEE
+3796:N7silicon6common6driver7mailbox16MailboxInterfaceINS_6aurora7control6driver7mailbox11CoreCommandENS7_12CoreResponseEEE
+3797:N7silicon6aurora6common6driver7mailbox16CommanderMailboxINS0_7control6driver7mailbox11CoreCommandENS7_12CoreResponseEEE
+3798-xtensa_mutex.cc
+--
+3808-ERROR: State restoration failed with code %d. Halting.
+3809:TCM save encountered DMA error: %x. Halting.
+3810-dsp_to_control_signal.cc
+--
+3846-N8hardware6gchips3gxp8firmware13HeapAllocatorE
+3847:N8hardware6gchips3gxp8firmware9ApMailboxE
+3848-Failed to get the worker ID for this FW
+--
+3894-N8hardware6gchips3gxp8firmware10GxptBufferE
+3895:idma_wrapper.cc
+3896:Failed to allocate %d DMA descriptors on TCM (size: %d bytes)
+3897:Dma initialization failed with error: %d
+3898:iDMA ERROR: 0x%x at desc:%p, src:0x%x, dst:0x%x.
+3899-debug_etm.cc
+--
+3943-bad_array_new_length
+3944:idma_chan_buf_set
+3945-idle
+
+------------------------------------------------------------
+
+=== GXP CORE 2 ===
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/gxp_callisto_fw_core2
+------------------------------------------------------------
+2494-A :"_
+2495:DMaU
+2496-Q$^Q
+--
+3586-N8hardware6gchips3gxp8firmware6system17EtmControllerImplE
+3587:N8hardware6gchips3gxp8firmware6system27MailboxMessageProcessorImplE
+3588-N8hardware6gchips3gxp8firmware6system13SemaphoreImplE
+--
+3631-Failed to initialize the system!
+3632:iDMA initialization failed
+3633-Failed to allocate GXP stack memory.
+--
+3649-Load lib argument type don't match.
+3650:%d blocks of shared memory leaks in library: %s
+3651-Error: Insufficient space for allocator header. Needed %u bytes, received %u bytes.
+--
+3664-Setting default stack parameter failed with error: %d
+3665:Could not create allocator for non-cacheable shared memory.
+3666:Could not create allocator for cacheable shared memory.
+3667-Failed to set cache attributes for session descriptor: %d
+--
+3669-Failed to set cache attributes for private memory: %d
+3670:Failed to set cache attributes for cacheable shared memory: %d
+3671-Private memory size is not sufficient to hold session descriptor.
+--
+3688-Global memory free failed with error: %d
+3689:Free is called more than malloc for shared memory.
+3690-Invalid address to free: %p
+--
+3767-N8hardware6gchips3gxp8firmware6system13EtmControllerE
+3768:mailbox_impl.cc
+3769:Failed to setup the core-to-core mailbox for FW %d
+3770-core_to_core_cmd_rx_thread
+--
+3773-Can't push to my own port
+3774:Could not find mailbox for FW %d
+3775:N8hardware6gchips3gxp8firmware6system23MailboxMessageProcessorE
+3776-semaphore_impl.cc
+--
+3796-Failed to start the telemetry tracker
+3797:Failed to initialize TPU Mailbox
+3798:control_mailbox_mcu_rx_thread
+3799-suspend_thread
+--
+3809-Was printf called from an IRQ context?
+3810:./third_party/darwinn/firmware/driver/mailbox/generic_mailbox.h
+3811-ContextId() not implemented
+--
+3816-N8hardware6gchips3gxp8firmware6system6SystemE
+3817:N8hardware6gchips3gxp8firmware14ControlMailboxIN7silicon6aurora7control6driver7mailbox14ControlCommandENS8_15ControlResponseEEE
+3818:N8hardware6gchips3gxp8firmware23ControlMailboxInterfaceIN7silicon6aurora7control6driver7mailbox14ControlCommandENS8_15ControlResponseEEE
+3819:N9platforms7darwinn8firmware6driver7mailbox14GenericMailboxIN7silicon6aurora7control6driver7mailbox14ControlCommandENS9_15ControlResponseEEE
+3820:N9platforms7darwinn8firmware6driver7mailbox8internal18GenericMailboxBaseIN7silicon6aurora7control6driver7mailbox14ControlCommandENSA_15ControlResponseEEE
+3821:N7silicon6common6driver7mailbox16MailboxInterfaceINS_6aurora7control6driver7mailbox14ControlCommandENS7_15ControlResponseEEE
+3822:N7silicon6aurora6common6driver7mailbox16ResponderMailboxINS0_7control6driver7mailbox14ControlCommandENS7_15ControlResponseEEE
+3823-telemetry_tracker.cc
+--
+3825-ERROR: notified of disabling telemetry tracker but the buffer info is not cleared out.
+3826:tpu_mailbox.cc
+3827:ERROR: TpuMailboxIrqHandler could not signal waiters.
+3828:ERROR: TpuMailbox::ReleaseMailbox: Sent %lu requests but received %lu responses.
+3829:ERROR: TpuMailbox::PushRequest called without creating a Dsp-Tpu connection.
+3830:ERROR: TpuMailbox::PushRequest setup TpuMailbox failed.
+3831:ERROR: TpuMailbox::PushRequest ran out of tracker entries. Request number: %llu
+3832:ERROR: TpuMailbox::PushRequest queue full.
+3833:ERROR: TpuMailbox::PopResponse: Invalid handle %llu.
+3834:ERROR: TpuMailbox::PopResponse: Handle mismatch. Expected %llu but received %llu.
+3835:ERROR: TpuMailbox::PopResponse: Failed waiting for response.
+3836:ERROR: TpuMailbox::UpdateResponseTracker: Invalid tracker index %d. Handle: %llu, resp: %d.
+3837:ERROR: TpuMailbox::UpdateResponseTracker: Expected handle %llu but received %llu at tracker index %d.
+3838:core_mailbox_manager.cc
+3839-Error : Semaphore creation failed with error: %d
+--
+3842-Semaphore wait failed with error %d for seq = 0x%08x
+3843:core_mailbox_mcu_rx_thread
+3844-WaitForCoreResponses failed: error %d
+--
+3849-Response sequence number 0x%08x has no notifier
+3850:N8hardware6gchips3gxp8firmware11CoreMailboxIN7silicon6aurora7control6driver7mailbox11CoreCommandENS8_12CoreResponseEEE
+3851:N8hardware6gchips3gxp8firmware20CoreMailboxInterfaceIN7silicon6aurora7control6driver7mailbox11CoreCommandENS8_12CoreResponseEEE
+3852:N9platforms7darwinn8firmware6driver7mailbox14GenericMailboxIN7silicon6aurora7control6driver7mailbox11CoreCommandENS9_12CoreResponseEEE
+3853:N9platforms7darwinn8firmware6driver7mailbox8internal18GenericMailboxBaseIN7silicon6aurora7control6driver7mailbox11CoreCommandENSA_12CoreResponseEEE
+3854:N7silicon6common6driver7mailbox16MailboxInterfaceINS_6aurora7control6driver7mailbox11CoreCommandENS7_12CoreResponseEEE
+3855:N7silicon6aurora6common6driver7mailbox16CommanderMailboxINS0_7control6driver7mailbox11CoreCommandENS7_12CoreResponseEEE
+3856-xtensa_mutex.cc
+--
+3866-ERROR: State restoration failed with code %d. Halting.
+3867:TCM save encountered DMA error: %x. Halting.
+3868-dsp_to_control_signal.cc
+--
+3904-N8hardware6gchips3gxp8firmware13HeapAllocatorE
+3905:N8hardware6gchips3gxp8firmware9ApMailboxE
+3906-Failed to get the worker ID for this FW
+--
+3952-N8hardware6gchips3gxp8firmware10GxptBufferE
+3953:idma_wrapper.cc
+3954:Failed to allocate %d DMA descriptors on TCM (size: %d bytes)
+3955:Dma initialization failed with error: %d
+3956:iDMA ERROR: 0x%x at desc:%p, src:0x%x, dst:0x%x.
+3957-debug_etm.cc
+--
+4001-bad_array_new_length
+4002:idma_chan_buf_set
+4003-idle
+
+------------------------------------------------------------
+
+=== MALI CSF ===
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/mali_csffw-r52p0.bin
+------------------------------------------------------------
+26-CSFFW_TL_EVENT_CS_USER_DB
+27:A CSI has received a user doorbell
+28-@LII
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/mali_csffw-r53p0.bin
+------------------------------------------------------------
+26-CSFFW_TL_EVENT_CS_USER_DB
+27:A CSI has received a user doorbell
+28-@LII
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/mali_csffw-r54p0.bin
+------------------------------------------------------------
+23-CSFFW_TL_EVENT_CS_USER_DB
+24:A CSI has received a user doorbell
+25-@LII
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/mali_csffw-r54p1.bin
+------------------------------------------------------------
+23-CSFFW_TL_EVENT_CS_USER_DB
+24:A CSI has received a user doorbell
+25-@LII
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/mali_csffw-r54p2.bin
+------------------------------------------------------------
+23-CSFFW_TL_EVENT_CS_USER_DB
+24:A CSI has received a user doorbell
+25-@LII
+
+------------------------------------------------------------
+
+=== QM35 ===
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/qm35_fw_pkg.bin
+------------------------------------------------------------
+409-_sbrk
+410:((instance) == DMAC) | ((instance) == DMAC1)
+411:/home/neil/projects/zephyr-manifest/zephyrproject/qm357xx-fw-updater/drivers/peg_dmac_driver/dmac_driver.c
+412:dmac_config_chnl
+413:dmac_init
+414:dmac_reset
+415-bZb$
+--
+4716-TIMER_0
+4717:DMA_PL230_0
+4718:dma_pl230
+4719-GPIO_1
+--
+4731-spi_dw
+4732:Cannot get the PL230 dma device
+4733-Master mode is not supported
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/qm35_fw_pkg_prod.bin
+------------------------------------------------------------
+408-_sbrk
+409:((instance) == DMAC) | ((instance) == DMAC1)
+410:/home/neil/projects/zephyr-manifest/zephyrproject/qm357xx-fw-updater/drivers/peg_dmac_driver/dmac_driver.c
+411:dmac_config_chnl
+412:dmac_init
+413:dmac_reset
+414-bZb$
+--
+4711-TIMER_0
+4712:DMA_PL230_0
+4713:dma_pl230
+4714-GPIO_1
+--
+4726-spi_dw
+4727:Cannot get the PL230 dma device
+4728-Master mode is not supported
+
+------------------------------------------------------------
+
+=== WIN32T GLUE AUDIT ===
+ROOT: LDFW SECURE CAMERA XREF
+FILE: /home/builder/ldfw-secure-camera-xref/win32t-glue-audit-20261204T095040Z.txt
+------------------------------------------------------------
+1:WIN32T / RISC-V GLUE AUDIT
+2-UTC: 20261204T095040Z
+--
+4-=== INPUTS ===
+5:Disassembly: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+6:ELF:         /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+7:d213c5f85af257a6b7dbc3ff292158c1ac5b402581de96f5f3904090b5d2d124  /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+8:cf20b553d4386c6878a46f12709ebcb97342e7603ad9fc3036283ae69f6843b0  /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+9-=== ELF SECTION LAYOUT ===
+--
+640-========================================================================================
+641:SMC-IPC EXCHANGE HELPER: 0x5F0C
+642-0x6120
+--
+1736-=== INITIALIZED .data BYTES ===
+1737:/home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf:     file format elf64-little
+1738-Contents of section .data:
+--
+1804-    6af %s: %d: failed (%d) to handle event on channel %d
+1805:    730 com.android.trusty.secure_camera
+1806-    751 %s: %d: failed (%d) to connect to SMC service
+--
+1808-    7ce ev->handle == chan->handle
+1809:    81d smc-ipc
+1810:    85e %s: %d: fail to get response from LDFW(%d)
+1811:    8f2 secure_camera
+1812-    9b0 port->handle == ev->handle
+--
+1817-    b57 %s: %d: bad request message size (%d)
+1818:    c10 %s: %d: secure camera going down: (%d)
+1819-    c38 %s: %d: request too short (%d)
+1820-    c58 smc_read_response
+1821:    cac %s: %d: fail to send request to LDFW(%d)
+1822:    cea trusty/user/whitechapel/tz/app/secure_camera/plat/zuma/plat.c
+1823-    d2f port_event_handler_proc
+--
+1839-4. Do the five resource setup calls pass different sizes, flags, IDs, or addresses?
+1840:5. Does the 1024-byte workspace get passed to the SMC-IPC path, copied locally,
+1841-   or used only for camera processing?
+--
+1843-   or an actual data-transfer length?
+1844:7. Is there evidence of a common WIN32T descriptor or transport abstraction?
+1845-8. Is there evidence that resources can be reassigned between camera, biometric,
+
+------------------------------------------------------------
+
+=== SECURE CAMERA DISASSEMBLY ===
+ROOT: LDFW SECURE CAMERA XREF
+FILE: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+------------------------------------------------------------
+1:/home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf:     file format elf64-littleaarch64
+2-Disassembly of section .text:
+
+------------------------------------------------------------
+ROOT: LDFW SECURE CAMERA XREF
+FILE: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/deep-dive.txt
+------------------------------------------------------------
+1:SECURE CAMERA CALLEE / DATA-FLOW INVESTIGATION
+2:Disassembly: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+3-===== TARGET 0x221c: CALLERS =====
+
+------------------------------------------------------------
+ROOT: LDFW SECURE CAMERA XREF
+FILE: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+------------------------------------------------------------
+8-%s: %d: failed (%d) to create port
+9:com.android.trusty.secure_camera
+10-%s: %d: failed (%d) to connect to SMC service
+--
+16-UBSan violation
+17:smc-ipc
+18-%s: %d: %s: smc call failed (%d).
+19-!IS_ERR(hset) && hset
+20:%s: %d: fail to get response from LDFW(%d)
+21-%s: %d: error event (0x%x) for port (%d)
+22-%s: %d: on_message callback is mandatory and cannot be NULL
+23:secure_camera
+24-<value with unknown type>
+25-seq_id < 12
+26:%s: %d: tipc_recv1 failed (%d)
+27:tipc_add_service
+28-~int%zu_t->int64_t:truncated 
+--
+34-%s: %d: ACL is required to create port
+35:tipc-srv
+36-%s: %d: Required service specific operations is NULL
+--
+47-%s: %d: access denied on port %s
+48:%s: %d: tipc_send1 failed (%d)
+49-%s: %d: fail to %s protection %x
+50:%s: %d: secure camera going down: (%d)
+51-%s: %d: request too short (%d)
+--
+55-rc == 0
+56:%s: %d: fail to send request to LDFW(%d)
+57:tipc_hset_mod_entry
+58:trusty/user/whitechapel/tz/app/secure_camera/plat/zuma/plat.c
+59:tipc.c
+60-port_event_handler_proc
+--
+62-<floating point value>
+63:libtipc
+64-%s: %d: invalid handle set (%d)
+65:tipc_srv.c
+66-index %s out of bounds for %s
+67-%s: %d: ERROR: read back checking failed %x: %x vs %x
+68:tipc_hset_init
+69-%s: %d: failed (%d) to accept on port %s
+
+------------------------------------------------------------
+ROOT: LDFW SECURE CAMERA XREF
+FILE: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.reloc-disasm
+------------------------------------------------------------
+1:/home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf:     file format elf64-littleaarch64
+2-Disassembly of section .text:
+
+------------------------------------------------------------
+ROOT: LDFW SECURE CAMERA XREF
+FILE: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.disasm
+------------------------------------------------------------
+1:/home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf:     file format elf64-littleaarch64
+2-Disassembly of section .text:
+
+------------------------------------------------------------
+ROOT: LDFW SECURE CAMERA XREF
+FILE: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/target_addresses.txt
+------------------------------------------------------------
+1:0x81d smc-ipc
+2:0x866 fail to get response from LDFW
+3:0xcb4 fail to send request to LDFW
+4:0x946 tipc_add_service
+5:0x730 com.android.trusty.secure_camera
+
+------------------------------------------------------------
+
+=== SMC / IPC DISPATCH AUDIT ===
+ROOT: LDFW SECURE CAMERA XREF
+FILE: /home/builder/ldfw-secure-camera-xref/smc-ipc-dispatch-audit-20261204T095921Z.txt
+------------------------------------------------------------
+1:=== LDFW SMC-IPC / TRUSTY DISPATCH AUDIT ===
+2-Mode: READ ONLY
+3-UTC: 20261204T095921Z
+4:Disassembly: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+5:ELF: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+6-=== INPUT IDENTITIES ===
+7:d213c5f85af257a6b7dbc3ff292158c1ac5b402581de96f5f3904090b5d2d124  /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+8:cf20b553d4386c6878a46f12709ebcb97342e7603ad9fc3036283ae69f6843b0  /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+9-================================================================================
+10:1. SMC-IPC / LDFW STRING REFERENCES
+11-================================================================================
+--
+44-================================================================================
+45:2. SMC-IPC CALLER AND EXCHANGE HELPERS
+46-================================================================================
+--
+369-================================================================================
+370:3. OTHER SMC-IPC / RESPONSE / SEND CALLS
+371-================================================================================
+--
+1024-================================================================================
+1025:6. TIPC EVENT / CONNECTION CODE (KEPT SEPARATE)
+1026-================================================================================
+--
+1468-Confirmed from the disassembly:
+1469:- The Secure Camera wrapper stubs issue Trusty application SVC calls.
+1470-- Wrappers 0x22BC, 0x22DC, 0x22FC, 0x2304 and 0x2324 select syscall
+1471-  numbers 24, 32, 33, 34 and 35 respectively.
+1472:- The SMC-IPC/LDFW error strings are distinct from TIPC service/event strings.
+1473-- The five-entry table at 0xA330 is separately accessed through its own
+1474:  indexed helper and must not be conflated with the TIPC linked-list nodes.
+1475-Not established merely by this audit:
+--
+1480-  device-verification resources.
+1481:- That the table's pointers are WIN32T window addresses.
+1482-Next decisive evidence:
+1483-- Trusty-side syscall dispatcher or matching kernel implementation.
+1484:- The implementation/callers of smc_read_response and the LDFW send/receive path.
+1485-- Initialization and pointer provenance for the 0xA330 records.
+--
+1488-================================================================================
+1489:Report: /home/builder/ldfw-secure-camera-xref/smc-ipc-dispatch-audit-20261204T095921Z.txt
+1490-Read-only; no firmware or device operations performed.
+
+------------------------------------------------------------
+
+=== ZUMA HUSKY SOURCE COMPARISON ===
+ROOT: LDFW SECURE CAMERA XREF
+FILE: /home/builder/ldfw-secure-camera-xref/zuma-husky-source-compare-20261204T100140Z.txt
+------------------------------------------------------------
+3-UTC: 20261204T100140Z
+4:Audit report: /home/builder/ldfw-secure-camera-xref/smc-ipc-dispatch-audit-20261204T095921Z.txt
+5-================================================================================
+--
+7-================================================================================
+8:c70535995a46d688379f5ef9d506be53761c28382ffc4230508694b8e0009c68  /home/builder/ldfw-secure-camera-xref/smc-ipc-dispatch-audit-20261204T095921Z.txt
+9---- report findings and search terms ---
+10:1:=== LDFW SMC-IPC / TRUSTY DISPATCH AUDIT ===
+11:4:Disassembly: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+12:5:ELF: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+13:8:d213c5f85af257a6b7dbc3ff292158c1ac5b402581de96f5f3904090b5d2d124  /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+14:9:cf20b553d4386c6878a46f12709ebcb97342e7603ad9fc3036283ae69f6843b0  /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+15:13:1. SMC-IPC / LDFW STRING REFERENCES
+16:56:2. SMC-IPC CALLER AND EXCHANGE HELPERS
+17-226:--- syscall wrappers 0x21FC
+18-0x2458 ---
+19:381:3. OTHER SMC-IPC / RESPONSE / SEND CALLS
+20-1394: a1f0 4d435343 00000000 00000000 00000000  MCSC............
+--
+29-1477:Search terms: syscall dispatch, SVC handling, syscall numbers 24/32/33/34/35
+30:1488:- The Secure Camera wrapper stubs issue Trusty application SVC calls.
+31-1489:- Wrappers 0x22BC, 0x22DC, 0x22FC, 0x2304 and 0x2324 select syscall
+32:1491:- The SMC-IPC/LDFW error strings are distinct from TIPC service/event strings.
+33-1496:- The semantic names or argument contracts of Trusty syscalls 24, 32, 33, 34, 35.
+34:1501:- That the table's pointers are WIN32T window addresses.
+35-1504:- Trusty-side syscall dispatcher or matching kernel implementation.
+36:1505:- The implementation/callers of smc_read_response and the LDFW send/receive path.
+37:1511:Report: /home/builder/ldfw-secure-camera-xref/smc-ipc-dispatch-audit-20261204T095921Z.txt
+38-================================================================================
+--
+109-ALGORITHM.txt:56:
+110:   ldfw          
+111- Late-dispatch firmware                                     
+112:arch/arm64/boot/dts/allwinner/sun55i-a527-cubie-a5e.dts:327:			/* RISC-V management core supply */
+113:arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dts:384:			/* Some RISC-V management core related voltage */
+114:arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dts:375:			/* Some RISC-V management core related voltage */
+115:arch/arm64/boot/dts/amd/elba-flash-parts.dtsi:48:			label = "goldfw";
+116:arch/arm64/boot/dts/aspeed/aspeed-g7-a35.dtsi:118:			compatible = "riscv,cpu-intc";
+117-arch/arm64/boot/dts/exynos/exynos850.dtsi:362:				 <&cmu_top CLK_DOUT_MFCMSCL_MCSC>,
+--
+121-arch/arm64/boot/dts/exynos/google/gs101.dtsi:1984:				label = "mcsc";
+122:arch/arm64/boot/dts/sophgo/sg2000.dtsi:6:#include <riscv/sophgo/cv180x.dtsi>
+123:arch/arm64/boot/dts/sophgo/sg2000.dtsi:7:#include <riscv/sophgo/cv181x.dtsi>
+124:drivers/char/hw_random/exynos-trng.c:178:		dev_info(trng->dev, "Make sure LDFW is loaded by your BL\n");
+125-drivers/soc/google/aoc/alsa/aoc_alsa.h:3: * Google Whitechapel AoC ALSA Driver
+--
+128-drivers/soc/google/aoc/alsa/aoc_alsa_ctl.c:3: * Google Whitechapel AoC ALSA Driver - Mixer controls
+129:drivers/soc/google/aoc/alsa/aoc_alsa_dp.c:3: * Google Whitechapel AoC ALSA Driver on PCM for dp_dma
+130-drivers/soc/google/aoc/alsa/aoc_alsa_drv.c:3: * Google Whitechapel AoC ALSA Driver
+--
+148-drivers/soc/google/aoc/aoc_v1.c:3: * Google Whitechapel AoC v1 library
+149:drivers/soc/google/aoc/mailbox-wc.c:3: * Google Whitechapel Mailbox Driver
+150:drivers/soc/google/aoc/mailbox-wc.c:419:MODULE_DESCRIPTION("Whitechapel Mailbox Driver");
+151-drivers/soc/google/aoc/uapi/aoc.h:3: * Google Whitechapel AoC Core Driver
+--
+203-Documentation/devicetree/bindings/firmware/fsl,scu.yaml
+204:Documentation/devicetree/bindings/firmware/google,gs101-acpm-ipc.yaml
+205-Documentation/devicetree/bindings/firmware/intel,ixp4xx-network-processing-engine.yaml
+--
+215-Documentation/devicetree/bindings/gpio/apple,smc-gpio.yaml
+216:Documentation/devicetree/bindings/hwmon/amphenol,chipcap2.yaml
+217-Documentation/devicetree/bindings/hwmon/apple,smc-hwmon.yaml
+218:Documentation/devicetree/bindings/mailbox/microchip,sbi-ipc.yaml
+219:Documentation/devicetree/bindings/mailbox/qcom-ipcc.yaml
+220:Documentation/devicetree/bindings/mailbox/st,stm32-ipcc.yaml
+221-Documentation/devicetree/bindings/media/pxa-camera.txt
+--
+234-Documentation/devicetree/bindings/soc/google/google,gs201-camera-power-test.yaml
+235:Documentation/devicetree/bindings/soc/ti/wkup-m3-ipc.yaml
+236-Documentation/devicetree/bindings/sound/microchip,sama7g5-i2smcc.yaml
+--
+282-Documentation/gpu/xe/xe_firmware.rst
+283:Documentation/hwmon/chipcap2.rst
+284-Documentation/hwmon/macsmc-hwmon.rst
+285-Documentation/networking/smc-sysctl.rst
+286:Documentation/networking/tipc.rst
+287:Documentation/sound/cards/cmipci.rst
+288-Documentation/userspace-api/media/drivers/camera-sensor.rst
+--
+309-arch/arm64/boot/dts/qcom/apq8016-sbc-d3-camera-mezzanine.dtso
+310:arch/arm64/boot/dts/qcom/glymur-ipcc.h
+311:arch/arm64/boot/dts/qcom/kaanapali-ipcc.h
+312-arch/arm64/boot/dts/qcom/lemans-evk-camera-csi1-imx577.dtso
+--
+314-arch/arm64/boot/dts/qcom/monaco-evk-camera-imx577.dtso
+315:arch/arm64/boot/dts/qcom/qcs6490-thundercomm-minipc-g1iot.dts
+316-arch/arm64/boot/dts/qcom/sc7180-firmware-tfa.dtsi
+--
+323-arch/arm64/boot/dts/renesas/r8a779g3-sparrow-hawk-camera-j2-imx462.dtso
+324:arch/arm64/boot/dts/ti/k3-am62-ti-ipc-firmware.dtsi
+325:arch/arm64/boot/dts/ti/k3-am62a-ti-ipc-firmware.dtsi
+326:arch/arm64/boot/dts/ti/k3-am62p-ti-ipc-firmware.dtsi
+327:arch/arm64/boot/dts/ti/k3-am64-ti-ipc-firmware.dtsi
+328:arch/arm64/boot/dts/ti/k3-am65-ti-ipc-firmware.dtsi
+329:arch/arm64/boot/dts/ti/k3-j7200-ti-ipc-firmware.dtsi
+330:arch/arm64/boot/dts/ti/k3-j721e-ti-ipc-firmware.dtsi
+331:arch/arm64/boot/dts/ti/k3-j721s2-ti-ipc-firmware.dtsi
+332:arch/arm64/boot/dts/ti/k3-j722s-ti-ipc-firmware.dtsi
+333:arch/arm64/boot/dts/ti/k3-j784s4-j742s2-ti-ipc-firmware-common.dtsi
+334:arch/arm64/boot/dts/ti/k3-j784s4-ti-ipc-firmware.dtsi
+335-arch/arm64/include/asm/rsi_smc.h
+--
+337-arch/arm64/kvm/hyp/include/nvhe/arm-smccc.h
+338:arch/m68k/include/asm/amipcmcia.h
+339-arch/parisc/boot/compressed/firmware.c
+340:arch/parisc/include/uapi/asm/ipcbuf.h
+341-arch/parisc/kernel/firmware.c
+342-arch/powerpc/include/asm/firmware.h
+343:arch/powerpc/include/uapi/asm/ipcbuf.h
+344-arch/powerpc/kernel/firmware.c
+345-arch/powerpc/platforms/pseries/firmware.c
+346:arch/s390/include/uapi/asm/ipcbuf.h
+347-arch/sh/include/asm/smc37c93x.h
+348:arch/sparc/include/uapi/asm/ipcbuf.h
+349:arch/sparc/lib/ipcsum.S
+350:arch/x86/include/asm/intel_punit_ipc.h
+351:arch/xtensa/include/uapi/asm/ipcbuf.h
+352:bootloader-husky-ripcurrent-16.4-14540574.img
+353-drivers/accel/habanalabs/common/firmware_if.c
+354:drivers/accel/ivpu/ivpu_ipc.c
+
+------------------------------------------------------------

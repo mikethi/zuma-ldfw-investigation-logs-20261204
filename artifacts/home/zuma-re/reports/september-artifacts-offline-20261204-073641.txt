@@ -1,0 +1,585 @@
+SEPTEMBER ARTIFACT OFFLINE AUDIT
+Mode: READ ONLY
+No scripts executed.
+No network or remote access.
+No original evidence modified.
+Date: 2026-12-04T07:36:41-05:00
+
+============================================================
+ARTIFACT: /home/builder/unhumans-diff-audit-20260919-133013
+============================================================
+TYPE: directory/home/builder/unhumans-diff-audit-20260919-133013SIZE: 4096/home/builder/unhumans-diff-audit-20260919-133013INODE: 33278/home/builder/unhumans-diff-audit-20260919-133013BIRTH: 2026-09-19 13:30:13.618090794 -0400/home/builder/unhumans-diff-audit-20260919-133013MTIME: 2026-09-19 13:30:23.346090758 -0400/home/builder/unhumans-diff-audit-20260919-133013CTIME: 2026-09-19 13:30:23.346090758 -0400/home/builder/unhumans-diff-audit-20260919-133013OWNER: builder:builder
+f 33332 67 2026-09-19T13:30:23.0780907590 /home/builder/unhumans-diff-audit-20260919-133013/complete.diff
+f 33577 0 2026-09-19T13:30:23.3340907580 /home/builder/unhumans-diff-audit-20260919-133013/added-lines.txt
+f 33599 0 2026-09-19T13:30:23.3460907580 /home/builder/unhumans-diff-audit-20260919-133013/removed-lines.txt
+
+============================================================
+ARTIFACT: /home/builder/unhumans-diff-audit-20260919-133013.txt
+============================================================
+TYPE: regular file/home/builder/unhumans-diff-audit-20260919-133013.txtSIZE: 4553/home/builder/unhumans-diff-audit-20260919-133013.txtINODE: 33279/home/builder/unhumans-diff-audit-20260919-133013.txtBIRTH: 2026-09-19 13:30:13.722090794 -0400/home/builder/unhumans-diff-audit-20260919-133013.txtMTIME: 2026-09-19 13:30:23.350090758 -0400/home/builder/unhumans-diff-audit-20260919-133013.txtCTIME: 2026-09-19 13:30:23.350090758 -0400/home/builder/unhumans-diff-audit-20260919-133013.txtOWNER: builder:builder
+59522d0e63840a8250007e79003d2b633045b7876f857bbf77b4c21c353683d9  /home/builder/unhumans-diff-audit-20260919-133013.txt
+
+============================================================
+ARTIFACT: /home/builder/unhumans-diff-audit-v2-20260919-133153
+============================================================
+TYPE: directory/home/builder/unhumans-diff-audit-v2-20260919-133153SIZE: 4096/home/builder/unhumans-diff-audit-v2-20260919-133153INODE: 35336/home/builder/unhumans-diff-audit-v2-20260919-133153BIRTH: 2026-09-19 13:31:53.374090000 -0400/home/builder/unhumans-diff-audit-v2-20260919-133153MTIME: 2026-09-19 13:32:12.210089330 -0400/home/builder/unhumans-diff-audit-v2-20260919-133153CTIME: 2026-09-19 13:32:12.210089330 -0400/home/builder/unhumans-diff-audit-v2-20260919-133153OWNER: builder:builder
+f 35338 0 2026-09-19T13:31:53.4620899970 /home/builder/unhumans-diff-audit-v2-20260919-133153/dns-github.txt
+f 35339 0 2026-09-19T13:31:59.8420897610 /home/builder/unhumans-diff-audit-v2-20260919-133153/github-head.txt
+f 35340 0 2026-09-19T13:32:06.0260895250 /home/builder/unhumans-diff-audit-v2-20260919-133153/api-head.txt
+f 35341 0 2026-09-19T13:32:12.2100893300 /home/builder/unhumans-diff-audit-v2-20260919-133153/compare-head.txt
+
+============================================================
+ARTIFACT: /home/builder/unhumans-diff-audit-v2-20260919-133153.txt
+============================================================
+TYPE: regular file/home/builder/unhumans-diff-audit-v2-20260919-133153.txtSIZE: 5119/home/builder/unhumans-diff-audit-v2-20260919-133153.txtINODE: 35337/home/builder/unhumans-diff-audit-v2-20260919-133153.txtBIRTH: 2026-09-19 13:31:53.382090000 -0400/home/builder/unhumans-diff-audit-v2-20260919-133153.txtMTIME: 2026-09-19 13:32:30.842089116 -0400/home/builder/unhumans-diff-audit-v2-20260919-133153.txtCTIME: 2026-09-19 13:32:30.842089116 -0400/home/builder/unhumans-diff-audit-v2-20260919-133153.txtOWNER: builder:builder
+b2a47033e3784db8828b73f392dd0d41b872931440dfd9580c40185224999847  /home/builder/unhumans-diff-audit-v2-20260919-133153.txt
+
+============================================================
+ARTIFACT: /home/builder/audit-unhumans-commit-diff-v1-latest.txt
+============================================================
+TYPE: regular file/home/builder/audit-unhumans-commit-diff-v1-latest.txtSIZE: 4613/home/builder/audit-unhumans-commit-diff-v1-latest.txtINODE: 33242/home/builder/audit-unhumans-commit-diff-v1-latest.txtBIRTH: 2026-09-19 13:30:13.310090793 -0400/home/builder/audit-unhumans-commit-diff-v1-latest.txtMTIME: 2026-09-19 13:30:23.350090758 -0400/home/builder/audit-unhumans-commit-diff-v1-latest.txtCTIME: 2026-09-19 13:30:23.350090758 -0400/home/builder/audit-unhumans-commit-diff-v1-latest.txtOWNER: builder:builder
+5f493e340d33c49127ab5091e6409289daaaed537ff79e6116dddb9109082f47  /home/builder/audit-unhumans-commit-diff-v1-latest.txt
+
+============================================================
+ARTIFACT: /home/builder/audit-unhumans-commit-diff-v2-latest.txt
+============================================================
+TYPE: regular file/home/builder/audit-unhumans-commit-diff-v2-latest.txtSIZE: 5179/home/builder/audit-unhumans-commit-diff-v2-latest.txtINODE: 35335/home/builder/audit-unhumans-commit-diff-v2-latest.txtBIRTH: 2026-09-19 13:31:53.358090001 -0400/home/builder/audit-unhumans-commit-diff-v2-latest.txtMTIME: 2026-09-19 13:32:30.842089116 -0400/home/builder/audit-unhumans-commit-diff-v2-latest.txtCTIME: 2026-09-19 13:32:30.842089116 -0400/home/builder/audit-unhumans-commit-diff-v2-latest.txtOWNER: builder:builder
+85f3095a041cc46620eaecfa4ef7d5fa37e748445e621ef077ab5f2cdafebeb5  /home/builder/audit-unhumans-commit-diff-v2-latest.txt
+
+============================================================
+LOCAL GIT METADATA - V1 WORKSPACE
+============================================================
+V1 repository metadata not present at expected path.
+
+============================================================
+BYTE-LEVEL SEARCH OF SEPTEMBER ARTIFACTS
+============================================================
+Search limits:
+  Maximum file size: 67108864 bytes
+  Maximum total bytes: 536870912 bytes
+  Symlinks are not followed.
+
+Recovered filename tokens: 32
+  inode=5858046 name_bytes=b'-o'
+  inode=5858047 name_bytes=b'-not'
+  inode=5858051 name_bytes=b'-print'
+  inode=5858052 name_bytes=b'echo'
+  inode=5858053 name_bytes=b'('
+  inode=5858054 name_bytes=b'BASH'
+  inode=5858055 name_bytes=b'\x88T\xe7\x07\x1a\x95\x19\x98\x0b\xfe\xe7'
+  inode=5858056 name_bytes=b'jl\xe7\xee\xb2=@t\x8b@\xbbr\x9d\xd5H\xcb\x90\xcb\xb2\x8c\xa7\x0e\xa1\x1a\x16\x8a\x07\xd0\xbe2CGc\xa7\x1be\xa1\x9cH\x83\xb2\x8fu\xa6\xc2\xfa\x8fsk\x94]\xbc\xe1\xa7y\x18\xe7\xde\x9f\xd9\x07'
+  inode=5858057 name_bytes=b'\xc0%\xeb\x93q'
+  inode=5858058 name_bytes=b'\xe4?\xe3\x80\xe9b\xd7PX\xacG'
+  inode=5858059 name_bytes=b'\xaek\xf3\x8e\x08\xf6'
+  inode=5858060 name_bytes=b'8R\x80\x04'
+  inode=5858061 name_bytes=b'\x98\xe8_\xb3=\xdeH'
+  inode=5858062 name_bytes=b'\xe9\xc0\xe6\x078\xc7\xa7\x1c\xdf\xa7\x1b0=\xc7\xda\xcdicQ\x0f\x7f'
+  inode=5858063 name_bytes=b'e'
+  inode=5858064 name_bytes=b'm\x8e\xaew=\x8f'
+  inode=5858065 name_bytes=b'\x8fk\x12\x0cQ#\xca'
+  inode=5858066 name_bytes=b'\xf0@u_\xd1\xd5'
+  inode=5858067 name_bytes=b'R7\x9a\xb2T\xed\xd2x\xeaj\x97J\xe0\xf8Z\x82$\x17\x01\xcd\xd2'
+  inode=5858068 name_bytes=b'\xf2#\xf0\x07S\x8c\xe6\x15R*\xf6\x99\x0c\xf0\x99\xaa\xf3\xaf'
+  inode=5858069 name_bytes=b'!h\xb4\x1c\xbb\xbc\xe0\xd1*d'
+  inode=5858070 name_bytes=b'Q\x83\xa4b\xea\x1c~$\x83w#vu\xfa]h\xac8\x0f\xf3'
+  inode=5858071 name_bytes=b'p\xdfH\xf9#\x9d\x87\x9d\xa7\x07\xb9\x9a\x93\xef\xccMn\xc5jU\x86_T\t\xa6L\x9a\x7f\xf0[T\x02\xed\xb9\x149\xf8\xa9\x81k\xfb\x137!'
+  inode=5858072 name_bytes=b'\x89\xd0\xc5_\xecs\xc6o'
+  inode=5858073 name_bytes=b'8\xff\xc4\xd5\x03\xc1W\xfc\x19w\xbf\xcb7\xa2\xe1\xc0j\xea\x9a'
+  inode=5858074 name_bytes=b'\x9d2!\xe0\x87\x7fW23\r\xbaFH'
+  inode=5858075 name_bytes=b'stream\r'
+  inode=5858076 name_bytes=b'I\xff\xfc'
+  inode=5858077 name_bytes=b'V#o3=*\xe6\x99'
+  inode=5858078 name_bytes=b's\xbc\x08\x0e\x8a\xe9\xea\xf0\xa1AC\xcb\xbay\x07\xafq\xda\xf4RO\xfc\xba\xc2IpXlg\xf9\xb7\x16\xc4\x80\x1bA\x81\x90\xd2F5eio\xe1\xfa\x9d\xa3\x85\xeaa\x8d\x04z\x98\xa9g\xcd\xb8=O\x93o\x0e\xdd\t\x03\x86\xd1 )\x8f\xddP7\xff\xea\xb3v\xc09<\r\xa4\x95\x83g\x15\x12Z0a\xf3\x18\xc4h\xbeI\xc0\xcf\xf0\x8d[\x0b\xdf\xef,\xc4|\xd5\xbb\xcc\x8b\x99\xc4\xf6&\x99\xae\x14q\xd3\xb6\xdf\x03\xdf3\x95\xa6\xa2\xd4a7\x9e\xa1\xaeF\xaf\x92\x1b\xfe|\x17\xfch\x8a\x19'
+  inode=5858079 name_bytes=b'\xd8\xbeh\x84\xf7\xdf\xd3\x07\x97\x1d'
+  inode=5858080 name_bytes=b'\x97\xef\xa9iw\xea\x8d'
+CANDIDATE: /home/builder/zuma-re/reports/dec1-filename-candidate-inode-20261204-071644.bin size=534 sha256=ee83fa508ef91413c2088f139a8e00309c50c668ef9aa915937df29ec74e17db
+CANDIDATE: /home/builder/zuma-re/reports/dec1-filename-candidate-birthtime-20261204-071644.bin size=534 sha256=ee83fa508ef91413c2088f139a8e00309c50c668ef9aa915937df29ec74e17db
+
+Artifact files discovered: 11
+
+MATCHED FILE: /home/builder/unhumans-diff-audit-20260919-133013.txt
+  MATCH: 'filename inode 5858063' at byte offset 161
+  MATCH: 'filename inode 5858046' at byte offset 194
+  MATCH: 'filename inode 5858063' at byte offset 201
+  MATCH: 'filename inode 5858063' at byte offset 206
+  MATCH: 'filename inode 5858063' at byte offset 209
+  MATCH: 'filename inode 5858046' at byte offset 215
+  MATCH: 'filename inode 5858063' at byte offset 274
+  MATCH: 'filename inode 5858063' at byte offset 278
+  MATCH: 'filename inode 5858063' at byte offset 357
+  MATCH: 'filename inode 5858063' at byte offset 364
+  MATCH: 'filename inode 5858063' at byte offset 404
+  MATCH: 'filename inode 5858063' at byte offset 420
+  MATCH: 'filename inode 5858063' at byte offset 427
+  MATCH: 'filename inode 5858063' at byte offset 639
+  MATCH: 'filename inode 5858053' at byte offset 665
+  MATCH: 'filename inode 5858063' at byte offset 704
+  MATCH: 'filename inode 5858063' at byte offset 839
+  MATCH: 'filename inode 5858063' at byte offset 1004
+  MATCH: 'filename inode 5858063' at byte offset 1011
+  MATCH: 'filename inode 5858063' at byte offset 1051
+  MATCH: 'filename inode 5858063' at byte offset 1071
+  MATCH: 'filename inode 5858063' at byte offset 1079
+  MATCH: 'filename inode 5858046' at byte offset 1105
+  MATCH: 'filename inode 5858063' at byte offset 1112
+  MATCH: 'filename inode 5858063' at byte offset 1117
+  MATCH: 'filename inode 5858063' at byte offset 1120
+  MATCH: 'filename inode 5858046' at byte offset 1126
+  MATCH: 'filename inode 5858063' at byte offset 1157
+  MATCH: 'filename inode 5858063' at byte offset 1162
+  MATCH: 'filename inode 5858063' at byte offset 1346
+  MATCH: 'filename inode 5858053' at byte offset 1356
+  MATCH: 'filename inode 5858063' at byte offset 1369
+  MATCH: 'filename inode 5858063' at byte offset 1374
+  MATCH: 'filename inode 5858063' at byte offset 1381
+  MATCH: 'filename inode 5858063' at byte offset 1387
+  MATCH: 'filename inode 5858063' at byte offset 1416
+  MATCH: 'filename inode 5858053' at byte offset 1426
+  MATCH: 'filename inode 5858063' at byte offset 1439
+  MATCH: 'filename inode 5858063' at byte offset 1444
+  MATCH: 'filename inode 5858063' at byte offset 1451
+  MATCH: 'filename inode 5858063' at byte offset 1457
+  MATCH: 'filename inode 5858063' at byte offset 1485
+  MATCH: 'filename inode 5858053' at byte offset 1495
+  MATCH: 'filename inode 5858063' at byte offset 1508
+  MATCH: 'filename inode 5858063' at byte offset 1513
+  MATCH: 'filename inode 5858063' at byte offset 1520
+  MATCH: 'filename inode 5858063' at byte offset 1526
+  MATCH: 'filename inode 5858063' at byte offset 1697
+  MATCH: 'filename inode 5858053' at byte offset 1707
+  MATCH: 'filename inode 5858063' at byte offset 1720
+  MATCH: 'filename inode 5858063' at byte offset 1725
+  MATCH: 'filename inode 5858063' at byte offset 1732
+  MATCH: 'filename inode 5858063' at byte offset 1738
+  MATCH: 'filename inode 5858063' at byte offset 1767
+  MATCH: 'filename inode 5858053' at byte offset 1777
+  MATCH: 'filename inode 5858063' at byte offset 1790
+  MATCH: 'filename inode 5858063' at byte offset 1795
+  MATCH: 'filename inode 5858063' at byte offset 1802
+  MATCH: 'filename inode 5858063' at byte offset 1808
+  MATCH: 'filename inode 5858063' at byte offset 1959
+  MATCH: 'filename inode 5858063' at byte offset 1979
+  MATCH: 'filename inode 5858063' at byte offset 2013
+  MATCH: 'filename inode 5858063' at byte offset 2017
+  MATCH: 'filename inode 5858063' at byte offset 2027
+  MATCH: 'filename inode 5858063' at byte offset 2047
+  MATCH: 'filename inode 5858063' at byte offset 2081
+  MATCH: 'filename inode 5858063' at byte offset 2085
+  MATCH: 'filename inode 5858063' at byte offset 2239
+  MATCH: 'filename inode 5858063' at byte offset 2259
+  MATCH: 'filename inode 5858063' at byte offset 2293
+  MATCH: 'filename inode 5858063' at byte offset 2297
+  MATCH: 'filename inode 5858063' at byte offset 4046
+  MATCH: 'filename inode 5858053' at byte offset 4056
+  MATCH: 'filename inode 5858063' at byte offset 4069
+  MATCH: 'filename inode 5858063' at byte offset 4074
+  MATCH: 'filename inode 5858063' at byte offset 4081
+  MATCH: 'filename inode 5858063' at byte offset 4087
+  MATCH: 'filename inode 5858063' at byte offset 4241
+  MATCH: 'filename inode 5858063' at byte offset 4243
+  MATCH: 'filename inode 5858063' at byte offset 4256
+  MATCH: 'filename inode 5858063' at byte offset 4263
+  MATCH: 'filename inode 5858063' at byte offset 4307
+  MATCH: 'filename inode 5858063' at byte offset 4309
+  MATCH: 'filename inode 5858063' at byte offset 4319
+  MATCH: 'filename inode 5858063' at byte offset 4325
+  MATCH: 'filename inode 5858063' at byte offset 4336
+  MATCH: 'filename inode 5858063' at byte offset 4343
+  MATCH: 'filename inode 5858063' at byte offset 4385
+  MATCH: 'filename inode 5858063' at byte offset 4391
+  MATCH: 'filename inode 5858063' at byte offset 4399
+  MATCH: 'filename inode 5858063' at byte offset 4403
+  MATCH: 'filename inode 5858063' at byte offset 4409
+  MATCH: 'filename inode 5858063' at byte offset 4418
+  MATCH: 'filename inode 5858063' at byte offset 4425
+  MATCH: 'filename inode 5858063' at byte offset 4465
+  MATCH: 'filename inode 5858063' at byte offset 4469
+  MATCH: 'filename inode 5858063' at byte offset 4475
+  MATCH: 'filename inode 5858063' at byte offset 4483
+  MATCH: 'filename inode 5858063' at byte offset 4502
+  MATCH: 'filename inode 5858063' at byte offset 4509
+
+MATCHED FILE: /home/builder/unhumans-diff-audit-v2-20260919-133153.txt
+  MATCH: 'filename inode 5858063' at byte offset 170
+  MATCH: 'filename inode 5858046' at byte offset 184
+  MATCH: 'filename inode 5858063' at byte offset 191
+  MATCH: 'filename inode 5858063' at byte offset 196
+  MATCH: 'filename inode 5858063' at byte offset 199
+  MATCH: 'filename inode 5858046' at byte offset 205
+  MATCH: 'filename inode 5858063' at byte offset 260
+  MATCH: 'filename inode 5858063' at byte offset 264
+  MATCH: 'filename inode 5858063' at byte offset 332
+  MATCH: 'filename inode 5858046' at byte offset 360
+  MATCH: 'filename inode 5858063' at byte offset 367
+  MATCH: 'filename inode 5858063' at byte offset 372
+  MATCH: 'filename inode 5858063' at byte offset 375
+  MATCH: 'filename inode 5858046' at byte offset 381
+  MATCH: 'filename inode 5858063' at byte offset 400
+  MATCH: 'filename inode 5858063' at byte offset 431
+  MATCH: 'filename inode 5858063' at byte offset 435
+  MATCH: 'filename inode 5858063' at byte offset 503
+  MATCH: 'filename inode 5858063' at byte offset 510
+  MATCH: 'filename inode 5858063' at byte offset 553
+  MATCH: 'filename inode 5858063' at byte offset 569
+  MATCH: 'filename inode 5858063' at byte offset 576
+  MATCH: 'filename inode 5858063' at byte offset 783
+  MATCH: 'filename inode 5858063' at byte offset 785
+  MATCH: 'filename inode 5858053' at byte offset 818
+  MATCH: 'filename inode 5858063' at byte offset 857
+  MATCH: 'filename inode 5858063' at byte offset 992
+  MATCH: 'filename inode 5858053' at byte offset 1351
+  MATCH: 'filename inode 5858063' at byte offset 1366
+  MATCH: 'filename inode 5858063' at byte offset 1371
+  MATCH: 'filename inode 5858053' at byte offset 1551
+  MATCH: 'filename inode 5858063' at byte offset 1566
+  MATCH: 'filename inode 5858063' at byte offset 1571
+  MATCH: 'filename inode 5858053' at byte offset 1819
+  MATCH: 'filename inode 5858063' at byte offset 1834
+  MATCH: 'filename inode 5858063' at byte offset 1839
+  MATCH: 'filename inode 5858053' at byte offset 2099
+  MATCH: 'filename inode 5858063' at byte offset 2114
+  MATCH: 'filename inode 5858063' at byte offset 2119
+  MATCH: 'filename inode 5858053' at byte offset 2148
+  MATCH: 'filename inode 5858063' at byte offset 2163
+  MATCH: 'filename inode 5858063' at byte offset 2168
+  MATCH: 'filename inode 5858063' at byte offset 2195
+  MATCH: 'filename inode 5858063' at byte offset 2202
+  MATCH: 'filename inode 5858063' at byte offset 2242
+  MATCH: 'filename inode 5858063' at byte offset 2253
+  MATCH: 'filename inode 5858063' at byte offset 2260
+  MATCH: 'filename inode 5858063' at byte offset 2330
+  MATCH: 'filename inode 5858063' at byte offset 2338
+  MATCH: 'filename inode 5858063' at byte offset 2356
+  MATCH: 'filename inode 5858063' at byte offset 2366
+  MATCH: 'filename inode 5858063' at byte offset 2373
+  MATCH: 'filename inode 5858063' at byte offset 2413
+  MATCH: 'filename inode 5858063' at byte offset 2424
+  MATCH: 'filename inode 5858063' at byte offset 2431
+  MATCH: 'filename inode 5858063' at byte offset 2474
+  MATCH: 'filename inode 5858063' at byte offset 2501
+  MATCH: 'filename inode 5858063' at byte offset 2509
+  MATCH: 'filename inode 5858063' at byte offset 2527
+  MATCH: 'filename inode 5858063' at byte offset 2714
+  MATCH: 'filename inode 5858063' at byte offset 2888
+  MATCH: 'filename inode 5858063' at byte offset 2912
+  MATCH: 'filename inode 5858063' at byte offset 2916
+  MATCH: 'filename inode 5858063' at byte offset 2918
+  MATCH: 'filename inode 5858063' at byte offset 3092
+  MATCH: 'filename inode 5858063' at byte offset 3116
+  MATCH: 'filename inode 5858063' at byte offset 3120
+  MATCH: 'filename inode 5858063' at byte offset 3122
+  MATCH: 'filename inode 5858063' at byte offset 3295
+  MATCH: 'filename inode 5858063' at byte offset 3319
+  MATCH: 'filename inode 5858063' at byte offset 3323
+  MATCH: 'filename inode 5858063' at byte offset 3325
+  MATCH: 'filename inode 5858063' at byte offset 3509
+  MATCH: 'filename inode 5858063' at byte offset 3533
+  MATCH: 'filename inode 5858063' at byte offset 3537
+  MATCH: 'filename inode 5858063' at byte offset 3539
+  MATCH: 'filename inode 5858063' at byte offset 3707
+  MATCH: 'filename inode 5858063' at byte offset 3731
+  MATCH: 'filename inode 5858063' at byte offset 3735
+  MATCH: 'filename inode 5858063' at byte offset 3737
+  MATCH: 'filename inode 5858063' at byte offset 3906
+  MATCH: 'filename inode 5858063' at byte offset 3930
+  MATCH: 'filename inode 5858063' at byte offset 3934
+  MATCH: 'filename inode 5858063' at byte offset 3936
+  MATCH: 'filename inode 5858063' at byte offset 4114
+  MATCH: 'filename inode 5858063' at byte offset 4138
+  MATCH: 'filename inode 5858063' at byte offset 4142
+  MATCH: 'filename inode 5858063' at byte offset 4144
+  MATCH: 'filename inode 5858063' at byte offset 4306
+  MATCH: 'filename inode 5858063' at byte offset 4330
+  MATCH: 'filename inode 5858063' at byte offset 4334
+  MATCH: 'filename inode 5858063' at byte offset 4336
+  MATCH: 'filename inode 5858063' at byte offset 4488
+  MATCH: 'filename inode 5858063' at byte offset 4501
+  MATCH: 'filename inode 5858063' at byte offset 4510
+  MATCH: 'filename inode 5858063' at byte offset 4513
+  MATCH: 'filename inode 5858063' at byte offset 4526
+  MATCH: 'filename inode 5858063' at byte offset 4549
+  MATCH: 'filename inode 5858063' at byte offset 4560
+  MATCH: 'filename inode 5858063' at byte offset 4573
+  MATCH: 'filename inode 5858063' at byte offset 4742
+  MATCH: 'filename inode 5858063' at byte offset 4753
+  MATCH: 'filename inode 5858063' at byte offset 4757
+  MATCH: 'filename inode 5858063' at byte offset 4759
+  MATCH: 'filename inode 5858063' at byte offset 4769
+  MATCH: 'filename inode 5858063' at byte offset 4772
+  MATCH: 'filename inode 5858063' at byte offset 4774
+  MATCH: 'filename inode 5858063' at byte offset 4796
+  MATCH: 'filename inode 5858063' at byte offset 4831
+  MATCH: 'filename inode 5858063' at byte offset 4837
+  MATCH: 'filename inode 5858063' at byte offset 4841
+  MATCH: 'filename inode 5858063' at byte offset 4846
+  MATCH: 'filename inode 5858063' at byte offset 4854
+  MATCH: 'filename inode 5858063' at byte offset 4872
+  MATCH: 'filename inode 5858063' at byte offset 4873
+  MATCH: 'filename inode 5858063' at byte offset 4875
+  MATCH: 'filename inode 5858063' at byte offset 4892
+  MATCH: 'filename inode 5858063' at byte offset 4900
+  MATCH: 'filename inode 5858063' at byte offset 4906
+  MATCH: 'filename inode 5858063' at byte offset 4911
+  MATCH: 'filename inode 5858063' at byte offset 4915
+  MATCH: 'filename inode 5858063' at byte offset 4918
+  MATCH: 'filename inode 5858063' at byte offset 4944
+  MATCH: 'filename inode 5858063' at byte offset 4951
+  MATCH: 'filename inode 5858063' at byte offset 5005
+  MATCH: 'filename inode 5858063' at byte offset 5012
+
+MATCHED FILE: /home/builder/audit-unhumans-commit-diff-v1-latest.txt
+  MATCH: 'filename inode 5858063' at byte offset 161
+  MATCH: 'filename inode 5858046' at byte offset 194
+  MATCH: 'filename inode 5858063' at byte offset 201
+  MATCH: 'filename inode 5858063' at byte offset 206
+  MATCH: 'filename inode 5858063' at byte offset 209
+  MATCH: 'filename inode 5858046' at byte offset 215
+  MATCH: 'filename inode 5858063' at byte offset 274
+  MATCH: 'filename inode 5858063' at byte offset 278
+  MATCH: 'filename inode 5858063' at byte offset 357
+  MATCH: 'filename inode 5858063' at byte offset 364
+  MATCH: 'filename inode 5858063' at byte offset 404
+  MATCH: 'filename inode 5858063' at byte offset 420
+  MATCH: 'filename inode 5858063' at byte offset 427
+  MATCH: 'filename inode 5858063' at byte offset 639
+  MATCH: 'filename inode 5858053' at byte offset 665
+  MATCH: 'filename inode 5858063' at byte offset 704
+  MATCH: 'filename inode 5858063' at byte offset 839
+  MATCH: 'filename inode 5858063' at byte offset 1004
+  MATCH: 'filename inode 5858063' at byte offset 1011
+  MATCH: 'filename inode 5858063' at byte offset 1051
+  MATCH: 'filename inode 5858063' at byte offset 1071
+  MATCH: 'filename inode 5858063' at byte offset 1079
+  MATCH: 'filename inode 5858046' at byte offset 1105
+  MATCH: 'filename inode 5858063' at byte offset 1112
+  MATCH: 'filename inode 5858063' at byte offset 1117
+  MATCH: 'filename inode 5858063' at byte offset 1120
+  MATCH: 'filename inode 5858046' at byte offset 1126
+  MATCH: 'filename inode 5858063' at byte offset 1157
+  MATCH: 'filename inode 5858063' at byte offset 1162
+  MATCH: 'filename inode 5858063' at byte offset 1346
+  MATCH: 'filename inode 5858053' at byte offset 1356
+  MATCH: 'filename inode 5858063' at byte offset 1369
+  MATCH: 'filename inode 5858063' at byte offset 1374
+  MATCH: 'filename inode 5858063' at byte offset 1381
+  MATCH: 'filename inode 5858063' at byte offset 1387
+  MATCH: 'filename inode 5858063' at byte offset 1416
+  MATCH: 'filename inode 5858053' at byte offset 1426
+  MATCH: 'filename inode 5858063' at byte offset 1439
+  MATCH: 'filename inode 5858063' at byte offset 1444
+  MATCH: 'filename inode 5858063' at byte offset 1451
+  MATCH: 'filename inode 5858063' at byte offset 1457
+  MATCH: 'filename inode 5858063' at byte offset 1485
+  MATCH: 'filename inode 5858053' at byte offset 1495
+  MATCH: 'filename inode 5858063' at byte offset 1508
+  MATCH: 'filename inode 5858063' at byte offset 1513
+  MATCH: 'filename inode 5858063' at byte offset 1520
+  MATCH: 'filename inode 5858063' at byte offset 1526
+  MATCH: 'filename inode 5858063' at byte offset 1697
+  MATCH: 'filename inode 5858053' at byte offset 1707
+  MATCH: 'filename inode 5858063' at byte offset 1720
+  MATCH: 'filename inode 5858063' at byte offset 1725
+  MATCH: 'filename inode 5858063' at byte offset 1732
+  MATCH: 'filename inode 5858063' at byte offset 1738
+  MATCH: 'filename inode 5858063' at byte offset 1767
+  MATCH: 'filename inode 5858053' at byte offset 1777
+  MATCH: 'filename inode 5858063' at byte offset 1790
+  MATCH: 'filename inode 5858063' at byte offset 1795
+  MATCH: 'filename inode 5858063' at byte offset 1802
+  MATCH: 'filename inode 5858063' at byte offset 1808
+  MATCH: 'filename inode 5858063' at byte offset 1959
+  MATCH: 'filename inode 5858063' at byte offset 1979
+  MATCH: 'filename inode 5858063' at byte offset 2013
+  MATCH: 'filename inode 5858063' at byte offset 2017
+  MATCH: 'filename inode 5858063' at byte offset 2027
+  MATCH: 'filename inode 5858063' at byte offset 2047
+  MATCH: 'filename inode 5858063' at byte offset 2081
+  MATCH: 'filename inode 5858063' at byte offset 2085
+  MATCH: 'filename inode 5858063' at byte offset 2239
+  MATCH: 'filename inode 5858063' at byte offset 2259
+  MATCH: 'filename inode 5858063' at byte offset 2293
+  MATCH: 'filename inode 5858063' at byte offset 2297
+  MATCH: 'filename inode 5858063' at byte offset 4046
+  MATCH: 'filename inode 5858053' at byte offset 4056
+  MATCH: 'filename inode 5858063' at byte offset 4069
+  MATCH: 'filename inode 5858063' at byte offset 4074
+  MATCH: 'filename inode 5858063' at byte offset 4081
+  MATCH: 'filename inode 5858063' at byte offset 4087
+  MATCH: 'filename inode 5858063' at byte offset 4241
+  MATCH: 'filename inode 5858063' at byte offset 4243
+  MATCH: 'filename inode 5858063' at byte offset 4256
+  MATCH: 'filename inode 5858063' at byte offset 4263
+  MATCH: 'filename inode 5858063' at byte offset 4307
+  MATCH: 'filename inode 5858063' at byte offset 4309
+  MATCH: 'filename inode 5858063' at byte offset 4319
+  MATCH: 'filename inode 5858063' at byte offset 4325
+  MATCH: 'filename inode 5858063' at byte offset 4336
+  MATCH: 'filename inode 5858063' at byte offset 4343
+  MATCH: 'filename inode 5858063' at byte offset 4385
+  MATCH: 'filename inode 5858063' at byte offset 4391
+  MATCH: 'filename inode 5858063' at byte offset 4399
+  MATCH: 'filename inode 5858063' at byte offset 4403
+  MATCH: 'filename inode 5858063' at byte offset 4409
+  MATCH: 'filename inode 5858063' at byte offset 4418
+  MATCH: 'filename inode 5858063' at byte offset 4425
+  MATCH: 'filename inode 5858063' at byte offset 4465
+  MATCH: 'filename inode 5858063' at byte offset 4469
+  MATCH: 'filename inode 5858063' at byte offset 4475
+  MATCH: 'filename inode 5858063' at byte offset 4483
+  MATCH: 'filename inode 5858063' at byte offset 4502
+  MATCH: 'filename inode 5858063' at byte offset 4509
+  MATCH: 'filename inode 5858063' at byte offset 4566
+  MATCH: 'filename inode 5858063' at byte offset 4579
+  MATCH: 'filename inode 5858063' at byte offset 4585
+  MATCH: 'filename inode 5858063' at byte offset 4590
+  MATCH: 'filename inode 5858063' at byte offset 4598
+  MATCH: 'filename inode 5858063' at byte offset 4610
+
+MATCHED FILE: /home/builder/audit-unhumans-commit-diff-v2-latest.txt
+  MATCH: 'filename inode 5858063' at byte offset 170
+  MATCH: 'filename inode 5858046' at byte offset 184
+  MATCH: 'filename inode 5858063' at byte offset 191
+  MATCH: 'filename inode 5858063' at byte offset 196
+  MATCH: 'filename inode 5858063' at byte offset 199
+  MATCH: 'filename inode 5858046' at byte offset 205
+  MATCH: 'filename inode 5858063' at byte offset 260
+  MATCH: 'filename inode 5858063' at byte offset 264
+  MATCH: 'filename inode 5858063' at byte offset 332
+  MATCH: 'filename inode 5858046' at byte offset 360
+  MATCH: 'filename inode 5858063' at byte offset 367
+  MATCH: 'filename inode 5858063' at byte offset 372
+  MATCH: 'filename inode 5858063' at byte offset 375
+  MATCH: 'filename inode 5858046' at byte offset 381
+  MATCH: 'filename inode 5858063' at byte offset 400
+  MATCH: 'filename inode 5858063' at byte offset 431
+  MATCH: 'filename inode 5858063' at byte offset 435
+  MATCH: 'filename inode 5858063' at byte offset 503
+  MATCH: 'filename inode 5858063' at byte offset 510
+  MATCH: 'filename inode 5858063' at byte offset 553
+  MATCH: 'filename inode 5858063' at byte offset 569
+  MATCH: 'filename inode 5858063' at byte offset 576
+  MATCH: 'filename inode 5858063' at byte offset 783
+  MATCH: 'filename inode 5858063' at byte offset 785
+  MATCH: 'filename inode 5858053' at byte offset 818
+  MATCH: 'filename inode 5858063' at byte offset 857
+  MATCH: 'filename inode 5858063' at byte offset 992
+  MATCH: 'filename inode 5858053' at byte offset 1351
+  MATCH: 'filename inode 5858063' at byte offset 1366
+  MATCH: 'filename inode 5858063' at byte offset 1371
+  MATCH: 'filename inode 5858053' at byte offset 1551
+  MATCH: 'filename inode 5858063' at byte offset 1566
+  MATCH: 'filename inode 5858063' at byte offset 1571
+  MATCH: 'filename inode 5858053' at byte offset 1819
+  MATCH: 'filename inode 5858063' at byte offset 1834
+  MATCH: 'filename inode 5858063' at byte offset 1839
+  MATCH: 'filename inode 5858053' at byte offset 2099
+  MATCH: 'filename inode 5858063' at byte offset 2114
+  MATCH: 'filename inode 5858063' at byte offset 2119
+  MATCH: 'filename inode 5858053' at byte offset 2148
+  MATCH: 'filename inode 5858063' at byte offset 2163
+  MATCH: 'filename inode 5858063' at byte offset 2168
+  MATCH: 'filename inode 5858063' at byte offset 2195
+  MATCH: 'filename inode 5858063' at byte offset 2202
+  MATCH: 'filename inode 5858063' at byte offset 2242
+  MATCH: 'filename inode 5858063' at byte offset 2253
+  MATCH: 'filename inode 5858063' at byte offset 2260
+  MATCH: 'filename inode 5858063' at byte offset 2330
+  MATCH: 'filename inode 5858063' at byte offset 2338
+  MATCH: 'filename inode 5858063' at byte offset 2356
+  MATCH: 'filename inode 5858063' at byte offset 2366
+  MATCH: 'filename inode 5858063' at byte offset 2373
+  MATCH: 'filename inode 5858063' at byte offset 2413
+  MATCH: 'filename inode 5858063' at byte offset 2424
+  MATCH: 'filename inode 5858063' at byte offset 2431
+  MATCH: 'filename inode 5858063' at byte offset 2474
+  MATCH: 'filename inode 5858063' at byte offset 2501
+  MATCH: 'filename inode 5858063' at byte offset 2509
+  MATCH: 'filename inode 5858063' at byte offset 2527
+  MATCH: 'filename inode 5858063' at byte offset 2714
+  MATCH: 'filename inode 5858063' at byte offset 2888
+  MATCH: 'filename inode 5858063' at byte offset 2912
+  MATCH: 'filename inode 5858063' at byte offset 2916
+  MATCH: 'filename inode 5858063' at byte offset 2918
+  MATCH: 'filename inode 5858063' at byte offset 3092
+  MATCH: 'filename inode 5858063' at byte offset 3116
+  MATCH: 'filename inode 5858063' at byte offset 3120
+  MATCH: 'filename inode 5858063' at byte offset 3122
+  MATCH: 'filename inode 5858063' at byte offset 3295
+  MATCH: 'filename inode 5858063' at byte offset 3319
+  MATCH: 'filename inode 5858063' at byte offset 3323
+  MATCH: 'filename inode 5858063' at byte offset 3325
+  MATCH: 'filename inode 5858063' at byte offset 3509
+  MATCH: 'filename inode 5858063' at byte offset 3533
+  MATCH: 'filename inode 5858063' at byte offset 3537
+  MATCH: 'filename inode 5858063' at byte offset 3539
+  MATCH: 'filename inode 5858063' at byte offset 3707
+  MATCH: 'filename inode 5858063' at byte offset 3731
+  MATCH: 'filename inode 5858063' at byte offset 3735
+  MATCH: 'filename inode 5858063' at byte offset 3737
+  MATCH: 'filename inode 5858063' at byte offset 3906
+  MATCH: 'filename inode 5858063' at byte offset 3930
+  MATCH: 'filename inode 5858063' at byte offset 3934
+  MATCH: 'filename inode 5858063' at byte offset 3936
+  MATCH: 'filename inode 5858063' at byte offset 4114
+  MATCH: 'filename inode 5858063' at byte offset 4138
+  MATCH: 'filename inode 5858063' at byte offset 4142
+  MATCH: 'filename inode 5858063' at byte offset 4144
+  MATCH: 'filename inode 5858063' at byte offset 4306
+  MATCH: 'filename inode 5858063' at byte offset 4330
+  MATCH: 'filename inode 5858063' at byte offset 4334
+  MATCH: 'filename inode 5858063' at byte offset 4336
+  MATCH: 'filename inode 5858063' at byte offset 4488
+  MATCH: 'filename inode 5858063' at byte offset 4501
+  MATCH: 'filename inode 5858063' at byte offset 4510
+  MATCH: 'filename inode 5858063' at byte offset 4513
+  MATCH: 'filename inode 5858063' at byte offset 4526
+  MATCH: 'filename inode 5858063' at byte offset 4549
+  MATCH: 'filename inode 5858063' at byte offset 4560
+  MATCH: 'filename inode 5858063' at byte offset 4573
+  MATCH: 'filename inode 5858063' at byte offset 4742
+  MATCH: 'filename inode 5858063' at byte offset 4753
+  MATCH: 'filename inode 5858063' at byte offset 4757
+  MATCH: 'filename inode 5858063' at byte offset 4759
+  MATCH: 'filename inode 5858063' at byte offset 4769
+  MATCH: 'filename inode 5858063' at byte offset 4772
+  MATCH: 'filename inode 5858063' at byte offset 4774
+  MATCH: 'filename inode 5858063' at byte offset 4796
+  MATCH: 'filename inode 5858063' at byte offset 4831
+  MATCH: 'filename inode 5858063' at byte offset 4837
+  MATCH: 'filename inode 5858063' at byte offset 4841
+  MATCH: 'filename inode 5858063' at byte offset 4846
+  MATCH: 'filename inode 5858063' at byte offset 4854
+  MATCH: 'filename inode 5858063' at byte offset 4872
+  MATCH: 'filename inode 5858063' at byte offset 4873
+  MATCH: 'filename inode 5858063' at byte offset 4875
+  MATCH: 'filename inode 5858063' at byte offset 4892
+  MATCH: 'filename inode 5858063' at byte offset 4900
+  MATCH: 'filename inode 5858063' at byte offset 4906
+  MATCH: 'filename inode 5858063' at byte offset 4911
+  MATCH: 'filename inode 5858063' at byte offset 4915
+  MATCH: 'filename inode 5858063' at byte offset 4918
+  MATCH: 'filename inode 5858063' at byte offset 4944
+  MATCH: 'filename inode 5858063' at byte offset 4951
+  MATCH: 'filename inode 5858063' at byte offset 5005
+  MATCH: 'filename inode 5858063' at byte offset 5012
+  MATCH: 'filename inode 5858063' at byte offset 5132
+  MATCH: 'filename inode 5858063' at byte offset 5145
+  MATCH: 'filename inode 5858063' at byte offset 5151
+  MATCH: 'filename inode 5858063' at byte offset 5156
+  MATCH: 'filename inode 5858063' at byte offset 5164
+  MATCH: 'filename inode 5858063' at byte offset 5176
+
+MATCHED FILE: /home/builder/unhumans-diff-audit-20260919-133013/complete.diff
+  MATCH: 'filename inode 5858063' at byte offset 0
+  MATCH: 'filename inode 5858063' at byte offset 20
+  MATCH: 'filename inode 5858063' at byte offset 54
+  MATCH: 'filename inode 5858063' at byte offset 58
+
+BYTE SEARCH SUMMARY
+  Files scanned: 11
+  Files skipped/errors: 0
+  Bytes read: 19531
+  Exact candidate and recovered filename bytes searched.
+  A match establishes byte presence, not execution or transmission.
+
+END OF AUDIT

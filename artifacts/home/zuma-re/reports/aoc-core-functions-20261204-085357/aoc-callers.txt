@@ -1,0 +1,265 @@
+drivers/soc/google/Kconfig:85:	  sensor framework (aoc_channel_dev).
+drivers/soc/google/aoc/Makefile:5:obj-$(CONFIG_GS201_AOC_MBOX)	+= mailbox-wc.o
+drivers/soc/google/aoc/Makefile:9:obj-$(CONFIG_GS201_AOC_CHAR)	+= aoc_char_dev.o aoc_channel_dev.o
+drivers/soc/google/aoc/alsa/aoc_alsa.h:534:int aoc_audio_write(struct aoc_alsa_stream *alsa_stream, struct iov_iter *src,
+drivers/soc/google/aoc/alsa/aoc_alsa.h:536:int aoc_audio_read(struct aoc_alsa_stream *alsa_stream, struct iov_iter *dest,
+drivers/soc/google/aoc/alsa/aoc_alsa.h:540:int aoc_displayport_read(struct aoc_chip *chip, void *dest,
+drivers/soc/google/aoc/alsa/aoc_alsa.h:567:int aoc_compr_offload_send_metadata(struct aoc_alsa_stream *alsa_stream);
+drivers/soc/google/aoc/alsa/aoc_alsa_compr.c:54:						 aoc_ring_bytes_read(dev->service, AOC_DOWN) :
+drivers/soc/google/aoc/alsa/aoc_alsa_compr.c:123:	n = aoc_ring_bytes_available_to_read(alsa_stream->dev_eof->service, AOC_UP);
+drivers/soc/google/aoc/alsa/aoc_alsa_compr.c:125:		if (!aoc_ring_flush_read_data(alsa_stream->dev_eof->service, AOC_UP, 0))
+drivers/soc/google/aoc/alsa/aoc_alsa_compr.c:137:	consumed = aoc_ring_bytes_read(dev->service, AOC_DOWN);
+drivers/soc/google/aoc/alsa/aoc_alsa_compr.c:141:		avail = aoc_ring_bytes_available_to_write(dev->service, AOC_DOWN);
+drivers/soc/google/aoc/alsa/aoc_alsa_compr.c:142:		if (!aoc_service_advance_write_index(dev->service, AOC_DOWN, avail))
+drivers/soc/google/aoc/alsa/aoc_alsa_compr.c:212:	if (aoc_ring_bytes_available_to_read(dev->service, AOC_DOWN) == 0) {
+drivers/soc/google/aoc/alsa/aoc_alsa_compr.c:218:	consumed = aoc_ring_bytes_read(dev->service, AOC_DOWN);
+drivers/soc/google/aoc/alsa/aoc_alsa_compr.c:264:		aoc_ring_reset_write_pointer(dev->service, AOC_DOWN);
+drivers/soc/google/aoc/alsa/aoc_alsa_compr.c:275:						 aoc_ring_bytes_read(dev->service, AOC_DOWN) :
+drivers/soc/google/aoc/alsa/aoc_alsa_compr.c:698:	err = aoc_compr_offload_send_metadata(alsa_stream);
+drivers/soc/google/aoc/alsa/aoc_alsa_compr.c:707:			err = aoc_audio_write(alsa_stream, &iter, count);
+drivers/soc/google/aoc/alsa/aoc_alsa_compr.c:878:		avail = aoc_ring_bytes_available_to_write(dev->service, AOC_DOWN);
+drivers/soc/google/aoc/alsa/aoc_alsa_compr.c:879:		if (!aoc_service_advance_write_index(dev->service, AOC_DOWN,
+drivers/soc/google/aoc/alsa/aoc_alsa_dp.c:78:	return aoc_displayport_read(chip, dst, bytes);
+drivers/soc/google/aoc/alsa/aoc_alsa_drv.c:431:		dev_notice(dev, "alsa-aoc communication is ready!\n");
+drivers/soc/google/aoc/alsa/aoc_alsa_hw.c:240:	while (((err = aoc_service_read(dev, buffer, buffer_size,
+drivers/soc/google/aoc/alsa/aoc_alsa_hw.c:248:	if ((aoc_service_write(dev, cmd, cmd_size, NONBLOCKING)) != cmd_size) {
+drivers/soc/google/aoc/alsa/aoc_alsa_hw.c:267:	while (((err = aoc_service_read(dev, buffer, buffer_size,
+drivers/soc/google/aoc/alsa/aoc_alsa_hw.c:1881:		if (!aoc_ring_flush_read_data(alsa_stream->dev->service, AOC_UP, 0)) {
+drivers/soc/google/aoc/alsa/aoc_alsa_hw.c:2002:	if (!aoc_ring_flush_read_data(alsa_stream->dev->service, AOC_UP, 0)) {
+drivers/soc/google/aoc/alsa/aoc_alsa_hw.c:3053:int aoc_audio_read(struct aoc_alsa_stream *alsa_stream, struct iov_iter *dest,
+drivers/soc/google/aoc/alsa/aoc_alsa_hw.c:3065:	avail = aoc_ring_bytes_available_to_read(dev->service, AOC_UP);
+drivers/soc/google/aoc/alsa/aoc_alsa_hw.c:3075:		err = aoc_service_read(dev, (void *)tmp, avail, NONBLOCKING);
+drivers/soc/google/aoc/alsa/aoc_alsa_hw.c:3099:int aoc_audio_write(struct aoc_alsa_stream *alsa_stream, struct iov_iter *src,
+drivers/soc/google/aoc/alsa/aoc_alsa_hw.c:3108:	avail = aoc_ring_bytes_available_to_write(dev->service, AOC_DOWN);
+drivers/soc/google/aoc/alsa/aoc_alsa_hw.c:3113:		       aoc_ring_bytes_read(dev->service, AOC_DOWN));
+drivers/soc/google/aoc/alsa/aoc_alsa_hw.c:3139:		err = aoc_service_write(dev, tmp, block_size, NONBLOCKING);
+drivers/soc/google/aoc/alsa/aoc_alsa_hw.c:3202:	if (!aoc_ring_flush_read_data(dev->service, AOC_UP, 0)) {
+drivers/soc/google/aoc/alsa/aoc_alsa_hw.c:3209:int aoc_displayport_read(struct aoc_chip *chip, void *dest, size_t buf_size)
+drivers/soc/google/aoc/alsa/aoc_alsa_hw.c:3225:	avail = aoc_ring_bytes_available_to_read(dev->service, AOC_UP);
+drivers/soc/google/aoc/alsa/aoc_alsa_hw.c:3259:	err = aoc_service_read(dev, (void *)dest, avail, NONBLOCKING);
+drivers/soc/google/aoc/alsa/aoc_alsa_hw.c:3968:int aoc_compr_offload_send_metadata(struct aoc_alsa_stream *alsa_stream)
+drivers/soc/google/aoc/alsa/aoc_alsa_incall.c:69:				  aoc_ring_bytes_read(dev->service, AOC_DOWN) :
+drivers/soc/google/aoc/alsa/aoc_alsa_incall.c:218:						 aoc_ring_bytes_read(dev->service, AOC_DOWN) :
+drivers/soc/google/aoc/alsa/aoc_alsa_incall.c:446:						 aoc_ring_bytes_read(dev->service, AOC_DOWN) :
+drivers/soc/google/aoc/alsa/aoc_alsa_incall.c:527:	err = aoc_audio_write(alsa_stream, buf, count);
+drivers/soc/google/aoc/alsa/aoc_alsa_incall.c:543:	err = aoc_audio_read(alsa_stream, buf, count);
+drivers/soc/google/aoc/alsa/aoc_alsa_pcm.c:225:				  aoc_ring_bytes_read(dev->service, AOC_DOWN) :
+drivers/soc/google/aoc/alsa/aoc_alsa_pcm.c:233:		avail = aoc_ring_bytes_available_to_write(dev->service, AOC_DOWN);
+drivers/soc/google/aoc/alsa/aoc_alsa_pcm.c:234:		if (!aoc_service_advance_write_index(dev->service, AOC_DOWN, avail)) {
+drivers/soc/google/aoc/alsa/aoc_alsa_pcm.c:319:	pr_info_ratelimited("aoc pcm %s %s: written %zu read %zu\n", dev_name(&dev->dev),
+drivers/soc/google/aoc/alsa/aoc_alsa_pcm.c:321:			    aoc_ring_bytes_read(dev->service, dir));
+drivers/soc/google/aoc/alsa/aoc_alsa_pcm.c:441:						 aoc_ring_bytes_read(dev->service, AOC_DOWN) :
+drivers/soc/google/aoc/alsa/aoc_alsa_pcm.c:633:		if (!aoc_ring_reset_write_pointer(alsa_stream->dev->service, AOC_DOWN)) {
+drivers/soc/google/aoc/alsa/aoc_alsa_pcm.c:665:						 aoc_ring_bytes_read(dev->service, AOC_DOWN) :
+drivers/soc/google/aoc/alsa/aoc_alsa_pcm.c:680:			avail = aoc_ring_bytes_available_to_write(dev->service, AOC_DOWN);
+drivers/soc/google/aoc/alsa/aoc_alsa_pcm.c:681:			if (!aoc_service_advance_write_index(dev->service, AOC_DOWN, avail))
+drivers/soc/google/aoc/alsa/aoc_alsa_pcm.c:751:	err = aoc_audio_write(alsa_stream, buf, count);
+drivers/soc/google/aoc/alsa/aoc_alsa_pcm.c:766:	err = aoc_audio_read(alsa_stream, buf, count);
+drivers/soc/google/aoc/alsa/aoc_alsa_voip.c:68:				  aoc_ring_bytes_read(dev->service, AOC_DOWN) :
+drivers/soc/google/aoc/alsa/aoc_alsa_voip.c:214:						 aoc_ring_bytes_read(dev->service, AOC_DOWN) :
+drivers/soc/google/aoc/alsa/aoc_alsa_voip.c:405:		if (!aoc_ring_flush_read_data(alsa_stream->dev->service, AOC_UP, 0)) {
+drivers/soc/google/aoc/alsa/aoc_alsa_voip.c:500:	err = aoc_audio_write(alsa_stream, buf, count);
+drivers/soc/google/aoc/alsa/aoc_alsa_voip.c:516:	err = aoc_audio_read(alsa_stream, buf, count);
+drivers/soc/google/aoc/aoc.c:97:	return aoc_chipid_virt ? readl(aoc_chipid_virt) & 0xfffff000 : 0;
+drivers/soc/google/aoc/aoc.c:237:bool aoc_fw_ready(void)
+drivers/soc/google/aoc/aoc.c:417:		if (aoc_fw_ready()) {
+drivers/soc/google/aoc/aoc.c:548:static void aoc_read_dvfs_rates(struct aoc_prvdata *prvdata)
+drivers/soc/google/aoc/aoc.c:650:	aoc_read_dvfs_rates(prvdata);
+drivers/soc/google/aoc/aoc.c:905:	if (!aoc_fw_ready())
+drivers/soc/google/aoc/aoc.c:921:	if (!aoc_fw_ready())
+drivers/soc/google/aoc/aoc.c:942:	if (!aoc_fw_ready())
+drivers/soc/google/aoc/aoc.c:960:	if (!aoc_fw_ready())
+drivers/soc/google/aoc/aoc.c:975:	if (!aoc_fw_ready())
+drivers/soc/google/aoc/aoc.c:1744:		/* wait until aoc_process or service write/read finish */
+drivers/soc/google/aoc/aoc.c:1822:			    aoc_service_can_read_message(service, AOC_UP))
+drivers/soc/google/aoc/aoc.c:1826:			    aoc_service_can_write_message(service, AOC_DOWN))
+drivers/soc/google/aoc/aoc.c:2440:			s->suspend_rx_count = aoc_service_slots_available_to_read(s->service,
+drivers/soc/google/aoc/aoc.c:2463:			size_t available = aoc_service_slots_available_to_read(s->service, AOC_UP);
+drivers/soc/google/aoc/aoc.c:2646:static int aoc_read_firmware_name(struct aoc_prvdata *p,
+drivers/soc/google/aoc/aoc.c:2801:	rc = aoc_read_firmware_name(prvdata, aoc_node);
+drivers/soc/google/aoc/aoc.h:236:ssize_t aoc_service_read(struct aoc_service_dev *dev, uint8_t *buffer,
+drivers/soc/google/aoc/aoc.h:238:ssize_t aoc_service_read_timeout(struct aoc_service_dev *dev, uint8_t *buffer,
+drivers/soc/google/aoc/aoc.h:240:ssize_t aoc_service_write(struct aoc_service_dev *dev, const uint8_t *buffer,
+drivers/soc/google/aoc/aoc.h:242:ssize_t aoc_service_write_timeout(struct aoc_service_dev *dev, const uint8_t *buffer,
+drivers/soc/google/aoc/aoc.h:244:int aoc_service_can_read(struct aoc_service_dev *dev);
+drivers/soc/google/aoc/aoc.h:245:int aoc_service_can_write(struct aoc_service_dev *dev);
+drivers/soc/google/aoc/aoc.h:246:void aoc_service_set_read_blocked(struct aoc_service_dev *dev);
+drivers/soc/google/aoc/aoc.h:247:void aoc_service_set_write_blocked(struct aoc_service_dev *dev);
+drivers/soc/google/aoc/aoc.h:248:wait_queue_head_t *aoc_service_get_read_queue(struct aoc_service_dev *dev);
+drivers/soc/google/aoc/aoc.h:249:wait_queue_head_t *aoc_service_get_write_queue(struct aoc_service_dev *dev);
+drivers/soc/google/aoc/aoc.h:254:bool aoc_service_flush_read_data(struct aoc_service_dev *dev);
+drivers/soc/google/aoc/aoc.h:324:bool aoc_fw_ready(void);
+drivers/soc/google/aoc/aoc_channel_dev.c:24:#include "uapi/aoc_channel_dev.h"
+drivers/soc/google/aoc/aoc_channel_dev.c:55:static DEFINE_MUTEX(aocc_write_lock);
+drivers/soc/google/aoc/aoc_channel_dev.c:98:struct aoc_channel_message {
+drivers/soc/google/aoc/aoc_channel_dev.c:109:		struct aoc_channel_message msg;
+drivers/soc/google/aoc/aoc_channel_dev.c:151:static int aocc_send_cmd_msg(aoc_service *service_id, enum aoc_cmd_code code,
+drivers/soc/google/aoc/aoc_channel_dev.c:154:static int aocc_demux_kthread(void *data)
+drivers/soc/google/aoc/aoc_channel_dev.c:174:		retval = aoc_service_read(service, node->msg_buffer,
+drivers/soc/google/aoc/aoc_channel_dev.c:237:					rc = aocc_send_cmd_msg(service,
+drivers/soc/google/aoc/aoc_channel_dev.c:263:			aocc_send_cmd_msg(service, AOCC_CMD_CLOSE_CHANNEL, channel);
+drivers/soc/google/aoc/aoc_channel_dev.c:301:static int aocc_send_cmd_msg(aoc_service *service_id, enum aoc_cmd_code code,
+drivers/soc/google/aoc/aoc_channel_dev.c:311:	mutex_lock(&aocc_write_lock);
+drivers/soc/google/aoc/aoc_channel_dev.c:312:	ret = aoc_service_write(service_id, (char *)&msg, sizeof(msg), false);
+drivers/soc/google/aoc/aoc_channel_dev.c:313:	mutex_unlock(&aocc_write_lock);
+drivers/soc/google/aoc/aoc_channel_dev.c:320:static ssize_t aocc_read(struct file *file, char __user *buf, size_t count,
+drivers/soc/google/aoc/aoc_channel_dev.c:322:static ssize_t aocc_write(struct file *file, const char __user *buf,
+drivers/soc/google/aoc/aoc_channel_dev.c:331:	.read = aocc_read,
+drivers/soc/google/aoc/aoc_channel_dev.c:332:	.write = aocc_write,
+drivers/soc/google/aoc/aoc_channel_dev.c:463:	rc = aocc_send_cmd_msg(prvdata->aocc_device_entry->service,
+drivers/soc/google/aoc/aoc_channel_dev.c:520:		aocc_send_cmd_msg(private->aocc_device_entry->service, AOCC_CMD_CLOSE_CHANNEL,
+drivers/soc/google/aoc/aoc_channel_dev.c:546:static ssize_t aocc_read(struct file *file, char __user *buf, size_t count,
+drivers/soc/google/aoc/aoc_channel_dev.c:610:		rc = aocc_send_cmd_msg(private->aocc_device_entry->service,
+drivers/soc/google/aoc/aoc_channel_dev.c:622:static ssize_t aocc_write(struct file *file, const char __user *buf,
+drivers/soc/google/aoc/aoc_channel_dev.c:653:		mutex_lock(&aocc_write_lock);
+drivers/soc/google/aoc/aoc_channel_dev.c:654:		retval = aoc_service_write(private->aocc_device_entry->service, buffer,
+drivers/soc/google/aoc/aoc_channel_dev.c:656:		mutex_unlock(&aocc_write_lock);
+drivers/soc/google/aoc/aoc_channel_dev.c:788:		prvdata->demux_task =  kthread_run(&aocc_demux_kthread, dev, dev_name(&dev->dev));
+drivers/soc/google/aoc/aoc_channel_dev.c:868:	rc = aocc_send_cmd_msg(service, AOCC_CMD_SUSPEND_PREPARE, 0);
+drivers/soc/google/aoc/aoc_channel_dev.c:884:	rc = aocc_send_cmd_msg(service, AOCC_CMD_WAKEUP_COMPELTE, 0);
+drivers/soc/google/aoc/aoc_char_dev.c:220:		aoc_service_read(entry->service, buffer, count, should_block);
+drivers/soc/google/aoc/aoc_char_dev.c:248:		retval = aoc_service_write(entry->service, buffer, count,
+drivers/soc/google/aoc/aoc_char_dev.c:271:	poll_wait(file, aoc_service_get_read_queue(service), wait);
+drivers/soc/google/aoc/aoc_char_dev.c:272:	poll_wait(file, aoc_service_get_write_queue(service), wait);
+drivers/soc/google/aoc/aoc_char_dev.c:273:	aoc_service_set_read_blocked(service);
+drivers/soc/google/aoc/aoc_char_dev.c:274:	aoc_service_set_write_blocked(service);
+drivers/soc/google/aoc/aoc_char_dev.c:275:	if (aoc_service_can_read(service))
+drivers/soc/google/aoc/aoc_char_dev.c:277:	if (aoc_service_can_write(service))
+drivers/soc/google/aoc/aoc_ipc_core.c:81:static u32 _aoc_queue_write_buffer(u8 *dest, const u8 *src, u32 length);
+drivers/soc/google/aoc/aoc_ipc_core.c:82:static u32 _aoc_ring_read_buffer(const u8 *ring,
+drivers/soc/google/aoc/aoc_ipc_core.c:102:static u32 _aoc_queue_write_buffer(u8 *dest, const u8 *src, u32 length)
+drivers/soc/google/aoc/aoc_ipc_core.c:115:static bool _aoc_ring_reader_sync_offset(struct aoc_ipc_memory_region *r,
+drivers/soc/google/aoc/aoc_ipc_core.c:132:static u32 _aoc_ring_read_buffer(const u8 *ring,
+drivers/soc/google/aoc/aoc_ipc_core.c:149:		_aoc_ring_reader_sync_offset(r, sz);
+drivers/soc/google/aoc/aoc_ipc_core.c:185:static u32 _aoc_ring_write_buffer(u8 *ring,
+drivers/soc/google/aoc/aoc_ipc_core.c:248:size_t aoc_ring_bytes_read(aoc_service *service, aoc_direction dir)
+drivers/soc/google/aoc/aoc_ipc_core.c:259:EXPORT_SYMBOL(aoc_ring_bytes_read);
+drivers/soc/google/aoc/aoc_ipc_core.c:332:size_t aoc_ring_bytes_available_to_read(aoc_service *service, aoc_direction dir)
+drivers/soc/google/aoc/aoc_ipc_core.c:348:EXPORT_SYMBOL(aoc_ring_bytes_available_to_read);
+drivers/soc/google/aoc/aoc_ipc_core.c:350:size_t aoc_ring_bytes_available_to_write(aoc_service *service,
+drivers/soc/google/aoc/aoc_ipc_core.c:363:	return region->size - aoc_ring_bytes_available_to_read(service, dir);
+drivers/soc/google/aoc/aoc_ipc_core.c:365:EXPORT_SYMBOL(aoc_ring_bytes_available_to_write);
+drivers/soc/google/aoc/aoc_ipc_core.c:367:size_t aoc_service_slots_available_to_read(aoc_service *service,
+drivers/soc/google/aoc/aoc_ipc_core.c:400:size_t aoc_service_slots_available_to_write(aoc_service *service,
+drivers/soc/google/aoc/aoc_ipc_core.c:424:void *aoc_service_current_read_pointer(struct aoc_ipc_service_header *service,
+drivers/soc/google/aoc/aoc_ipc_core.c:447:void *aoc_service_current_write_pointer(struct aoc_ipc_service_header *service,
+drivers/soc/google/aoc/aoc_ipc_core.c:475:	if (!aoc_service_can_read_message(service, dir))
+drivers/soc/google/aoc/aoc_ipc_core.c:478:	hdr = aoc_service_current_read_pointer(service, base, dir);
+drivers/soc/google/aoc/aoc_ipc_core.c:487:	if (!aoc_service_can_read_message(service, dir)) {
+drivers/soc/google/aoc/aoc_ipc_core.c:491:	ptr = aoc_service_current_read_pointer(service, base, dir);
+drivers/soc/google/aoc/aoc_ipc_core.c:497:bool aoc_service_increment_write_index(aoc_service *service, aoc_direction dir)
+drivers/soc/google/aoc/aoc_ipc_core.c:499:	return aoc_service_advance_write_index(service, dir, 1);
+drivers/soc/google/aoc/aoc_ipc_core.c:502:bool aoc_service_increment_read_index(aoc_service *service, aoc_direction dir)
+drivers/soc/google/aoc/aoc_ipc_core.c:504:	return aoc_service_advance_read_index(service, dir, 1);
+drivers/soc/google/aoc/aoc_ipc_core.c:507:bool aoc_service_advance_write_index(aoc_service *service, aoc_direction dir,
+drivers/soc/google/aoc/aoc_ipc_core.c:517:	available = aoc_service_slots_available_to_write(service, dir);
+drivers/soc/google/aoc/aoc_ipc_core.c:530:EXPORT_SYMBOL_GPL(aoc_service_advance_write_index);
+drivers/soc/google/aoc/aoc_ipc_core.c:532:bool aoc_service_advance_read_index(aoc_service *service, aoc_direction dir,
+drivers/soc/google/aoc/aoc_ipc_core.c:544:		u32 bytes_available = aoc_ring_bytes_available_to_read(service, dir);
+drivers/soc/google/aoc/aoc_ipc_core.c:549:		if (aoc_service_slots_available_to_read(service, dir) < amount)
+drivers/soc/google/aoc/aoc_ipc_core.c:557:EXPORT_SYMBOL_GPL(aoc_service_advance_read_index);
+drivers/soc/google/aoc/aoc_ipc_core.c:559:bool aoc_ring_flush_read_data(aoc_service *service, aoc_direction dir,
+drivers/soc/google/aoc/aoc_ipc_core.c:570:	return _aoc_ring_reader_sync_offset(r, bytes_to_leave);
+drivers/soc/google/aoc/aoc_ipc_core.c:572:EXPORT_SYMBOL(aoc_ring_flush_read_data);
+drivers/soc/google/aoc/aoc_ipc_core.c:576: * To reset the aoc ring write ptr to the beginning of the aoc ring buffer.
+drivers/soc/google/aoc/aoc_ipc_core.c:578:bool aoc_ring_reset_write_pointer(aoc_service *service, aoc_direction dir)
+drivers/soc/google/aoc/aoc_ipc_core.c:609:EXPORT_SYMBOL_GPL(aoc_ring_reset_write_pointer);
+drivers/soc/google/aoc/aoc_ipc_core.c:611:bool aoc_service_can_read_message(aoc_service *service, aoc_direction dir)
+drivers/soc/google/aoc/aoc_ipc_core.c:613:	return aoc_service_slots_available_to_read(service, dir) > 0;
+drivers/soc/google/aoc/aoc_ipc_core.c:616:bool aoc_service_can_write_message(aoc_service *service, aoc_direction dir)
+drivers/soc/google/aoc/aoc_ipc_core.c:618:	return aoc_service_slots_available_to_write(service, dir) > 0;
+drivers/soc/google/aoc/aoc_ipc_core.c:621:bool aoc_service_read_message(aoc_service *service, void *base,
+drivers/soc/google/aoc/aoc_ipc_core.c:632:	if (!aoc_service_can_read_message(service, dir))
+drivers/soc/google/aoc/aoc_ipc_core.c:640:		bytes_read = _aoc_ring_read_buffer(ptr, r, buffer, size);
+drivers/soc/google/aoc/aoc_ipc_core.c:644:		ptr = aoc_service_current_read_pointer(service, base, dir);
+drivers/soc/google/aoc/aoc_ipc_core.c:656:		aoc_service_increment_read_index(service, dir);
+drivers/soc/google/aoc/aoc_ipc_core.c:662:bool aoc_service_write_message(aoc_service *service, void *base,
+drivers/soc/google/aoc/aoc_ipc_core.c:675:	if (!aoc_service_can_write_message(service, dir))
+drivers/soc/google/aoc/aoc_ipc_core.c:684:		bytes_written = _aoc_ring_write_buffer(ptr, r, buffer, size);
+drivers/soc/google/aoc/aoc_ipc_core.c:689:		ptr = aoc_service_current_write_pointer(service, base, dir);
+drivers/soc/google/aoc/aoc_ipc_core.c:690:		_aoc_queue_write_buffer(ptr, buffer, size);
+drivers/soc/google/aoc/aoc_ipc_core.c:693:		aoc_service_increment_write_index(service, dir);
+drivers/soc/google/aoc/aoc_ipc_core.c:725:size_t aoc_service_ring_read_offset(aoc_service *service, aoc_direction dir)
+drivers/soc/google/aoc/aoc_ipc_core.c:736:size_t aoc_service_ring_write_offset(aoc_service *service, aoc_direction dir)
+drivers/soc/google/aoc/aoc_ipc_core.h:129:size_t aoc_service_slots_available_to_read(aoc_service *service,
+drivers/soc/google/aoc/aoc_ipc_core.h:140:size_t aoc_service_slots_available_to_write(aoc_service *service,
+drivers/soc/google/aoc/aoc_ipc_core.h:151:bool aoc_service_can_read_message(aoc_service *service, aoc_direction dir);
+drivers/soc/google/aoc/aoc_ipc_core.h:161:bool aoc_service_can_write_message(aoc_service *service, aoc_direction dir);
+drivers/soc/google/aoc/aoc_ipc_core.h:174:bool aoc_service_read_message(aoc_service *service, void *base,
+drivers/soc/google/aoc/aoc_ipc_core.h:188:bool aoc_service_write_message(aoc_service *service, void *base,
+drivers/soc/google/aoc/aoc_ipc_core.h:199:size_t aoc_ring_bytes_read(aoc_service *service, aoc_direction dir);
+drivers/soc/google/aoc/aoc_ipc_core_internal.h:110:size_t aoc_ring_bytes_available_to_read(aoc_service *service,
+drivers/soc/google/aoc/aoc_ipc_core_internal.h:115:size_t aoc_ring_bytes_available_to_write(aoc_service *service,
+drivers/soc/google/aoc/aoc_ipc_core_internal.h:118:bool aoc_ring_flush_read_data(aoc_service *service, aoc_direction dir, size_t bytes_to_leave);
+drivers/soc/google/aoc/aoc_ipc_core_internal.h:119:bool aoc_ring_reset_write_pointer(aoc_service *service, aoc_direction dir);
+drivers/soc/google/aoc/aoc_ipc_core_internal.h:122:void *aoc_service_current_read_pointer(struct aoc_ipc_service_header *service,
+drivers/soc/google/aoc/aoc_ipc_core_internal.h:124:void *aoc_service_current_write_pointer(struct aoc_ipc_service_header *service,
+drivers/soc/google/aoc/aoc_ipc_core_internal.h:128:bool aoc_service_increment_write_index(aoc_service *service, aoc_direction dir);
+drivers/soc/google/aoc/aoc_ipc_core_internal.h:129:bool aoc_service_increment_read_index(aoc_service *service, aoc_direction dir);
+drivers/soc/google/aoc/aoc_ipc_core_internal.h:131:bool aoc_service_advance_write_index(aoc_service *service, aoc_direction dir,
+drivers/soc/google/aoc/aoc_ipc_core_internal.h:133:bool aoc_service_advance_read_index(aoc_service *service, aoc_direction dir,
+drivers/soc/google/aoc/aoc_ipc_core_internal.h:139:size_t aoc_service_ring_read_offset(aoc_service *service, aoc_direction dir);
+drivers/soc/google/aoc/aoc_ipc_core_internal.h:140:size_t aoc_service_ring_write_offset(aoc_service *service, aoc_direction dir);
+drivers/soc/google/aoc/aoc_service_core.c:19:ssize_t aoc_service_read_timeout(struct aoc_service_dev *dev, uint8_t *buffer,
+drivers/soc/google/aoc/aoc_service_core.c:59:	if (!aoc_service_can_read_message(service, AOC_UP)) {
+drivers/soc/google/aoc/aoc_service_core.c:64:				aoc_service_can_read_message(service, AOC_UP),
+drivers/soc/google/aoc/aoc_service_core.c:91:	aoc_service_read_message(service, prvdata->ipc_base, AOC_UP, buffer,
+drivers/soc/google/aoc/aoc_service_core.c:102:EXPORT_SYMBOL_GPL(aoc_service_read_timeout);
+drivers/soc/google/aoc/aoc_service_core.c:104:ssize_t aoc_service_write(struct aoc_service_dev *dev, const uint8_t *buffer,
+drivers/soc/google/aoc/aoc_service_core.c:159:	if (!aoc_service_can_write_message(service, AOC_DOWN)) {
+drivers/soc/google/aoc/aoc_service_core.c:168:				aoc_service_can_write_message(service, AOC_DOWN));
+drivers/soc/google/aoc/aoc_service_core.c:191:	ret = aoc_service_write_message(service, prvdata->ipc_base, AOC_DOWN,
+drivers/soc/google/aoc/aoc_service_core.c:203:EXPORT_SYMBOL_GPL(aoc_service_write);
+drivers/soc/google/aoc/aoc_service_core.c:205:ssize_t aoc_service_write_timeout(struct aoc_service_dev *dev, const uint8_t *buffer,
+drivers/soc/google/aoc/aoc_service_core.c:250:	if (!aoc_service_can_write_message(service, AOC_DOWN)) {
+drivers/soc/google/aoc/aoc_service_core.c:255:				aoc_service_can_write_message(service, AOC_DOWN),
+drivers/soc/google/aoc/aoc_service_core.c:273:	ret = aoc_service_write_message(service, prvdata->ipc_base, AOC_DOWN,
+drivers/soc/google/aoc/aoc_service_core.c:287:EXPORT_SYMBOL_GPL(aoc_service_write_timeout);
+drivers/soc/google/aoc/aoc_service_core.c:289:int aoc_service_can_read(struct aoc_service_dev *dev)
+drivers/soc/google/aoc/aoc_service_core.c:302:	return aoc_service_can_read_message(service, AOC_UP);
+drivers/soc/google/aoc/aoc_service_core.c:304:EXPORT_SYMBOL_GPL(aoc_service_can_read);
+drivers/soc/google/aoc/aoc_service_core.c:306:int aoc_service_can_write(struct aoc_service_dev *dev)
+drivers/soc/google/aoc/aoc_service_core.c:319:	return aoc_service_can_write_message(service, AOC_DOWN);
+drivers/soc/google/aoc/aoc_service_core.c:321:EXPORT_SYMBOL_GPL(aoc_service_can_write);
+drivers/soc/google/aoc/aoc_service_core.c:323:void aoc_service_set_read_blocked(struct aoc_service_dev *dev)
+drivers/soc/google/aoc/aoc_service_core.c:332:EXPORT_SYMBOL_GPL(aoc_service_set_read_blocked);
+drivers/soc/google/aoc/aoc_service_core.c:336:	return aoc_fw_ready() ? le32_to_cpu(aoc_control->services) : 0;
+drivers/soc/google/aoc/aoc_service_core.c:343:	if (!aoc_fw_ready() || index > aoc_num_services())
+drivers/soc/google/aoc/aoc_service_core.c:354:	if (!aoc_fw_ready() || index > aoc_num_services() || aoc_state != AOC_STATE_ONLINE)
+drivers/soc/google/aoc/aoc_service_core.c:389:bool aoc_service_flush_read_data(struct aoc_service_dev *dev)
+drivers/soc/google/aoc/aoc_service_core.c:404:	slots = aoc_service_slots_available_to_read(service, AOC_UP);
+drivers/soc/google/aoc/aoc_service_core.c:408:	aoc_service_advance_read_index(service, AOC_UP, slots);
+drivers/soc/google/aoc/aoc_service_core.c:411:EXPORT_SYMBOL_GPL(aoc_service_flush_read_data);
+drivers/soc/google/aoc/aoc_service_core.c:413:ssize_t aoc_service_read(struct aoc_service_dev *dev, uint8_t *buffer,
+drivers/soc/google/aoc/aoc_service_core.c:460:	if (!aoc_service_can_read_message(service, AOC_UP)) {
+drivers/soc/google/aoc/aoc_service_core.c:469:				aoc_service_can_read_message(service, AOC_UP));
+drivers/soc/google/aoc/aoc_service_core.c:500:	was_full = !aoc_service_can_write_message(service, AOC_UP);
+drivers/soc/google/aoc/aoc_service_core.c:502:	aoc_service_read_message(service, prvdata->ipc_base, AOC_UP, buffer,
+drivers/soc/google/aoc/aoc_service_core.c:518:EXPORT_SYMBOL_GPL(aoc_service_read);
+drivers/soc/google/aoc/aoc_service_core.c:537:void aoc_service_set_write_blocked(struct aoc_service_dev *dev)
+drivers/soc/google/aoc/aoc_service_core.c:546:EXPORT_SYMBOL_GPL(aoc_service_set_write_blocked);
+drivers/soc/google/aoc/aoc_service_core.c:548:wait_queue_head_t *aoc_service_get_read_queue(struct aoc_service_dev *dev)
+drivers/soc/google/aoc/aoc_service_core.c:552:EXPORT_SYMBOL_GPL(aoc_service_get_read_queue);
+drivers/soc/google/aoc/aoc_service_core.c:554:wait_queue_head_t *aoc_service_get_write_queue(struct aoc_service_dev *dev)
+drivers/soc/google/aoc/aoc_service_core.c:558:EXPORT_SYMBOL_GPL(aoc_service_get_write_queue);
+drivers/soc/google/gs201-aoc-boot.c:340: * The AoC mailboxes, AP side (mailbox-wc.c): which doorbells the AoC rang
+drivers/soc/google/gs201-aoc-boot.c:357:			 when, aoc_mbox_names[i], readl(b + 0x28), readl(b + 0x2c),
+drivers/soc/google/gs201-aoc-boot.c:420:	seq_printf(s, "aoc_req %#x ack %#x (BLK_AOC %s)\n", readl(ab->req),
+drivers/soc/google/gs201-aoc-boot.c:430:static ssize_t aoc_power_write(struct file *file, const char __user *ubuf,
+drivers/soc/google/gs201-aoc-boot.c:448:	.write = aoc_power_write,
+drivers/soc/google/gs201-aoc-boot.c:463:	seq_printf(s, "aoc s2mpu CTRL0 %#x\n", readl(ab->s2mpu + AOC_S2MPU_CTRL0));
+drivers/soc/google/gs201-aoc-boot.c:557:static void aoc_write_parameters(struct aoc_boot *ab)
+drivers/soc/google/gs201-aoc-boot.c:664:	aoc_write_parameters(ab);
+drivers/soc/google/gs201-aoc-boot.c:680:static ssize_t aoc_load_write(struct file *file, const char __user *ubuf,
+drivers/soc/google/gs201-aoc-boot.c:702:	.write = aoc_load_write,
+drivers/soc/google/gs201-aoc-boot.c:795:static ssize_t aoc_cmd_write(struct aoc_boot *ab, const char __user *ubuf,
+drivers/soc/google/gs201-aoc-boot.c:808:static ssize_t aoc_start_write(struct file *file, const char __user *ubuf,
+drivers/soc/google/gs201-aoc-boot.c:811:	return aoc_cmd_write(file->private_data, ubuf, count, GSA_AOC_START);
+drivers/soc/google/gs201-aoc-boot.c:814:static ssize_t aoc_shutdown_write(struct file *file, const char __user *ubuf,
+drivers/soc/google/gs201-aoc-boot.c:817:	return aoc_cmd_write(file->private_data, ubuf, count, GSA_AOC_SHUTDOWN);
+drivers/soc/google/gs201-aoc-boot.c:820:static ssize_t aoc_unload_write(struct file *file, const char __user *ubuf,
+drivers/soc/google/gs201-aoc-boot.c:863:	.write = aoc_unload_write,
+drivers/soc/google/gs201-aoc-boot.c:867:static ssize_t aoc_rawcmd_write(struct file *file, const char __user *ubuf,
+drivers/soc/google/gs201-aoc-boot.c:886:	.write = aoc_rawcmd_write,
+drivers/soc/google/gs201-aoc-boot.c:908:	.write = aoc_start_write,
+drivers/soc/google/gs201-aoc-boot.c:913:	.write = aoc_shutdown_write,

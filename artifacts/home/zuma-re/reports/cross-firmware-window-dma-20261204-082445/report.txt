@@ -1,0 +1,71 @@
+CROSS-FIRMWARE WINDOW / DMA IMPLEMENTATION AUDIT
+Date: 2026-12-04T08:24:45-05:00
+Mode: READ ONLY
+No firmware executed; no network; no source modifications; no flashing.
+
+Firmware root: /mnt/c/husky_native_runtime/husky_native_runtime/firmware
+LDFW reference: /home/builder/ldfw-secure-camera-xref
+Zuma investigation: /home/builder/zuma-re
+
+=== Firmware inventory ===
+Firmware files inventoried: 1607
+Inventory: /home/builder/zuma-re/reports/cross-firmware-window-dma-20261204-082445/firmware-inventory.tsv
+
+=== Filename-level candidate discovery ===
+R-cs35l41-dsp1-spk-cali.bin
+R-cs35l41-dsp1-spk-diag.bin
+R-cs35l41-dsp1-spk-prot.bin
+aoc.bin
+cs35l41-dsp1-spk-cali.bin
+cs35l41-dsp1-spk-cali.wmfw
+cs35l41-dsp1-spk-diag.bin
+cs35l41-dsp1-spk-diag.wmfw
+cs35l41-dsp1-spk-prot.bin
+cs35l41-dsp1-spk-prot.wmfw
+firmware.7z
+google/gxp-callisto.fw
+google_wifi_firmware_config_info.pb
+gxp_callisto_fw_core0
+gxp_callisto_fw_core1
+gxp_callisto_fw_core2
+mali_csffw-r52p0.bin
+mali_csffw-r53p0.bin
+mali_csffw-r54p0.bin
+mali_csffw-r54p1.bin
+mali_csffw-r54p2.bin
+qm35_fw_pkg.bin
+qm35_fw_pkg_prod.bin
+Filename hits: /home/builder/zuma-re/reports/cross-firmware-window-dma-20261204-082445/filename-hits.txt
+
+
+=== Scanning OTHER FIRMWARES ===
+Path: /mnt/c/husky_native_runtime/husky_native_runtime/firmware
+Files scanned: 1607
+Files with keyword matches: 38
+
+=== Scanning LDFW SECURE CAMERA XREF ===
+Path: /home/builder/ldfw-secure-camera-xref
+Files scanned: 11
+Files with keyword matches: 9
+
+=== Scanning ZUMA INVESTIGATION REPORTS ===
+Path: /home/builder/zuma-re/reports
+Files scanned: 97
+Files with keyword matches: 19
+
+=== Match report ===
+/home/builder/zuma-re/reports/cross-firmware-window-dma-20261204-082445/matches.txt
+
+=== Inventory ===
+/home/builder/zuma-re/reports/cross-firmware-window-dma-20261204-082445/firmware-inventory.tsv
+
+=== Candidate filenames ===
+/home/builder/zuma-re/reports/cross-firmware-window-dma-20261204-082445/filename-hits.txt
+
+=== Interpretation cautions ===
+1. A keyword match is not proof that code executes or that DMA occurs.
+2. A memory-window declaration is not proof of a DMA transfer.
+3. A DMA API/string is not proof it transfers Secure Camera update frames.
+4. Compare addresses, sizes, descriptors, direction, ownership and call paths.
+5. Compare each firmware against the LDFW reference, not just keyword counts.
+6. Binary strings may omit symbols or hide implementation details.

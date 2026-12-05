@@ -1,0 +1,5 @@
+=== DECEMBER 1 FILENAME STREAM COMPARISON ===
+READ ONLY: no recovered content executed; no network.
+Scope: direct children of /home/builder only.
+
+=== RECOVERED FILE INVENTORY ===

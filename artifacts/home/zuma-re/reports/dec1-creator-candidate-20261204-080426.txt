@@ -1,0 +1,181 @@
+=== DECEMBER 1 CREATOR CANDIDATE INSPECTION ===
+Mode: READ ONLY; no execution, network, or modifications.
+
+=== IDENTIFY SCRIPT METADATA ===
+path=/home/builder/identify-lwiz-source-on-d.sh inode=5858045 size=1405 birth=2026-12-01 17:02:40.625961224 -0500 mtime=2026-12-01 17:02:40.669961224 -0500 ctime=2026-12-01 17:02:40.689961223 -0500 mode=755 owner=builder:builder
+fabb2059158e682cbffc65f6f582cd49e888da6bdd177be9ea73505f08c3c371  /home/builder/identify-lwiz-source-on-d.sh
+
+=== COMPLETE SCRIPT SOURCE ===
+     1	#!/usr/bin/env bash
+     2	# READ-ONLY D: source discovery. No changes to files.
+     3	set -u
+     4	umask 077
+     5	
+     6	ROOT="/mnt/d"
+     7	echo "===== IDENTIFY LWIZ SOURCE ON D: ====="
+     8	date --iso-8601=seconds
+     9	
+    10	if [[ ! -d "$ROOT" ]]; then
+    11	    echo "ERROR: $ROOT is not mounted."
+    12	    exit 1
+    13	fi
+    14	
+    15	echo
+    16	echo "===== 1. D: MOUNT ====="
+    17	findmnt "$ROOT" 2>/dev/null || mount | grep -F "$ROOT" || true
+    18	
+    19	echo
+    20	echo "===== 2. D: TOP-LEVEL CONTENTS ====="
+    21	ls -lah "$ROOT" 2>&1 | head -100
+    22	
+    23	echo
+    24	echo "===== 3. LIKELY SOURCE DIRECTORIES ====="
+    25	find "$ROOT" -maxdepth 8 -type d \
+    26	    \( -iname '*tidl*' \
+    27	       -o -iname '*lwiz*' \
+    28	       -o -iname '*expanded*region*' \
+    29	       -o -iname 'readboot' \) \
+    30	    -not -path '*/.git/*' \
+    31	    -not -path '*/$RECYCLE.BIN/*' \
+    32	    -print 2>/dev/null | head -200
+    33	
+    34	echo
+    35	echo "===== 4. DEVICE-TREE FILE LOCATIONS (MAX DEPTH 8) ====="
+    36	find "$ROOT" -maxdepth 8 -type f \
+    37	    \( -iname '*.dts' -o -iname '*.dtsi' \
+    38	       -o -iname '*.dtso' -o -iname '*.dtb' \
+    39	       -o -iname '*.dtbo' \) \
+    40	    -not -path '*/.git/*' \
+    41	    -not -path '*/$RECYCLE.BIN/*' \
+    42	    -print 2>/dev/null | head -200
+    43	
+    44	echo
+    45	echo "===== 5. POSSIBLE INVENTORY / REGION FILES ====="
+    46	find "$ROOT" -maxdepth 8 -type f \
+    47	    \( -iname '*region*' -o -iname '*inventory*' \
+    48	       -o -iname '*state*' -o -iname '*lwiz*' \) \
+    49	    -not -path '*/.git/*' \
+    50	    -not -path '*/$RECYCLE.BIN/*' \
+    51	    -print 2>/dev/null | head -200
+    52	
+    53	echo
+    54	echo "===== END ====="
+
+=== KNOWN SUSPICIOUS INODES IN HOME ROOT ===
+
+INODE=5858046 NAME=-o
+size=0 birth=2026-12-01 17:02:59.517961325 -0500 mtime=2026-12-01 17:03:09.421961556 -0500 ctime=2026-12-01 17:03:09.421961556 -0500 mode=644 type=regular empty file
+
+INODE=5858047 NAME=-not
+size=0 birth=2026-12-01 17:02:59.517961325 -0500 mtime=2026-12-01 17:03:09.421961556 -0500 ctime=2026-12-01 17:03:09.421961556 -0500 mode=644 type=regular empty file
+
+INODE=5858051 NAME=-print
+size=0 birth=2026-12-01 17:02:59.517961325 -0500 mtime=2026-12-01 17:03:09.421961556 -0500 ctime=2026-12-01 17:03:09.421961556 -0500 mode=644 type=regular empty file
+
+INODE=5858052 NAME=echo
+size=0 birth=2026-12-01 17:03:07.493961449 -0500 mtime=2026-12-01 17:03:09.801961577 -0500 ctime=2026-12-01 17:03:09.801961577 -0500 mode=644 type=regular empty file
+
+INODE=5858053 NAME=\(
+size=0 birth=2026-12-01 17:03:09.085961537 -0500 mtime=2026-12-01 17:03:09.421961556 -0500 ctime=2026-12-01 17:03:09.421961556 -0500 mode=644 type=regular empty file
+
+INODE=5858054 NAME=BASH
+size=0 birth=2026-12-01 17:03:10.209961599 -0500 mtime=2026-12-01 17:03:10.209961599 -0500 ctime=2026-12-01 17:03:10.209961599 -0500 mode=644 type=regular empty file
+
+INODE=5858055 NAME=$'\210T\347\a\032\225\031\230\v\376\347'
+size=0 birth=2026-12-01 17:03:51.229962065 -0500 mtime=2026-12-01 17:03:59.245962106 -0500 ctime=2026-12-01 17:03:59.245962106 -0500 mode=644 type=regular empty file
+
+INODE=5858056 NAME=$'jl\347\356\262=@t\213@\273r\235\325Hː˲\214\247\016\241\032\026\212\aо2CGc\247\Ee\241\234H\203\262\217u\246\302\372\217sk\224]\274\341\247y\030\347ޟ\331\a'
+size=0 birth=2026-12-01 17:03:51.389962065 -0500 mtime=2026-12-01 17:03:59.417962108 -0500 ctime=2026-12-01 17:03:59.417962108 -0500 mode=644 type=regular empty file
+
+INODE=5858057 NAME=$'\300%\353\223q'
+size=0 birth=2026-12-01 17:03:51.505962065 -0500 mtime=2026-12-01 17:03:59.649962110 -0500 ctime=2026-12-01 17:03:59.649962110 -0500 mode=644 type=regular empty file
+
+INODE=5858058 NAME=$'\344?\343\200\351b\327PX\254G'
+size=0 birth=2026-12-01 17:03:53.373962068 -0500 mtime=2026-12-01 17:04:00.561962120 -0500 ctime=2026-12-01 17:04:00.561962120 -0500 mode=644 type=regular empty file
+
+INODE=5858059 NAME=$'\256k\363\216\b\366'
+size=0 birth=2026-12-01 17:03:53.497962068 -0500 mtime=2026-12-01 17:04:00.685962121 -0500 ctime=2026-12-01 17:04:00.685962121 -0500 mode=644 type=regular empty file
+
+INODE=5858060 NAME=$'8R\200\004'
+size=0 birth=2026-12-01 17:03:53.877962068 -0500 mtime=2026-12-01 17:04:01.081962125 -0500 ctime=2026-12-01 17:04:01.081962125 -0500 mode=644 type=regular empty file
+
+INODE=5858061 NAME=$'\230\350_\263=\336H'
+size=0 birth=2026-12-01 17:03:54.101962069 -0500 mtime=2026-12-01 17:04:01.305962128 -0500 ctime=2026-12-01 17:04:01.305962128 -0500 mode=644 type=regular empty file
+
+INODE=5858062 NAME=$'\351\300\346\a8ǧ\034ߧ\E0=\307\332\315icQ\017\177'
+size=0 birth=2026-12-01 17:03:55.013962070 -0500 mtime=2026-12-01 17:04:01.801962133 -0500 ctime=2026-12-01 17:04:01.801962133 -0500 mode=644 type=regular empty file
+
+INODE=5858063 NAME=e
+size=0 birth=2026-12-01 17:03:55.313962070 -0500 mtime=2026-12-01 17:04:01.989962135 -0500 ctime=2026-12-01 17:04:01.989962135 -0500 mode=644 type=regular empty file
+
+INODE=5858064 NAME=$'m\216\256w=\217'
+size=0 birth=2026-12-01 17:03:56.529962077 -0500 mtime=2026-12-01 17:04:01.965962135 -0500 ctime=2026-12-01 17:04:01.965962135 -0500 mode=644 type=regular empty file
+
+INODE=5858065 NAME=$'\217k\022\fQ#\312'
+size=0 birth=2026-12-01 17:04:05.405962173 -0500 mtime=2026-12-01 17:04:05.405962173 -0500 ctime=2026-12-01 17:04:05.405962173 -0500 mode=644 type=regular empty file
+
+INODE=5858066 NAME=$'\360@u_\321\325'
+size=0 birth=2026-12-01 17:04:05.665962177 -0500 mtime=2026-12-01 17:04:05.665962177 -0500 ctime=2026-12-01 17:04:05.665962177 -0500 mode=644 type=regular empty file
+
+INODE=5858067 NAME=$'R7\232\262T\355\322x\352j\227J\340\370Z\202$\027\001\315\322'
+size=0 birth=2026-12-01 17:04:06.189962183 -0500 mtime=2026-12-01 17:04:06.189962183 -0500 ctime=2026-12-01 17:04:06.189962183 -0500 mode=644 type=regular empty file
+
+INODE=5858068 NAME=$'\362#\360\aS\214\346\025R*\366\231\f\360\231\252\363\257'
+size=0 birth=2026-12-01 17:04:07.033962193 -0500 mtime=2026-12-01 17:04:07.033962193 -0500 ctime=2026-12-01 17:04:07.033962193 -0500 mode=644 type=regular empty file
+
+INODE=5858069 NAME=$'!h\264\034\273\274\340\321*d'
+size=0 birth=2026-12-01 17:04:07.109962194 -0500 mtime=2026-12-01 17:04:07.109962194 -0500 ctime=2026-12-01 17:04:07.109962194 -0500 mode=644 type=regular empty file
+
+INODE=5858070 NAME=$'Q\203\244b\352\034~$\203w#vu\372]h\2548\017\363'
+size=0 birth=2026-12-01 17:04:08.057962205 -0500 mtime=2026-12-01 17:04:08.057962205 -0500 ctime=2026-12-01 17:04:08.057962205 -0500 mode=644 type=regular empty file
+
+INODE=5858071 NAME=$'p\337H\371#\235\207\235\247\a\271\232\223\357\314Mn\305jU\206_T\t\246L\232\177\360[T\002\355\271\0249\370\251\201k\373\0237!'
+size=0 birth=2026-12-01 17:04:08.089962205 -0500 mtime=2026-12-01 17:04:08.089962205 -0500 ctime=2026-12-01 17:04:08.089962205 -0500 mode=644 type=regular empty file
+
+INODE=5858072 NAME=$'\211\320\305_\354s\306o'
+size=0 birth=2026-12-01 17:04:08.285962208 -0500 mtime=2026-12-01 17:04:08.285962208 -0500 ctime=2026-12-01 17:04:08.285962208 -0500 mode=644 type=regular empty file
+
+INODE=5858073 NAME=$'8\377\304\325\003\301W\374\031w\277\3137\242\341\300j\352\232'
+size=0 birth=2026-12-01 17:04:08.353962209 -0500 mtime=2026-12-01 17:04:08.353962209 -0500 ctime=2026-12-01 17:04:08.353962209 -0500 mode=644 type=regular empty file
+
+INODE=5858074 NAME=$'\2352!\340\207\177W23\r\272FH'
+size=0 birth=2026-12-01 17:04:08.441962210 -0500 mtime=2026-12-01 17:04:08.441962210 -0500 ctime=2026-12-01 17:04:08.441962210 -0500 mode=644 type=regular empty file
+
+INODE=5858075 NAME=$'stream\r'
+size=0 birth=2026-12-01 17:04:09.461962222 -0500 mtime=2026-12-01 17:04:09.461962222 -0500 ctime=2026-12-01 17:04:09.461962222 -0500 mode=644 type=regular empty file
+
+INODE=5858076 NAME=$'I\377\374'
+size=0 birth=2026-12-01 17:04:09.821962226 -0500 mtime=2026-12-01 17:04:09.821962226 -0500 ctime=2026-12-01 17:04:09.821962226 -0500 mode=644 type=regular empty file
+
+INODE=5858077 NAME=$'V#o3=*\346\231'
+size=0 birth=2026-12-01 17:04:09.925962227 -0500 mtime=2026-12-01 17:04:09.925962227 -0500 ctime=2026-12-01 17:04:09.925962227 -0500 mode=644 type=regular empty file
+
+INODE=5858078 NAME=$'s\274\b\016\212\351\352\360\241AC˺y\a\257q\332\364RO\374\272\302IpXlg\371\267\026Ā\EA\201\220\322F5eio\341\372\235\243\205\352a\215\004z\230\251g\315\270=O\223o\016\335\t\003\206\321 )\217\335P7\377\352\263v\3009<\r\244\225\203g\025\022Z0a\363\030\304h\276I\300\317\360\215[\v\337\357,\304|ջ̋\231\304\366&\231\256\024qӶ\337\003\3373\225\246\242\324a7\236\241\256F\257\222\E\376|\027\374h\212\031'
+size=0 birth=2026-12-01 17:04:09.925962227 -0500 mtime=2026-12-01 17:04:09.925962227 -0500 ctime=2026-12-01 17:04:09.925962227 -0500 mode=644 type=regular empty file
+
+INODE=5858079 NAME=$'ؾh\204\367\337\323\a\227\035'
+size=0 birth=2026-12-01 17:04:09.989962228 -0500 mtime=2026-12-01 17:04:09.989962228 -0500 ctime=2026-12-01 17:04:09.989962228 -0500 mode=644 type=regular empty file
+
+INODE=5858080 NAME=$'\227\357\251iw\352\215'
+size=0 birth=2026-12-01 17:04:10.205962231 -0500 mtime=2026-12-01 17:04:10.205962231 -0500 ctime=2026-12-01 17:04:10.205962231 -0500 mode=644 type=regular empty file
+
+=== DECEMBER 1 LWIZ LOG ===
+path=/home/builder/lwiz-device-tree-pipeline-d-20261201-170132.log size=551 birth=2026-12-01 17:01:32.713959044 -0500 mtime=2026-12-01 17:02:04.393960200 -0500
+fb4065f44da77c2ce8f7c157be720627c0b95d8917ac3db790f7d277c69ca91d  /home/builder/lwiz-device-tree-pipeline-d-20261201-170132.log
+===== LWIZ DEVICE TREE PIPELINE: D: PATH CORRECTION =====
+2026-12-01T17:01:32-05:00
+SEARCH_ROOT=/mnt/d
+KERNEL_SRC=/home/builder/src/android_kernel_google_zuma-16.0.0-sultan
+MODULE_DIR=/mnt/d/husky_native_runtime/lib/modules/6.1-husky
+PIPELINE=/home/builder/lwiz-device-tree-pipeline.sh
+LOG=/home/builder/lwiz-device-tree-pipeline-d-20261201-170132.log
+MODE=READ-ONLY
+
+Searching D: for directory named tidl_expanded_regions ...
+ERROR: tidl_expanded_regions was not found anywhere under /mnt/d
+
+Nearby candidate directories:
+
+No pipeline run performed.
+
+=== END ===

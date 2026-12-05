@@ -1,0 +1,2276 @@
+AOC HOST / SLEEP TRIAGE
+Input: /home/builder/zuma-re/reports/aoc-host-sleep-paths-20261204-084852
+Generated: 2026-12-04T08:50:27-05:00
+
+=== TOP SOURCE FILES BY MATCH COUNT ===
+
+--- aoc-build-wiring.top-files.txt ---
+      6 drivers/soc/google/aoc/alsa/Makefile
+      5 drivers/soc/google/aoc/Makefile
+      4 drivers/soc/google/Makefile
+      2 drivers/soc/google/aoc/alsa/aoc_alsa_path.c
+      1 drivers/soc/google/gsa.c
+      1 SECTION
+      1 PATTERN
+      1 PATHS
+
+--- aoc-driver-ipc.top-files.txt ---
+    158 drivers/mailbox/cix-mailbox.c
+    134 drivers/mailbox/omap-mailbox.c
+    128 drivers/mailbox/tegra-hsp.c
+    126 drivers/mailbox/arm_mhuv2.c
+    121 drivers/mailbox/mailbox-th1520.c
+    115 drivers/mailbox/mailbox.c
+    104 drivers/mailbox/arm_mhuv3.c
+     92 drivers/soc/google/aoc/aoc.c
+     92 drivers/mailbox/riscv-sbi-mpxy-mbox.c
+     91 drivers/mailbox/mailbox-altera.c
+     90 drivers/soc/google/aoc/mailbox-wc.c
+     85 drivers/mailbox/pcc.c
+     77 drivers/mailbox/zynqmp-ipi-mailbox.c
+     77 drivers/mailbox/mailbox-sti.c
+     73 drivers/firmware/arm_scmi/transports/mailbox.c
+     72 drivers/mailbox/bcm74110-mailbox.c
+     68 drivers/mailbox/mtk-gpueb-mailbox.c
+     67 drivers/soc/google/aoc/aoc_channel_dev.c
+     66 include/linux/ntb.h
+     66 drivers/mailbox/mailbox-test.c
+     63 drivers/mailbox/sprd-mailbox.c
+     60 drivers/remoteproc/imx_dsp_rproc.c
+     60 drivers/mailbox/arm_mhu_db.c
+     54 drivers/mailbox/mailbox-mpfs.c
+     52 drivers/mailbox/hi6220-mailbox.c
+     51 drivers/remoteproc/xlnx_r5_remoteproc.c
+     51 drivers/mailbox/rockchip-mailbox.c
+     48 drivers/mailbox/cv1800-mailbox.c
+     47 drivers/mailbox/qcom-cpucp-mbox.c
+     47 drivers/mailbox/axiado-mailbox.c
+     46 drivers/mailbox/mtk-adsp-mailbox.c
+     46 drivers/mailbox/bcm-pdc-mailbox.c
+     45 drivers/mailbox/mailbox-xgene-slimpro.c
+     40 drivers/soc/google/aoc/alsa/aoc_alsa_hw.c
+     39 drivers/mailbox/hi3660-mailbox.c
+     38 drivers/mailbox/bcm-flexrm-mailbox.c
+     36 drivers/mailbox/Kconfig
+     34 drivers/mailbox/exynos-mailbox.c
+     33 drivers/mailbox/imx-mailbox.c
+     33 drivers/mailbox/ast2700-mailbox.c
+     32 drivers/remoteproc/st_remoteproc.c
+     30 drivers/mailbox/armada-37xx-rwtm-mailbox.c
+     30 drivers/mailbox/Makefile
+     28 include/linux/mailbox_controller.h
+     28 drivers/soc/google/gs201-aoc-boot.c
+     28 drivers/soc/google/cpif/s51xx_pcie.c
+     28 drivers/mailbox/mtk-vcp-mailbox.c
+     28 drivers/mailbox/bcm2835-mailbox.c
+     27 include/linux/rio_drv.h
+     27 drivers/remoteproc/omap_remoteproc.c
+     27 drivers/firmware/samsung/exynos-acpm.c
+     26 drivers/soc/google/cpif/mcu_ipc.h
+     25 drivers/firmware/ti_sci.c
+     24 include/linux/tee_drv.h
+     24 drivers/soc/google/cpif/link_device.c
+     24 drivers/mailbox/qcom-ipcc.c
+     24 drivers/mailbox/mtk-cmdq-mailbox.c
+     23 include/linux/mailbox/riscv-rpmi-message.h
+     23 drivers/mailbox/ti-msgmgr.c
+     22 include/linux/tee_core.h
+
+--- dma-api.top-files.txt ---
+    853 drivers/iommu/iommu.c
+    809 drivers/iommu/intel/iommu.c
+    808 drivers/iommu/amd/init.c
+    754 drivers/iommu/amd/iommu.c
+    469 drivers/iommu/iommufd/selftest.c
+    468 include/linux/iommu.h
+    389 drivers/iommu/riscv/iommu.c
+    378 drivers/iommu/iommufd/device.c
+    354 drivers/iommu/omap-iommu.c
+    327 drivers/iommu/rockchip-iommu.c
+    325 drivers/dma-buf/dma-buf.c
+    296 drivers/iommu/virtio-iommu.c
+    281 drivers/iommu/iommufd/iommufd_private.h
+    276 drivers/iommu/dma-iommu.c
+    275 drivers/iommu/intel/dmar.c
+    258 drivers/iommu/arm/arm-smmu/qcom_iommu.c
+    250 drivers/iommu/sun50i-iommu.c
+    240 drivers/iommu/mtk_iommu.c
+    236 drivers/iommu/intel/perfmon.c
+    230 drivers/iommu/intel/irq_remapping.c
+    210 drivers/iommu/msm_iommu.c
+    210 drivers/iommu/iommufd/main.c
+    206 include/linux/dmaengine.h
+    199 drivers/iommu/vsi-iommu.c
+    160 drivers/iommu/generic_pt/iommu_pt.h
+    158 drivers/iommu/intel/pasid.c
+    151 drivers/iommu/mtk_iommu_v1.c
+    144 drivers/iommu/iommufd/hw_pagetable.c
+    139 drivers/iommu/iommufd/viommu.c
+    132 drivers/iommu/intel/iommu.h
+    131 include/linux/iommufd.h
+    128 drivers/dma/dmaengine.c
+    125 drivers/iommu/s390-iommu.c
+    123 drivers/iommu/intel/debugfs.c
+    120 drivers/iommu/sprd-iommu.c
+    115 include/linux/dma-buf.h
+    113 drivers/iommu/iommufd/eventq.c
+    112 drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+    104 drivers/iommu/exynos-iommu.c
+    101 drivers/dma/xilinx/xilinx_dma.c
+     99 include/linux/dma-mapping.h
+     97 drivers/iommu/iommufd/ioas.c
+     97 drivers/iommu/intel/prq.c
+     96 drivers/iommu/iommu-sva.c
+     91 drivers/dma/ti/k3-udma.c
+     90 drivers/iommu/amd/amd_iommu.h
+     88 drivers/iommu/iommufd/vfio_compat.c
+     87 include/linux/generic_pt/iommu.h
+     87 drivers/iommu/iommufd/io_pagetable.c
+     80 drivers/iommu/arm/arm-smmu/arm-smmu.c
+     78 drivers/iommu/iommufd/pages.c
+     74 drivers/iommu/amd/debugfs.c
+     72 drivers/iommu/iommufd/driver.c
+     72 drivers/iommu/apple-dart.c
+     71 drivers/iommu/tegra-smmu.c
+     70 drivers/dma/imx-sdma.c
+     67 drivers/iommu/intel/cache.c
+     62 drivers/iommu/amd/amd_iommu_types.h
+     61 drivers/iommu/of_iommu.c
+     61 drivers/iommu/amd/ppr.c
+
+--- pinctrl-sleep.top-files.txt ---
+    156 drivers/pinctrl/samsung/pinctrl-exynos-arm64.c
+    151 drivers/pinctrl/realtek/pinctrl-rtd1625.c
+    105 drivers/pinctrl/aspeed/pinctrl-aspeed-g5.c
+     93 drivers/pinctrl/realtek/pinctrl-rtd1619b.c
+     86 drivers/pinctrl/realtek/pinctrl-rtd1319d.c
+     85 drivers/pinctrl/aspeed/pinctrl-aspeed-g4.c
+     81 drivers/pinctrl/renesas/pinctrl-rzg2l.c
+     75 drivers/pinctrl/realtek/pinctrl-rtd1315e.c
+     70 drivers/pinctrl/pinconf-generic.c
+     67 drivers/pinctrl/aspeed/pinctrl-aspeed-g7-soc0.c
+     62 drivers/pinctrl/mediatek/pinctrl-paris.c
+     50 drivers/pinctrl/samsung/pinctrl-exynos-arm.c
+     44 drivers/pinctrl/mediatek/pinctrl-moore.c
+     40 drivers/gpio/gpio-omap.c
+     39 drivers/pinctrl/pinctrl-rockchip.c
+     37 drivers/pinctrl/pinctrl-max77620.c
+     36 drivers/pinctrl/pinctrl-single.c
+     36 drivers/pinctrl/pinctrl-at91-pio4.c
+     34 drivers/pinctrl/pinctrl-lpc18xx.c
+     34 drivers/pinctrl/pinctrl-cy8c95x0.c
+     32 drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
+     31 drivers/pinctrl/qcom/pinctrl-msm.c
+     31 drivers/pinctrl/aspeed/pinctrl-aspeed-g6.c
+     30 drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
+     29 drivers/pinctrl/sprd/pinctrl-sprd.c
+     29 drivers/pinctrl/renesas/pinctrl.c
+     26 drivers/pinctrl/nuvoton/pinctrl-ma35.c
+     25 drivers/pinctrl/starfive/pinctrl-starfive-jh7100.c
+     25 drivers/pinctrl/pinctrl-amd.c
+     25 drivers/pinctrl/nuvoton/pinctrl-npcm8xx.c
+     25 drivers/pinctrl/nuvoton/pinctrl-npcm7xx.c
+     24 drivers/pinctrl/cirrus/pinctrl-madera-core.c
+     23 drivers/pinctrl/starfive/pinctrl-starfive-jh7110.c
+     23 drivers/pinctrl/pinctrl-ocelot.c
+     23 drivers/pinctrl/pinctrl-aw9523.c
+     23 drivers/gpio/gpio-zynq.c
+     23 drivers/gpio/gpio-xilinx.c
+     22 drivers/pinctrl/uniphier/pinctrl-uniphier-core.c
+     22 drivers/pinctrl/renesas/pinctrl-rzt2h.c
+     22 drivers/pinctrl/qcom/pinctrl-spmi-mpp.c
+     22 drivers/pinctrl/pinctrl-scmi.c
+     22 drivers/gpio/gpiolib.c
+     21 drivers/pinctrl/microchip/pinctrl-mpfs-mssio.c
+     21 drivers/pinctrl/meson/pinctrl-amlogic-a4.c
+     21 drivers/pinctrl/intel/pinctrl-intel.c
+     20 drivers/pinctrl/sunxi/pinctrl-sunxi.c
+     20 drivers/pinctrl/qcom/pinctrl-ssbi-gpio.c
+     20 drivers/pinctrl/pinctrl-rp1.c
+     20 drivers/pinctrl/mediatek/pinctrl-mtk-common.c
+     20 drivers/pinctrl/airoha/pinctrl-airoha.c
+     20 drivers/gpio/gpio-mxc.c
+     18 drivers/pinctrl/pinctrl-zynq.c
+     18 drivers/pinctrl/pinctrl-pic32.c
+     18 drivers/pinctrl/pinctrl-k230.c
+     18 drivers/pinctrl/nxp/pinctrl-s32cc.c
+     18 drivers/pinctrl/meson/pinctrl-meson.c
+     18 drivers/pinctrl/intel/pinctrl-tangier.c
+     18 drivers/pinctrl/intel/pinctrl-cherryview.c
+     17 drivers/pinctrl/realtek/pinctrl-rtd.c
+     17 drivers/pinctrl/pinctrl-zynqmp.c
+
+--- trusty-ldfw-host.top-files.txt ---
+    414 drivers/trusty/trusty-ipc.c
+    283 drivers/iommu/riscv/iommu.c
+    238 drivers/trusty/trusty.c
+    211 include/uapi/linux/tipc_netlink.h
+    177 drivers/trusty/trusty-log.c
+    177 drivers/trusty/trusty-irq.c
+    143 drivers/trusty/trusty-virtio.c
+    121 include/uapi/linux/tipc.h
+    101 drivers/perf/riscv_pmu_sbi.c
+    100 include/uapi/linux/tipc_config.h
+     65 drivers/clocksource/timer-riscv.c
+     60 drivers/trusty/trusty-sched-share.c
+     60 drivers/trusty/trusty-ipc-trace.h
+     60 drivers/irqchip/irq-riscv-intc.c
+     49 drivers/perf/riscv_pmu.c
+     49 drivers/iommu/generic_pt/fmt/riscv.h
+     45 drivers/iommu/riscv/iommu-bits.h
+     34 drivers/acpi/riscv/irq.c
+     33 drivers/iommu/riscv/iommu-platform.c
+     27 include/linux/trusty/trusty_ipc.h
+     27 include/linux/trusty/trusty.h
+     23 drivers/gpu/drm/tegra/riscv.c
+     23 drivers/gpu/drm/imagination/pvr_fw_riscv.c
+     21 drivers/clk/sunxi-ng/ccu-sun20i-d1.c
+     20 drivers/trusty/trusty-trace.h
+     20 drivers/iommu/riscv/iommu-pci.c
+     18 drivers/soc/google/gsa.c
+     16 include/linux/perf/riscv_pmu.h
+     16 drivers/gpu/drm/tegra/nvdec.c
+     15 drivers/iommu/riscv/iommu.h
+     14 drivers/trusty/Kconfig
+     14 drivers/perf/riscv_pmu_legacy.c
+     13 drivers/irqchip/irq-sifive-plic.c
+     13 drivers/irqchip/irq-riscv-imsic-state.c
+     12 drivers/cpuidle/cpuidle-riscv-sbi.c
+     12 drivers/clk/sunxi-ng/ccu-sun55i-a523-mcu.c
+     11 include/linux/trusty/smcall.h
+     11 include/linux/arm-smccc.h
+     11 drivers/gpu/nova-core/falcon.rs
+     10 include/acpi/actbl2.h
+     10 drivers/watchdog/arm_smc_wdt.c
+     10 drivers/firmware/qcom/qcom_scm-smc.c
+      9 include/uapi/linux/trusty/ipc.h
+      9 drivers/trusty/trusty-sched-share.h
+      9 drivers/trusty/trusty-sched-share-api.h
+      9 drivers/irqchip/irq-riscv-imsic-early.c
+      8 drivers/trusty/Makefile
+      8 drivers/tee/optee/smc_abi.c
+      8 drivers/mailbox/riscv-sbi-mpxy-mbox.c
+      8 drivers/iommu/generic_pt/fmt/defs_riscv.h
+      7 drivers/irqchip/irq-riscv-aplic-main.c
+      7 drivers/irqchip/irq-riscv-aplic-direct.c
+      7 drivers/irqchip/irq-aclint-sswi.c
+      7 drivers/gpu/drm/tegra/riscv.h
+      7 drivers/firmware/qcom/qcom_scm_trace.h
+      6 include/uapi/linux/tipc_sockets_diag.h
+      6 drivers/irqchip/irq-riscv-rpmi-sysmsi.c
+      6 drivers/iommu/riscv/Kconfig
+      6 drivers/gpu/nova-core/regs.rs
+      6 drivers/gpu/nova-core/falcon/hal.rs
+
+=== HIGH-SIGNAL IMPLEMENTATION MATCHES ===
+
+--- aoc-build-wiring.high-signal.txt ---
+22:drivers/soc/google/gsa.c:32: *   aoc_state_tz  GSA_AOC_GET_STATE through Trusty (CONFIG_GOOGLE_GSA_TRUSTY)
+
+--- aoc-driver-ipc.high-signal.txt ---
+2:PATTERN: (^|[^[:alnum:]_])(aoc|AOC|usf|USF)([^[:alnum:]_]|$)|mailbox|mbox_|doorbell|shared.memory|shared_memory|ipc_link|IpcLink
+5:drivers/firmware/Kconfig:203:	  Client might use shared memory to exchange information with ADSP.
+7:drivers/firmware/arm_scmi/common.h:371: * @toio: Copy data to the shared memory area
+8:drivers/firmware/arm_scmi/common.h:372: * @fromio: Copy data from the shared memory area
+9:drivers/firmware/arm_scmi/common.h:394: * @setup_iomap: Setup IO shared memory for channel @cinfo
+10:drivers/firmware/arm_scmi/common.h:456: * @shmem: Datagram operations for shared memory based transports
+11:drivers/firmware/arm_scmi/protocols.h:275: * @fastchannel_db_ring: A common helper to ring a FC doorbell.
+12:drivers/firmware/arm_scmi/shmem.c:98:	 * until it releases the shared memory, otherwise we may endup
+13:drivers/firmware/arm_scmi/shmem.c:222:		dev_err(cdev, "failed to get SCMI %s shared memory\n", desc);
+14:drivers/firmware/arm_scmi/shmem.c:228:		dev_err(dev, "misconfigured SCMI shared memory\n");
+15:drivers/firmware/arm_scmi/shmem.c:234:		dev_err(dev, "failed to ioremap SCMI %s shared memory\n", desc);
+16:drivers/firmware/arm_scmi/transports/Kconfig:14:	  This declares whether a shared memory based transport for SCMI is
+28:drivers/firmware/arm_scmi/transports/mailbox.c:27: * @shmem: Transmit/Receive shared memory area
+60:drivers/firmware/arm_scmi/transports/mailbox.c:282:static int mailbox_send_message(struct scmi_chan_info *cinfo,
+64:drivers/firmware/arm_scmi/transports/mailbox.c:297:	ret = mbox_send_message(smbox->chan, xfer);
+65:drivers/firmware/arm_scmi/transports/mailbox.c:298:	/* mbox_send_message returns non-negative value on success */
+76:drivers/firmware/arm_scmi/transports/mailbox.c:353:	ret = mbox_send_message(intr_chan, NULL);
+77:drivers/firmware/arm_scmi/transports/mailbox.c:354:	/* mbox_send_message returns non-negative value on success, so reset */
+85:drivers/firmware/arm_scmi/transports/mailbox.c:373:	.send_message = mailbox_send_message,
+95:drivers/firmware/arm_scmi/transports/mailbox.c:396:module_platform_driver(scmi_mailbox_driver);
+96:drivers/firmware/arm_scmi/transports/optee.c:89: * shared memory buffers to carry SCMI protocol synchronisation information.
+97:drivers/firmware/arm_scmi/transports/optee.c:93: * shared memory to carry SCMI protocol synchronisation information and SCMI
+98:drivers/firmware/arm_scmi/transports/optee.c:112: * @req.shmem: Virtual base address of the shared memory
+99:drivers/firmware/arm_scmi/transports/optee.c:116: * @tee_shm: TEE shared memory handle @req or NULL if using IOMEM shmem
+100:drivers/firmware/arm_scmi/transports/smc.c:47: * @shmem: Transmit/Receive shared memory area
+101:drivers/firmware/arm_scmi/transports/smc.c:49: * @shmem_lock: Lock to protect access to Tx/Rx shared memory area.
+102:drivers/firmware/arm_scmi/transports/smc.c:51: * @inflight: Atomic flag to protect access to Tx/Rx shared memory area.
+103:drivers/firmware/arm_scmi/transports/smc.c:56: * @cap_id: smc/hvc doorbell's capability id to be used on Qualcomm virtual
+104:drivers/firmware/arm_scmi/transports/smc.c:295:	 * from the shared memory area.
+110:drivers/firmware/arm_scpi.c:512:	ret = mbox_send_message(scpi_chan->chan, msg);
+115:drivers/firmware/efi/stmm/tee_stmm_efi.c:71:		dev_err(pvt_data.dev, "Unable to register shared memory\n");
+116:drivers/firmware/imx/Kconfig:10:	  It acts like a doorbell. Client might use shared memory to
+118:drivers/firmware/imx/imx-dsp.c:17: * imx_dsp_ring_doorbell - triggers an interrupt on the other side (DSP)
+119:drivers/firmware/imx/imx-dsp.c:24:int imx_dsp_ring_doorbell(struct imx_dsp_ipc *ipc, unsigned int idx)
+120:drivers/firmware/imx/imx-dsp.c:33:	ret = mbox_send_message(dsp_chan->ch, NULL);
+121:drivers/firmware/imx/imx-dsp.c:39:EXPORT_SYMBOL(imx_dsp_ring_doorbell);
+124:drivers/firmware/imx/imx-dsp.c:58:		imx_dsp_ring_doorbell(chan->ipc, 1);
+146:drivers/firmware/imx/imx-scu.c:204:		ret = mbox_send_message(sc_chan->ch, &data[i]);
+157:drivers/firmware/mtk-adsp-ipc.c:23: * Returns zero for success from mbox_send_message
+158:drivers/firmware/mtk-adsp-ipc.c:35:	ret = mbox_send_message(adsp_chan->ch, &msg);
+166:drivers/firmware/qcom/qcom_pas.c:115: * firmware binary and dynamic resources, such as shared memory in DDR etc.,
+173:drivers/firmware/raspberrypi.c:59:	ret = mbox_send_message(fw->chan, &message);
+174:drivers/firmware/raspberrypi.c:67:		dev_err(fw->cl.dev, "mbox_send_message returned %d\n", ret);
+184:drivers/firmware/samsung/exynos-acpm.c:56: * struct acpm_shmem - shared memory configuration information.
+185:drivers/firmware/samsung/exynos-acpm.c:70: * struct acpm_chan_shmem - descriptor of a shared memory channel.
+192:drivers/firmware/samsung/exynos-acpm.c:525:		ret = mbox_send_message(achan->chan, (void *)&msg);
+195:drivers/firmware/samsung/exynos-acpm.c:565: * @chan_shmem:	__iomem pointer to a channel described in shared memory.
+199:drivers/firmware/samsung/exynos-acpm.c:676: * the shared memory.
+206:drivers/firmware/samsung/exynos-acpm.c:812:				     "Failed to get shared memory.\n");
+207:drivers/firmware/samsung/exynos-acpm.c:818:				     "Failed to ioremap shared memory.\n");
+214:drivers/firmware/stratix10-svc.c:117: * struct stratix10_svc_sh_memory - service shared memory structure
+215:drivers/firmware/stratix10-svc.c:119: * @addr: physical address of shared memory block
+216:drivers/firmware/stratix10-svc.c:120: * @size: size of shared memory block
+217:drivers/firmware/stratix10-svc.c:123: * This struct is used to save physical address and size of shared memory
+218:drivers/firmware/stratix10-svc.c:124: * block. The shared memory blocked is allocated by secure monitor software
+219:drivers/firmware/stratix10-svc.c:918:	/* SMC or HVC call to get shared memory info from secure world */
+220:drivers/firmware/stratix10-svc.c:938: * @sh_memory: pointer to service shared memory structure
+221:drivers/firmware/stratix10-svc.c:972:			"failed to get shared memory info from secure world\n");
+222:drivers/firmware/stratix10-svc.c:986: * @sh_memory: pointer to service shared memory structure
+223:drivers/firmware/stratix10-svc.c:1012:		dev_err(dev, "fail to remap shared memory\n");
+225:drivers/firmware/tegra/bpmp-private.h:22:	int (*ring_doorbell)(struct tegra_bpmp *bpmp);
+230:drivers/firmware/tegra/bpmp-tegra186.c:82:static int tegra186_bpmp_ring_doorbell(struct tegra_bpmp *bpmp)
+231:drivers/firmware/tegra/bpmp-tegra186.c:87:	err = mbox_send_message(priv->mbox.channel, NULL);
+233:drivers/firmware/tegra/bpmp-tegra186.c:104:	tegra186_bpmp_ring_doorbell(bpmp);
+240:drivers/firmware/tegra/bpmp-tegra186.c:385:	.ring_doorbell = tegra186_bpmp_ring_doorbell,
+241:drivers/firmware/tegra/bpmp-tegra210.c:111:static int tegra210_bpmp_ring_doorbell(struct tegra_bpmp *bpmp)
+242:drivers/firmware/tegra/bpmp-tegra210.c:236:	.ring_doorbell = tegra210_bpmp_ring_doorbell,
+244:drivers/firmware/tegra/bpmp.c:220:static int tegra_bpmp_ring_doorbell(struct tegra_bpmp *bpmp)
+245:drivers/firmware/tegra/bpmp.c:222:	return bpmp->soc->ops->ring_doorbell(bpmp);
+246:drivers/firmware/tegra/bpmp.c:379:	err = tegra_bpmp_ring_doorbell(bpmp);
+247:drivers/firmware/tegra/bpmp.c:418:	err = tegra_bpmp_ring_doorbell(bpmp);
+248:drivers/firmware/tegra/bpmp.c:475:		err = tegra_bpmp_ring_doorbell(bpmp);
+249:drivers/firmware/tegra/ivc.c:433:	/* Copy the receiver's state out of shared memory. */
+257:drivers/firmware/thead,th1520-aon.c:123:	ret = mbox_send_message(aon_chan->ch, msg);
+281:drivers/firmware/ti_sci.c:426:	ret = mbox_send_message(info->chan_tx, &xfer->tx_message);
+303:drivers/firmware/turris-mox-rwtm.c:181:	ret = mbox_send_message(rwtm->mbox, msg);
+318:drivers/mailbox/Kconfig:66:	  is ignored and the mailbox controller acts as a doorbell that raises
+392:drivers/mailbox/arm_mhu_db.c:49: * @pchan: Physical channel within which this doorbell resides in
+393:drivers/mailbox/arm_mhu_db.c:50: * @doorbell: doorbell number pertaining to this channel
+394:drivers/mailbox/arm_mhu_db.c:55:	unsigned int doorbell;
+397:drivers/mailbox/arm_mhu_db.c:60:		       unsigned int doorbell)
+398:drivers/mailbox/arm_mhu_db.c:68:		    chan_info->doorbell == doorbell)
+400:drivers/mailbox/arm_mhu_db.c:80:	writel_relaxed(BIT(chan_info->doorbell), base + INTR_CLR_OFS);
+404:drivers/mailbox/arm_mhu_db.c:97:	unsigned int doorbell;
+407:drivers/mailbox/arm_mhu_db.c:108:	for (doorbell = 0; bits; doorbell++) {
+408:drivers/mailbox/arm_mhu_db.c:109:		if (!test_and_clear_bit(doorbell, &bits))
+409:drivers/mailbox/arm_mhu_db.c:112:		chan = mhu_db_mbox_to_channel(mbox, pchan, doorbell);
+410:drivers/mailbox/arm_mhu_db.c:116:			"Channel not registered: pchan: %d doorbell: %d\n",
+411:drivers/mailbox/arm_mhu_db.c:117:			pchan, doorbell);
+419:drivers/mailbox/arm_mhu_db.c:142:	if (readl_relaxed(base + INTR_STAT_OFS) & BIT(chan_info->doorbell))
+421:drivers/mailbox/arm_mhu_db.c:154:	writel_relaxed(BIT(chan_info->doorbell), base + INTR_SET_OFS);
+429:drivers/mailbox/arm_mhu_db.c:193:	unsigned int doorbell = spec->args[1];
+430:drivers/mailbox/arm_mhu_db.c:197:	if (pchan >= MHU_CHANS || doorbell >= MHU_NUM_DOORBELLS) {
+431:drivers/mailbox/arm_mhu_db.c:199:			"Invalid channel requested pchan: %d doorbell: %d\n",
+432:drivers/mailbox/arm_mhu_db.c:200:			pchan, doorbell);
+433:drivers/mailbox/arm_mhu_db.c:205:	chan = mhu_db_mbox_to_channel(mbox, pchan, doorbell);
+434:drivers/mailbox/arm_mhu_db.c:207:		dev_err(mbox->dev, "Channel in use: pchan: %d doorbell: %d\n",
+435:drivers/mailbox/arm_mhu_db.c:208:			pchan, doorbell);
+436:drivers/mailbox/arm_mhu_db.c:230:	chan_info->doorbell = doorbell;
+437:drivers/mailbox/arm_mhu_db.c:234:	dev_dbg(mbox->dev, "mbox: created channel phys: %d doorbell: %d\n",
+438:drivers/mailbox/arm_mhu_db.c:235:		pchan, doorbell);
+441:drivers/mailbox/arm_mhu_db.c:259:	if (!of_device_is_compatible(np, "arm,mhu-doorbell"))
+447:drivers/mailbox/arm_mhu_db.c:326:	dev_info(dev, "ARM MHU Doorbell mailbox registered\n");
+448:drivers/mailbox/arm_mhu_db.c:341:		.name	= "mhu-doorbell",
+450:drivers/mailbox/arm_mhuv2.c:10: * protocol modes: data-transfer and doorbell, to be used on those channel
+456:drivers/mailbox/arm_mhuv2.c:171: * @doorbell_pending_lock: spinlock required for correct operation of Tx
+457:drivers/mailbox/arm_mhuv2.c:172: *		interrupt for doorbells.
+459:drivers/mailbox/arm_mhuv2.c:187:	spinlock_t doorbell_pending_lock;
+468:drivers/mailbox/arm_mhuv2.c:224: * @doorbell:	Doorbell bit number within the ch_wn_idx window, only relevant
+469:drivers/mailbox/arm_mhuv2.c:226: * @pending:	Flag indicating pending doorbell interrupt, only relevant in
+471:drivers/mailbox/arm_mhuv2.c:235:			u32 doorbell;
+472:drivers/mailbox/arm_mhuv2.c:261:static int mhuv2_doorbell_rx_startup(struct mhuv2 *mhu, struct mbox_chan *chan)
+474:drivers/mailbox/arm_mhuv2.c:265:	writel_relaxed(BIT(priv->doorbell),
+475:drivers/mailbox/arm_mhuv2.c:270:static void mhuv2_doorbell_rx_shutdown(struct mhuv2 *mhu,
+478:drivers/mailbox/arm_mhuv2.c:275:	writel_relaxed(BIT(priv->doorbell),
+479:drivers/mailbox/arm_mhuv2.c:279:static void *mhuv2_doorbell_read_data(struct mhuv2 *mhu, struct mbox_chan *chan)
+481:drivers/mailbox/arm_mhuv2.c:283:	writel_relaxed(BIT(priv->doorbell),
+482:drivers/mailbox/arm_mhuv2.c:288:static int mhuv2_doorbell_last_tx_done(struct mhuv2 *mhu,
+485:drivers/mailbox/arm_mhuv2.c:294:		 BIT(priv->doorbell));
+486:drivers/mailbox/arm_mhuv2.c:297:static int mhuv2_doorbell_send_data(struct mhuv2 *mhu, struct mbox_chan *chan,
+488:drivers/mailbox/arm_mhuv2.c:303:	spin_lock_irqsave(&mhu->doorbell_pending_lock, flags);
+489:drivers/mailbox/arm_mhuv2.c:306:	writel_relaxed(BIT(priv->doorbell),
+490:drivers/mailbox/arm_mhuv2.c:309:	spin_unlock_irqrestore(&mhu->doorbell_pending_lock, flags);
+491:drivers/mailbox/arm_mhuv2.c:314:static const struct mhuv2_protocol_ops mhuv2_doorbell_ops = {
+492:drivers/mailbox/arm_mhuv2.c:315:	.rx_startup = mhuv2_doorbell_rx_startup,
+493:drivers/mailbox/arm_mhuv2.c:316:	.rx_shutdown = mhuv2_doorbell_rx_shutdown,
+494:drivers/mailbox/arm_mhuv2.c:317:	.read_data = mhuv2_doorbell_read_data,
+495:drivers/mailbox/arm_mhuv2.c:318:	.last_tx_done = mhuv2_doorbell_last_tx_done,
+496:drivers/mailbox/arm_mhuv2.c:319:	.send_data = mhuv2_doorbell_send_data,
+497:drivers/mailbox/arm_mhuv2.c:321:#define IS_PROTOCOL_DOORBELL(_priv) (_priv->ops == &mhuv2_doorbell_ops)
+516:drivers/mailbox/arm_mhuv2.c:527:			/* Return first chan of the window in doorbell mode */
+521:drivers/mailbox/arm_mhuv2.c:569:	/* Clear the interrupt first, so we don't miss any doorbell later */
+522:drivers/mailbox/arm_mhuv2.c:574:	 * interrupt handler is trying to find the finished doorbell tx
+523:drivers/mailbox/arm_mhuv2.c:578:	spin_lock_irqsave(&mhu->doorbell_pending_lock, flags);
+524:drivers/mailbox/arm_mhuv2.c:581:	 * In case of doorbell mode, the first channel of the window is returned
+525:drivers/mailbox/arm_mhuv2.c:594:				dev_warn(dev, "Tx interrupt received on doorbell (%u : %u) channel not currently attached to a mailbox client\n",
+527:drivers/mailbox/arm_mhuv2.c:605:	spin_unlock_irqrestore(&mhu->doorbell_pending_lock, flags);
+528:drivers/mailbox/arm_mhuv2.c:609:		 * We may have already processed the doorbell in the previous
+529:drivers/mailbox/arm_mhuv2.c:613:		dev_dbg(dev, "Couldn't find the doorbell (%u) for the Tx interrupt interrupt\n",
+533:drivers/mailbox/arm_mhuv2.c:636:	 * In case of doorbell mode, the first channel of the window is returned
+560:drivers/mailbox/arm_mhuv2.c:797:	int channel = 0, i, offset, doorbell, protocol, windows;
+561:drivers/mailbox/arm_mhuv2.c:803:	doorbell = pa->args[1];
+562:drivers/mailbox/arm_mhuv2.c:804:	if (doorbell >= MHUV2_STAT_BITS)
+563:drivers/mailbox/arm_mhuv2.c:813:				return &chans[channel + MHUV2_STAT_BITS * offset + doorbell];
+564:drivers/mailbox/arm_mhuv2.c:819:				if (doorbell)
+565:drivers/mailbox/arm_mhuv2.c:832:		pa->args[0], doorbell);
+569:drivers/mailbox/arm_mhuv2.c:911:				priv->ops = &mhuv2_doorbell_ops;
+570:drivers/mailbox/arm_mhuv2.c:912:				priv->doorbell = k;
+571:drivers/mailbox/arm_mhuv2.c:918:			 * control it per doorbell.
+572:drivers/mailbox/arm_mhuv2.c:978:	spin_lock_init(&mhu->doorbell_pending_lock);
+586:drivers/mailbox/arm_mhuv3.c:282: * @doorbell: Doorbell bit number within the @ch_idx window.
+589:drivers/mailbox/arm_mhuv3.c:290:	u32 doorbell;
+592:drivers/mailbox/arm_mhuv3.c:307: * @pending_db: Array of per-channel pending doorbells.
+597:drivers/mailbox/arm_mhuv3.c:370:static void mhuv3_doorbell_tx_startup(struct mhuv3 *mhu, struct mbox_chan *chan)
+599:drivers/mailbox/arm_mhuv3.c:378:static void mhuv3_doorbell_tx_shutdown(struct mhuv3 *mhu, struct mbox_chan *chan)
+601:drivers/mailbox/arm_mhuv3.c:387:	/* Clear Channel Transfer Ack and pending doorbells */
+602:drivers/mailbox/arm_mhuv3.c:394:static int mhuv3_doorbell_rx_startup(struct mhuv3 *mhu, struct mbox_chan *chan)
+604:drivers/mailbox/arm_mhuv3.c:399:	writel_relaxed(BIT(priv->doorbell), &mhu->mbx->dbcw[priv->ch_idx].msk_clr);
+605:drivers/mailbox/arm_mhuv3.c:404:static void mhuv3_doorbell_rx_shutdown(struct mhuv3 *mhu,
+608:drivers/mailbox/arm_mhuv3.c:410:	writel_relaxed(BIT(priv->doorbell), &mhu->mbx->dbcw[priv->ch_idx].msk_set);
+609:drivers/mailbox/arm_mhuv3.c:413:static void mhuv3_doorbell_rx_complete(struct mhuv3 *mhu, struct mbox_chan *chan)
+611:drivers/mailbox/arm_mhuv3.c:418:	writel_relaxed(BIT(priv->doorbell), &mhu->mbx->dbcw[priv->ch_idx].clr);
+612:drivers/mailbox/arm_mhuv3.c:421:static int mhuv3_doorbell_last_tx_done(struct mhuv3 *mhu,
+615:drivers/mailbox/arm_mhuv3.c:428:		 BIT(priv->doorbell));
+616:drivers/mailbox/arm_mhuv3.c:433:		/* Take care to clear the pending doorbell also when polling */
+617:drivers/mailbox/arm_mhuv3.c:435:		e->pending_db[priv->ch_idx] &= ~BIT(priv->doorbell);
+618:drivers/mailbox/arm_mhuv3.c:442:static int mhuv3_doorbell_send_data(struct mhuv3 *mhu, struct mbox_chan *chan,
+620:drivers/mailbox/arm_mhuv3.c:449:		/* Only one in-flight Transfer is allowed per-doorbell */
+621:drivers/mailbox/arm_mhuv3.c:450:		if (e->pending_db[priv->ch_idx] & BIT(priv->doorbell))
+622:drivers/mailbox/arm_mhuv3.c:453:		e->pending_db[priv->ch_idx] |= BIT(priv->doorbell);
+623:drivers/mailbox/arm_mhuv3.c:456:	writel_relaxed(BIT(priv->doorbell), &mhu->pbx->dbcw[priv->ch_idx].set);
+624:drivers/mailbox/arm_mhuv3.c:461:static const struct mhuv3_protocol_ops mhuv3_doorbell_ops = {
+625:drivers/mailbox/arm_mhuv3.c:462:	.tx_startup = mhuv3_doorbell_tx_startup,
+626:drivers/mailbox/arm_mhuv3.c:463:	.tx_shutdown = mhuv3_doorbell_tx_shutdown,
+627:drivers/mailbox/arm_mhuv3.c:464:	.rx_startup = mhuv3_doorbell_rx_startup,
+628:drivers/mailbox/arm_mhuv3.c:465:	.rx_shutdown = mhuv3_doorbell_rx_shutdown,
+629:drivers/mailbox/arm_mhuv3.c:466:	.rx_complete = mhuv3_doorbell_rx_complete,
+630:drivers/mailbox/arm_mhuv3.c:467:	.last_tx_done = mhuv3_doorbell_last_tx_done,
+631:drivers/mailbox/arm_mhuv3.c:468:	.send_data = mhuv3_doorbell_send_data,
+650:drivers/mailbox/arm_mhuv3.c:556:						 unsigned int doorbell)
+653:drivers/mailbox/arm_mhuv3.c:562:	if (channel >= e->num_chans || doorbell >= MHUV3_FLAG_BITS) {
+654:drivers/mailbox/arm_mhuv3.c:564:			channel, doorbell);
+655:drivers/mailbox/arm_mhuv3.c:568:	return &chans[e->base_ch_idx + channel * MHUV3_FLAG_BITS + doorbell];
+659:drivers/mailbox/arm_mhuv3.c:614:			priv->ops = &mhuv3_doorbell_ops;
+660:drivers/mailbox/arm_mhuv3.c:615:			priv->doorbell = k;
+661:drivers/mailbox/arm_mhuv3.c:626:static bool mhuv3_dbe_doorbell_lookup(struct mhuv3 *mhu, unsigned int channel,
+662:drivers/mailbox/arm_mhuv3.c:651:		/* Clear TFR Ack if no more doorbells pending */
+664:drivers/mailbox/arm_mhuv3.c:694:		if (!mhuv3_dbe_doorbell_lookup(mhu, channel, &db))
+705:drivers/mailbox/armada-37xx-rwtm-mailbox.c:192:static struct platform_driver armada_37xx_mbox_driver = {
+706:drivers/mailbox/armada-37xx-rwtm-mailbox.c:193:	.probe	= armada_37xx_mbox_probe,
+707:drivers/mailbox/armada-37xx-rwtm-mailbox.c:196:		.of_match_table	= armada_37xx_mbox_match,
+708:drivers/mailbox/armada-37xx-rwtm-mailbox.c:200:module_platform_driver(armada_37xx_mbox_driver);
+737:drivers/mailbox/ast2700-mailbox.c:224:static struct platform_driver ast2700_mbox_driver = {
+739:drivers/mailbox/ast2700-mailbox.c:227:		.of_match_table = ast2700_mbox_of_match,
+740:drivers/mailbox/ast2700-mailbox.c:229:	.probe = ast2700_mbox_probe,
+741:drivers/mailbox/ast2700-mailbox.c:231:module_platform_driver(ast2700_mbox_driver);
+784:drivers/mailbox/axiado-mailbox.c:384:static struct platform_driver axiado_mbox_driver = {
+786:drivers/mailbox/axiado-mailbox.c:387:		.of_match_table = axiado_mbox_of_match,
+787:drivers/mailbox/axiado-mailbox.c:389:	.probe = axiado_mbox_probe,
+788:drivers/mailbox/axiado-mailbox.c:391:module_platform_driver(axiado_mbox_driver);
+821:drivers/mailbox/bcm-flexrm-mailbox.c:1661:static struct platform_driver flexrm_mbox_driver = {
+822:drivers/mailbox/bcm-flexrm-mailbox.c:1664:		.of_match_table = flexrm_mbox_of_match,
+823:drivers/mailbox/bcm-flexrm-mailbox.c:1666:	.probe		= flexrm_mbox_probe,
+824:drivers/mailbox/bcm-flexrm-mailbox.c:1667:	.remove		= flexrm_mbox_remove,
+825:drivers/mailbox/bcm-flexrm-mailbox.c:1669:module_platform_driver(flexrm_mbox_driver);
+869:drivers/mailbox/bcm-pdc-mailbox.c:1616:static struct platform_driver pdc_mbox_driver = {
+870:drivers/mailbox/bcm-pdc-mailbox.c:1621:		   .of_match_table = pdc_mbox_of_match,
+871:drivers/mailbox/bcm-pdc-mailbox.c:1624:module_platform_driver(pdc_mbox_driver);
+896:drivers/mailbox/bcm2835-mailbox.c:184:static struct platform_driver bcm2835_mbox_driver = {
+897:drivers/mailbox/bcm2835-mailbox.c:187:		.of_match_table = bcm2835_mbox_of_match,
+898:drivers/mailbox/bcm2835-mailbox.c:189:	.probe		= bcm2835_mbox_probe,
+899:drivers/mailbox/bcm2835-mailbox.c:191:module_platform_driver(bcm2835_mbox_driver);
+952:drivers/mailbox/bcm74110-mailbox.c:553:			dev_err(dev, "Not enough shared memory\n");
+967:drivers/mailbox/bcm74110-mailbox.c:644:static struct platform_driver bcm74110_mbox_driver = {
+968:drivers/mailbox/bcm74110-mailbox.c:647:		.of_match_table = bcm74110_mbox_of_match,
+969:drivers/mailbox/bcm74110-mailbox.c:649:	.probe = bcm74110_mbox_probe,
+971:drivers/mailbox/bcm74110-mailbox.c:652:module_platform_driver(bcm74110_mbox_driver);
+974:drivers/mailbox/cix-mailbox.c:22: * [8] doorbell base channel
+997:drivers/mailbox/cix-mailbox.c:154:	/* trigger doorbell irq */
+1004:drivers/mailbox/cix-mailbox.c:173:	/* trigger doorbell irq */
+1077:drivers/mailbox/cix-mailbox.c:406:	ret = request_irq(priv->irq, cix_mbox_isr, IRQF_NO_SUSPEND,
+1114:drivers/mailbox/cix-mailbox.c:576:	 * can be used as shared memory for clients. When this shared memory is in
+1124:drivers/mailbox/cix-mailbox.c:623:static struct platform_driver cix_mbox_driver = {
+1125:drivers/mailbox/cix-mailbox.c:624:	.probe = cix_mbox_probe,
+1126:drivers/mailbox/cix-mailbox.c:627:		.of_match_table = cix_mbox_dt_ids,
+1128:drivers/mailbox/cix-mailbox.c:633:	return platform_driver_register(&cix_mbox_driver);
+1174:drivers/mailbox/cv1800-mailbox.c:208:static struct platform_driver cv1800_mbox_driver = {
+1175:drivers/mailbox/cv1800-mailbox.c:211:		.of_match_table = cv1800_mbox_of_match,
+1176:drivers/mailbox/cv1800-mailbox.c:213:	.probe	= cv1800_mbox_probe,
+1177:drivers/mailbox/cv1800-mailbox.c:216:module_platform_driver(cv1800_mbox_driver);
+1182:drivers/mailbox/exynos-mailbox.c:37: * @intgr:		offset to the IRQ generation register, doorbell
+1193:drivers/mailbox/exynos-mailbox.c:99:	/* Ring the doorbell */
+1208:drivers/mailbox/exynos-mailbox.c:194:static struct platform_driver exynos_mbox_driver = {
+1209:drivers/mailbox/exynos-mailbox.c:195:	.probe	= exynos_mbox_probe,
+1210:drivers/mailbox/exynos-mailbox.c:198:		.of_match_table	= exynos_mbox_match,
+1211:drivers/mailbox/exynos-mailbox.c:201:module_platform_driver(exynos_mbox_driver);
+1243:drivers/mailbox/hi3660-mailbox.c:274:static struct platform_driver hi3660_mbox_driver = {
+1244:drivers/mailbox/hi3660-mailbox.c:275:	.probe  = hi3660_mbox_probe,
+1245:drivers/mailbox/hi3660-mailbox.c:278:		.of_match_table = hi3660_mbox_of_match,
+1247:drivers/mailbox/hi3660-mailbox.c:284:	return platform_driver_register(&hi3660_mbox_driver);
+1250:drivers/mailbox/hi3660-mailbox.c:290:	platform_driver_unregister(&hi3660_mbox_driver);
+1294:drivers/mailbox/hi6220-mailbox.c:342:static struct platform_driver hi6220_mbox_driver = {
+1295:drivers/mailbox/hi6220-mailbox.c:345:		.of_match_table = hi6220_mbox_of_match,
+1296:drivers/mailbox/hi6220-mailbox.c:347:	.probe	= hi6220_mbox_probe,
+1298:drivers/mailbox/hi6220-mailbox.c:352:	return platform_driver_register(&hi6220_mbox_driver);
+1301:drivers/mailbox/hi6220-mailbox.c:358:	platform_driver_unregister(&hi6220_mbox_driver);
+1305:drivers/mailbox/imx-mailbox.c:44:	IMX_MU_TYPE_TXDB	= 2, /* Tx doorbell */
+1306:drivers/mailbox/imx-mailbox.c:45:	IMX_MU_TYPE_RXDB	= 3, /* Rx doorbell */
+1307:drivers/mailbox/imx-mailbox.c:47:	IMX_MU_TYPE_TXDB_V2	= 5, /* Tx doorbell with S/W ACK */
+1324:drivers/mailbox/imx-mailbox.c:646:		/* Tx doorbell don't have ACK support */
+1422:drivers/mailbox/mailbox-altera.c:348:static struct platform_driver altera_mbox_driver = {
+1423:drivers/mailbox/mailbox-altera.c:349:	.probe	= altera_mbox_probe,
+1424:drivers/mailbox/mailbox-altera.c:352:		.of_match_table	= altera_mbox_match,
+1425:drivers/mailbox/mailbox-altera.c:356:module_platform_driver(altera_mbox_driver);
+1497:drivers/mailbox/mailbox-mpfs.c:326:static struct platform_driver mpfs_mbox_driver = {
+1499:drivers/mailbox/mailbox-mpfs.c:329:		.of_match_table = mpfs_mbox_of_match,
+1500:drivers/mailbox/mailbox-mpfs.c:331:	.probe = mpfs_mbox_probe,
+1501:drivers/mailbox/mailbox-mpfs.c:333:module_platform_driver(mpfs_mbox_driver);
+1574:drivers/mailbox/mailbox-sti.c:479:static struct platform_driver sti_mbox_driver = {
+1575:drivers/mailbox/mailbox-sti.c:480:	.probe = sti_mbox_probe,
+1577:drivers/mailbox/mailbox-sti.c:483:		.of_match_table = sti_mailbox_match,
+1578:drivers/mailbox/mailbox-sti.c:486:module_platform_driver(sti_mbox_driver);
+1592:drivers/mailbox/mailbox-test.c:144:	ret = mbox_send_message(tdev->tx_channel, data);
+1640:drivers/mailbox/mailbox-test.c:451:static struct platform_driver mbox_test_driver = {
+1642:drivers/mailbox/mailbox-test.c:454:		.of_match_table = mbox_test_match,
+1643:drivers/mailbox/mailbox-test.c:456:	.probe = mbox_test_probe,
+1644:drivers/mailbox/mailbox-test.c:457:	.remove = mbox_test_remove,
+1645:drivers/mailbox/mailbox-test.c:459:module_platform_driver(mbox_test_driver);
+1746:drivers/mailbox/mailbox-th1520.c:525:static int __maybe_unused th1520_mbox_suspend_noirq(struct device *dev)
+1749:drivers/mailbox/mailbox-th1520.c:541:static int __maybe_unused th1520_mbox_resume_noirq(struct device *dev)
+1752:drivers/mailbox/mailbox-th1520.c:556:static int  __maybe_unused th1520_mbox_runtime_suspend(struct device *dev)
+1754:drivers/mailbox/mailbox-th1520.c:565:static int __maybe_unused th1520_mbox_runtime_resume(struct device *dev)
+1757:drivers/mailbox/mailbox-th1520.c:579:	SET_NOIRQ_SYSTEM_SLEEP_PM_OPS(th1520_mbox_suspend_noirq,
+1758:drivers/mailbox/mailbox-th1520.c:580:				      th1520_mbox_resume_noirq)
+1759:drivers/mailbox/mailbox-th1520.c:582:	SET_RUNTIME_PM_OPS(th1520_mbox_runtime_suspend,
+1760:drivers/mailbox/mailbox-th1520.c:583:			   th1520_mbox_runtime_resume, NULL)
+1761:drivers/mailbox/mailbox-th1520.c:586:static struct platform_driver th1520_mbox_driver = {
+1762:drivers/mailbox/mailbox-th1520.c:587:	.probe		= th1520_mbox_probe,
+1763:drivers/mailbox/mailbox-th1520.c:590:		.of_match_table = th1520_mbox_dt_ids,
+1765:drivers/mailbox/mailbox-th1520.c:594:module_platform_driver(th1520_mbox_driver);
+1791:drivers/mailbox/mailbox-xgene-slimpro.c:143:	/* Unmask doorbell status interrupt */
+1794:drivers/mailbox/mailbox-xgene-slimpro.c:156:	/* Mask doorbell status interrupt */
+1804:drivers/mailbox/mailbox-xgene-slimpro.c:237:static struct platform_driver slimpro_mbox_driver = {
+1805:drivers/mailbox/mailbox-xgene-slimpro.c:238:	.probe	= slimpro_mbox_probe,
+1807:drivers/mailbox/mailbox-xgene-slimpro.c:248:	return platform_driver_register(&slimpro_mbox_driver);
+1809:drivers/mailbox/mailbox-xgene-slimpro.c:253:	platform_driver_unregister(&slimpro_mbox_driver);
+1838:drivers/mailbox/mailbox.c:228: * mbox_send_message() before the channel's TX queue is full. This helps
+1841:drivers/mailbox/mailbox.c:247: * mbox_send_message -	For client to submit a message to be
+1842:drivers/mailbox/mailbox.c:274:int mbox_send_message(struct mbox_chan *chan, void *mssg)
+1843:drivers/mailbox/mailbox.c:309:EXPORT_SYMBOL_GPL(mbox_send_message);
+1847:drivers/mailbox/mailbox.c:319: * call the mbox_flush() function at any time after mbox_send_message() to
+1969:drivers/mailbox/mtk-adsp-mailbox.c:181:static struct platform_driver mtk_adsp_mbox_driver = {
+1970:drivers/mailbox/mtk-adsp-mailbox.c:182:	.probe		= mtk_adsp_mbox_probe,
+1971:drivers/mailbox/mtk-adsp-mailbox.c:185:		.of_match_table = mtk_adsp_mbox_of_match,
+1972:drivers/mailbox/mtk-adsp-mailbox.c:188:module_platform_driver(mtk_adsp_mbox_driver);
+2060:drivers/mailbox/mtk-gpueb-mailbox.c:308:static struct platform_driver mtk_gpueb_mbox_drv = {
+2061:drivers/mailbox/mtk-gpueb-mailbox.c:309:	.probe = mtk_gpueb_mbox_probe,
+2062:drivers/mailbox/mtk-gpueb-mailbox.c:312:		.of_match_table = mtk_gpueb_mbox_of_ids,
+2063:drivers/mailbox/mtk-gpueb-mailbox.c:315:module_platform_driver(mtk_gpueb_mbox_drv);
+2089:drivers/mailbox/mtk-vcp-mailbox.c:159:static struct platform_driver mtk_vcp_mbox_driver = {
+2090:drivers/mailbox/mtk-vcp-mailbox.c:160:	.probe		= mtk_vcp_mbox_probe,
+2091:drivers/mailbox/mtk-vcp-mailbox.c:163:		.of_match_table = mtk_vcp_mbox_of_match,
+2092:drivers/mailbox/mtk-vcp-mailbox.c:166:module_platform_driver(mtk_vcp_mbox_driver);
+2182:drivers/mailbox/omap-mailbox.c:335:static int omap_mbox_suspend(struct device *dev)
+2187:drivers/mailbox/omap-mailbox.c:361:static int omap_mbox_resume(struct device *dev)
+2191:drivers/mailbox/omap-mailbox.c:379:	SET_SYSTEM_SLEEP_PM_OPS(omap_mbox_suspend, omap_mbox_resume)
+2220:drivers/mailbox/omap-mailbox.c:604:static struct platform_driver omap_mbox_driver = {
+2221:drivers/mailbox/omap-mailbox.c:605:	.probe	= omap_mbox_probe,
+2224:drivers/mailbox/omap-mailbox.c:609:		.of_match_table = omap_mailbox_of_match,
+2225:drivers/mailbox/omap-mailbox.c:612:module_platform_driver(omap_mbox_driver);
+2228:drivers/mailbox/pcc.c:11: *  shared memory regions as defined in the PCC table entries. The PCC
+2229:drivers/mailbox/pcc.c:22: *  * Client issues mbox_send_message() which rings the PCC doorbell
+2230:drivers/mailbox/pcc.c:33: *  * Client issues mbox_send_message() which rings the PCC doorbell
+2233:drivers/mailbox/pcc.c:85: * @db: PCC register bundle for the doorbell register
+2235:drivers/mailbox/pcc.c:120: * use it to read/write to PCC registers such as doorbell register
+2236:drivers/mailbox/pcc.c:123: * write from perf critical registers such as PCC doorbell register
+2239:drivers/mailbox/pcc.c:287:	struct acpi_pcct_ext_pcc_shared_memory __iomem *pcc_hdr;
+2240:drivers/mailbox/pcc.c:299:	 * is set, it should also ring the doorbell.
+2250:drivers/mailbox/pcc.c:359:		pr_err("PCC subspace %d shared memory is too small\n",
+2271:drivers/mailbox/pcc.c:452: *		here only to ring the channel doorbell. The PCC client
+2273:drivers/mailbox/pcc.c:472:	 * Set chan_in_use before ringing the doorbell so a fast completion
+2274:drivers/mailbox/pcc.c:475:	 * ordered I/O accessor used to ring the doorbell orders this store
+2282:drivers/mailbox/pcc.c:664: * pcc_parse_subspace_db_reg - Parse the PCC doorbell register
+2283:drivers/mailbox/pcc.c:682:					&pcct_ss->doorbell_register,
+2284:drivers/mailbox/pcc.c:692:					&pcct_ext->doorbell_register,
+2307:drivers/mailbox/pcc.c:904:static struct platform_driver pcc_mbox_driver = {
+2308:drivers/mailbox/pcc.c:905:	.probe = pcc_mbox_probe,
+2350:drivers/mailbox/qcom-cpucp-mbox.c:74:		 * can call back into mbox_send_message() via scmi_rx_callback()
+2356:drivers/mailbox/qcom-cpucp-mbox.c:121:	 * mailbox_clear_channel() calls mbox_send_message() with NULL data to
+2374:drivers/mailbox/qcom-cpucp-mbox.c:210:static struct platform_driver qcom_cpucp_mbox_driver = {
+2375:drivers/mailbox/qcom-cpucp-mbox.c:211:	.probe = qcom_cpucp_mbox_probe,
+2376:drivers/mailbox/qcom-cpucp-mbox.c:214:		.of_match_table = qcom_cpucp_mbox_of_match,
+2378:drivers/mailbox/qcom-cpucp-mbox.c:220:	return platform_driver_register(&qcom_cpucp_mbox_driver);
+2381:drivers/mailbox/qcom-cpucp-mbox.c:226:	platform_driver_unregister(&qcom_cpucp_mbox_driver);
+2410:drivers/mailbox/riscv-sbi-mpxy-mbox.c:88:/* SBI MPXY channel IDs data in shared memory */
+2411:drivers/mailbox/riscv-sbi-mpxy-mbox.c:98:/* SBI MPXY notification data in shared memory */
+2412:drivers/mailbox/riscv-sbi-mpxy-mbox.c:120:	/* Flag representing whether shared memory is active or not */
+2467:drivers/mailbox/riscv-sbi-mpxy-mbox.c:851:	 * Initialize MPXY shared memory only once. This also ensures
+2470:drivers/mailbox/riscv-sbi-mpxy-mbox.c:866:	/* Find-out shared memory size */
+2471:drivers/mailbox/riscv-sbi-mpxy-mbox.c:869:		return dev_err_probe(dev, rc, "failed to get MPXY shared memory size\n");
+2472:drivers/mailbox/riscv-sbi-mpxy-mbox.c:872:	 * Setup MPXY shared memory on each CPU
+2473:drivers/mailbox/riscv-sbi-mpxy-mbox.c:874:	 * Note: Don't cleanup MPXY shared memory upon CPU power-down
+2474:drivers/mailbox/riscv-sbi-mpxy-mbox.c:881:	/* Mark as MPXY shared memory initialization done */
+2492:drivers/mailbox/riscv-sbi-mpxy-mbox.c:1014:static struct platform_driver mpxy_mbox_driver = {
+2493:drivers/mailbox/riscv-sbi-mpxy-mbox.c:1017:		.of_match_table = mpxy_mbox_of_match,
+2495:drivers/mailbox/riscv-sbi-mpxy-mbox.c:1020:	.probe = mpxy_mbox_probe,
+2496:drivers/mailbox/riscv-sbi-mpxy-mbox.c:1021:	.remove = mpxy_mbox_remove,
+2497:drivers/mailbox/riscv-sbi-mpxy-mbox.c:1023:module_platform_driver(mpxy_mbox_driver);
+2544:drivers/mailbox/rockchip-mailbox.c:229:static struct platform_driver rockchip_mbox_driver = {
+2545:drivers/mailbox/rockchip-mailbox.c:230:	.probe	= rockchip_mbox_probe,
+2547:drivers/mailbox/rockchip-mailbox.c:233:		.of_match_table = rockchip_mbox_of_match,
+2548:drivers/mailbox/rockchip-mailbox.c:237:module_platform_driver(rockchip_mbox_driver);
+2607:drivers/mailbox/sprd-mailbox.c:455:static struct platform_driver sprd_mbox_driver = {
+2609:drivers/mailbox/sprd-mailbox.c:458:		.of_match_table = sprd_mbox_of_match,
+2610:drivers/mailbox/sprd-mailbox.c:460:	.probe	= sprd_mbox_probe,
+2611:drivers/mailbox/sprd-mailbox.c:462:module_platform_driver(sprd_mbox_driver);
+2648:drivers/mailbox/tegra-hsp.c:61:struct tegra_hsp_doorbell {
+2652:drivers/mailbox/tegra-hsp.c:114:	unsigned int doorbell_irq;
+2653:drivers/mailbox/tegra-hsp.c:126:	struct list_head doorbells;
+2655:drivers/mailbox/tegra-hsp.c:155:static bool tegra_hsp_doorbell_can_ring(struct tegra_hsp_doorbell *db)
+2656:drivers/mailbox/tegra-hsp.c:164:static struct tegra_hsp_doorbell *
+2657:drivers/mailbox/tegra-hsp.c:165:__tegra_hsp_doorbell_get(struct tegra_hsp *hsp, unsigned int master)
+2658:drivers/mailbox/tegra-hsp.c:167:	struct tegra_hsp_doorbell *entry;
+2659:drivers/mailbox/tegra-hsp.c:169:	list_for_each_entry(entry, &hsp->doorbells, list)
+2660:drivers/mailbox/tegra-hsp.c:176:static struct tegra_hsp_doorbell *
+2661:drivers/mailbox/tegra-hsp.c:177:tegra_hsp_doorbell_get(struct tegra_hsp *hsp, unsigned int master)
+2662:drivers/mailbox/tegra-hsp.c:179:	struct tegra_hsp_doorbell *db;
+2663:drivers/mailbox/tegra-hsp.c:183:	db = __tegra_hsp_doorbell_get(hsp, master);
+2664:drivers/mailbox/tegra-hsp.c:189:static irqreturn_t tegra_hsp_doorbell_irq(int irq, void *data)
+2665:drivers/mailbox/tegra-hsp.c:192:	struct tegra_hsp_doorbell *db;
+2666:drivers/mailbox/tegra-hsp.c:195:	db = tegra_hsp_doorbell_get(hsp, TEGRA_HSP_DB_MASTER_CCPLEX);
+2668:drivers/mailbox/tegra-hsp.c:205:		struct tegra_hsp_doorbell *db;
+2669:drivers/mailbox/tegra-hsp.c:207:		db = __tegra_hsp_doorbell_get(hsp, master);
+2670:drivers/mailbox/tegra-hsp.c:209:		 * Depending on the bootloader chain, the CCPLEX doorbell will
+2671:drivers/mailbox/tegra-hsp.c:210:		 * have some doorbells enabled, which means that requesting an
+2672:drivers/mailbox/tegra-hsp.c:216:		 * It remains to be seen if ignoring the doorbell in that case
+2677:drivers/mailbox/tegra-hsp.c:276:tegra_hsp_doorbell_create(struct tegra_hsp *hsp, const char *name,
+2678:drivers/mailbox/tegra-hsp.c:279:	struct tegra_hsp_doorbell *db;
+2679:drivers/mailbox/tegra-hsp.c:298:	list_add_tail(&db->list, &hsp->doorbells);
+2680:drivers/mailbox/tegra-hsp.c:304:static int tegra_hsp_doorbell_send_data(struct mbox_chan *chan, void *data)
+2681:drivers/mailbox/tegra-hsp.c:306:	struct tegra_hsp_doorbell *db = chan->con_priv;
+2682:drivers/mailbox/tegra-hsp.c:313:static int tegra_hsp_doorbell_startup(struct mbox_chan *chan)
+2683:drivers/mailbox/tegra-hsp.c:315:	struct tegra_hsp_doorbell *db = chan->con_priv;
+2684:drivers/mailbox/tegra-hsp.c:317:	struct tegra_hsp_doorbell *ccplex;
+2685:drivers/mailbox/tegra-hsp.c:328:	ccplex = tegra_hsp_doorbell_get(hsp, TEGRA_HSP_DB_MASTER_CCPLEX);
+2686:drivers/mailbox/tegra-hsp.c:334:	 * the doorbell as ringable by the CCPLEX, so we want to skip extra
+2687:drivers/mailbox/tegra-hsp.c:337:	if (tegra_is_silicon() && !tegra_hsp_doorbell_can_ring(db))
+2688:drivers/mailbox/tegra-hsp.c:351:static void tegra_hsp_doorbell_shutdown(struct mbox_chan *chan)
+2689:drivers/mailbox/tegra-hsp.c:353:	struct tegra_hsp_doorbell *db = chan->con_priv;
+2690:drivers/mailbox/tegra-hsp.c:355:	struct tegra_hsp_doorbell *ccplex;
+2691:drivers/mailbox/tegra-hsp.c:359:	ccplex = tegra_hsp_doorbell_get(hsp, TEGRA_HSP_DB_MASTER_CCPLEX);
+2693:drivers/mailbox/tegra-hsp.c:373:	.send_data = tegra_hsp_doorbell_send_data,
+2694:drivers/mailbox/tegra-hsp.c:374:	.startup = tegra_hsp_doorbell_startup,
+2695:drivers/mailbox/tegra-hsp.c:375:	.shutdown = tegra_hsp_doorbell_shutdown,
+2721:drivers/mailbox/tegra-hsp.c:594:	struct tegra_hsp_doorbell *db;
+2723:drivers/mailbox/tegra-hsp.c:599:	if (type != TEGRA_HSP_MBOX_TYPE_DB || !hsp->doorbell_irq)
+2724:drivers/mailbox/tegra-hsp.c:602:	db = tegra_hsp_doorbell_get(hsp, master);
+2729:drivers/mailbox/tegra-hsp.c:659:static int tegra_hsp_add_doorbells(struct tegra_hsp *hsp)
+2730:drivers/mailbox/tegra-hsp.c:665:		channel = tegra_hsp_doorbell_create(hsp, map->name,
+2736:drivers/mailbox/tegra-hsp.c:745:	INIT_LIST_HEAD(&hsp->doorbells);
+2737:drivers/mailbox/tegra-hsp.c:759:	err = platform_get_irq_byname_optional(pdev, "doorbell");
+2738:drivers/mailbox/tegra-hsp.c:761:		hsp->doorbell_irq = err;
+2739:drivers/mailbox/tegra-hsp.c:794:	/* setup the doorbell controller */
+2747:drivers/mailbox/tegra-hsp.c:806:	if (hsp->doorbell_irq) {
+2748:drivers/mailbox/tegra-hsp.c:807:		err = tegra_hsp_add_doorbells(hsp);
+2749:drivers/mailbox/tegra-hsp.c:809:			dev_err(&pdev->dev, "failed to add doorbells: %d\n",
+2751:drivers/mailbox/tegra-hsp.c:817:		dev_err(&pdev->dev, "failed to register doorbell mailbox: %d\n",
+2764:drivers/mailbox/tegra-hsp.c:852:	if (hsp->doorbell_irq) {
+2765:drivers/mailbox/tegra-hsp.c:853:		err = devm_request_irq(&pdev->dev, hsp->doorbell_irq,
+2766:drivers/mailbox/tegra-hsp.c:854:				       tegra_hsp_doorbell_irq, IRQF_NO_SUSPEND,
+2767:drivers/mailbox/tegra-hsp.c:883:	struct tegra_hsp_doorbell *db;
+2768:drivers/mailbox/tegra-hsp.c:885:	list_for_each_entry(db, &hsp->doorbells, list) {
+2769:drivers/mailbox/tegra-hsp.c:887:			tegra_hsp_doorbell_startup(db->channel.chan);
+2881:drivers/remoteproc/imx_dsp_rproc.c:117: * @cl_rxdb: mailbox client to request the mailbox channel for doorbell
+2884:drivers/remoteproc/imx_dsp_rproc.c:120: * @rxdb_ch: mailbox rx doorbell channel handle
+2892:drivers/remoteproc/imx_dsp_rproc.c:367: * will send a doorbell message to this driver, then the
+2902:drivers/remoteproc/imx_dsp_rproc.c:551: * For doorbell, there is no message specified, just set REMOTE_IS_READY
+2922:drivers/remoteproc/imx_dsp_rproc.c:767:	err = mbox_send_message(priv->tx_ch, (void *)&mmsg);
+2928:drivers/remoteproc/imx_dsp_rproc.c:1175:	 * So move setup of mailbox to runtime resume.
+2931:drivers/remoteproc/imx_dsp_rproc.c:1240:	 * indicates no mailboxes present, so trigger PM runtime suspend
+2932:drivers/remoteproc/imx_dsp_rproc.c:1256:	ret = mbox_send_message(priv->tx_ch, (void *)&mmsg);
+2933:drivers/remoteproc/imx_dsp_rproc.c:1258:		dev_err(dev, "PM mbox_send_message failed: %d\n", ret);
+2940:drivers/remoteproc/imx_rproc.c:707:	err = mbox_send_message(priv->tx_ch, (void *)&mmsg);
+2970:drivers/remoteproc/omap_remoteproc.c:553:	ret = mbox_send_message(oproc->mbox, (void *)vqid);
+2977:drivers/remoteproc/omap_remoteproc.c:631:	ret = mbox_send_message(oproc->mbox, (void *)RP_MBOX_ECHO_REQUEST);
+2978:drivers/remoteproc/omap_remoteproc.c:633:		dev_err(dev, "mbox_send_message failed: %d\n", ret);
+2981:drivers/remoteproc/omap_remoteproc.c:786:	ret = mbox_send_message(oproc->mbox, (void *)suspend_msg);
+2982:drivers/remoteproc/omap_remoteproc.c:788:		dev_err(dev, "PM mbox_send_message failed: %d\n", ret);
+2983:drivers/remoteproc/omap_remoteproc.c:802:	 * context save through a shared memory variable can never be the
+2987:drivers/remoteproc/qcom_q6v5_pas.c:488:	 * shared memory pools). Both are managed by a Qualcomm hypervisor (such as QHEE
+2998:drivers/remoteproc/st_remoteproc.c:85:	ret = mbox_send_message(ddata->mbox_chan[vqid * MBOX_MAX + MBOX_TX],
+3034:drivers/remoteproc/stm32_rproc.c:472:		err = mbox_send_message(ddata->mb[idx].chan, "stop");
+3036:drivers/remoteproc/stm32_rproc.c:490:			err = mbox_send_message(ddata->mb[idx].chan, "detach");
+3037:drivers/remoteproc/stm32_rproc.c:545:		err = mbox_send_message(ddata->mb[i].chan, "kick");
+3049:drivers/remoteproc/ti_k3_common.c:105:	ret = mbox_send_message(kproc->mbox, (void *)(uintptr_t)msg);
+3091:drivers/remoteproc/xlnx_r5_remoteproc.c:293:	if (mbox_send_message(ipi->rx_chan, NULL) < 0)
+3113:drivers/remoteproc/xlnx_r5_remoteproc.c:390:	ret = mbox_send_message(ipi->tx_chan, mb_msg);
+3121:drivers/rpmsg/qcom_glink_rpm.c:200:	mbox_send_message(rpm->mbox_chan, NULL);
+3133:drivers/rpmsg/qcom_glink_smem.c:207:	mbox_send_message(smem->mbox_chan, NULL);
+3148:drivers/rpmsg/qcom_smd.c:376:		 * We can ignore a failing mbox_send_message() as the only
+3149:drivers/rpmsg/qcom_smd.c:380:		mbox_send_message(edge->mbox_chan, NULL);
+3164:drivers/soc/google/Kconfig:25:	  hwmgr.aoc service in Trusty, as Google's kernels do. Without it,
+3167:drivers/soc/google/Kconfig:67:	  The doorbell and shared-register mailboxes between the AP and the
+3244:drivers/soc/google/aoc/alsa/aoc_alsa_hw.c:2001:	pr_debug("Flush aoc ring buffer\n");
+3313:drivers/soc/google/aoc/alsa/aoc_alsa_voip.c:403:	pr_debug("Flush aoc ring buffer\n");
+3335:drivers/soc/google/aoc/aoc.c:379:		atomic_set(&slot->doorbells, 0);
+3351:drivers/soc/google/aoc/aoc.c:439:		atomic_dec_if_positive(&slot->doorbells);
+3422:drivers/soc/google/aoc/aoc.h:69:	/* doorbells sent or queued and not yet taken by the AoC */
+3423:drivers/soc/google/aoc/aoc.h:70:	atomic_t doorbells;
+3429:drivers/soc/google/aoc/aoc_channel_dev.c:48:	int sh_mem_doorbell_count;
+3430:drivers/soc/google/aoc/aoc_channel_dev.c:49:	bool sh_mem_doorbell_available;
+3431:drivers/soc/google/aoc/aoc_channel_dev.c:50:	struct work_struct sh_mem_doorbell_work;
+3434:drivers/soc/google/aoc/aoc_channel_dev.c:76:	"usf_sh_mem_doorbell",
+3435:drivers/soc/google/aoc/aoc_channel_dev.c:137:	int prev_sh_mem_doorbell_count;
+3436:drivers/soc/google/aoc/aoc_channel_dev.c:138:	bool sh_mem_doorbell_enabled;
+3437:drivers/soc/google/aoc/aoc_channel_dev.c:145:/* Shared memory transport doorbell globals. */
+3438:drivers/soc/google/aoc/aoc_channel_dev.c:146:/* TODO (b/184637825): Use mailbox device for AoC shared memory transport. */
+3439:drivers/soc/google/aoc/aoc_channel_dev.c:147:static struct aoc_service_dev *sh_mem_doorbell_service_dev;
+3440:drivers/soc/google/aoc/aoc_channel_dev.c:148:static struct aocc_device_entry* sh_mem_doorbell_channel_device;
+3443:drivers/soc/google/aoc/aoc_channel_dev.c:272:static void sh_mem_doorbell_service_handler(struct aoc_service_dev *dev)
+3444:drivers/soc/google/aoc/aoc_channel_dev.c:276:	schedule_work(&(aocc_device->sh_mem_doorbell_work));
+3445:drivers/soc/google/aoc/aoc_channel_dev.c:279:static void aocc_sh_mem_handle_doorbell(struct work_struct *work)
+3446:drivers/soc/google/aoc/aoc_channel_dev.c:283:		container_of(work, struct aocc_device_entry, sh_mem_doorbell_work);
+3447:drivers/soc/google/aoc/aoc_channel_dev.c:285:	/* One more doorbell. */
+3448:drivers/soc/google/aoc/aoc_channel_dev.c:286:	aocc_device->sh_mem_doorbell_count++;
+3449:drivers/soc/google/aoc/aoc_channel_dev.c:289:	 * Wake up all read queue waiters that have the shared memory transport
+3450:drivers/soc/google/aoc/aoc_channel_dev.c:290:	 * doorbell enabled.
+3451:drivers/soc/google/aoc/aoc_channel_dev.c:294:		if (entry->sh_mem_doorbell_enabled) {
+3452:drivers/soc/google/aoc/aoc_channel_dev.c:421:	prvdata->prev_sh_mem_doorbell_count = 0;
+3453:drivers/soc/google/aoc/aoc_channel_dev.c:422:	prvdata->sh_mem_doorbell_enabled = false;
+3456:drivers/soc/google/aoc/aoc_channel_dev.c:692:	 * If the shared memory doorbell is enabled and the doorbell has been
+3457:drivers/soc/google/aoc/aoc_channel_dev.c:695:	if (private->sh_mem_doorbell_enabled &&
+3458:drivers/soc/google/aoc/aoc_channel_dev.c:696:	    (private->prev_sh_mem_doorbell_count != private->aocc_device_entry->sh_mem_doorbell_count)) {
+3459:drivers/soc/google/aoc/aoc_channel_dev.c:698:		private->prev_sh_mem_doorbell_count = private->aocc_device_entry->sh_mem_doorbell_count;
+3460:drivers/soc/google/aoc/aoc_channel_dev.c:712:		if (!private->aocc_device_entry->sh_mem_doorbell_available) {
+3461:drivers/soc/google/aoc/aoc_channel_dev.c:716:		private->sh_mem_doorbell_enabled = true;
+3462:drivers/soc/google/aoc/aoc_channel_dev.c:733:static void aocc_sh_mem_doorbell_probe(struct aoc_service_dev *dev)
+3463:drivers/soc/google/aoc/aoc_channel_dev.c:735:	/* Get the shared memory doorbell service device. */
+3464:drivers/soc/google/aoc/aoc_channel_dev.c:736:	if (strcmp(dev_name(&dev->dev), "usf_sh_mem_doorbell") == 0) {
+3465:drivers/soc/google/aoc/aoc_channel_dev.c:737:		sh_mem_doorbell_service_dev = dev;
+3466:drivers/soc/google/aoc/aoc_channel_dev.c:740:	/* Use the first channel device with the shared memory doorbell. */
+3467:drivers/soc/google/aoc/aoc_channel_dev.c:741:	sh_mem_doorbell_channel_device =
+3468:drivers/soc/google/aoc/aoc_channel_dev.c:745:	 * If both a shared memory doorbell service device and a channel device
+3469:drivers/soc/google/aoc/aoc_channel_dev.c:746:	 * are available, initialize the shared memory doorbell.
+3470:drivers/soc/google/aoc/aoc_channel_dev.c:748:	if ((sh_mem_doorbell_channel_device != NULL) &&
+3471:drivers/soc/google/aoc/aoc_channel_dev.c:749:	    (sh_mem_doorbell_service_dev != NULL)) {
+3472:drivers/soc/google/aoc/aoc_channel_dev.c:750:		/* Install the shared memory doorbell service handler. */
+3473:drivers/soc/google/aoc/aoc_channel_dev.c:751:		sh_mem_doorbell_service_dev->handler =
+3474:drivers/soc/google/aoc/aoc_channel_dev.c:752:			sh_mem_doorbell_service_handler;
+3475:drivers/soc/google/aoc/aoc_channel_dev.c:753:		sh_mem_doorbell_service_dev->prvdata = sh_mem_doorbell_channel_device;
+3476:drivers/soc/google/aoc/aoc_channel_dev.c:755:		/* Initialize the shared memory transport doorbell work task. */
+3477:drivers/soc/google/aoc/aoc_channel_dev.c:756:		INIT_WORK(&(sh_mem_doorbell_channel_device->sh_mem_doorbell_work),
+3478:drivers/soc/google/aoc/aoc_channel_dev.c:757:			  aocc_sh_mem_handle_doorbell);
+3479:drivers/soc/google/aoc/aoc_channel_dev.c:760:		 * Initialize the shared memory doorbell count and mark the
+3480:drivers/soc/google/aoc/aoc_channel_dev.c:761:		 * doorbell as available.
+3481:drivers/soc/google/aoc/aoc_channel_dev.c:763:		sh_mem_doorbell_channel_device->sh_mem_doorbell_count = 0;
+3482:drivers/soc/google/aoc/aoc_channel_dev.c:764:		sh_mem_doorbell_channel_device->sh_mem_doorbell_available = true;
+3483:drivers/soc/google/aoc/aoc_channel_dev.c:782:	if (strcmp(dev_name(&dev->dev), "usf_sh_mem_doorbell") != 0) {
+3484:drivers/soc/google/aoc/aoc_channel_dev.c:795:	aocc_sh_mem_doorbell_probe(dev);
+3485:drivers/soc/google/aoc/aoc_channel_dev.c:806:	/* Uninstall the shared memory doorbell service. */
+
+--- dma-api.high-signal.txt ---
+2:PATTERN: dmaengine|dma_request_chan|dma_async|dma_map_|dma_unmap_|dma_alloc_|dma_free_|dma_buf|dma_buf_get|dma_buf_attach|dma_buf_map_attachment|dma_sync_|dma_set_mask|dma-ranges|iommu
+5:drivers/dma-buf/dma-buf-mapping.c:66: * struct dma_buf_dma - holds DMA mapping information
+6:drivers/dma-buf/dma-buf-mapping.c:71:struct dma_buf_dma {
+7:drivers/dma-buf/dma-buf-mapping.c:78: * dma_buf_phys_vec_to_sgt - Returns the scatterlist table of the attachment
+8:drivers/dma-buf/dma-buf-mapping.c:94: * A mapping must be unmapped by using dma_buf_free_sgt().
+9:drivers/dma-buf/dma-buf-mapping.c:97: * mandatory exporter should call routing pci_p2pdma_map_type() before calling
+10:drivers/dma-buf/dma-buf-mapping.c:100:struct sg_table *dma_buf_phys_vec_to_sgt(struct dma_buf_attachment *attach,
+11:drivers/dma-buf/dma-buf-mapping.c:106:	struct dma_buf_dma *dma;
+12:drivers/dma-buf/dma-buf-mapping.c:124:	switch (pci_p2pdma_map_type(provider, attach->dev)) {
+13:drivers/dma-buf/dma-buf-mapping.c:167:			addr = dma_map_phys(attach->dev, phys_vec[i].paddr,
+15:drivers/dma-buf/dma-buf-mapping.c:222:EXPORT_SYMBOL_NS_GPL(dma_buf_phys_vec_to_sgt, "DMA_BUF");
+16:drivers/dma-buf/dma-buf-mapping.c:225: * dma_buf_free_sgt- unmaps the buffer
+17:drivers/dma-buf/dma-buf-mapping.c:231: * by dma_buf_phys_vec_to_sgt().
+18:drivers/dma-buf/dma-buf-mapping.c:233:void dma_buf_free_sgt(struct dma_buf_attachment *attach, struct sg_table *sgt,
+19:drivers/dma-buf/dma-buf-mapping.c:236:	struct dma_buf_dma *dma = container_of(sgt, struct dma_buf_dma, sgt);
+21:drivers/dma-buf/dma-buf-mapping.c:259:EXPORT_SYMBOL_NS_GPL(dma_buf_free_sgt, "DMA_BUF");
+22:drivers/dma-buf/dma-buf.c:37:#include <trace/events/dma_buf.h>
+23:drivers/dma-buf/dma-buf.c:57:struct dma_buf_sg_table_wrapper {
+24:drivers/dma-buf/dma-buf.c:62:static inline int is_dma_buf_file(struct file *);
+25:drivers/dma-buf/dma-buf.c:67:static void __dma_buf_list_add(struct dma_buf *dmabuf)
+26:drivers/dma-buf/dma-buf.c:74:static void __dma_buf_list_del(struct dma_buf *dmabuf)
+27:drivers/dma-buf/dma-buf.c:85: * dma_buf_iter_begin - begin iteration through global list of all DMA buffers
+28:drivers/dma-buf/dma-buf.c:90: * continuing iteration with dma_buf_iter_next(), or with dma_buf_put().
+29:drivers/dma-buf/dma-buf.c:96:struct dma_buf *dma_buf_iter_begin(void)
+30:drivers/dma-buf/dma-buf.c:98:	struct dma_buf *ret = NULL, *dmabuf;
+31:drivers/dma-buf/dma-buf.c:102:	 * zeroed while we are iterating. We cannot call get_dma_buf() since the
+32:drivers/dma-buf/dma-buf.c:117: * dma_buf_iter_next - continue iteration through global list of all DMA buffers
+33:drivers/dma-buf/dma-buf.c:118: * @dmabuf:	[in]	pointer to dma_buf
+34:drivers/dma-buf/dma-buf.c:123: * iteration with dma_buf_iter_next(), or with dma_buf_put().
+35:drivers/dma-buf/dma-buf.c:129:struct dma_buf *dma_buf_iter_next(struct dma_buf *dmabuf)
+36:drivers/dma-buf/dma-buf.c:131:	struct dma_buf *ret = NULL;
+37:drivers/dma-buf/dma-buf.c:135:	 * zeroed while we are iterating. We cannot call get_dma_buf() since the
+38:drivers/dma-buf/dma-buf.c:139:	dma_buf_put(dmabuf);
+39:drivers/dma-buf/dma-buf.c:152:	struct dma_buf *dmabuf;
+40:drivers/dma-buf/dma-buf.c:166:static void dma_buf_release(struct dentry *dentry)
+41:drivers/dma-buf/dma-buf.c:168:	struct dma_buf *dmabuf;
+42:drivers/dma-buf/dma-buf.c:178:	 * * There's a file reference imbalance in dma_buf_poll / dma_buf_poll_cb or somewhere else
+43:drivers/dma-buf/dma-buf.c:194:static int dma_buf_file_release(struct inode *inode, struct file *file)
+44:drivers/dma-buf/dma-buf.c:196:	if (!is_dma_buf_file(file))
+45:drivers/dma-buf/dma-buf.c:199:	__dma_buf_list_del(file->private_data);
+46:drivers/dma-buf/dma-buf.c:204:static const struct dentry_operations dma_buf_dentry_ops = {
+47:drivers/dma-buf/dma-buf.c:206:	.d_release = dma_buf_release,
+48:drivers/dma-buf/dma-buf.c:209:static struct vfsmount *dma_buf_mnt;
+49:drivers/dma-buf/dma-buf.c:211:static int dma_buf_fs_init_context(struct fs_context *fc)
+50:drivers/dma-buf/dma-buf.c:218:	ctx->dops = &dma_buf_dentry_ops;
+51:drivers/dma-buf/dma-buf.c:222:static struct file_system_type dma_buf_fs_type = {
+52:drivers/dma-buf/dma-buf.c:224:	.init_fs_context = dma_buf_fs_init_context,
+53:drivers/dma-buf/dma-buf.c:228:static int dma_buf_mmap_internal(struct file *file, struct vm_area_struct *vma)
+54:drivers/dma-buf/dma-buf.c:230:	struct dma_buf *dmabuf;
+55:drivers/dma-buf/dma-buf.c:232:	if (!is_dma_buf_file(file))
+56:drivers/dma-buf/dma-buf.c:246:	DMA_BUF_TRACE(trace_dma_buf_mmap_internal, dmabuf);
+57:drivers/dma-buf/dma-buf.c:251:static loff_t dma_buf_llseek(struct file *file, loff_t offset, int whence)
+58:drivers/dma-buf/dma-buf.c:253:	struct dma_buf *dmabuf;
+59:drivers/dma-buf/dma-buf.c:256:	if (!is_dma_buf_file(file))
+60:drivers/dma-buf/dma-buf.c:283: * can be attached to a &dma_buf. The glue for that and a few related things are
+61:drivers/dma-buf/dma-buf.c:300: * exported as a &sync_file using &dma_buf_sync_file_export.
+62:drivers/dma-buf/dma-buf.c:303:static void dma_buf_poll_cb(struct dma_fence *fence, struct dma_fence_cb *cb)
+63:drivers/dma-buf/dma-buf.c:305:	struct dma_buf_poll_cb_t *dcb = (struct dma_buf_poll_cb_t *)cb;
+64:drivers/dma-buf/dma-buf.c:306:	struct dma_buf *dmabuf = container_of(dcb->poll, struct dma_buf, poll);
+65:drivers/dma-buf/dma-buf.c:314:	/* Paired with get_file in dma_buf_poll */
+66:drivers/dma-buf/dma-buf.c:318:static bool dma_buf_poll_add_cb(struct dma_resv *resv, bool write,
+67:drivers/dma-buf/dma-buf.c:319:				struct dma_buf_poll_cb_t *dcb)
+68:drivers/dma-buf/dma-buf.c:328:		r = dma_fence_add_callback(fence, &dcb->cb, dma_buf_poll_cb);
+69:drivers/dma-buf/dma-buf.c:337:static __poll_t dma_buf_poll(struct file *file, poll_table *poll)
+70:drivers/dma-buf/dma-buf.c:339:	struct dma_buf *dmabuf;
+71:drivers/dma-buf/dma-buf.c:358:		struct dma_buf_poll_cb_t *dcb = &dmabuf->cb_out;
+72:drivers/dma-buf/dma-buf.c:369:			/* Paired with fput in dma_buf_poll_cb */
+73:drivers/dma-buf/dma-buf.c:372:			if (!dma_buf_poll_add_cb(resv, true, dcb))
+74:drivers/dma-buf/dma-buf.c:374:				dma_buf_poll_cb(NULL, &dcb->cb);
+75:drivers/dma-buf/dma-buf.c:381:		struct dma_buf_poll_cb_t *dcb = &dmabuf->cb_in;
+76:drivers/dma-buf/dma-buf.c:392:			/* Paired with fput in dma_buf_poll_cb */
+77:drivers/dma-buf/dma-buf.c:395:			if (!dma_buf_poll_add_cb(resv, false, dcb))
+78:drivers/dma-buf/dma-buf.c:397:				dma_buf_poll_cb(NULL, &dcb->cb);
+79:drivers/dma-buf/dma-buf.c:408: * dma_buf_set_name - Set a name to a specific dma_buf to track the usage.
+80:drivers/dma-buf/dma-buf.c:420:static long dma_buf_set_name(struct dma_buf *dmabuf, const char __user *buf)
+81:drivers/dma-buf/dma-buf.c:436:static long dma_buf_export_sync_file(struct dma_buf *dmabuf,
+82:drivers/dma-buf/dma-buf.c:439:	struct dma_buf_export_sync_file arg;
+83:drivers/dma-buf/dma-buf.c:492:static long dma_buf_import_sync_file(struct dma_buf *dmabuf,
+84:drivers/dma-buf/dma-buf.c:495:	struct dma_buf_import_sync_file arg;
+85:drivers/dma-buf/dma-buf.c:540:static long dma_buf_ioctl(struct file *file,
+86:drivers/dma-buf/dma-buf.c:543:	struct dma_buf *dmabuf;
+87:drivers/dma-buf/dma-buf.c:544:	struct dma_buf_sync sync;
+88:drivers/dma-buf/dma-buf.c:573:			ret = dma_buf_end_cpu_access(dmabuf, direction);
+89:drivers/dma-buf/dma-buf.c:575:			ret = dma_buf_begin_cpu_access(dmabuf, direction);
+90:drivers/dma-buf/dma-buf.c:581:		return dma_buf_set_name(dmabuf, (const char __user *)arg);
+91:drivers/dma-buf/dma-buf.c:585:		return dma_buf_export_sync_file(dmabuf, (void __user *)arg);
+92:drivers/dma-buf/dma-buf.c:587:		return dma_buf_import_sync_file(dmabuf, (const void __user *)arg);
+93:drivers/dma-buf/dma-buf.c:595:static void dma_buf_show_fdinfo(struct seq_file *m, struct file *file)
+94:drivers/dma-buf/dma-buf.c:597:	struct dma_buf *dmabuf = file->private_data;
+95:drivers/dma-buf/dma-buf.c:609:static const struct file_operations dma_buf_fops = {
+96:drivers/dma-buf/dma-buf.c:610:	.release	= dma_buf_file_release,
+97:drivers/dma-buf/dma-buf.c:611:	.mmap		= dma_buf_mmap_internal,
+98:drivers/dma-buf/dma-buf.c:612:	.llseek		= dma_buf_llseek,
+99:drivers/dma-buf/dma-buf.c:613:	.poll		= dma_buf_poll,
+100:drivers/dma-buf/dma-buf.c:614:	.unlocked_ioctl	= dma_buf_ioctl,
+101:drivers/dma-buf/dma-buf.c:616:	.show_fdinfo	= dma_buf_show_fdinfo,
+102:drivers/dma-buf/dma-buf.c:620: * is_dma_buf_file - Check if struct file* is associated with dma_buf
+103:drivers/dma-buf/dma-buf.c:622:static inline int is_dma_buf_file(struct file *file)
+104:drivers/dma-buf/dma-buf.c:624:	return file->f_op == &dma_buf_fops;
+105:drivers/dma-buf/dma-buf.c:627:static struct file *dma_buf_getfile(size_t size, int flags)
+106:drivers/dma-buf/dma-buf.c:630:	struct inode *inode = alloc_anon_inode(dma_buf_mnt->mnt_sb);
+107:drivers/dma-buf/dma-buf.c:647:	file = alloc_file_pseudo(inode, dma_buf_mnt, "dmabuf",
+108:drivers/dma-buf/dma-buf.c:648:				 flags, &dma_buf_fops);
+109:drivers/dma-buf/dma-buf.c:666: *    DEFINE_DMA_BUF_EXPORT_INFO() and calls dma_buf_export() to wrap a private
+110:drivers/dma-buf/dma-buf.c:667: *    buffer object into a &dma_buf. It then exports that &dma_buf to userspace
+111:drivers/dma-buf/dma-buf.c:668: *    as a file descriptor by calling dma_buf_fd().
+112:drivers/dma-buf/dma-buf.c:671: *    to share with: First the file descriptor is converted to a &dma_buf using
+113:drivers/dma-buf/dma-buf.c:672: *    dma_buf_get(). Then the buffer is attached to the device using
+114:drivers/dma-buf/dma-buf.c:673: *    dma_buf_attach().
+115:drivers/dma-buf/dma-buf.c:680: *    dma_buf_map_attachment() and dma_buf_unmap_attachment().
+116:drivers/dma-buf/dma-buf.c:683: *    dma_buf_detach() (after cleaning up any mappings) and then release the
+117:drivers/dma-buf/dma-buf.c:684: *    reference acquired with dma_buf_get() by calling dma_buf_put().
+118:drivers/dma-buf/dma-buf.c:687: * &dma_buf_ops.
+119:drivers/dma-buf/dma-buf.c:691: * dma_buf_export - Creates a new dma_buf, and associates an anon file
+120:drivers/dma-buf/dma-buf.c:697: *			by the exporter. see &struct dma_buf_export_info
+121:drivers/dma-buf/dma-buf.c:700: * Returns, on success, a newly created struct dma_buf object, which wraps the
+122:drivers/dma-buf/dma-buf.c:701: * supplied private data and operations for struct dma_buf_ops. On either
+123:drivers/dma-buf/dma-buf.c:702: * missing ops, or error in allocating struct dma_buf, will return negative
+124:drivers/dma-buf/dma-buf.c:708:struct dma_buf *dma_buf_export(const struct dma_buf_export_info *exp_info)
+125:drivers/dma-buf/dma-buf.c:710:	struct dma_buf *dmabuf;
+126:drivers/dma-buf/dma-buf.c:713:	size_t alloc_size = sizeof(struct dma_buf);
+127:drivers/dma-buf/dma-buf.c:717:		    || !exp_info->ops->map_dma_buf
+128:drivers/dma-buf/dma-buf.c:718:		    || !exp_info->ops->unmap_dma_buf
+129:drivers/dma-buf/dma-buf.c:728:	file = dma_buf_getfile(exp_info->size, exp_info->flags);
+130:drivers/dma-buf/dma-buf.c:737:		/* prevent &dma_buf[1] == dma_buf->resv */
+131:drivers/dma-buf/dma-buf.c:767:	__dma_buf_list_add(dmabuf);
+132:drivers/dma-buf/dma-buf.c:769:	DMA_BUF_TRACE(trace_dma_buf_export, dmabuf);
+133:drivers/dma-buf/dma-buf.c:779:EXPORT_SYMBOL_NS_GPL(dma_buf_export, "DMA_BUF");
+134:drivers/dma-buf/dma-buf.c:782: * dma_buf_fd - returns a file descriptor for the given struct dma_buf
+135:drivers/dma-buf/dma-buf.c:783: * @dmabuf:	[in]	pointer to dma_buf for which fd is required.
+136:drivers/dma-buf/dma-buf.c:788:int dma_buf_fd(struct dma_buf *dmabuf, int flags)
+137:drivers/dma-buf/dma-buf.c:799:	DMA_BUF_TRACE(trace_dma_buf_fd, dmabuf, fd);
+138:drivers/dma-buf/dma-buf.c:804:EXPORT_SYMBOL_NS_GPL(dma_buf_fd, "DMA_BUF");
+139:drivers/dma-buf/dma-buf.c:807: * dma_buf_fd_install - install a reserved fd for a dma-buf
+140:drivers/dma-buf/dma-buf.c:808: * @dmabuf:	[in]	pointer to dma_buf
+141:drivers/dma-buf/dma-buf.c:816: * (via dma_buf_fd() or get_unused_fd_flags() + this function)
+142:drivers/dma-buf/dma-buf.c:819:void dma_buf_fd_install(struct dma_buf *dmabuf, int fd)
+143:drivers/dma-buf/dma-buf.c:821:	DMA_BUF_TRACE(trace_dma_buf_fd, dmabuf, fd);
+144:drivers/dma-buf/dma-buf.c:824:EXPORT_SYMBOL_NS_GPL(dma_buf_fd_install, "DMA_BUF");
+145:drivers/dma-buf/dma-buf.c:827: * dma_buf_get - returns the struct dma_buf related to an fd
+146:drivers/dma-buf/dma-buf.c:828: * @fd:	[in]	fd associated with the struct dma_buf to be returned
+147:drivers/dma-buf/dma-buf.c:830: * On success, returns the struct dma_buf associated with an fd; uses
+148:drivers/dma-buf/dma-buf.c:834:struct dma_buf *dma_buf_get(int fd)
+149:drivers/dma-buf/dma-buf.c:837:	struct dma_buf *dmabuf;
+150:drivers/dma-buf/dma-buf.c:844:	if (!is_dma_buf_file(file)) {
+151:drivers/dma-buf/dma-buf.c:851:	DMA_BUF_TRACE(trace_dma_buf_get, dmabuf, fd);
+152:drivers/dma-buf/dma-buf.c:855:EXPORT_SYMBOL_NS_GPL(dma_buf_get, "DMA_BUF");
+153:drivers/dma-buf/dma-buf.c:858: * dma_buf_put - decreases refcount of the buffer
+154:drivers/dma-buf/dma-buf.c:864: * operation related to this fd is called. It calls &dma_buf_ops.release vfunc
+155:drivers/dma-buf/dma-buf.c:867:void dma_buf_put(struct dma_buf *dmabuf)
+156:drivers/dma-buf/dma-buf.c:872:	DMA_BUF_TRACE(trace_dma_buf_put, dmabuf);
+157:drivers/dma-buf/dma-buf.c:875:EXPORT_SYMBOL_NS_GPL(dma_buf_put, "DMA_BUF");
+158:drivers/dma-buf/dma-buf.c:877:static int dma_buf_wrap_sg_table(struct sg_table **sg_table)
+159:drivers/dma-buf/dma-buf.c:881:	struct dma_buf_sg_table_wrapper *to;
+160:drivers/dma-buf/dma-buf.c:919:static void dma_buf_unwrap_sg_table(struct sg_table **sg_table)
+161:drivers/dma-buf/dma-buf.c:921:	struct dma_buf_sg_table_wrapper *copy;
+162:drivers/dma-buf/dma-buf.c:933:dma_buf_attachment_is_dynamic(struct dma_buf_attachment *attach)
+163:drivers/dma-buf/dma-buf.c:939:dma_buf_pin_on_map(struct dma_buf_attachment *attach)
+164:drivers/dma-buf/dma-buf.c:942:	       !dma_buf_attachment_is_dynamic(attach);
+165:drivers/dma-buf/dma-buf.c:956: *     - dma_buf_pin()
+166:drivers/dma-buf/dma-buf.c:957: *     - dma_buf_unpin()
+167:drivers/dma-buf/dma-buf.c:958: *     - dma_buf_map_attachment()
+168:drivers/dma-buf/dma-buf.c:959: *     - dma_buf_unmap_attachment()
+169:drivers/dma-buf/dma-buf.c:960: *     - dma_buf_vmap()
+170:drivers/dma-buf/dma-buf.c:961: *     - dma_buf_vunmap()
+171:drivers/dma-buf/dma-buf.c:966: *     - dma_buf_attach()
+172:drivers/dma-buf/dma-buf.c:967: *     - dma_buf_dynamic_attach()
+173:drivers/dma-buf/dma-buf.c:968: *     - dma_buf_detach()
+174:drivers/dma-buf/dma-buf.c:969: *     - dma_buf_export()
+175:drivers/dma-buf/dma-buf.c:970: *     - dma_buf_fd()
+176:drivers/dma-buf/dma-buf.c:971: *     - dma_buf_get()
+177:drivers/dma-buf/dma-buf.c:972: *     - dma_buf_put()
+178:drivers/dma-buf/dma-buf.c:973: *     - dma_buf_mmap()
+179:drivers/dma-buf/dma-buf.c:974: *     - dma_buf_begin_cpu_access()
+180:drivers/dma-buf/dma-buf.c:975: *     - dma_buf_end_cpu_access()
+181:drivers/dma-buf/dma-buf.c:976: *     - dma_buf_map_attachment_unlocked()
+182:drivers/dma-buf/dma-buf.c:977: *     - dma_buf_unmap_attachment_unlocked()
+183:drivers/dma-buf/dma-buf.c:978: *     - dma_buf_vmap_unlocked()
+184:drivers/dma-buf/dma-buf.c:979: *     - dma_buf_vunmap_unlocked()
+185:drivers/dma-buf/dma-buf.c:983: * 1. These &dma_buf_ops callbacks are invoked with unlocked dma-buf
+186:drivers/dma-buf/dma-buf.c:986: *     - &dma_buf_ops.attach()
+187:drivers/dma-buf/dma-buf.c:987: *     - &dma_buf_ops.detach()
+188:drivers/dma-buf/dma-buf.c:988: *     - &dma_buf_ops.release()
+189:drivers/dma-buf/dma-buf.c:989: *     - &dma_buf_ops.begin_cpu_access()
+190:drivers/dma-buf/dma-buf.c:990: *     - &dma_buf_ops.end_cpu_access()
+191:drivers/dma-buf/dma-buf.c:991: *     - &dma_buf_ops.mmap()
+192:drivers/dma-buf/dma-buf.c:993: * 2. These &dma_buf_ops callbacks are invoked with locked dma-buf
+193:drivers/dma-buf/dma-buf.c:996: *     - &dma_buf_ops.pin()
+194:drivers/dma-buf/dma-buf.c:997: *     - &dma_buf_ops.unpin()
+195:drivers/dma-buf/dma-buf.c:998: *     - &dma_buf_ops.map_dma_buf()
+196:drivers/dma-buf/dma-buf.c:999: *     - &dma_buf_ops.unmap_dma_buf()
+197:drivers/dma-buf/dma-buf.c:1000: *     - &dma_buf_ops.vmap()
+198:drivers/dma-buf/dma-buf.c:1001: *     - &dma_buf_ops.vunmap()
+199:drivers/dma-buf/dma-buf.c:1006: *     - dma_buf_invalidate_mappings()
+200:drivers/dma-buf/dma-buf.c:1010: * dma_buf_dynamic_attach - Add the device to dma_buf's attachments list
+201:drivers/dma-buf/dma-buf.c:1016: * Returns struct dma_buf_attachment pointer for this attachment. Attachments
+202:drivers/dma-buf/dma-buf.c:1017: * must be cleaned up by calling dma_buf_detach().
+203:drivers/dma-buf/dma-buf.c:1019: * Optionally this calls &dma_buf_ops.attach to allow device-specific attach
+204:drivers/dma-buf/dma-buf.c:1024: * A pointer to newly created &dma_buf_attachment on success, or a negative
+205:drivers/dma-buf/dma-buf.c:1031:struct dma_buf_attachment *
+206:drivers/dma-buf/dma-buf.c:1032:dma_buf_dynamic_attach(struct dma_buf *dmabuf, struct device *dev,
+207:drivers/dma-buf/dma-buf.c:1033:		       const struct dma_buf_attach_ops *importer_ops,
+208:drivers/dma-buf/dma-buf.c:1036:	struct dma_buf_attachment *attach;
+209:drivers/dma-buf/dma-buf.c:1062:	DMA_BUF_TRACE(trace_dma_buf_dynamic_attach, dmabuf, attach,
+210:drivers/dma-buf/dma-buf.c:1063:		dma_buf_attachment_is_dynamic(attach), dev);
+211:drivers/dma-buf/dma-buf.c:1071:EXPORT_SYMBOL_NS_GPL(dma_buf_dynamic_attach, "DMA_BUF");
+212:drivers/dma-buf/dma-buf.c:1074: * dma_buf_attach - Wrapper for dma_buf_dynamic_attach
+213:drivers/dma-buf/dma-buf.c:1078: * Wrapper to call dma_buf_dynamic_attach() for drivers which still use a static
+214:drivers/dma-buf/dma-buf.c:1081:struct dma_buf_attachment *dma_buf_attach(struct dma_buf *dmabuf,
+215:drivers/dma-buf/dma-buf.c:1084:	return dma_buf_dynamic_attach(dmabuf, dev, NULL, NULL);
+216:drivers/dma-buf/dma-buf.c:1086:EXPORT_SYMBOL_NS_GPL(dma_buf_attach, "DMA_BUF");
+217:drivers/dma-buf/dma-buf.c:1089: * dma_buf_detach - Remove the given attachment from dmabuf's attachments list
+218:drivers/dma-buf/dma-buf.c:1093: * Clean up a device attachment obtained by calling dma_buf_attach().
+219:drivers/dma-buf/dma-buf.c:1095: * Optionally this calls &dma_buf_ops.detach for device-specific detach.
+220:drivers/dma-buf/dma-buf.c:1097:void dma_buf_detach(struct dma_buf *dmabuf, struct dma_buf_attachment *attach)
+221:drivers/dma-buf/dma-buf.c:1109:	DMA_BUF_TRACE(trace_dma_buf_detach, dmabuf, attach,
+222:drivers/dma-buf/dma-buf.c:1110:		dma_buf_attachment_is_dynamic(attach), attach->dev);
+223:drivers/dma-buf/dma-buf.c:1114:EXPORT_SYMBOL_NS_GPL(dma_buf_detach, "DMA_BUF");
+224:drivers/dma-buf/dma-buf.c:1117: * dma_buf_pin - Lock down the DMA-buf
+225:drivers/dma-buf/dma-buf.c:1120: * Only dynamic importers (who set up @attach with dma_buf_dynamic_attach()) may
+226:drivers/dma-buf/dma-buf.c:1125: * Buffers must be unpinned by calling dma_buf_unpin().
+227:drivers/dma-buf/dma-buf.c:1130:int dma_buf_pin(struct dma_buf_attachment *attach)
+228:drivers/dma-buf/dma-buf.c:1132:	struct dma_buf *dmabuf = attach->dmabuf;
+229:drivers/dma-buf/dma-buf.c:1144:EXPORT_SYMBOL_NS_GPL(dma_buf_pin, "DMA_BUF");
+230:drivers/dma-buf/dma-buf.c:1147: * dma_buf_unpin - Unpin a DMA-buf
+231:drivers/dma-buf/dma-buf.c:1150: * This unpins a buffer pinned by dma_buf_pin() and allows the exporter to move
+232:drivers/dma-buf/dma-buf.c:1152: * &dma_buf_attach_ops.invalidate_mappings.
+233:drivers/dma-buf/dma-buf.c:1154:void dma_buf_unpin(struct dma_buf_attachment *attach)
+234:drivers/dma-buf/dma-buf.c:1156:	struct dma_buf *dmabuf = attach->dmabuf;
+235:drivers/dma-buf/dma-buf.c:1165:EXPORT_SYMBOL_NS_GPL(dma_buf_unpin, "DMA_BUF");
+236:drivers/dma-buf/dma-buf.c:1168: * dma_buf_map_attachment - Returns the scatterlist table of the attachment;
+237:drivers/dma-buf/dma-buf.c:1169: * mapped into _device_ address space. Is a wrapper for map_dma_buf() of the
+238:drivers/dma-buf/dma-buf.c:1170: * dma_buf_ops.
+239:drivers/dma-buf/dma-buf.c:1180: * A mapping must be unmapped by using dma_buf_unmap_attachment(). Note that
+240:drivers/dma-buf/dma-buf.c:1188:struct sg_table *dma_buf_map_attachment(struct dma_buf_attachment *attach,
+241:drivers/dma-buf/dma-buf.c:1201:	if (dma_buf_pin_on_map(attach)) {
+242:drivers/dma-buf/dma-buf.c:1212:	sg_table = attach->dmabuf->ops->map_dma_buf(attach, direction);
+243:drivers/dma-buf/dma-buf.c:1221:	if (!dma_buf_attachment_is_dynamic(attach)) {
+244:drivers/dma-buf/dma-buf.c:1228:	ret = dma_buf_wrap_sg_table(&sg_table);
+245:drivers/dma-buf/dma-buf.c:1251:	attach->dmabuf->ops->unmap_dma_buf(attach, sg_table, direction);
+246:drivers/dma-buf/dma-buf.c:1255:	if (dma_buf_pin_on_map(attach))
+247:drivers/dma-buf/dma-buf.c:1260:EXPORT_SYMBOL_NS_GPL(dma_buf_map_attachment, "DMA_BUF");
+248:drivers/dma-buf/dma-buf.c:1263: * dma_buf_map_attachment_unlocked - Returns the scatterlist table of the attachment;
+249:drivers/dma-buf/dma-buf.c:1264: * mapped into _device_ address space. Is a wrapper for map_dma_buf() of the
+250:drivers/dma-buf/dma-buf.c:1265: * dma_buf_ops.
+251:drivers/dma-buf/dma-buf.c:1269: * Unlocked variant of dma_buf_map_attachment().
+252:drivers/dma-buf/dma-buf.c:1272:dma_buf_map_attachment_unlocked(struct dma_buf_attachment *attach,
+253:drivers/dma-buf/dma-buf.c:1283:	sg_table = dma_buf_map_attachment(attach, direction);
+254:drivers/dma-buf/dma-buf.c:1288:EXPORT_SYMBOL_NS_GPL(dma_buf_map_attachment_unlocked, "DMA_BUF");
+255:drivers/dma-buf/dma-buf.c:1291: * dma_buf_unmap_attachment - unmaps and decreases usecount of the buffer;might
+256:drivers/dma-buf/dma-buf.c:1292: * deallocate the scatterlist associated. Is a wrapper for unmap_dma_buf() of
+257:drivers/dma-buf/dma-buf.c:1293: * dma_buf_ops.
+258:drivers/dma-buf/dma-buf.c:1298: * This unmaps a DMA mapping for @attached obtained by dma_buf_map_attachment().
+259:drivers/dma-buf/dma-buf.c:1300:void dma_buf_unmap_attachment(struct dma_buf_attachment *attach,
+260:drivers/dma-buf/dma-buf.c:1311:	dma_buf_unwrap_sg_table(&sg_table);
+261:drivers/dma-buf/dma-buf.c:1312:	attach->dmabuf->ops->unmap_dma_buf(attach, sg_table, direction);
+262:drivers/dma-buf/dma-buf.c:1314:	if (dma_buf_pin_on_map(attach))
+263:drivers/dma-buf/dma-buf.c:1317:EXPORT_SYMBOL_NS_GPL(dma_buf_unmap_attachment, "DMA_BUF");
+264:drivers/dma-buf/dma-buf.c:1320: * dma_buf_unmap_attachment_unlocked - unmaps and decreases usecount of the buffer;might
+265:drivers/dma-buf/dma-buf.c:1321: * deallocate the scatterlist associated. Is a wrapper for unmap_dma_buf() of
+266:drivers/dma-buf/dma-buf.c:1322: * dma_buf_ops.
+267:drivers/dma-buf/dma-buf.c:1327: * Unlocked variant of dma_buf_unmap_attachment().
+268:drivers/dma-buf/dma-buf.c:1329:void dma_buf_unmap_attachment_unlocked(struct dma_buf_attachment *attach,
+269:drivers/dma-buf/dma-buf.c:1339:	dma_buf_unmap_attachment(attach, sg_table, direction);
+270:drivers/dma-buf/dma-buf.c:1342:EXPORT_SYMBOL_NS_GPL(dma_buf_unmap_attachment_unlocked, "DMA_BUF");
+271:drivers/dma-buf/dma-buf.c:1345: * dma_buf_attach_revocable - check if a DMA-buf importer implements
+272:drivers/dma-buf/dma-buf.c:1350: * explained in dma_buf_invalidate_mappings() within bounded time. Meaning the
+273:drivers/dma-buf/dma-buf.c:1354:bool dma_buf_attach_revocable(struct dma_buf_attachment *attach)
+274:drivers/dma-buf/dma-buf.c:1359:EXPORT_SYMBOL_NS_GPL(dma_buf_attach_revocable, "DMA_BUF");
+275:drivers/dma-buf/dma-buf.c:1362: * dma_buf_invalidate_mappings - notify attachments that DMA-buf is moving
+276:drivers/dma-buf/dma-buf.c:1385: * A caller wishing to use dma_buf_invalidate_mappings() to fully stop access to
+277:drivers/dma-buf/dma-buf.c:1393: * ubounded time from calling this function. dma_buf_attach_revocable() can be
+278:drivers/dma-buf/dma-buf.c:1399:void dma_buf_invalidate_mappings(struct dma_buf *dmabuf)
+279:drivers/dma-buf/dma-buf.c:1401:	struct dma_buf_attachment *attach;
+280:drivers/dma-buf/dma-buf.c:1410:EXPORT_SYMBOL_NS_GPL(dma_buf_invalidate_mappings, "DMA_BUF");
+281:drivers/dma-buf/dma-buf.c:1420: *   with calls to dma_buf_begin_cpu_access() and dma_buf_end_cpu_access()
+282:drivers/dma-buf/dma-buf.c:1431: *     void *dma_buf_vmap(struct dma_buf *dmabuf, struct iosys_map *map)
+283:drivers/dma-buf/dma-buf.c:1432: *     void dma_buf_vunmap(struct dma_buf *dmabuf, struct iosys_map *map)
+284:drivers/dma-buf/dma-buf.c:1438: *   concurrent vmap/vunmap calls is provided by taking the &dma_buf.lock mutex.
+285:drivers/dma-buf/dma-buf.c:1493: *     int dma_buf_mmap(struct dma_buf *, struct vm_area_struct *, unsigned long);
+286:drivers/dma-buf/dma-buf.c:1496: *   set up a mapping in userspace, calling do_mmap with &dma_buf.file will
+287:drivers/dma-buf/dma-buf.c:1500:static int __dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
+288:drivers/dma-buf/dma-buf.c:1518: * dma_buf_begin_cpu_access - Must be called before accessing a dma_buf from the
+289:drivers/dma-buf/dma-buf.c:1526: * dma_buf_end_cpu_access(). Only when cpu access is bracketed by both calls is
+290:drivers/dma-buf/dma-buf.c:1530: * implicit synchronization in &dma_buf.resv. For DMA transactions with explicit
+291:drivers/dma-buf/dma-buf.c:1536:int dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
+292:drivers/dma-buf/dma-buf.c:1554:		ret = __dma_buf_begin_cpu_access(dmabuf, direction);
+293:drivers/dma-buf/dma-buf.c:1558:EXPORT_SYMBOL_NS_GPL(dma_buf_begin_cpu_access, "DMA_BUF");
+294:drivers/dma-buf/dma-buf.c:1561: * dma_buf_end_cpu_access - Must be called after accessing a dma_buf from the
+295:drivers/dma-buf/dma-buf.c:1568: * This terminates CPU access started with dma_buf_begin_cpu_access().
+296:drivers/dma-buf/dma-buf.c:1572:int dma_buf_end_cpu_access(struct dma_buf *dmabuf,
+297:drivers/dma-buf/dma-buf.c:1586:EXPORT_SYMBOL_NS_GPL(dma_buf_end_cpu_access, "DMA_BUF");
+298:drivers/dma-buf/dma-buf.c:1590: * dma_buf_mmap - Setup up a userspace mmap with the given vma
+299:drivers/dma-buf/dma-buf.c:1597: * dma_buf operation. It also adjusts the starting pgoff and does bounds
+300:drivers/dma-buf/dma-buf.c:1603:int dma_buf_mmap(struct dma_buf *dmabuf, struct vm_area_struct *vma,
+301:drivers/dma-buf/dma-buf.c:1626:	DMA_BUF_TRACE(trace_dma_buf_mmap, dmabuf);
+302:drivers/dma-buf/dma-buf.c:1630:EXPORT_SYMBOL_NS_GPL(dma_buf_mmap, "DMA_BUF");
+303:drivers/dma-buf/dma-buf.c:1633: * dma_buf_vmap - Create virtual mapping for the buffer object into kernel
+304:drivers/dma-buf/dma-buf.c:1642: * To ensure coherency users must call dma_buf_begin_cpu_access() and
+305:drivers/dma-buf/dma-buf.c:1643: * dma_buf_end_cpu_access() around any cpu access performed through this
+306:drivers/dma-buf/dma-buf.c:1648:int dma_buf_vmap(struct dma_buf *dmabuf, struct iosys_map *map)
+307:drivers/dma-buf/dma-buf.c:1683:EXPORT_SYMBOL_NS_GPL(dma_buf_vmap, "DMA_BUF");
+308:drivers/dma-buf/dma-buf.c:1686: * dma_buf_vmap_unlocked - Create virtual mapping for the buffer object into kernel
+309:drivers/dma-buf/dma-buf.c:1691: * Unlocked version of dma_buf_vmap()
+310:drivers/dma-buf/dma-buf.c:1695:int dma_buf_vmap_unlocked(struct dma_buf *dmabuf, struct iosys_map *map)
+311:drivers/dma-buf/dma-buf.c:1705:	ret = dma_buf_vmap(dmabuf, map);
+312:drivers/dma-buf/dma-buf.c:1710:EXPORT_SYMBOL_NS_GPL(dma_buf_vmap_unlocked, "DMA_BUF");
+313:drivers/dma-buf/dma-buf.c:1713: * dma_buf_vunmap - Unmap a vmap obtained by dma_buf_vmap.
+314:drivers/dma-buf/dma-buf.c:1717:void dma_buf_vunmap(struct dma_buf *dmabuf, struct iosys_map *map)
+315:drivers/dma-buf/dma-buf.c:1734:EXPORT_SYMBOL_NS_GPL(dma_buf_vunmap, "DMA_BUF");
+316:drivers/dma-buf/dma-buf.c:1737: * dma_buf_vunmap_unlocked - Unmap a vmap obtained by dma_buf_vmap.
+317:drivers/dma-buf/dma-buf.c:1741:void dma_buf_vunmap_unlocked(struct dma_buf *dmabuf, struct iosys_map *map)
+318:drivers/dma-buf/dma-buf.c:1747:	dma_buf_vunmap(dmabuf, map);
+319:drivers/dma-buf/dma-buf.c:1750:EXPORT_SYMBOL_NS_GPL(dma_buf_vunmap_unlocked, "DMA_BUF");
+320:drivers/dma-buf/dma-buf.c:1753:static int dma_buf_debug_show(struct seq_file *s, void *unused)
+321:drivers/dma-buf/dma-buf.c:1755:	struct dma_buf *buf_obj;
+322:drivers/dma-buf/dma-buf.c:1756:	struct dma_buf_attachment *attach_obj;
+323:drivers/dma-buf/dma-buf.c:1815:DEFINE_SHOW_ATTRIBUTE(dma_buf_debug);
+324:drivers/dma-buf/dma-buf.c:1817:static struct dentry *dma_buf_debugfs_dir;
+325:drivers/dma-buf/dma-buf.c:1819:static int dma_buf_init_debugfs(void)
+326:drivers/dma-buf/dma-buf.c:1824:	d = debugfs_create_dir("dma_buf", NULL);
+327:drivers/dma-buf/dma-buf.c:1828:	dma_buf_debugfs_dir = d;
+328:drivers/dma-buf/dma-buf.c:1830:	d = debugfs_create_file("bufinfo", 0444, dma_buf_debugfs_dir,
+329:drivers/dma-buf/dma-buf.c:1831:				NULL, &dma_buf_debug_fops);
+330:drivers/dma-buf/dma-buf.c:1833:		pr_debug("dma_buf: debugfs: failed to create node bufinfo\n");
+331:drivers/dma-buf/dma-buf.c:1834:		debugfs_remove_recursive(dma_buf_debugfs_dir);
+332:drivers/dma-buf/dma-buf.c:1835:		dma_buf_debugfs_dir = NULL;
+333:drivers/dma-buf/dma-buf.c:1842:static void dma_buf_uninit_debugfs(void)
+334:drivers/dma-buf/dma-buf.c:1844:	debugfs_remove_recursive(dma_buf_debugfs_dir);
+335:drivers/dma-buf/dma-buf.c:1847:static inline int dma_buf_init_debugfs(void)
+336:drivers/dma-buf/dma-buf.c:1851:static inline void dma_buf_uninit_debugfs(void)
+337:drivers/dma-buf/dma-buf.c:1856:static int __init dma_buf_init(void)
+338:drivers/dma-buf/dma-buf.c:1858:	dma_buf_mnt = kern_mount(&dma_buf_fs_type);
+339:drivers/dma-buf/dma-buf.c:1859:	if (IS_ERR(dma_buf_mnt))
+340:drivers/dma-buf/dma-buf.c:1860:		return PTR_ERR(dma_buf_mnt);
+341:drivers/dma-buf/dma-buf.c:1862:	dma_buf_init_debugfs();
+342:drivers/dma-buf/dma-buf.c:1865:subsys_initcall(dma_buf_init);
+343:drivers/dma-buf/dma-buf.c:1867:static void __exit dma_buf_deinit(void)
+344:drivers/dma-buf/dma-buf.c:1869:	dma_buf_uninit_debugfs();
+345:drivers/dma-buf/dma-buf.c:1870:	kern_unmount(dma_buf_mnt);
+346:drivers/dma-buf/dma-buf.c:1872:__exitcall(dma_buf_deinit);
+347:drivers/dma-buf/dma-fence.c:62: *   implicitly passed around as part of shared &dma_buf instances. Such
+348:drivers/dma-buf/dma-fence.c:64: *   &dma_buf.resv pointer.
+349:drivers/dma-buf/dma-heap.c:76:static struct dma_buf *dma_heap_ioctl_allocate(struct file *file, void *data)
+350:drivers/dma-buf/dma-heap.c:80:	struct dma_buf *dmabuf;
+351:drivers/dma-buf/dma-heap.c:105:		dma_buf_put(dmabuf);
+352:drivers/dma-buf/dma-heap.c:128:	struct dma_buf *dmabuf;
+353:drivers/dma-buf/dma-heap.c:175:			dma_buf_put(dmabuf);
+354:drivers/dma-buf/dma-heap.c:178:			dma_buf_fd_install(dmabuf, fd);
+355:drivers/dma-buf/heaps/cma_heap.c:56:static int cma_heap_attach(struct dma_buf *dmabuf,
+356:drivers/dma-buf/heaps/cma_heap.c:57:			   struct dma_buf_attachment *attachment)
+357:drivers/dma-buf/heaps/cma_heap.c:89:static void cma_heap_detach(struct dma_buf *dmabuf,
+358:drivers/dma-buf/heaps/cma_heap.c:90:			    struct dma_buf_attachment *attachment)
+359:drivers/dma-buf/heaps/cma_heap.c:103:static struct sg_table *cma_heap_map_dma_buf(struct dma_buf_attachment *attachment,
+360:drivers/dma-buf/heaps/cma_heap.c:110:	ret = dma_map_sgtable(attachment->dev, table, direction, 0);
+361:drivers/dma-buf/heaps/cma_heap.c:117:static void cma_heap_unmap_dma_buf(struct dma_buf_attachment *attachment,
+363:drivers/dma-buf/heaps/cma_heap.c:127:static int cma_heap_dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
+364:drivers/dma-buf/heaps/cma_heap.c:141:		dma_sync_sgtable_for_cpu(a->dev, &a->table, direction);
+365:drivers/dma-buf/heaps/cma_heap.c:148:static int cma_heap_dma_buf_end_cpu_access(struct dma_buf *dmabuf,
+366:drivers/dma-buf/heaps/cma_heap.c:162:		dma_sync_sgtable_for_device(a->dev, &a->table, direction);
+367:drivers/dma-buf/heaps/cma_heap.c:184:static int cma_heap_mmap(struct dma_buf *dmabuf, struct vm_area_struct *vma)
+368:drivers/dma-buf/heaps/cma_heap.c:210:static int cma_heap_vmap(struct dma_buf *dmabuf, struct iosys_map *map)
+369:drivers/dma-buf/heaps/cma_heap.c:237:static void cma_heap_vunmap(struct dma_buf *dmabuf, struct iosys_map *map)
+370:drivers/dma-buf/heaps/cma_heap.c:250:static void cma_heap_dma_buf_release(struct dma_buf *dmabuf)
+371:drivers/dma-buf/heaps/cma_heap.c:268:static const struct dma_buf_ops cma_heap_buf_ops = {
+372:drivers/dma-buf/heaps/cma_heap.c:271:	.map_dma_buf = cma_heap_map_dma_buf,
+373:drivers/dma-buf/heaps/cma_heap.c:272:	.unmap_dma_buf = cma_heap_unmap_dma_buf,
+374:drivers/dma-buf/heaps/cma_heap.c:273:	.begin_cpu_access = cma_heap_dma_buf_begin_cpu_access,
+375:drivers/dma-buf/heaps/cma_heap.c:274:	.end_cpu_access = cma_heap_dma_buf_end_cpu_access,
+376:drivers/dma-buf/heaps/cma_heap.c:278:	.release = cma_heap_dma_buf_release,
+377:drivers/dma-buf/heaps/cma_heap.c:281:static struct dma_buf *cma_heap_allocate(struct dma_heap *heap,
+378:drivers/dma-buf/heaps/cma_heap.c:293:	struct dma_buf *dmabuf;
+379:drivers/dma-buf/heaps/cma_heap.c:351:	dmabuf = dma_buf_export(&exp_info);
+380:drivers/dma-buf/heaps/system_heap.c:114:static int system_heap_attach(struct dma_buf *dmabuf,
+381:drivers/dma-buf/heaps/system_heap.c:115:			      struct dma_buf_attachment *attachment)
+382:drivers/dma-buf/heaps/system_heap.c:145:static void system_heap_detach(struct dma_buf *dmabuf,
+383:drivers/dma-buf/heaps/system_heap.c:146:			       struct dma_buf_attachment *attachment)
+384:drivers/dma-buf/heaps/system_heap.c:159:static struct sg_table *system_heap_map_dma_buf(struct dma_buf_attachment *attachment,
+385:drivers/dma-buf/heaps/system_heap.c:168:	ret = dma_map_sgtable(attachment->dev, table, direction, attrs);
+386:drivers/dma-buf/heaps/system_heap.c:176:static void system_heap_unmap_dma_buf(struct dma_buf_attachment *attachment,
+388:drivers/dma-buf/heaps/system_heap.c:186:static int system_heap_dma_buf_begin_cpu_access(struct dma_buf *dmabuf,
+389:drivers/dma-buf/heaps/system_heap.c:200:		dma_sync_sgtable_for_cpu(a->dev, &a->table, direction);
+390:drivers/dma-buf/heaps/system_heap.c:207:static int system_heap_dma_buf_end_cpu_access(struct dma_buf *dmabuf,
+391:drivers/dma-buf/heaps/system_heap.c:221:		dma_sync_sgtable_for_device(a->dev, &a->table, direction);
+392:drivers/dma-buf/heaps/system_heap.c:228:static int system_heap_mmap(struct dma_buf *dmabuf, struct vm_area_struct *vma)
+393:drivers/dma-buf/heaps/system_heap.c:299:static int system_heap_vmap(struct dma_buf *dmabuf, struct iosys_map *map)
+394:drivers/dma-buf/heaps/system_heap.c:327:static void system_heap_vunmap(struct dma_buf *dmabuf, struct iosys_map *map)
+395:drivers/dma-buf/heaps/system_heap.c:340:static void system_heap_dma_buf_release(struct dma_buf *dmabuf)
+396:drivers/dma-buf/heaps/system_heap.c:365:static const struct dma_buf_ops system_heap_buf_ops = {
+397:drivers/dma-buf/heaps/system_heap.c:368:	.map_dma_buf = system_heap_map_dma_buf,
+398:drivers/dma-buf/heaps/system_heap.c:369:	.unmap_dma_buf = system_heap_unmap_dma_buf,
+399:drivers/dma-buf/heaps/system_heap.c:370:	.begin_cpu_access = system_heap_dma_buf_begin_cpu_access,
+400:drivers/dma-buf/heaps/system_heap.c:371:	.end_cpu_access = system_heap_dma_buf_end_cpu_access,
+401:drivers/dma-buf/heaps/system_heap.c:375:	.release = system_heap_dma_buf_release,
+402:drivers/dma-buf/heaps/system_heap.c:401:static struct dma_buf *system_heap_allocate(struct dma_heap *heap,
+403:drivers/dma-buf/heaps/system_heap.c:412:	struct dma_buf *dmabuf;
+404:drivers/dma-buf/heaps/system_heap.c:476:	dmabuf = dma_buf_export(&exp_info);
+405:drivers/dma-buf/udmabuf.c:94:static int mmap_udmabuf(struct dma_buf *buf, struct vm_area_struct *vma)
+406:drivers/dma-buf/udmabuf.c:107:static int vmap_udmabuf(struct dma_buf *buf, struct iosys_map *map)
+407:drivers/dma-buf/udmabuf.c:122:static void vunmap_udmabuf(struct dma_buf *buf, struct iosys_map *map)
+408:drivers/dma-buf/udmabuf.c:131:static struct sg_table *get_sg_table(struct device *dev, struct dma_buf *buf,
+409:drivers/dma-buf/udmabuf.c:148:	ret = dma_map_sgtable(dev, sg, direction, DMA_ATTR_SKIP_CPU_SYNC);
+411:drivers/dma-buf/udmabuf.c:168:static struct sg_table *map_udmabuf(struct dma_buf_attachment *at,
+412:drivers/dma-buf/udmabuf.c:174:static void unmap_udmabuf(struct dma_buf_attachment *at,
+413:drivers/dma-buf/udmabuf.c:210:static void release_udmabuf(struct dma_buf *buf)
+414:drivers/dma-buf/udmabuf.c:222:static int begin_cpu_udmabuf(struct dma_buf *buf,
+415:drivers/dma-buf/udmabuf.c:241:	dma_sync_sgtable_for_cpu(dev, ubuf->sg, direction);
+416:drivers/dma-buf/udmabuf.c:245:static int end_cpu_udmabuf(struct dma_buf *buf,
+417:drivers/dma-buf/udmabuf.c:254:	dma_sync_sgtable_for_device(dev, ubuf->sg, direction);
+418:drivers/dma-buf/udmabuf.c:258:static const struct dma_buf_ops udmabuf_ops = {
+419:drivers/dma-buf/udmabuf.c:259:	.map_dma_buf	   = map_udmabuf,
+420:drivers/dma-buf/udmabuf.c:260:	.unmap_dma_buf	   = unmap_udmabuf,
+421:drivers/dma-buf/udmabuf.c:290:static struct dma_buf *export_udmabuf(struct udmabuf *ubuf,
+422:drivers/dma-buf/udmabuf.c:301:	return dma_buf_export(&exp_info);
+423:drivers/dma-buf/udmabuf.c:358:	struct dma_buf *dmabuf;
+424:drivers/dma-buf/udmabuf.c:430:	 * If the following dma_buf_fd() fails, dma_buf_put() cleans up both the
+425:drivers/dma-buf/udmabuf.c:434:	ret = dma_buf_fd(dmabuf, flags);
+426:drivers/dma-buf/udmabuf.c:436:		dma_buf_put(dmabuf);
+456:drivers/dma/altera-msgdma.c:655: * msgdma_alloc_chan_resources - Allocate channel resources
+457:drivers/dma/altera-msgdma.c:660:static int msgdma_alloc_chan_resources(struct dma_chan *dchan)
+459:drivers/dma/altera-msgdma.c:892:	dma_dev->device_alloc_chan_resources = msgdma_alloc_chan_resources;
+480:drivers/dma/amd/ptdma/ptdma-dev.c:207:	cmd_q->qbase = dma_alloc_coherent(dev, cmd_q->qsize,
+507:drivers/dma/amd/qdma/qdma.c:435:static int qdma_alloc_queues(struct qdma_device *qdev,
+509:drivers/dma/amd/qdma/qdma.c:522:	ret = qdma_alloc_queues(qdev, DMA_MEM_TO_DEV);
+510:drivers/dma/amd/qdma/qdma.c:528:	ret = qdma_alloc_queues(qdev, DMA_DEV_TO_MEM);
+514:drivers/dma/amd/qdma/qdma.c:555: * qdma_alloc_queue_resources() - Allocate queue resources
+515:drivers/dma/amd/qdma/qdma.c:558:static int qdma_alloc_queue_resources(struct dma_chan *chan)
+516:drivers/dma/amd/qdma/qdma.c:573:	queue->desc_base = dma_alloc_coherent(pdata->dma_dev, size,
+522:drivers/dma/amd/qdma/qdma.c:1106:	qdev->dma_dev.device_alloc_chan_resources = qdma_alloc_queue_resources;
+563:drivers/dma/at_hdmac.c:1196:		goto err_free_dma_buf;
+564:drivers/dma/at_hdmac.c:1234:err_free_dma_buf:
+599:drivers/dma/at_xdmac.c:2215:			 * suspend state of channels set though dmaengine API.
+614:drivers/dma/bcm-sba-raid.c:1469:	sba->resp_base = dma_alloc_coherent(sba->mbox_dev,
+615:drivers/dma/bcm-sba-raid.c:1475:	sba->cmds_base = dma_alloc_coherent(sba->mbox_dev,
+629:drivers/dma/bcm2835-dma.c:483:static int bcm2835_dma_alloc_chan_resources(struct dma_chan *chan)
+637:drivers/dma/bcm2835-dma.c:918:	od->ddev.device_alloc_chan_resources = bcm2835_dma_alloc_chan_resources;
+639:drivers/dma/bcm2835-dma.c:939:	od->zero_page = dma_map_page_attrs(od->ddev.dev, ZERO_PAGE(0), 0,
+657:drivers/dma/dma-jz4780.c:759:static int jz4780_dma_alloc_chan_resources(struct dma_chan *chan)
+660:drivers/dma/dma-jz4780.c:928:	dd->device_alloc_chan_resources = jz4780_dma_alloc_chan_resources;
+687:drivers/dma/dmaengine.c:533:enum dma_status dma_sync_wait(struct dma_chan *chan, dma_cookie_t cookie)
+688:drivers/dma/dmaengine.c:536:	unsigned long dma_sync_wait_timeout = jiffies + msecs_to_jiffies(5000);
+691:drivers/dma/dmaengine.c:541:		if (time_after_eq(jiffies, dma_sync_wait_timeout)) {
+692:drivers/dma/dmaengine.c:552:EXPORT_SYMBOL(dma_sync_wait);
+707:drivers/dma/dmaengine.c:952: * devm_dma_request_chan - try to allocate an exclusive slave channel
+708:drivers/dma/dmaengine.c:961:struct dma_chan *devm_dma_request_chan(struct device *dev, const char *name)
+710:drivers/dma/dmaengine.c:970:	ret = devm_add_action_or_reset(dev, dmaenginem_release_channel, chan);
+711:drivers/dma/dmaengine.c:976:EXPORT_SYMBOL_GPL(devm_dma_request_chan);
+748:drivers/dma/dmaengine.c:1361:	return devm_add_action_or_reset(device->dev, dmaenginem_async_device_unregister, device);
+783:drivers/dma/dmaengine.c:1584:	unsigned long dma_sync_wait_timeout = jiffies + msecs_to_jiffies(5000);
+784:drivers/dma/dmaengine.c:1590:		if (time_after_eq(jiffies, dma_sync_wait_timeout)) {
+785:drivers/dma/dmaengine.c:1598:	return dma_sync_wait(tx->chan, tx->cookie);
+821:drivers/dma/dmatest.c:766:			um->addr[i] = dma_map_page(dma_dev, pg, pg_off,
+822:drivers/dma/dmatest.c:784:			dsts[i] = dma_map_page(dma_dev, pg, pg_off, um->len,
+823:drivers/dma/dmatest.c:839:			status = dma_sync_wait(chan, cookie);
+842:drivers/dma/dw-edma/dw-edma-core.c:50:dw_edma_alloc_desc(struct dw_edma_chan *chan, size_t nburst)
+844:drivers/dma/dw-edma/dw-edma-core.c:459:	desc = dw_edma_alloc_desc(chan, cnt);
+852:drivers/dma/dw-edma/dw-edma-core.c:859:static int dw_edma_alloc_chan_resources(struct dma_chan *dchan)
+854:drivers/dma/dw-edma/dw-edma-core.c:1008:	dma->device_alloc_chan_resources = dw_edma_alloc_chan_resources;
+858:drivers/dma/dw-edma/dw-edma-pcie.c:73:	enum dw_edma_map_format		mf;
+892:drivers/dma/ep93xx_dma.c:916: * ep93xx_dma_alloc_chan_resources - allocate resources for the channel
+893:drivers/dma/ep93xx_dma.c:923:static int ep93xx_dma_alloc_chan_resources(struct dma_chan *chan)
+903:drivers/dma/ep93xx_dma.c:1518:	dma_dev->device_alloc_chan_resources = ep93xx_dma_alloc_chan_resources;
+908:drivers/dma/fsl-dpaa2-qdma/dpaa2-qdma.c:29:static int dpaa2_qdma_alloc_chan_resources(struct dma_chan *chan)
+915:drivers/dma/fsl-dpaa2-qdma/dpaa2-qdma.c:735:		dpaa2_qdma_alloc_chan_resources;
+922:drivers/dma/fsl-edma-common.c:324:	fsl_chan->dma_dev_addr = dma_map_resource(dev, addr, size, dma_dir, 0);
+923:drivers/dma/fsl-edma-common.c:562:static struct fsl_edma_desc *fsl_edma_alloc_desc(struct fsl_edma_chan *fsl_chan,
+925:drivers/dma/fsl-edma-common.c:597:	dma_addr_t dma_buf_next;
+926:drivers/dma/fsl-edma-common.c:611:	fsl_desc = fsl_edma_alloc_desc(fsl_chan, sg_len);
+927:drivers/dma/fsl-edma-common.c:617:	dma_buf_next = dma_addr;
+928:drivers/dma/fsl-edma-common.c:639:		if (dma_buf_next >= dma_addr + buf_len)
+929:drivers/dma/fsl-edma-common.c:640:			dma_buf_next = dma_addr;
+930:drivers/dma/fsl-edma-common.c:646:			src_addr = dma_buf_next;
+931:drivers/dma/fsl-edma-common.c:654:			dst_addr = dma_buf_next;
+932:drivers/dma/fsl-edma-common.c:670:		dma_buf_next += period_len;
+934:drivers/dma/fsl-edma-common.c:695:	fsl_desc = fsl_edma_alloc_desc(fsl_chan, sg_len);
+936:drivers/dma/fsl-edma-common.c:790:	fsl_desc = fsl_edma_alloc_desc(fsl_chan, 1);
+937:drivers/dma/fsl-edma-common.c:842:int fsl_edma_alloc_chan_resources(struct dma_chan *chan)
+943:drivers/dma/fsl-edma-common.h:508:int fsl_edma_alloc_chan_resources(struct dma_chan *chan);
+947:drivers/dma/fsl-edma-main.c:842:		= fsl_edma_alloc_chan_resources;
+951:drivers/dma/fsl-qdma.c:486:*fsl_qdma_alloc_queue_resources(struct platform_device *pdev,
+954:drivers/dma/fsl-qdma.c:1069:static int fsl_qdma_alloc_chan_resources(struct dma_chan *chan)
+955:drivers/dma/fsl-qdma.c:1194:	fsl_qdma->queue = fsl_qdma_alloc_queue_resources(pdev, fsl_qdma);
+958:drivers/dma/fsl-qdma.c:1221:		fsl_qdma_alloc_chan_resources;
+982:drivers/dma/fsldma.c:454: * fsl_dma_alloc_descriptor - Allocate descriptor from channel's DMA pool.
+983:drivers/dma/fsldma.c:459:static struct fsl_desc_sw *fsl_dma_alloc_descriptor(struct fsldma_chan *chan)
+988:drivers/dma/fsldma.c:683: * fsl_dma_alloc_chan_resources - Allocate resources for DMA channel.
+989:drivers/dma/fsldma.c:690:static int fsl_dma_alloc_chan_resources(struct dma_chan *dchan)
+1001:drivers/dma/fsldma.c:779:		new = fsl_dma_alloc_descriptor(chan);
+1007:drivers/dma/fsldma.c:1245:	fdev->common.device_alloc_chan_resources = fsl_dma_alloc_chan_resources;
+1018:drivers/dma/hisi_dma.c:583:static int hisi_dma_alloc_qps_mem(struct hisi_dma_dev *hdma_dev)
+1019:drivers/dma/hisi_dma.c:778:	ret = hisi_dma_alloc_qps_mem(hdma_dev);
+1024:drivers/dma/hsu/hsu.c:244:static struct hsu_dma_desc *hsu_dma_alloc_desc(unsigned int nents)
+1026:drivers/dma/hsu/hsu.c:279:	desc = hsu_dma_alloc_desc(sg_len);
+1046:drivers/dma/idxd/device.c:126:	wq->compls = dma_alloc_coherent(dev, wq->compls_size, &wq->compls_addr, GFP_KERNEL);
+1049:drivers/dma/idxd/device.c:785:	 * Address needs to be page aligned. However, dma_alloc_coherent() provides
+1050:drivers/dma/idxd/device.c:788:	addr = dma_alloc_coherent(dev, size, &dma_addr, GFP_KERNEL);
+1060:drivers/dma/idxd/dma.c:135:static int idxd_dma_alloc_chan_resources(struct dma_chan *chan)
+1063:drivers/dma/idxd/dma.c:241:	dma->device_alloc_chan_resources = idxd_dma_alloc_chan_resources;
+1073:drivers/dma/idxd/dma.c:378:	.probe = idxd_dmaengine_drv_probe,
+1074:drivers/dma/idxd/dma.c:379:	.remove = idxd_dmaengine_drv_remove,
+
+--- pinctrl-sleep.high-signal.txt ---
+2:PATTERN: pinctrl-names|pinctrl-[0-9]+|pinctrl_pm_select_sleep_state|pinctrl_pm_select_default_state|PIN_CONFIG|sleep.*state|state.*sleep|suspend|resume|pm_runtime
+5:drivers/gpio/Kconfig:1088:	  the Intel SCH suspend power supply. These GPIOs remain
+6:drivers/gpio/Kconfig:1089:	  active during S3. The suspend-powered GPIOs can be used to wake the
+7:drivers/gpio/Kconfig:1093:	  core power rail and 9 from suspend power supply.
+8:drivers/gpio/Kconfig:1097:	  suspend power supply.
+9:drivers/gpio/Kconfig:1100:	  power well and 6 from the suspend power well.
+18:drivers/gpio/gpio-arizona.c:42:		pm_runtime_put_autosuspend(chip->parent);
+20:drivers/gpio/gpio-arizona.c:64:			dev_err(chip->parent, "Failed to resume: %d\n", ret);
+21:drivers/gpio/gpio-arizona.c:65:			pm_runtime_put_autosuspend(chip->parent);
+22:drivers/gpio/gpio-arizona.c:74:			pm_runtime_put_autosuspend(chip->parent);
+23:drivers/gpio/gpio-arizona.c:80:			pm_runtime_put_autosuspend(chip->parent);
+24:drivers/gpio/gpio-arizona.c:84:		pm_runtime_put_autosuspend(chip->parent);
+26:drivers/gpio/gpio-arizona.c:109:			dev_err(chip->parent, "Failed to resume: %d\n", ret);
+28:drivers/gpio/gpio-arizona.c:121:		pm_runtime_put_autosuspend(chip->parent);
+47:drivers/gpio/gpio-brcmstb.c:57:	bool suspended;
+48:drivers/gpio/gpio-brcmstb.c:265:	 * Do not do anything specific for now, suspend/resume callbacks will
+49:drivers/gpio/gpio-brcmstb.c:297:		if (priv->suspended && bank->wake_active & status) {
+50:drivers/gpio/gpio-brcmstb.c:298:			priv->suspended = false;
+51:drivers/gpio/gpio-brcmstb.c:572:static int brcmstb_gpio_suspend(struct device *dev)
+52:drivers/gpio/gpio-brcmstb.c:577:		priv->suspended = true;
+53:drivers/gpio/gpio-brcmstb.c:582:static int brcmstb_gpio_suspend_noirq(struct device *dev)
+54:drivers/gpio/gpio-brcmstb.c:586:	/* Catch any wakeup sources occurring between suspend and noirq */
+55:drivers/gpio/gpio-brcmstb.c:587:	if (!priv->suspended)
+56:drivers/gpio/gpio-brcmstb.c:601:static int brcmstb_gpio_resume(struct device *dev)
+57:drivers/gpio/gpio-brcmstb.c:609:	priv->suspended = false;
+58:drivers/gpio/gpio-brcmstb.c:621:	.suspend = pm_sleep_ptr(brcmstb_gpio_suspend),
+59:drivers/gpio/gpio-brcmstb.c:622:	.suspend_noirq = pm_sleep_ptr(brcmstb_gpio_suspend_noirq),
+60:drivers/gpio/gpio-brcmstb.c:623:	.resume_noirq = pm_sleep_ptr(brcmstb_gpio_resume),
+61:drivers/gpio/gpio-bt8xx.c:217:static int bt8xxgpio_suspend(struct device *dev)
+62:drivers/gpio/gpio-bt8xx.c:234:static int bt8xxgpio_resume(struct device *dev)
+63:drivers/gpio/gpio-bt8xx.c:251:static DEFINE_SIMPLE_DEV_PM_OPS(bt8xxgpio_pm_ops, bt8xxgpio_suspend, bt8xxgpio_resume);
+67:drivers/gpio/gpio-cs5535.c:62:	 * According to the CS5536 errata (#36), after suspend
+69:drivers/gpio/gpio-davinci.c:455: * NOTE:  for suspend/resume, probably best to make a platform_device with
+70:drivers/gpio/gpio-davinci.c:456: * suspend_late/resume_resume calls hooking into results of the set_wake()
+71:drivers/gpio/gpio-davinci.c:647:static int davinci_gpio_suspend(struct device *dev)
+72:drivers/gpio/gpio-davinci.c:657:static int davinci_gpio_resume(struct device *dev)
+73:drivers/gpio/gpio-davinci.c:667:static DEFINE_SIMPLE_DEV_PM_OPS(davinci_gpio_dev_pm_ops, davinci_gpio_suspend,
+74:drivers/gpio/gpio-davinci.c:668:			 davinci_gpio_resume);
+76:drivers/gpio/gpio-dwapb.c:81:/* Store GPIO context across system-wide suspend/resume transitions */
+78:drivers/gpio/gpio-dwapb.c:776:static int dwapb_gpio_suspend(struct device *dev)
+79:drivers/gpio/gpio-dwapb.c:813:static int dwapb_gpio_suspend_noirq(struct device *dev)
+80:drivers/gpio/gpio-dwapb.c:845:static int dwapb_gpio_resume_noirq(struct device *dev)
+81:drivers/gpio/gpio-dwapb.c:860:static int dwapb_gpio_resume(struct device *dev)
+82:drivers/gpio/gpio-dwapb.c:900:	SYSTEM_SLEEP_PM_OPS(dwapb_gpio_suspend, dwapb_gpio_resume)
+83:drivers/gpio/gpio-dwapb.c:901:	NOIRQ_SYSTEM_SLEEP_PM_OPS(dwapb_gpio_suspend_noirq,
+84:drivers/gpio/gpio-dwapb.c:902:				  dwapb_gpio_resume_noirq)
+91:drivers/gpio/gpio-fxl6408.c:136:static int fxl6408_resume(struct device *dev)
+92:drivers/gpio/gpio-fxl6408.c:144:static DEFINE_SIMPLE_DEV_PM_OPS(fxl6408_pm_ops, NULL, fxl6408_resume);
+93:drivers/gpio/gpio-graniterapids.c:57: * @pad_backup: backup of the register state for suspend
+94:drivers/gpio/gpio-graniterapids.c:368:static int gnr_gpio_suspend(struct device *dev)
+95:drivers/gpio/gpio-graniterapids.c:381:static int gnr_gpio_resume(struct device *dev)
+96:drivers/gpio/gpio-graniterapids.c:394:static DEFINE_SIMPLE_DEV_PM_OPS(gnr_gpio_pm_ops, gnr_gpio_suspend, gnr_gpio_resume);
+98:drivers/gpio/gpio-htc-egpio.c:366:static int egpio_suspend(struct device *dev)
+99:drivers/gpio/gpio-htc-egpio.c:375:static int egpio_resume(struct device *dev)
+100:drivers/gpio/gpio-htc-egpio.c:383:	   the CPLD was powered off during suspend */
+101:drivers/gpio/gpio-htc-egpio.c:388:static DEFINE_SIMPLE_DEV_PM_OPS(egpio_pm_ops, egpio_suspend, egpio_resume);
+139:drivers/gpio/gpio-ml-ioh.c:72: *				when suspend.
+140:drivers/gpio/gpio-ml-ioh.c:487:static int ioh_gpio_suspend(struct device *dev)
+141:drivers/gpio/gpio-ml-ioh.c:499:static int ioh_gpio_resume(struct device *dev)
+142:drivers/gpio/gpio-ml-ioh.c:513:static DEFINE_SIMPLE_DEV_PM_OPS(ioh_gpio_pm_ops, ioh_gpio_suspend, ioh_gpio_resume);
+143:drivers/gpio/gpio-mlxbf.c:96:static int mlxbf_gpio_suspend(struct platform_device *pdev, pm_message_t state)
+144:drivers/gpio/gpio-mlxbf.c:115:static int mlxbf_gpio_resume(struct platform_device *pdev)
+145:drivers/gpio/gpio-mlxbf.c:148:	.suspend  = mlxbf_gpio_suspend,
+146:drivers/gpio/gpio-mlxbf.c:149:	.resume   = mlxbf_gpio_resume,
+147:drivers/gpio/gpio-mlxbf2.c:426:static int mlxbf2_gpio_suspend(struct device *dev)
+148:drivers/gpio/gpio-mlxbf2.c:438:static int mlxbf2_gpio_resume(struct device *dev)
+149:drivers/gpio/gpio-mlxbf2.c:449:static DEFINE_SIMPLE_DEV_PM_OPS(mlxbf2_pm_ops, mlxbf2_gpio_suspend, mlxbf2_gpio_resume);
+153:drivers/gpio/gpio-mpc8xxx.c:463:static int mpc8xxx_suspend(struct device *dev)
+154:drivers/gpio/gpio-mpc8xxx.c:473:static int mpc8xxx_resume(struct device *dev)
+155:drivers/gpio/gpio-mpc8xxx.c:484:				 mpc8xxx_suspend, mpc8xxx_resume, NULL);
+156:drivers/gpio/gpio-msc313.c:26: * gpio state when resuming from suspend to memory.
+157:drivers/gpio/gpio-msc313.c:694: * SoC goes into suspend to memory mode so we need to save some
+158:drivers/gpio/gpio-msc313.c:695: * of the register bits before suspending and put it back when resuming
+159:drivers/gpio/gpio-msc313.c:697:static int msc313_gpio_suspend(struct device *dev)
+160:drivers/gpio/gpio-msc313.c:708:static int msc313_gpio_resume(struct device *dev)
+161:drivers/gpio/gpio-msc313.c:719:static DEFINE_SIMPLE_DEV_PM_OPS(msc313_gpio_ops, msc313_gpio_suspend, msc313_gpio_resume);
+162:drivers/gpio/gpio-mvebu.c:107:	/* Used to preserve GPIO/PWM registers across suspend/resume */
+163:drivers/gpio/gpio-mvebu.c:126:	/* Used to preserve GPIO registers across suspend/resume */
+164:drivers/gpio/gpio-mvebu.c:784:static void __maybe_unused mvebu_pwm_suspend(struct mvebu_gpio_chip *mvchip)
+165:drivers/gpio/gpio-mvebu.c:796:static void __maybe_unused mvebu_pwm_resume(struct mvebu_gpio_chip *mvchip)
+166:drivers/gpio/gpio-mvebu.c:982:static int mvebu_gpio_suspend(struct platform_device *pdev, pm_message_t state)
+167:drivers/gpio/gpio-mvebu.c:1029:		mvebu_pwm_suspend(mvchip);
+168:drivers/gpio/gpio-mvebu.c:1034:static int mvebu_gpio_resume(struct platform_device *pdev)
+169:drivers/gpio/gpio-mvebu.c:1102:		mvebu_pwm_resume(mvchip);
+170:drivers/gpio/gpio-mvebu.c:1363:	.suspend        = mvebu_gpio_suspend,
+171:drivers/gpio/gpio-mvebu.c:1364:	.resume         = mvebu_gpio_resume,
+173:drivers/gpio/gpio-mxc.c:315: * wake-up enabled. When system is suspended, only selected GPIO interrupts
+174:drivers/gpio/gpio-mxc.c:389:	return pm_runtime_resume_and_get(chip->parent);
+176:drivers/gpio/gpio-mxc.c:458:	pm_runtime_get_noresume(&pdev->dev);
+179:drivers/gpio/gpio-mxc.c:529:	pm_runtime_put_autosuspend(&pdev->dev);
+182:drivers/gpio/gpio-mxc.c:622:static int mxc_gpio_runtime_suspend(struct device *dev)
+183:drivers/gpio/gpio-mxc.c:633:static int mxc_gpio_runtime_resume(struct device *dev)
+184:drivers/gpio/gpio-mxc.c:650:static int mxc_gpio_noirq_suspend(struct device *dev)
+185:drivers/gpio/gpio-mxc.c:661:static int mxc_gpio_noirq_resume(struct device *dev)
+186:drivers/gpio/gpio-mxc.c:674:	NOIRQ_SYSTEM_SLEEP_PM_OPS(mxc_gpio_noirq_suspend, mxc_gpio_noirq_resume)
+187:drivers/gpio/gpio-mxc.c:675:	RUNTIME_PM_OPS(mxc_gpio_runtime_suspend, mxc_gpio_runtime_resume, NULL)
+188:drivers/gpio/gpio-mxc.c:678:static int mxc_gpio_syscore_suspend(void *data)
+189:drivers/gpio/gpio-mxc.c:695:static void mxc_gpio_syscore_resume(void *data)
+190:drivers/gpio/gpio-mxc.c:713:	.suspend = mxc_gpio_syscore_suspend,
+191:drivers/gpio/gpio-mxc.c:714:	.resume = mxc_gpio_syscore_resume,
+192:drivers/gpio/gpio-mxs.c:168: * wake-up enabled. When system is suspended, only selected GPIO interrupts
+196:drivers/gpio/gpio-omap.c:64:	unsigned int is_suspended:1;
+197:drivers/gpio/gpio-omap.c:65:	unsigned int needs_resume:1;
+198:drivers/gpio/gpio-omap.c:310:		 * after resume if the input level changes
+200:drivers/gpio/gpio-omap.c:572:		      "gpio irq%i while runtime suspended?\n", irq))
+203:drivers/gpio/gpio-omap.c:749:static int omap_mpuio_suspend_noirq(struct device *dev)
+204:drivers/gpio/gpio-omap.c:763:static int omap_mpuio_resume_noirq(struct device *dev)
+205:drivers/gpio/gpio-omap.c:778:	.suspend_noirq = omap_mpuio_suspend_noirq,
+206:drivers/gpio/gpio-omap.c:779:	.resume_noirq = omap_mpuio_resume_noirq,
+213:drivers/gpio/gpio-omap.c:1194:	 * On the first resume during the probe, the context has not
+214:drivers/gpio/gpio-omap.c:1289:	if (bank->is_suspended)
+221:drivers/gpio/gpio-omap.c:1508:static int omap_gpio_runtime_suspend(struct device *dev)
+222:drivers/gpio/gpio-omap.c:1515:	bank->is_suspended = true;
+223:drivers/gpio/gpio-omap.c:1521:static int omap_gpio_runtime_resume(struct device *dev)
+224:drivers/gpio/gpio-omap.c:1528:	bank->is_suspended = false;
+225:drivers/gpio/gpio-omap.c:1534:static int omap_gpio_suspend(struct device *dev)
+226:drivers/gpio/gpio-omap.c:1538:	if (bank->is_suspended)
+227:drivers/gpio/gpio-omap.c:1541:	bank->needs_resume = 1;
+228:drivers/gpio/gpio-omap.c:1543:	return omap_gpio_runtime_suspend(dev);
+229:drivers/gpio/gpio-omap.c:1546:static int omap_gpio_resume(struct device *dev)
+230:drivers/gpio/gpio-omap.c:1550:	if (!bank->needs_resume)
+231:drivers/gpio/gpio-omap.c:1553:	bank->needs_resume = 0;
+232:drivers/gpio/gpio-omap.c:1555:	return omap_gpio_runtime_resume(dev);
+233:drivers/gpio/gpio-omap.c:1559:	RUNTIME_PM_OPS(omap_gpio_runtime_suspend, omap_gpio_runtime_resume, NULL)
+234:drivers/gpio/gpio-omap.c:1560:	LATE_SYSTEM_SLEEP_PM_OPS(omap_gpio_suspend, omap_gpio_resume)
+242:drivers/gpio/gpio-pca953x.c:1407:static int pca953x_suspend(struct device *dev)
+243:drivers/gpio/gpio-pca953x.c:1421:static int pca953x_resume(struct device *dev)
+244:drivers/gpio/gpio-pca953x.c:1441:static DEFINE_SIMPLE_DEV_PM_OPS(pca953x_pm_ops, pca953x_suspend, pca953x_resume);
+245:drivers/gpio/gpio-pch.c:86: *				when suspend.
+246:drivers/gpio/gpio-pch.c:405:static int pch_gpio_suspend(struct device *dev)
+247:drivers/gpio/gpio-pch.c:417:static int pch_gpio_resume(struct device *dev)
+248:drivers/gpio/gpio-pch.c:431:static DEFINE_SIMPLE_DEV_PM_OPS(pch_gpio_pm_ops, pch_gpio_suspend, pch_gpio_resume);
+249:drivers/gpio/gpio-pl061.c:365:static int pl061_suspend(struct device *dev)
+250:drivers/gpio/gpio-pl061.c:386:static int pl061_resume(struct device *dev)
+251:drivers/gpio/gpio-pl061.c:408:static DEFINE_SIMPLE_DEV_PM_OPS(pl061_dev_pm_ops, pl061_suspend, pl061_resume);
+253:drivers/gpio/gpio-pxa.c:750:static int pxa_gpio_suspend(void *data)
+254:drivers/gpio/gpio-pxa.c:771:static void pxa_gpio_resume(void *data)
+255:drivers/gpio/gpio-pxa.c:791:#define pxa_gpio_suspend	NULL
+256:drivers/gpio/gpio-pxa.c:792:#define pxa_gpio_resume		NULL
+257:drivers/gpio/gpio-pxa.c:796:	.suspend	= pxa_gpio_suspend,
+258:drivers/gpio/gpio-pxa.c:797:	.resume		= pxa_gpio_resume,
+269:drivers/gpio/gpio-rcar.c:594:static int gpio_rcar_suspend(struct device *dev)
+270:drivers/gpio/gpio-rcar.c:613:static int gpio_rcar_resume(struct device *dev)
+271:drivers/gpio/gpio-rcar.c:653:static DEFINE_SIMPLE_DEV_PM_OPS(gpio_rcar_pm_ops, gpio_rcar_suspend,
+272:drivers/gpio/gpio-rcar.c:654:				gpio_rcar_resume);
+273:drivers/gpio/gpio-reg.c:185:int gpio_reg_resume(struct gpio_chip *gc)
+275:drivers/gpio/gpio-rockchip.c:486:static void rockchip_irq_suspend(struct irq_data *d)
+276:drivers/gpio/gpio-rockchip.c:495:static void rockchip_irq_resume(struct irq_data *d)
+277:drivers/gpio/gpio-rockchip.c:554:	gc->chip_types[0].chip.irq_suspend = rockchip_irq_suspend;
+278:drivers/gpio/gpio-rockchip.c:555:	gc->chip_types[0].chip.irq_resume = rockchip_irq_resume;
+286:drivers/gpio/gpio-rtd1625.c:624:static int rtd1625_gpio_suspend(struct device *dev)
+287:drivers/gpio/gpio-rtd1625.c:640:static int rtd1625_gpio_resume(struct device *dev)
+288:drivers/gpio/gpio-rtd1625.c:656:static DEFINE_NOIRQ_DEV_PM_OPS(rtd1625_gpio_pm_ops, rtd1625_gpio_suspend, rtd1625_gpio_resume);
+289:drivers/gpio/gpio-sa1100.c:264:static int sa1100_gpio_suspend(void *data)
+290:drivers/gpio/gpio-sa1100.c:283:static void sa1100_gpio_resume(void *data)
+291:drivers/gpio/gpio-sa1100.c:289:	.suspend	= sa1100_gpio_suspend,
+292:drivers/gpio/gpio-sa1100.c:290:	.resume		= sa1100_gpio_resume,
+293:drivers/gpio/gpio-sch.c:43:	unsigned short resume_base;
+294:drivers/gpio/gpio-sch.c:55:	if (gpio >= sch->resume_base) {
+295:drivers/gpio/gpio-sch.c:56:		gpio -= sch->resume_base;
+296:drivers/gpio/gpio-sch.c:65:	if (gpio >= sch->resume_base)
+297:drivers/gpio/gpio-sch.c:66:		gpio -= sch->resume_base;
+298:drivers/gpio/gpio-sch.c:265:	unsigned long core_status, resume_status;
+299:drivers/gpio/gpio-sch.c:274:	resume_status = ioread32(sch->regs + RESUME_BANK_OFFSET + GTS);
+300:drivers/gpio/gpio-sch.c:278:	pending = (resume_status << sch->resume_base) | core_status;
+301:drivers/gpio/gpio-sch.c:353:		sch->resume_base = 10;
+302:drivers/gpio/gpio-sch.c:365:		 * Enable SUS_GPIO3 resume powered gpio explicitly
+303:drivers/gpio/gpio-sch.c:371:		sch->resume_base = 5;
+304:drivers/gpio/gpio-sch.c:376:		sch->resume_base = 21;
+305:drivers/gpio/gpio-sch.c:381:		sch->resume_base = 2;
+310:drivers/gpio/gpio-tangier.c:46: * struct tng_gpio_context - Context to be saved during suspend-resume
+315:drivers/gpio/gpio-tangier.c:466:static int tng_gpio_suspend(struct device *dev)
+316:drivers/gpio/gpio-tangier.c:489:static int tng_gpio_resume(struct device *dev)
+317:drivers/gpio/gpio-tangier.c:512:EXPORT_NS_GPL_SIMPLE_DEV_PM_OPS(tng_gpio_pm_ops, tng_gpio_suspend, tng_gpio_resume, GPIO_TANGIER);
+318:drivers/gpio/gpio-tangier.h:96: * @ctx: Context to be saved during suspend-resume
+323:drivers/gpio/gpio-tegra.c:449:static int tegra_gpio_resume(struct device *dev)
+324:drivers/gpio/gpio-tegra.c:484:static int tegra_gpio_suspend(struct device *dev)
+325:drivers/gpio/gpio-tegra.c:668:	SET_NOIRQ_SYSTEM_SLEEP_PM_OPS(tegra_gpio_suspend, tegra_gpio_resume)
+334:drivers/gpio/gpio-tqmx86.c:282:static int tqmx86_gpio_runtime_suspend(struct device *dev)
+335:drivers/gpio/gpio-tqmx86.c:287:static int tqmx86_gpio_runtime_resume(struct device *dev)
+336:drivers/gpio/gpio-tqmx86.c:293:	RUNTIME_PM_OPS(tqmx86_gpio_runtime_suspend, tqmx86_gpio_runtime_resume, NULL)
+339:drivers/gpio/gpio-uniphier.c:429:static int uniphier_gpio_suspend(struct device *dev)
+340:drivers/gpio/gpio-uniphier.c:451:static int uniphier_gpio_resume(struct device *dev)
+341:drivers/gpio/gpio-uniphier.c:476:	LATE_SYSTEM_SLEEP_PM_OPS(uniphier_gpio_suspend, uniphier_gpio_resume)
+356:drivers/gpio/gpio-xgene.c:133:static int xgene_gpio_suspend(struct device *dev)
+357:drivers/gpio/gpio-xgene.c:146:static int xgene_gpio_resume(struct device *dev)
+358:drivers/gpio/gpio-xgene.c:159:static DEFINE_SIMPLE_DEV_PM_OPS(xgene_gpio_pm, xgene_gpio_suspend, xgene_gpio_resume);
+363:drivers/gpio/gpio-xilinx.c:289:static int xgpio_suspend(struct device *dev)
+364:drivers/gpio/gpio-xilinx.c:296:		return pm_runtime_force_suspend(dev);
+365:drivers/gpio/gpio-xilinx.c:300:		return pm_runtime_force_suspend(dev);
+369:drivers/gpio/gpio-xilinx.c:330:static int xgpio_resume(struct device *dev)
+370:drivers/gpio/gpio-xilinx.c:337:		return pm_runtime_force_resume(dev);
+371:drivers/gpio/gpio-xilinx.c:341:		return pm_runtime_force_resume(dev);
+372:drivers/gpio/gpio-xilinx.c:346:static int xgpio_runtime_suspend(struct device *dev)
+373:drivers/gpio/gpio-xilinx.c:355:static int xgpio_runtime_resume(struct device *dev)
+374:drivers/gpio/gpio-xilinx.c:363:	SYSTEM_SLEEP_PM_OPS(xgpio_suspend, xgpio_resume)
+375:drivers/gpio/gpio-xilinx.c:364:	RUNTIME_PM_OPS(xgpio_runtime_suspend, xgpio_runtime_resume, NULL)
+376:drivers/gpio/gpio-xilinx.c:621:	pm_runtime_get_noresume(dev);
+383:drivers/gpio/gpio-zynq.c:586:	ret = pm_runtime_resume_and_get(chip->parent);
+385:drivers/gpio/gpio-zynq.c:739:static int zynq_gpio_suspend(struct device *dev)
+386:drivers/gpio/gpio-zynq.c:754:		return pm_runtime_force_suspend(dev);
+387:drivers/gpio/gpio-zynq.c:760:static int zynq_gpio_resume(struct device *dev)
+388:drivers/gpio/gpio-zynq.c:775:		ret = pm_runtime_force_resume(dev);
+389:drivers/gpio/gpio-zynq.c:783:static int zynq_gpio_runtime_suspend(struct device *dev)
+390:drivers/gpio/gpio-zynq.c:792:static int zynq_gpio_runtime_resume(struct device *dev)
+391:drivers/gpio/gpio-zynq.c:801:	return pm_runtime_resume_and_get(chip->parent);
+393:drivers/gpio/gpio-zynq.c:810:	SYSTEM_SLEEP_PM_OPS(zynq_gpio_suspend, zynq_gpio_resume)
+394:drivers/gpio/gpio-zynq.c:811:	RUNTIME_PM_OPS(zynq_gpio_runtime_suspend, zynq_gpio_runtime_resume, NULL)
+397:drivers/gpio/gpio-zynq.c:954:	ret = pm_runtime_resume_and_get(&pdev->dev);
+410:drivers/gpio/gpiolib-acpi-core.c:1080:			/* avoid suspend issues with GPIOs when systems are using S3 */
+411:drivers/gpio/gpiolib-acpi-quirks.c:188:		 * When suspending by closing the LID, the power to the USB
+412:drivers/gpio/gpiolib-acpi-quirks.c:194:		 * alternative is suspend simply not working, which is worse.
+433:drivers/gpio/gpiolib.c:3356: * gpiod_set_transitory - Lose or retain GPIO state on suspend or reset
+434:drivers/gpio/gpiolib.c:3358: * @transitory: True to lose state on suspend or reset, false for persistence
+863:drivers/pinctrl/cirrus/pinctrl-cs42l43.c:232:	ret = pm_runtime_resume_and_get(priv->dev);
+864:drivers/pinctrl/cirrus/pinctrl-cs42l43.c:234:		dev_err(priv->dev, "Failed to resume for direction: %d\n", ret);
+870:drivers/pinctrl/cirrus/pinctrl-cs42l43.c:469:	ret = pm_runtime_resume_and_get(priv->dev);
+871:drivers/pinctrl/cirrus/pinctrl-cs42l43.c:471:		dev_err(priv->dev, "Failed to resume for get: %d\n", ret);
+873:drivers/pinctrl/cirrus/pinctrl-cs42l43.c:496:	ret = pm_runtime_resume_and_get(priv->dev);
+912:drivers/pinctrl/cix/pinctrl-sky1.c:511:static int __maybe_unused sky1_pinctrl_suspend(struct device *dev)
+913:drivers/pinctrl/cix/pinctrl-sky1.c:518:static int __maybe_unused sky1_pinctrl_resume(struct device *dev)
+914:drivers/pinctrl/cix/pinctrl-sky1.c:526:	SET_LATE_SYSTEM_SLEEP_PM_OPS(sky1_pinctrl_suspend,
+915:drivers/pinctrl/cix/pinctrl-sky1.c:527:					sky1_pinctrl_resume)
+934:drivers/pinctrl/freescale/pinctrl-imx.c:801:static int imx_pinctrl_suspend(struct device *dev)
+935:drivers/pinctrl/freescale/pinctrl-imx.c:808:static int imx_pinctrl_resume(struct device *dev)
+936:drivers/pinctrl/freescale/pinctrl-imx.c:816:	LATE_SYSTEM_SLEEP_PM_OPS(imx_pinctrl_suspend, imx_pinctrl_resume)
+951:drivers/pinctrl/intel/pinctrl-baytrail.c:1630:static int byt_gpio_suspend(struct device *dev)
+952:drivers/pinctrl/intel/pinctrl-baytrail.c:1662:static int byt_gpio_resume(struct device *dev)
+953:drivers/pinctrl/intel/pinctrl-baytrail.c:1711:	LATE_SYSTEM_SLEEP_PM_OPS(byt_gpio_suspend, byt_gpio_resume)
+968:drivers/pinctrl/intel/pinctrl-cherryview.c:1675:static int chv_pinctrl_suspend_noirq(struct device *dev)
+969:drivers/pinctrl/intel/pinctrl-cherryview.c:1702:static int chv_pinctrl_resume_noirq(struct device *dev)
+970:drivers/pinctrl/intel/pinctrl-cherryview.c:1713:	 * upon exiting suspend.
+971:drivers/pinctrl/intel/pinctrl-cherryview.c:1754:			       chv_pinctrl_suspend_noirq, chv_pinctrl_resume_noirq);
+988:drivers/pinctrl/intel/pinctrl-intel.c:1778:	 * BIOS during resume and those are not always locked down so leave
+989:drivers/pinctrl/intel/pinctrl-intel.c:1791:	 * after suspend, i.e. by an unknown reason the Rx value becomes
+990:drivers/pinctrl/intel/pinctrl-intel.c:1806:static int intel_pinctrl_suspend_noirq(struct device *dev)
+991:drivers/pinctrl/intel/pinctrl-intel.c:1915:static int intel_pinctrl_resume_noirq(struct device *dev)
+992:drivers/pinctrl/intel/pinctrl-intel.c:1961:	NOIRQ_SYSTEM_SLEEP_PM_OPS(intel_pinctrl_suspend_noirq, intel_pinctrl_resume_noirq)
+993:drivers/pinctrl/intel/pinctrl-intel.h:234: * struct intel_pinctrl_context - context to be saved during suspend-resume
+1000:drivers/pinctrl/intel/pinctrl-lynxpoint.c:805:static int lp_gpio_resume(struct device *dev)
+1001:drivers/pinctrl/intel/pinctrl-lynxpoint.c:812:	/* on some hardware suspend clears input sensing, re-enable it here */
+1002:drivers/pinctrl/intel/pinctrl-lynxpoint.c:819:static DEFINE_SIMPLE_DEV_PM_OPS(lp_gpio_pm_ops, NULL, lp_gpio_resume);
+1021:drivers/pinctrl/mediatek/mtk-eint.c:379:				 * interrupt (as would mtk_eint_resume do anyway later
+1022:drivers/pinctrl/mediatek/mtk-eint.c:380:				 * in the resume sequence).
+1023:drivers/pinctrl/mediatek/mtk-eint.c:428:int mtk_eint_do_suspend(struct mtk_eint *eint)
+1024:drivers/pinctrl/mediatek/mtk-eint.c:434:EXPORT_SYMBOL_GPL(mtk_eint_do_suspend);
+1025:drivers/pinctrl/mediatek/mtk-eint.c:436:int mtk_eint_do_resume(struct mtk_eint *eint)
+1026:drivers/pinctrl/mediatek/mtk-eint.c:442:EXPORT_SYMBOL_GPL(mtk_eint_do_resume);
+1027:drivers/pinctrl/mediatek/mtk-eint.h:93:int mtk_eint_do_suspend(struct mtk_eint *eint);
+1028:drivers/pinctrl/mediatek/mtk-eint.h:94:int mtk_eint_do_resume(struct mtk_eint *eint);
+1029:drivers/pinctrl/mediatek/mtk-eint.h:106:static inline int mtk_eint_do_suspend(struct mtk_eint *eint)
+1030:drivers/pinctrl/mediatek/mtk-eint.h:111:static inline int mtk_eint_do_resume(struct mtk_eint *eint)
+1089:drivers/pinctrl/mediatek/pinctrl-mtk-common.c:916:static int mtk_eint_suspend(struct device *device)
+1090:drivers/pinctrl/mediatek/pinctrl-mtk-common.c:920:	return mtk_eint_do_suspend(pctl->eint);
+1091:drivers/pinctrl/mediatek/pinctrl-mtk-common.c:923:static int mtk_eint_resume(struct device *device)
+1092:drivers/pinctrl/mediatek/pinctrl-mtk-common.c:927:	return mtk_eint_do_resume(pctl->eint);
+1093:drivers/pinctrl/mediatek/pinctrl-mtk-common.c:931:	NOIRQ_SYSTEM_SLEEP_PM_OPS(mtk_eint_suspend, mtk_eint_resume)
+1152:drivers/pinctrl/mediatek/pinctrl-paris.c:1088:static int mtk_paris_pinctrl_suspend(struct device *device)
+1153:drivers/pinctrl/mediatek/pinctrl-paris.c:1092:	return mtk_eint_do_suspend(pctl->eint);
+1154:drivers/pinctrl/mediatek/pinctrl-paris.c:1095:static int mtk_paris_pinctrl_resume(struct device *device)
+1155:drivers/pinctrl/mediatek/pinctrl-paris.c:1099:	return mtk_eint_do_resume(pctl->eint);
+1156:drivers/pinctrl/mediatek/pinctrl-paris.c:1103:	NOIRQ_SYSTEM_SLEEP_PM_OPS(mtk_paris_pinctrl_suspend, mtk_paris_pinctrl_resume)
+1217:drivers/pinctrl/mvebu/pinctrl-armada-37xx.c:1018:static int armada_3700_pinctrl_suspend(struct device *dev)
+1218:drivers/pinctrl/mvebu/pinctrl-armada-37xx.c:1040:static int armada_3700_pinctrl_resume(struct device *dev)
+1219:drivers/pinctrl/mvebu/pinctrl-armada-37xx.c:1056:	 * Input levels may change during suspend, which is not monitored at
+1220:drivers/pinctrl/mvebu/pinctrl-armada-37xx.c:1108: * Since pinctrl is an infrastructure module, its resume should be issued prior
+1221:drivers/pinctrl/mvebu/pinctrl-armada-37xx.c:1112:			       armada_3700_pinctrl_suspend, armada_3700_pinctrl_resume);
+1222:drivers/pinctrl/mvebu/pinctrl-armada-xp.c:539:static int armada_xp_pinctrl_suspend(struct platform_device *pdev,
+1223:drivers/pinctrl/mvebu/pinctrl-armada-xp.c:554:static int armada_xp_pinctrl_resume(struct platform_device *pdev)
+1224:drivers/pinctrl/mvebu/pinctrl-armada-xp.c:640:	.suspend = armada_xp_pinctrl_suspend,
+1225:drivers/pinctrl/mvebu/pinctrl-armada-xp.c:641:	.resume = armada_xp_pinctrl_resume,
+1232:drivers/pinctrl/nomadik/pinctrl-nomadik.c:1187:static int nmk_pinctrl_suspend(struct device *dev)
+1233:drivers/pinctrl/nomadik/pinctrl-nomadik.c:1198:static int nmk_pinctrl_resume(struct device *dev)
+1234:drivers/pinctrl/nomadik/pinctrl-nomadik.c:1288:			nmk_pinctrl_suspend,
+1235:drivers/pinctrl/nomadik/pinctrl-nomadik.c:1289:			nmk_pinctrl_resume);
+1260:drivers/pinctrl/nuvoton/pinctrl-ma35.c:1173:int ma35_pinctrl_suspend(struct device *dev)
+1261:drivers/pinctrl/nuvoton/pinctrl-ma35.c:1180:int ma35_pinctrl_resume(struct device *dev)
+1262:drivers/pinctrl/nuvoton/pinctrl-ma35.h:49:int ma35_pinctrl_suspend(struct device *dev);
+1263:drivers/pinctrl/nuvoton/pinctrl-ma35.h:50:int ma35_pinctrl_resume(struct device *dev);
+1264:drivers/pinctrl/nuvoton/pinctrl-ma35d1.c:1820:static DEFINE_NOIRQ_DEV_PM_OPS(ma35_pinctrl_pm_ops, ma35_pinctrl_suspend, ma35_pinctrl_resume);
+1317:drivers/pinctrl/nxp/pinctrl-s32.h:59:int s32_pinctrl_resume(struct device *dev);
+1318:drivers/pinctrl/nxp/pinctrl-s32.h:60:int s32_pinctrl_suspend(struct device *dev);
+1319:drivers/pinctrl/nxp/pinctrl-s32cc.c:88: * struct s32_pinctrl_context - pad config save/restore for suspend/resume
+1324:drivers/pinctrl/nxp/pinctrl-s32cc.c:520:	/* All pins are persistent over suspend */
+1335:drivers/pinctrl/nxp/pinctrl-s32cc.c:705:int s32_pinctrl_suspend(struct device *dev)
+1336:drivers/pinctrl/nxp/pinctrl-s32cc.c:732:int s32_pinctrl_resume(struct device *dev)
+1337:drivers/pinctrl/nxp/pinctrl-s32g2.c:802:	LATE_SYSTEM_SLEEP_PM_OPS(s32_pinctrl_suspend, s32_pinctrl_resume)
+1408:drivers/pinctrl/pinctrl-amd.c:32:#include <linux/suspend.h>
+1409:drivers/pinctrl/pinctrl-amd.c:602:	 * prevent the system from suspending.
+1410:drivers/pinctrl/pinctrl-amd.c:644:			/* caused wake on resume context for shared IRQ */
+1411:drivers/pinctrl/pinctrl-amd.c:674:	/* did not cause wake on resume context for shared IRQ */
+1420:drivers/pinctrl/pinctrl-amd.c:963:static int amd_gpio_suspend_hibernate_common(struct device *dev, bool is_suspend)
+1421:drivers/pinctrl/pinctrl-amd.c:969:	u32 wake_mask = is_suspend ? WAKE_SOURCE_SUSPEND : WAKE_SOURCE_HIBERNATE;
+1422:drivers/pinctrl/pinctrl-amd.c:985:				  pin, is_suspend ? "suspend" : "hibernate");
+1423:drivers/pinctrl/pinctrl-amd.c:989:		 * debounce enabled over suspend has shown issues with a GPIO
+1424:drivers/pinctrl/pinctrl-amd.c:996:				  pin, is_suspend ? "suspend" : "hibernate");
+1425:drivers/pinctrl/pinctrl-amd.c:1005:static int amd_gpio_suspend(struct device *dev)
+1426:drivers/pinctrl/pinctrl-amd.c:1010:	return amd_gpio_suspend_hibernate_common(dev, true);
+1427:drivers/pinctrl/pinctrl-amd.c:1015:	return amd_gpio_suspend_hibernate_common(dev, false);
+1428:drivers/pinctrl/pinctrl-amd.c:1018:static int amd_gpio_resume(struct device *dev)
+1429:drivers/pinctrl/pinctrl-amd.c:1041:	.suspend_late = amd_gpio_suspend,
+1430:drivers/pinctrl/pinctrl-amd.c:1042:	.resume_early = amd_gpio_resume,
+1431:drivers/pinctrl/pinctrl-amd.c:1044:	.thaw_early = amd_gpio_resume,
+1432:drivers/pinctrl/pinctrl-amd.c:1046:	.restore_early = amd_gpio_resume,
+1463:drivers/pinctrl/pinctrl-at91-pio4.c:124: * @pm_suspend_backup: backup/restore register values on suspend/resume
+1464:drivers/pinctrl/pinctrl-at91-pio4.c:146:	} *pm_suspend_backup;
+1486:drivers/pinctrl/pinctrl-at91-pio4.c:994:static int __maybe_unused atmel_pctrl_suspend(struct device *dev)
+1487:drivers/pinctrl/pinctrl-at91-pio4.c:1004:		atmel_pioctrl->pm_suspend_backup[i].imr =
+1488:drivers/pinctrl/pinctrl-at91-pio4.c:1008:		atmel_pioctrl->pm_suspend_backup[i].odsr =
+1489:drivers/pinctrl/pinctrl-at91-pio4.c:1013:			atmel_pioctrl->pm_suspend_backup[i].cfgr[j] =
+1490:drivers/pinctrl/pinctrl-at91-pio4.c:1022:static int __maybe_unused atmel_pctrl_resume(struct device *dev)
+1491:drivers/pinctrl/pinctrl-at91-pio4.c:1029:				 atmel_pioctrl->pm_suspend_backup[i].imr);
+1492:drivers/pinctrl/pinctrl-at91-pio4.c:1031:				 atmel_pioctrl->pm_suspend_backup[i].odsr);
+1493:drivers/pinctrl/pinctrl-at91-pio4.c:1036:					 atmel_pioctrl->pm_suspend_backup[i].cfgr[j]);
+1494:drivers/pinctrl/pinctrl-at91-pio4.c:1044:	SET_SYSTEM_SLEEP_PM_OPS(atmel_pctrl_suspend, atmel_pctrl_resume)
+1495:drivers/pinctrl/pinctrl-at91-pio4.c:1197:	atmel_pioctrl->pm_suspend_backup = devm_kcalloc(dev,
+1496:drivers/pinctrl/pinctrl-at91-pio4.c:1199:			sizeof(*atmel_pioctrl->pm_suspend_backup),
+1497:drivers/pinctrl/pinctrl-at91-pio4.c:1201:	if (!atmel_pioctrl->pm_suspend_backup)
+1498:drivers/pinctrl/pinctrl-at91.c:48: * @backups: interrupts disabled in suspend
+1499:drivers/pinctrl/pinctrl-at91.c:1659:static int at91_gpio_suspend(struct device *dev)
+1500:drivers/pinctrl/pinctrl-at91.c:1677:static int at91_gpio_resume(struct device *dev)
+1501:drivers/pinctrl/pinctrl-at91.c:1909:static DEFINE_NOIRQ_DEV_PM_OPS(at91_gpio_pm_ops, at91_gpio_suspend, at91_gpio_resume);
+1597:drivers/pinctrl/pinctrl-eic7700.c:425:		/* All pins are persistent over suspend */
+1727:drivers/pinctrl/pinctrl-max77620.c:38:#define MAX77620_SUSPEND_FPS_SOURCE		(PIN_CONFIG_END + 4)
+1728:drivers/pinctrl/pinctrl-max77620.c:39:#define MAX77620_SUSPEND_FPS_POWER_ON_SLOTS	(PIN_CONFIG_END + 5)
+1729:drivers/pinctrl/pinctrl-max77620.c:40:#define MAX77620_SUSPEND_FPS_POWER_DOWN_SLOTS	(PIN_CONFIG_END + 6)
+1730:drivers/pinctrl/pinctrl-max77620.c:60:		.property = "maxim,suspend-fps-source",
+1731:drivers/pinctrl/pinctrl-max77620.c:63:		.property = "maxim,suspend-fps-power-up-slot",
+1732:drivers/pinctrl/pinctrl-max77620.c:66:		.property = "maxim,suspend-fps-power-down-slot",
+1733:drivers/pinctrl/pinctrl-max77620.c:96:	int suspend_fps_src;
+1734:drivers/pinctrl/pinctrl-max77620.c:97:	int suspend_power_up_slots;
+1735:drivers/pinctrl/pinctrl-max77620.c:98:	int suspend_power_down_slots;
+1740:drivers/pinctrl/pinctrl-max77620.c:354:			param_val = fps_config->suspend_fps_src;
+1741:drivers/pinctrl/pinctrl-max77620.c:363:			param_val = fps_config->suspend_power_up_slots;
+1742:drivers/pinctrl/pinctrl-max77620.c:372:			param_val = fps_config->suspend_power_down_slots;
+1745:drivers/pinctrl/pinctrl-max77620.c:481:						&fps_config->suspend_fps_src);
+1746:drivers/pinctrl/pinctrl-max77620.c:488:				fps_config->suspend_fps_src = param_val;
+1747:drivers/pinctrl/pinctrl-max77620.c:490:				fps_config->suspend_power_up_slots = param_val;
+1748:drivers/pinctrl/pinctrl-max77620.c:492:				fps_config->suspend_power_down_slots =
+1753:drivers/pinctrl/pinctrl-max77620.c:580:		mpci->fps_config[i].suspend_fps_src = -1;
+1754:drivers/pinctrl/pinctrl-max77620.c:581:		mpci->fps_config[i].suspend_power_up_slots = -1;
+1755:drivers/pinctrl/pinctrl-max77620.c:582:		mpci->fps_config[i].suspend_power_down_slots = -1;
+1756:drivers/pinctrl/pinctrl-max77620.c:596:static int max77620_suspend_fps_param[] = {
+1757:drivers/pinctrl/pinctrl-max77620.c:608:static int max77620_pinctrl_suspend(struct device *dev)
+1758:drivers/pinctrl/pinctrl-max77620.c:618:				mpci, pin, max77620_suspend_fps_param[p]);
+1759:drivers/pinctrl/pinctrl-max77620.c:624:static int max77620_pinctrl_resume(struct device *dev)
+1760:drivers/pinctrl/pinctrl-max77620.c:643:		max77620_pinctrl_suspend, max77620_pinctrl_resume)
+1872:drivers/pinctrl/pinctrl-rockchip.c:4651:static int __maybe_unused rockchip_pinctrl_suspend(struct device *dev)
+1873:drivers/pinctrl/pinctrl-rockchip.c:4660:	 * RK3288 GPIO6_C6 mux would be modified by Maskrom when resume, so save
+1874:drivers/pinctrl/pinctrl-rockchip.c:4661:	 * the setting here, and restore it at resume.
+1875:drivers/pinctrl/pinctrl-rockchip.c:4675:static int __maybe_unused rockchip_pinctrl_resume(struct device *dev)
+1876:drivers/pinctrl/pinctrl-rockchip.c:4691:static SIMPLE_DEV_PM_OPS(rockchip_pinctrl_dev_pm_ops, rockchip_pinctrl_suspend,
+1877:drivers/pinctrl/pinctrl-rockchip.c:4692:			 rockchip_pinctrl_resume);
+1878:drivers/pinctrl/pinctrl-rockchip.h:305: * @saved_masks: Saved content of GPIO_INTEN at suspend time.
+1951:drivers/pinctrl/pinctrl-single.c:1458: * pcs_irq_set_wake() - toggle the suspend and resume wake up
+1952:drivers/pinctrl/pinctrl-single.c:1462: * Note that this should be called only for suspend and resume.
+1953:drivers/pinctrl/pinctrl-single.c:1703:static int pinctrl_single_suspend_noirq(struct device *dev)
+1954:drivers/pinctrl/pinctrl-single.c:1718:static int pinctrl_single_resume_noirq(struct device *dev)
+1955:drivers/pinctrl/pinctrl-single.c:1729:			       pinctrl_single_suspend_noirq,
+1956:drivers/pinctrl/pinctrl-single.c:1730:			       pinctrl_single_resume_noirq);
+1957:drivers/pinctrl/pinctrl-stmfx.c:97:	/* Backup of GPIO_* registers for suspend/resume */
+1971:drivers/pinctrl/pinctrl-stmfx.c:814:static int stmfx_pinctrl_suspend(struct device *dev)
+1972:drivers/pinctrl/pinctrl-stmfx.c:828:static int stmfx_pinctrl_resume(struct device *dev)
+1973:drivers/pinctrl/pinctrl-stmfx.c:844:			 stmfx_pinctrl_suspend, stmfx_pinctrl_resume);
+2044:drivers/pinctrl/qcom/pinctrl-lpass-lpi.c:73:	ret = pm_runtime_resume_and_get(state->dev);
+2045:drivers/pinctrl/qcom/pinctrl-lpass-lpi.c:79:	return pm_runtime_put_autosuspend(state->dev);
+2046:drivers/pinctrl/qcom/pinctrl-lpass-lpi.c:134:	ret = pm_runtime_resume_and_get(pctrl->dev);
+2047:drivers/pinctrl/qcom/pinctrl-lpass-lpi.c:167:	return pm_runtime_put_autosuspend(pctrl->dev);
+2054:drivers/pinctrl/qcom/pinctrl-lpass-lpi.c:251:	ret = pm_runtime_resume_and_get(pctrl->dev);
+2055:drivers/pinctrl/qcom/pinctrl-lpass-lpi.c:264:	return pm_runtime_put_autosuspend(pctrl->dev);
+2064:drivers/pinctrl/qcom/pinctrl-lpass-lpi.c:319:	ret = pm_runtime_resume_and_get(pctrl->dev);
+2065:drivers/pinctrl/qcom/pinctrl-lpass-lpi.c:338:	return pm_runtime_put_autosuspend(pctrl->dev);
+2070:drivers/pinctrl/qcom/pinctrl-lpass-lpi.c:542:	pm_runtime_set_autosuspend_delay(dev, 100);
+2071:drivers/pinctrl/qcom/pinctrl-lpass-lpi.c:543:	pm_runtime_use_autosuspend(dev);
+2074:drivers/pinctrl/qcom/pinctrl-milos-lpass-lpi.c:249:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2101:drivers/pinctrl/qcom/pinctrl-msm.c:1209:	 * some GPIOs would like to wakeup the system from suspend
+2102:drivers/pinctrl/qcom/pinctrl-msm.c:1572:static __maybe_unused int msm_pinctrl_suspend(struct device *dev)
+2103:drivers/pinctrl/qcom/pinctrl-msm.c:1579:static __maybe_unused int msm_pinctrl_resume(struct device *dev)
+2104:drivers/pinctrl/qcom/pinctrl-msm.c:1586:SIMPLE_DEV_PM_OPS(msm_pinctrl_dev_pm_ops, msm_pinctrl_suspend,
+2105:drivers/pinctrl/qcom/pinctrl-msm.c:1587:		  msm_pinctrl_resume);
+2107:drivers/pinctrl/qcom/pinctrl-sc7280-lpass-lpi.c:145:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2109:drivers/pinctrl/qcom/pinctrl-sc8280xp-lpass-lpi.c:179:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2111:drivers/pinctrl/qcom/pinctrl-sdm660-lpass-lpi.c:151:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2113:drivers/pinctrl/qcom/pinctrl-sdm670-lpass-lpi.c:157:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2115:drivers/pinctrl/qcom/pinctrl-sm4250-lpass-lpi.c:227:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2117:drivers/pinctrl/qcom/pinctrl-sm6115-lpass-lpi.c:147:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2119:drivers/pinctrl/qcom/pinctrl-sm6350-lpass-lpi.c:141:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2121:drivers/pinctrl/qcom/pinctrl-sm8250-lpass-lpi.c:140:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2123:drivers/pinctrl/qcom/pinctrl-sm8450-lpass-lpi.c:208:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2125:drivers/pinctrl/qcom/pinctrl-sm8550-lpass-lpi.c:216:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2127:drivers/pinctrl/qcom/pinctrl-sm8650-lpass-lpi.c:223:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2232:drivers/pinctrl/realtek/pinctrl-rtd.c:681:static int realtek_pinctrl_suspend(struct device *dev)
+2233:drivers/pinctrl/realtek/pinctrl-rtd.c:713:static int realtek_pinctrl_resume(struct device *dev)
+2234:drivers/pinctrl/realtek/pinctrl-rtd.c:745:	NOIRQ_SYSTEM_SLEEP_PM_OPS(realtek_pinctrl_suspend, realtek_pinctrl_resume)
+2643:drivers/pinctrl/renesas/core.c:701:static int sh_pfc_suspend_init(struct sh_pfc *pfc)
+2644:drivers/pinctrl/renesas/core.c:706:	if (!psci_ops.cpu_suspend)
+2645:drivers/pinctrl/renesas/core.c:723:static int sh_pfc_suspend_noirq(struct device *dev)
+2646:drivers/pinctrl/renesas/core.c:732:static int sh_pfc_resume_noirq(struct device *dev)
+2647:drivers/pinctrl/renesas/core.c:742:static int sh_pfc_suspend_init(struct sh_pfc *pfc) { return 0; }
+2648:drivers/pinctrl/renesas/core.c:743:static int sh_pfc_suspend_noirq(struct device *dev) { return 0; }
+2649:drivers/pinctrl/renesas/core.c:744:static int sh_pfc_resume_noirq(struct device *dev) { return 0; }
+2650:drivers/pinctrl/renesas/core.c:748:static DEFINE_NOIRQ_DEV_PM_OPS(sh_pfc_pm, sh_pfc_suspend_noirq, sh_pfc_resume_noirq);
+2651:drivers/pinctrl/renesas/core.c:1340:	ret = sh_pfc_suspend_init(pfc);
+2664:drivers/pinctrl/renesas/pinctrl-rzg2l.c:358: * struct rzg2l_pinctrl_reg_cache - register cache structure (to be used in suspend/resume)
+2709:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3407:static void rzg2l_pinctrl_pm_setup_regs(struct rzg2l_pinctrl *pctrl, bool suspend)
+2710:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3437:		if (suspend)
+2711:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3438:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + PFC(off), cache->pfc[port]);
+2712:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3444:		if (suspend)
+2713:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3445:			RZG2L_PCTRL_REG_ACCESS8(suspend, pctrl->base + PMC(off), cache->pmc[port]);
+2714:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3450:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + IOLH(off),
+2715:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3453:				RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + IOLH(off) + 4,
+2716:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3459:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + PUPD(off),
+2717:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3462:				RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + PUPD(off) + 4,
+2718:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3467:		RZG2L_PCTRL_REG_ACCESS16(suspend, pctrl->base + PM(off), cache->pm[port]);
+2719:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3468:		RZG2L_PCTRL_REG_ACCESS8(suspend, pctrl->base + P(off), cache->p[port]);
+2720:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3471:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + IEN(off),
+2721:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3474:				RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + IEN(off) + 4,
+2722:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3480:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + SMT(off),
+2723:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3483:				RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + SMT(off) + 4,
+2724:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3489:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + SR(off),
+2725:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3492:				RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + SR(off) + 4,
+2726:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3498:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + NOD(off),
+2727:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3501:				RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + NOD(off) + 4,
+2728:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3508:static void rzg2l_pinctrl_pm_setup_dedicated_regs(struct rzg2l_pinctrl *pctrl, bool suspend)
+2729:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3547:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + IOLH(off),
+2730:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3551:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + IEN(off),
+2731:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3555:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + SR(off),
+2732:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3559:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + NOD(off),
+2733:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3563:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + PUPD(off),
+2734:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3569:				RZG2L_PCTRL_REG_ACCESS32(suspend,
+2735:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3574:				RZG2L_PCTRL_REG_ACCESS32(suspend,
+2736:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3579:				RZG2L_PCTRL_REG_ACCESS32(suspend,
+2737:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3584:				RZG2L_PCTRL_REG_ACCESS32(suspend,
+2738:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3589:				RZG2L_PCTRL_REG_ACCESS32(suspend,
+2739:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3658:static int rzg2l_pinctrl_suspend_noirq(struct device *dev)
+2740:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3697:static int rzg2l_pinctrl_resume_noirq(struct device *dev)
+2741:drivers/pinctrl/renesas/pinctrl-rzg2l.c:4036:	NOIRQ_SYSTEM_SLEEP_PM_OPS(rzg2l_pinctrl_suspend_noirq, rzg2l_pinctrl_resume_noirq)
+2772:drivers/pinctrl/renesas/pinctrl-rzt2h.c:1272:static int rzt2h_pinctrl_suspend_noirq(struct device *dev)
+2773:drivers/pinctrl/renesas/pinctrl-rzt2h.c:1283:	NOIRQ_SYSTEM_SLEEP_PM_OPS(rzt2h_pinctrl_suspend_noirq, NULL)
+2818:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:150:		.suspend	= exynos_pinctrl_suspend,
+2819:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:151:		.resume		= exynos_pinctrl_resume,
+2820:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:231:		.suspend	= exynos_pinctrl_suspend,
+2821:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:232:		.resume		= exynos_pinctrl_resume,
+2822:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:240:		.suspend	= exynos_pinctrl_suspend,
+2823:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:241:		.resume		= exynos_pinctrl_resume,
+2824:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:343:		.suspend	= exynos_pinctrl_suspend,
+2825:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:344:		.resume		= exynos_pinctrl_resume,
+2826:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:352:		.suspend	= exynos_pinctrl_suspend,
+2827:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:353:		.resume		= exynos_pinctrl_resume,
+2828:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:440:		.suspend	= exynos_pinctrl_suspend,
+2829:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:441:		.resume		= exynos_pinctrl_resume,
+2830:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:449:		.suspend	= exynos_pinctrl_suspend,
+2831:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:450:		.resume		= exynos_pinctrl_resume,
+2832:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:457:		.suspend	= exynos_pinctrl_suspend,
+2833:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:458:		.resume		= exynos_pinctrl_resume,
+2834:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:465:		.suspend	= exynos_pinctrl_suspend,
+2835:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:466:		.resume		= exynos_pinctrl_resume,
+2836:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:546:		.suspend	= exynos_pinctrl_suspend,
+2837:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:547:		.resume		= exynos_pinctrl_resume,
+2838:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:554:		.suspend	= exynos_pinctrl_suspend,
+2839:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:555:		.resume		= exynos_pinctrl_resume,
+2840:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:562:		.suspend	= exynos_pinctrl_suspend,
+2841:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:563:		.resume		= exynos_pinctrl_resume,
+2842:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:569:		.suspend	= exynos_pinctrl_suspend,
+2843:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:570:		.resume		= exynos_pinctrl_resume,
+2844:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:634:		.suspend	= exynos_pinctrl_suspend,
+2845:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:635:		.resume		= exynos_pinctrl_resume,
+2846:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:641:		.suspend	= exynos_pinctrl_suspend,
+2847:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:642:		.resume		= exynos_pinctrl_resume,
+2848:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:648:		.suspend	= exynos_pinctrl_suspend,
+2849:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:649:		.resume		= exynos_pinctrl_resume,
+2850:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:739:		.suspend	= exynos_pinctrl_suspend,
+2851:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:740:		.resume		= exynos_pinctrl_resume,
+2852:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:746:		.suspend	= exynos_pinctrl_suspend,
+2853:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:747:		.resume		= exynos_pinctrl_resume,
+2854:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:753:		.suspend	= exynos_pinctrl_suspend,
+2855:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:754:		.resume		= exynos_pinctrl_resume,
+2856:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:760:		.suspend	= exynos_pinctrl_suspend,
+2857:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:761:		.resume		= exynos_pinctrl_resume,
+2858:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:866:		.suspend	= exynos_pinctrl_suspend,
+2859:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:867:		.resume		= exynos_pinctrl_resume,
+2860:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:874:		.suspend	= exynos_pinctrl_suspend,
+2861:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:875:		.resume		= exynos_pinctrl_resume,
+2862:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:882:		.suspend	= exynos_pinctrl_suspend,
+2863:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:883:		.resume		= exynos_pinctrl_resume,
+2864:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:890:		.suspend	= exynos_pinctrl_suspend,
+2865:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:891:		.resume		= exynos_pinctrl_resume,
+2866:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:898:		.suspend	= exynos_pinctrl_suspend,
+2867:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:899:		.resume		= exynos_pinctrl_resume,
+2868:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:198:		.suspend	= exynos_pinctrl_suspend,
+2869:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:199:		.resume		= exynos_pinctrl_resume,
+2870:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:206:		.suspend	= exynos_pinctrl_suspend,
+2871:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:207:		.resume		= exynos_pinctrl_resume,
+2872:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:217:		.suspend	= exynos_pinctrl_suspend,
+2873:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:218:		.resume		= exynos_pinctrl_resume,
+2874:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:224:		.suspend	= exynos_pinctrl_suspend,
+2875:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:225:		.resume		= exynos_pinctrl_resume,
+2876:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:231:		.suspend	= exynos_pinctrl_suspend,
+2877:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:232:		.resume		= exynos_pinctrl_resume,
+2878:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:238:		.suspend	= exynos_pinctrl_suspend,
+
+--- trusty-ldfw-host.high-signal.txt ---
+1:SECTION: trusty-ldfw-host
+2:PATTERN: ldfw|lwiz|win32t|secure_camera|trusty|TIPC|tipc|smc_read_response|smc.*call|riscv|RISC-V
+8:arch/arm64/boot/dts/amd/elba-flash-parts.dtsi:48:			label = "goldfw";
+10:arch/arm64/boot/dts/exynos/google/gs201.dtsi:917:	trusty: trusty {
+11:arch/arm64/boot/dts/exynos/google/gs201.dtsi:918:		compatible = "android,trusty-smc-v1";
+12:arch/arm64/boot/dts/exynos/google/gs201.dtsi:922:			compatible = "android,trusty-irq-v1";
+13:arch/arm64/boot/dts/exynos/google/gs201.dtsi:928:			compatible = "android,trusty-log-v1";
+14:arch/arm64/boot/dts/exynos/google/gs201.dtsi:932:			compatible = "android,trusty-virtio-v1";
+15:arch/arm64/boot/dts/exynos/google/zumapro-tegu.dts:885:&trusty {
+16:arch/arm64/boot/dts/exynos/google/zumapro.dtsi:599:	trusty: trusty {
+17:arch/arm64/boot/dts/exynos/google/zumapro.dtsi:600:		compatible = "android,trusty-smc-v1";
+18:arch/arm64/boot/dts/exynos/google/zumapro.dtsi:604:			compatible = "android,trusty-irq-v1";
+19:arch/arm64/boot/dts/exynos/google/zumapro.dtsi:610:			compatible = "android,trusty-log-v1";
+20:arch/arm64/boot/dts/exynos/google/zumapro.dtsi:614:			compatible = "android,trusty-virtio-v1";
+29:drivers/Kconfig:233:source "drivers/trusty/Kconfig"
+30:drivers/Makefile:186:obj-$(CONFIG_TRUSTY)		+= trusty/
+39:drivers/acpi/riscv/cpuidle.c:55:		if (!riscv_sbi_suspend_state_is_valid(state)) {
+40:drivers/acpi/riscv/cpuidle.c:74:		return CPU_PM_CPU_IDLE_ENTER_PARAM(riscv_sbi_hart_suspend,
+41:drivers/acpi/riscv/cpuidle.c:78:		return CPU_PM_CPU_IDLE_ENTER_RETENTION_PARAM(riscv_sbi_hart_suspend,
+234:drivers/cpuidle/cpuidle-riscv-sbi.c:85:		return CPU_PM_CPU_IDLE_ENTER_PARAM(riscv_sbi_hart_suspend, idx, state);
+235:drivers/cpuidle/cpuidle-riscv-sbi.c:87:		return CPU_PM_CPU_IDLE_ENTER_RETENTION_PARAM(riscv_sbi_hart_suspend,
+236:drivers/cpuidle/cpuidle-riscv-sbi.c:118:	ret = riscv_sbi_hart_suspend(state) ? -1 : idx;
+238:drivers/cpuidle/cpuidle-riscv-sbi.c:193:	int err = of_property_read_u32(np, "riscv,sbi-suspend-param", state);
+239:drivers/cpuidle/cpuidle-riscv-sbi.c:196:		pr_warn("%pOF missing riscv,sbi-suspend-param property\n", np);
+240:drivers/cpuidle/cpuidle-riscv-sbi.c:200:	if (!riscv_sbi_suspend_state_is_valid(*state)) {
+267:drivers/firmware/qcom/qcom_scm-smc.c:61:static void fill_wq_resume_args(struct arm_smccc_args *resume, u32 smc_call_ctx)
+268:drivers/firmware/qcom/qcom_scm-smc.c:71:	resume->args[2] = smc_call_ctx;
+272:drivers/firmware/qcom/qcom_scm-smc.c:118:			trace_scm_waitq_resume(smc_call_ctx);
+273:drivers/firmware/qcom/qcom_scm-smc.c:119:			fill_wq_resume_args(&resume, smc_call_ctx);
+300:drivers/gpu/drm/i915/gt/intel_execlists_submission.c:2838:	/* Once more for luck and our trusty paranoia */
+472:drivers/infiniband/ulp/ipoib/ipoib_main.c:1156:		    (header->proto != htons(ETH_P_TIPC))) {
+473:drivers/infiniband/ulp/ipoib/ipoib_main.c:1177:	case htons(ETH_P_TIPC):
+537:drivers/iommu/msm_iommu_hw-8xxx.h:438:#define SET_TIPCF(b, c, v)	 SET_CONTEXT_FIELD(b, c, ACTLR, TIPCF, v)
+538:drivers/iommu/msm_iommu_hw-8xxx.h:628:#define GET_TIPCF(b, c)	        GET_CONTEXT_FIELD(b, c, ACTLR, TIPCF)
+539:drivers/iommu/msm_iommu_hw-8xxx.h:997:#define TIPCF              (TIPCF_MASK              << TIPCF_SHIFT)
+540:drivers/iommu/msm_iommu_hw-8xxx.h:1458:#define TIPCF_MASK                       0x01
+541:drivers/iommu/msm_iommu_hw-8xxx.h:1662:#define TIPCF_SHIFT                    15
+609:drivers/iommu/riscv/iommu-pci.c:120:	.probe = riscv_iommu_pci_probe,
+610:drivers/iommu/riscv/iommu-pci.c:121:	.remove = riscv_iommu_pci_remove,
+638:drivers/iommu/riscv/iommu-platform.c:172:static struct platform_driver riscv_iommu_platform_driver = {
+639:drivers/iommu/riscv/iommu-platform.c:173:	.probe = riscv_iommu_platform_probe,
+640:drivers/iommu/riscv/iommu-platform.c:174:	.remove = riscv_iommu_platform_remove,
+643:drivers/iommu/riscv/iommu-platform.c:178:		.of_match_table = riscv_iommu_of_match,
+645:drivers/iommu/riscv/iommu-platform.c:184:builtin_platform_driver(riscv_iommu_platform_driver);
+1097:drivers/net/bonding/bond_main.c:232:		.key_id = FLOW_DISSECTOR_KEY_TIPC,
+1098:drivers/net/bonding/bond_main.c:233:		.offset = offsetof(struct flow_keys, addrs.tipckey),
+1099:drivers/net/ethernet/amd/pds_core/devlink.c:202:	"fw.goldfw",
+1100:drivers/net/ethernet/microsoft/mana/shm_channel.c:91:static int mana_smc_read_response(struct shm_channel *sc, u32 msg_type,
+1101:drivers/net/ethernet/microsoft/mana/shm_channel.c:240:	err = mana_smc_read_response(sc, SMC_MSG_TYPE_ESTABLISH_HWC,
+1102:drivers/net/ethernet/microsoft/mana/shm_channel.c:278:	err = mana_smc_read_response(sc, SMC_MSG_TYPE_DESTROY_HWC,
+1291:drivers/soc/google/gsa.c:15: * com.android.trusty.gsa.hwmgr.aoc, as in Google's kernels, when the
+1292:drivers/soc/google/gsa.c:63:#include <linux/trusty/trusty_ipc.h>
+1293:drivers/soc/google/gsa.c:116:#define HWMGR_AOC_PORT			"com.android.trusty.gsa.hwmgr.aoc"
+1294:drivers/soc/google/gsa.c:127:	struct tipc_chan *chan;
+1295:drivers/soc/google/gsa.c:406:static struct tipc_msg_buf *gsa_tz_handle_msg(void *data,
+1296:drivers/soc/google/gsa.c:407:					      struct tipc_msg_buf *rxbuf)
+1297:drivers/soc/google/gsa.c:436:static const struct tipc_chan_ops gsa_tz_ops = {
+1298:drivers/soc/google/gsa.c:444:		tipc_chan_shutdown(tz->chan);
+1299:drivers/soc/google/gsa.c:445:		tipc_chan_destroy(tz->chan);
+1300:drivers/soc/google/gsa.c:452:	struct tipc_chan *chan;
+1301:drivers/soc/google/gsa.c:455:	chan = tipc_create_channel(NULL, &gsa_tz_ops, tz);
+1302:drivers/soc/google/gsa.c:460:	ret = tipc_chan_connect(chan, HWMGR_AOC_PORT);
+1303:drivers/soc/google/gsa.c:468:		tipc_chan_shutdown(chan);
+1304:drivers/soc/google/gsa.c:476:	tipc_chan_destroy(chan);
+1305:drivers/soc/google/gsa.c:484:	struct tipc_msg_buf *txbuf;
+1306:drivers/soc/google/gsa.c:498:	txbuf = tipc_chan_get_txbuf_timeout(tz->chan,
+1307:drivers/soc/google/gsa.c:513:	ret = tipc_chan_queue_msg(tz->chan, txbuf);
+1308:drivers/soc/google/gsa.c:515:		tipc_chan_put_txbuf(tz->chan, txbuf);
+1320:drivers/trusty/Kconfig:21:	  If you build this as a module, it will be called trusty-core.
+1321:drivers/trusty/Kconfig:33:	  If you build the trusty core driver as a module, this will be part of the
+1322:drivers/trusty/Kconfig:34:	  trusty-core module.
+1323:drivers/trusty/Kconfig:47:	  If you build this as a module, it will be called trusty-log.
+1324:drivers/trusty/Kconfig:59:	  If you build this as a module, it will be called trusty-virtio.
+1325:drivers/trusty/Kconfig:68:	  If you build this as a module, it will be called trusty-ipc.
+1326:drivers/trusty/Kconfig:71:	bool "Availability of trusty_dma_buf_get_ffa_tag"
+1327:drivers/trusty/Kconfig:74:	  Whether trusty_dma_buf_get_ffa_tag is provided on this platform.
+1328:drivers/trusty/Kconfig:83:	bool "Availability of trusty_dma_buf_get_shared_mem_id"
+1329:drivers/trusty/Kconfig:86:	  Whether trusty_dma_buf_get_shared_mem_id is provided on this platform.
+1330:drivers/trusty/Kconfig:89:	  The latter can query trusty_shared_mem_id_t value allocated for a
+1331:drivers/trusty/Kconfig:90:	  given DMA buf using trusty_dma_buf_get_shared_mem_id interface.
+1332:drivers/trusty/Kconfig:96:	bool "When trusty panics, then panic the kernel"
+1333:drivers/trusty/Kconfig:102:	 If N, it will contine to run the kernel, but trusty operations will
+1334:drivers/trusty/Makefile:3:# Makefile for trusty components
+1335:drivers/trusty/Makefile:9:obj-$(CONFIG_TRUSTY)		+= trusty-core.o
+1336:drivers/trusty/Makefile:10:trusty-core-objs		+= trusty.o trusty-mem.o trusty-sched-share.o
+1337:drivers/trusty/Makefile:11:trusty-core-$(CONFIG_ARM64)	+= trusty-smc-arm64.o
+1338:drivers/trusty/Makefile:12:trusty-core-$(CONFIG_TRUSTY_IRQ)+= trusty-irq.o
+1339:drivers/trusty/Makefile:13:obj-$(CONFIG_TRUSTY_LOG)	+= trusty-log.o
+1340:drivers/trusty/Makefile:14:obj-$(CONFIG_TRUSTY_VIRTIO)	+= trusty-virtio.o
+1341:drivers/trusty/Makefile:15:obj-$(CONFIG_TRUSTY_VIRTIO_IPC)	+= trusty-ipc.o
+1342:drivers/trusty/trusty-ipc-trace.h:7:#define TRACE_SYSTEM trusty
+1343:drivers/trusty/trusty-ipc-trace.h:13:#include <uapi/linux/trusty/ipc.h>
+1344:drivers/trusty/trusty-ipc-trace.h:14:#include <linux/trusty/trusty_ipc.h>
+1345:drivers/trusty/trusty-ipc-trace.h:29:#define TIPC_CHANNEL_STATE_LIST (	\
+1346:drivers/trusty/trusty-ipc-trace.h:30:	tipc_state(DISCONNECTED)	\
+1347:drivers/trusty/trusty-ipc-trace.h:31:	tipc_state(CONNECTING)		\
+1348:drivers/trusty/trusty-ipc-trace.h:32:	tipc_state(CONNECTED)		\
+1349:drivers/trusty/trusty-ipc-trace.h:33:	tipc_state_end(STALE)		\
+1350:drivers/trusty/trusty-ipc-trace.h:36:#undef tipc_state
+1351:drivers/trusty/trusty-ipc-trace.h:37:#undef tipc_state_end
+1352:drivers/trusty/trusty-ipc-trace.h:39:#define tipc_state_define_enum(x)	(TRACE_DEFINE_ENUM(TIPC_##x);)
+1353:drivers/trusty/trusty-ipc-trace.h:40:#define tipc_state(x)			DELETE_PAREN(tipc_state_define_enum(x))
+1354:drivers/trusty/trusty-ipc-trace.h:41:#define tipc_state_end(x)		DELETE_PAREN(tipc_state_define_enum(x))
+1355:drivers/trusty/trusty-ipc-trace.h:43:DELETE_PAREN(TIPC_CHANNEL_STATE_LIST)
+1356:drivers/trusty/trusty-ipc-trace.h:45:#undef tipc_state
+1357:drivers/trusty/trusty-ipc-trace.h:46:#undef tipc_state_end
+1358:drivers/trusty/trusty-ipc-trace.h:48:#define tipc_state(x)		{ TIPC_##x, #x },
+1359:drivers/trusty/trusty-ipc-trace.h:49:#define tipc_state_end(x)	{ TIPC_##x, #x }
+1360:drivers/trusty/trusty-ipc-trace.h:51:#define tipc_channel_state_name(x)	\
+1361:drivers/trusty/trusty-ipc-trace.h:52:	__print_symbolic(x, DELETE_PAREN(TIPC_CHANNEL_STATE_LIST))
+1362:drivers/trusty/trusty-ipc-trace.h:54:TRACE_EVENT(trusty_ipc_connect,
+1363:drivers/trusty/trusty-ipc-trace.h:55:	TP_PROTO(struct tipc_chan *chan, const char *port),
+1364:drivers/trusty/trusty-ipc-trace.h:68:		tipc_channel_state_name(__entry->state))
+1365:drivers/trusty/trusty-ipc-trace.h:71:TRACE_EVENT(trusty_ipc_connect_end,
+1366:drivers/trusty/trusty-ipc-trace.h:72:	TP_PROTO(struct tipc_chan *chan, int err),
+1367:drivers/trusty/trusty-ipc-trace.h:85:		tipc_channel_state_name(__entry->state))
+1368:drivers/trusty/trusty-ipc-trace.h:88:#define TIPC_CHANNEL_EVENT_LIST (	\
+1369:drivers/trusty/trusty-ipc-trace.h:89:	tipc_event(CONNECTED)		\
+1370:drivers/trusty/trusty-ipc-trace.h:90:	tipc_event(DISCONNECTED)	\
+1371:drivers/trusty/trusty-ipc-trace.h:91:	tipc_event_end(SHUTDOWN)	\
+1372:drivers/trusty/trusty-ipc-trace.h:94:#undef tipc_event
+1373:drivers/trusty/trusty-ipc-trace.h:95:#undef tipc_event_end
+1374:drivers/trusty/trusty-ipc-trace.h:97:#define tipc_event_define_enum(x)	(TRACE_DEFINE_ENUM(TIPC_CHANNEL_##x);)
+1375:drivers/trusty/trusty-ipc-trace.h:98:#define tipc_event(x)			DELETE_PAREN(tipc_event_define_enum(x))
+1376:drivers/trusty/trusty-ipc-trace.h:99:#define tipc_event_end(x)		DELETE_PAREN(tipc_event_define_enum(x))
+1377:drivers/trusty/trusty-ipc-trace.h:101:DELETE_PAREN(TIPC_CHANNEL_EVENT_LIST)
+1378:drivers/trusty/trusty-ipc-trace.h:103:#undef tipc_event
+1379:drivers/trusty/trusty-ipc-trace.h:104:#undef tipc_event_end
+1380:drivers/trusty/trusty-ipc-trace.h:106:#define tipc_event(x)		{ TIPC_CHANNEL_##x, #x },
+1381:drivers/trusty/trusty-ipc-trace.h:107:#define tipc_event_end(x)	{ TIPC_CHANNEL_##x, #x }
+1382:drivers/trusty/trusty-ipc-trace.h:109:#define tipc_channel_event_name(x)	\
+1383:drivers/trusty/trusty-ipc-trace.h:110:	__print_symbolic(x, DELETE_PAREN(TIPC_CHANNEL_EVENT_LIST))
+1384:drivers/trusty/trusty-ipc-trace.h:112:TRACE_EVENT(trusty_ipc_handle_event,
+1385:drivers/trusty/trusty-ipc-trace.h:113:	TP_PROTO(struct tipc_chan *chan, u32 event_id),
+1386:drivers/trusty/trusty-ipc-trace.h:126:		tipc_channel_event_name(__entry->event_id))
+1387:drivers/trusty/trusty-ipc-trace.h:129:TRACE_EVENT(trusty_ipc_write,
+1388:drivers/trusty/trusty-ipc-trace.h:130:	TP_PROTO(struct tipc_chan *chan,
+1389:drivers/trusty/trusty-ipc-trace.h:132:		struct tipc_msg_buf *txbuf,
+1390:drivers/trusty/trusty-ipc-trace.h:133:		struct trusty_shm *shm),
+1391:drivers/trusty/trusty-ipc-trace.h:162:TRACE_EVENT(trusty_ipc_read,
+1392:drivers/trusty/trusty-ipc-trace.h:163:	TP_PROTO(struct tipc_chan *chan),
+1393:drivers/trusty/trusty-ipc-trace.h:176:TRACE_EVENT(trusty_ipc_read_end,
+1394:drivers/trusty/trusty-ipc-trace.h:177:	TP_PROTO(struct tipc_chan *chan,
+1395:drivers/trusty/trusty-ipc-trace.h:179:		trusty_shared_mem_id_t buf_id,
+1396:drivers/trusty/trusty-ipc-trace.h:201:TRACE_EVENT(trusty_ipc_poll,
+1397:drivers/trusty/trusty-ipc-trace.h:202:	TP_PROTO(struct tipc_chan *chan,
+1398:drivers/trusty/trusty-ipc-trace.h:220: * tracepoint when a message buffer is received from trusty
+1399:drivers/trusty/trusty-ipc-trace.h:223:TRACE_EVENT(trusty_ipc_rx,
+1400:drivers/trusty/trusty-ipc-trace.h:224:	TP_PROTO(struct tipc_chan *chan, struct tipc_msg_buf *rxbuf),
+1401:drivers/trusty/trusty-ipc-trace.h:244:#define TRACE_INCLUDE_FILE trusty-ipc-trace
+1402:drivers/trusty/trusty-ipc.c:27:#include <linux/trusty/trusty.h>
+1403:drivers/trusty/trusty-ipc.c:28:#include <linux/trusty/trusty_ipc.h>
+1404:drivers/trusty/trusty-ipc.c:30:#include <uapi/linux/trusty/ipc.h>
+1405:drivers/trusty/trusty-ipc.c:32:#include "trusty-ipc-trace.h"
+1406:drivers/trusty/trusty-ipc.c:45:#define TIPC_CTRL_ADDR			53
+1407:drivers/trusty/trusty-ipc.c:46:#define TIPC_ANY_ADDR			0xFFFFFFFF
+1408:drivers/trusty/trusty-ipc.c:48:#define TIPC_MIN_LOCAL_ADDR		1024
+1409:drivers/trusty/trusty-ipc.c:51:#define TIPC_IOC32_CONNECT	_IOW(TIPC_IOC_MAGIC, 0x80, compat_uptr_t)
+1410:drivers/trusty/trusty-ipc.c:54:struct tipc_virtio_dev;
+1411:drivers/trusty/trusty-ipc.c:56:struct tipc_dev_config {
+1412:drivers/trusty/trusty-ipc.c:62:struct tipc_shm {
+1413:drivers/trusty/trusty-ipc.c:63:	trusty_shared_mem_id_t obj_id;
+1414:drivers/trusty/trusty-ipc.c:68:struct tipc_msg_hdr {
+1415:drivers/trusty/trusty-ipc.c:78:enum tipc_ctrl_msg_types {
+1416:drivers/trusty/trusty-ipc.c:79:	TIPC_CTRL_MSGTYPE_GO_ONLINE = 1,
+1417:drivers/trusty/trusty-ipc.c:80:	TIPC_CTRL_MSGTYPE_GO_OFFLINE,
+1418:drivers/trusty/trusty-ipc.c:81:	TIPC_CTRL_MSGTYPE_CONN_REQ,
+1419:drivers/trusty/trusty-ipc.c:82:	TIPC_CTRL_MSGTYPE_CONN_RSP,
+1420:drivers/trusty/trusty-ipc.c:83:	TIPC_CTRL_MSGTYPE_DISC_REQ,
+1421:drivers/trusty/trusty-ipc.c:84:	TIPC_CTRL_MSGTYPE_RELEASE,
+1422:drivers/trusty/trusty-ipc.c:87:struct tipc_ctrl_msg {
+1423:drivers/trusty/trusty-ipc.c:93:struct tipc_conn_req_body {
+1424:drivers/trusty/trusty-ipc.c:97:struct tipc_conn_rsp_body {
+1425:drivers/trusty/trusty-ipc.c:105:struct tipc_disc_req_body {
+1426:drivers/trusty/trusty-ipc.c:109:struct tipc_release_body {
+1427:drivers/trusty/trusty-ipc.c:110:	trusty_shared_mem_id_t id;
+1428:drivers/trusty/trusty-ipc.c:113:struct tipc_cdev_node {
+1429:drivers/trusty/trusty-ipc.c:119:enum tipc_device_state {
+1430:drivers/trusty/trusty-ipc.c:125:struct tipc_virtio_dev {
+1431:drivers/trusty/trusty-ipc.c:138:	enum tipc_device_state state;
+1432:drivers/trusty/trusty-ipc.c:139:	struct tipc_cdev_node cdev_node;
+1433:drivers/trusty/trusty-ipc.c:146:enum tipc_chan_state {
+1434:drivers/trusty/trusty-ipc.c:147:	TIPC_DISCONNECTED = 0,
+1435:drivers/trusty/trusty-ipc.c:148:	TIPC_CONNECTING,
+1436:drivers/trusty/trusty-ipc.c:149:	TIPC_CONNECTED,
+1437:drivers/trusty/trusty-ipc.c:150:	TIPC_STALE,
+1438:drivers/trusty/trusty-ipc.c:153:struct tipc_chan {
+1439:drivers/trusty/trusty-ipc.c:156:	enum tipc_chan_state state;
+1440:drivers/trusty/trusty-ipc.c:157:	struct tipc_virtio_dev *vds;
+1441:drivers/trusty/trusty-ipc.c:158:	const struct tipc_chan_ops *ops;
+1442:drivers/trusty/trusty-ipc.c:167:struct tipc_shared_handle {
+1443:drivers/trusty/trusty-ipc.c:169:	struct tipc_shm tipc;
+1444:drivers/trusty/trusty-ipc.c:170:	struct tipc_virtio_dev *vds;
+1445:drivers/trusty/trusty-ipc.c:175:	 * trusty_shared_mem_id_t.
+1446:drivers/trusty/trusty-ipc.c:181:static struct class *tipc_class;
+1447:drivers/trusty/trusty-ipc.c:182:static unsigned int tipc_major;
+1448:drivers/trusty/trusty-ipc.c:186:static DEFINE_IDR(tipc_devices);
+1449:drivers/trusty/trusty-ipc.c:187:static DEFINE_MUTEX(tipc_devices_lock);
+1450:drivers/trusty/trusty-ipc.c:191:	trusty_shared_mem_id_t *id) = NULL;
+1451:drivers/trusty/trusty-ipc.c:193:static inline u64 trusty_dma_buf_get_ffa_tag(struct dma_buf *dma_buf)
+1452:drivers/trusty/trusty-ipc.c:198:static int trusty_dma_buf_get_shared_mem_id(struct dma_buf *dma_buf,
+1453:drivers/trusty/trusty-ipc.c:199:					    trusty_shared_mem_id_t *id)
+1454:drivers/trusty/trusty-ipc.c:225:static struct tipc_msg_buf *vds_alloc_msg_buf(struct tipc_virtio_dev *vds,
+1455:drivers/trusty/trusty-ipc.c:229:	struct tipc_msg_buf *mb;
+1456:drivers/trusty/trusty-ipc.c:234:	mb = kzalloc(sizeof(struct tipc_msg_buf), GFP_KERNEL);
+1457:drivers/trusty/trusty-ipc.c:244:	ret = trusty_share_memory_compat(vds->vdev->dev.parent->parent,
+1458:drivers/trusty/trusty-ipc.c:247:		dev_err(&vds->vdev->dev, "trusty_share_memory failed: %d\n",
+1459:drivers/trusty/trusty-ipc.c:264:static void vds_free_msg_buf(struct tipc_virtio_dev *vds,
+1460:drivers/trusty/trusty-ipc.c:265:			     struct tipc_msg_buf *mb)
+1461:drivers/trusty/trusty-ipc.c:269:	ret = trusty_reclaim_memory(vds->vdev->dev.parent->parent, mb->buf_id,
+1462:drivers/trusty/trusty-ipc.c:273:			"trusty_revoke_memory failed: %d txbuf %lld\n",
+1463:drivers/trusty/trusty-ipc.c:277:		 * It is not safe to free this memory if trusty_revoke_memory
+1464:drivers/trusty/trusty-ipc.c:286:static void vds_free_msg_buf_list(struct tipc_virtio_dev *vds,
+1465:drivers/trusty/trusty-ipc.c:289:	struct tipc_msg_buf *mb = NULL;
+1466:drivers/trusty/trusty-ipc.c:291:	mb = list_first_entry_or_null(list, struct tipc_msg_buf, node);
+1467:drivers/trusty/trusty-ipc.c:295:		mb = list_first_entry_or_null(list, struct tipc_msg_buf, node);
+1468:drivers/trusty/trusty-ipc.c:299:static inline void mb_reset(struct tipc_msg_buf *mb)
+1469:drivers/trusty/trusty-ipc.c:305:static inline void mb_reset_read(struct tipc_msg_buf *mb)
+1470:drivers/trusty/trusty-ipc.c:312:	struct tipc_virtio_dev *vds =
+1471:drivers/trusty/trusty-ipc.c:313:		container_of(kref, struct tipc_virtio_dev, refcount);
+1472:drivers/trusty/trusty-ipc.c:327:	struct tipc_chan *ch = container_of(kref, struct tipc_chan, refcount);
+1473:drivers/trusty/trusty-ipc.c:336:static bool _put_txbuf_locked(struct tipc_virtio_dev *vds,
+1474:drivers/trusty/trusty-ipc.c:337:			      struct tipc_msg_buf *mb)
+1475:drivers/trusty/trusty-ipc.c:343:static struct tipc_msg_buf *_get_txbuf_locked(struct tipc_virtio_dev *vds)
+1476:drivers/trusty/trusty-ipc.c:345:	struct tipc_msg_buf *mb;
+1477:drivers/trusty/trusty-ipc.c:353:				      struct tipc_msg_buf, node);
+1478:drivers/trusty/trusty-ipc.c:371:static struct tipc_msg_buf *_vds_get_txbuf(struct tipc_virtio_dev *vds)
+1479:drivers/trusty/trusty-ipc.c:373:	struct tipc_msg_buf *mb;
+1480:drivers/trusty/trusty-ipc.c:382:static void vds_put_txbuf(struct tipc_virtio_dev *vds, struct tipc_msg_buf *mb)
+1481:drivers/trusty/trusty-ipc.c:390:static struct tipc_msg_buf *vds_get_txbuf(struct tipc_virtio_dev *vds,
+1482:drivers/trusty/trusty-ipc.c:393:	struct tipc_msg_buf *mb;
+1483:drivers/trusty/trusty-ipc.c:430:	mb_put_data(mb, sizeof(struct tipc_msg_hdr));
+1484:drivers/trusty/trusty-ipc.c:435:static int vds_queue_txbuf(struct tipc_virtio_dev *vds,
+1485:drivers/trusty/trusty-ipc.c:436:			   struct tipc_msg_buf *mb)
+1486:drivers/trusty/trusty-ipc.c:458:static int vds_add_channel(struct tipc_virtio_dev *vds,
+1487:drivers/trusty/trusty-ipc.c:459:			   struct tipc_chan *chan)
+1488:drivers/trusty/trusty-ipc.c:466:				TIPC_MIN_LOCAL_ADDR, TIPC_ANY_ADDR - 1,
+1489:drivers/trusty/trusty-ipc.c:481:static void vds_del_channel(struct tipc_virtio_dev *vds,
+1490:drivers/trusty/trusty-ipc.c:482:			    struct tipc_chan *chan)
+1491:drivers/trusty/trusty-ipc.c:494:static struct tipc_chan *vds_lookup_channel(struct tipc_virtio_dev *vds,
+1492:drivers/trusty/trusty-ipc.c:498:	struct tipc_chan *chan = NULL;
+1493:drivers/trusty/trusty-ipc.c:501:	if (addr == TIPC_ANY_ADDR) {
+1494:drivers/trusty/trusty-ipc.c:515:static struct tipc_chan *vds_create_channel(struct tipc_virtio_dev *vds,
+1495:drivers/trusty/trusty-ipc.c:516:					    const struct tipc_chan_ops *ops,
+1496:drivers/trusty/trusty-ipc.c:520:	struct tipc_chan *chan = NULL;
+1497:drivers/trusty/trusty-ipc.c:538:	chan->state = TIPC_DISCONNECTED;
+1498:drivers/trusty/trusty-ipc.c:550:static void fill_msg_hdr(struct tipc_msg_buf *mb, u32 src, u32 dst)
+1499:drivers/trusty/trusty-ipc.c:552:	struct tipc_msg_hdr *hdr = mb_get_data(mb, sizeof(*hdr));
+1500:drivers/trusty/trusty-ipc.c:562:static int tipc_shared_handle_new(struct tipc_shared_handle **shared_handle,
+1501:drivers/trusty/trusty-ipc.c:563:				  struct tipc_virtio_dev *vds)
+1502:drivers/trusty/trusty-ipc.c:565:	struct tipc_shared_handle *out = kzalloc(sizeof(*out), GFP_KERNEL);
+1503:drivers/trusty/trusty-ipc.c:576:static struct device *tipc_shared_handle_dev(struct tipc_shared_handle
+1504:drivers/trusty/trusty-ipc.c:582:static bool is_same_memory_region(struct tipc_shared_handle *h1,
+1505:drivers/trusty/trusty-ipc.c:583:				  struct tipc_shared_handle *h2)
+1506:drivers/trusty/trusty-ipc.c:585:	return h1->tipc.obj_id == h2->tipc.obj_id &&
+1507:drivers/trusty/trusty-ipc.c:586:			h1->tipc.size == h2->tipc.size &&
+1508:drivers/trusty/trusty-ipc.c:587:			h1->tipc.tag == h2->tipc.tag &&
+1509:drivers/trusty/trusty-ipc.c:592:static bool dma_buf_owns_shared_mem_id(struct tipc_shared_handle *h)
+1510:drivers/trusty/trusty-ipc.c:598:static void tipc_shared_handle_register(struct tipc_shared_handle
+1511:drivers/trusty/trusty-ipc.c:601:	struct tipc_virtio_dev *vds = new_handle->vds;
+1512:drivers/trusty/trusty-ipc.c:609:		struct tipc_shared_handle *handle =
+1513:drivers/trusty/trusty-ipc.c:610:			rb_entry(*new, struct tipc_shared_handle, node);
+1514:drivers/trusty/trusty-ipc.c:617:		if (handle->tipc.obj_id == new_handle->tipc.obj_id) {
+1515:drivers/trusty/trusty-ipc.c:627:		if (handle->tipc.obj_id > new_handle->tipc.obj_id)
+1516:drivers/trusty/trusty-ipc.c:640:static struct tipc_shared_handle *tipc_shared_handle_take(struct tipc_virtio_dev
+1517:drivers/trusty/trusty-ipc.c:642:							  trusty_shared_mem_id_t
+1518:drivers/trusty/trusty-ipc.c:646:	struct tipc_shared_handle *out = NULL;
+1519:drivers/trusty/trusty-ipc.c:652:		struct tipc_shared_handle *handle =
+1520:drivers/trusty/trusty-ipc.c:653:			rb_entry(node, struct tipc_shared_handle, node);
+1521:drivers/trusty/trusty-ipc.c:654:		if (obj_id == handle->tipc.obj_id) {
+1522:drivers/trusty/trusty-ipc.c:658:		} else if (obj_id < handle->tipc.obj_id) {
+1523:drivers/trusty/trusty-ipc.c:670:static int tipc_shared_handle_drop(struct tipc_shared_handle *shared_handle)
+1524:drivers/trusty/trusty-ipc.c:673:	struct tipc_virtio_dev *vds = shared_handle->vds;
+1525:drivers/trusty/trusty-ipc.c:674:	struct device *dev = tipc_shared_handle_dev(shared_handle);
+1526:drivers/trusty/trusty-ipc.c:690:		WARN_ON(tipc_shared_handle_take(vds,
+1527:drivers/trusty/trusty-ipc.c:691:						shared_handle->tipc.obj_id));
+1528:drivers/trusty/trusty-ipc.c:693:		ret = trusty_reclaim_mapped_memory(dev,
+1529:drivers/trusty/trusty-ipc.c:694:						   shared_handle->tipc.obj_id);
+1530:drivers/trusty/trusty-ipc.c:720:struct tipc_chan *tipc_create_channel(struct device *dev,
+1531:drivers/trusty/trusty-ipc.c:721:				      const struct tipc_chan_ops *ops,
+1532:drivers/trusty/trusty-ipc.c:725:	struct tipc_chan *chan;
+1533:drivers/trusty/trusty-ipc.c:726:	struct tipc_virtio_dev *vds;
+1534:drivers/trusty/trusty-ipc.c:728:	mutex_lock(&tipc_devices_lock);
+1535:drivers/trusty/trusty-ipc.c:734:			mutex_unlock(&tipc_devices_lock);
+1536:drivers/trusty/trusty-ipc.c:740:	mutex_unlock(&tipc_devices_lock);
+1537:drivers/trusty/trusty-ipc.c:746:EXPORT_SYMBOL(tipc_create_channel);
+1538:drivers/trusty/trusty-ipc.c:748:struct tipc_msg_buf *tipc_chan_get_rxbuf(struct tipc_chan *chan)
+1539:drivers/trusty/trusty-ipc.c:752:EXPORT_SYMBOL(tipc_chan_get_rxbuf);
+1540:drivers/trusty/trusty-ipc.c:754:void tipc_chan_put_rxbuf(struct tipc_chan *chan, struct tipc_msg_buf *mb)
+1541:drivers/trusty/trusty-ipc.c:758:EXPORT_SYMBOL(tipc_chan_put_rxbuf);
+1542:drivers/trusty/trusty-ipc.c:760:struct tipc_msg_buf *tipc_chan_get_txbuf_timeout(struct tipc_chan *chan,
+1543:drivers/trusty/trusty-ipc.c:765:EXPORT_SYMBOL(tipc_chan_get_txbuf_timeout);
+1544:drivers/trusty/trusty-ipc.c:767:void tipc_chan_put_txbuf(struct tipc_chan *chan, struct tipc_msg_buf *mb)
+1545:drivers/trusty/trusty-ipc.c:771:EXPORT_SYMBOL(tipc_chan_put_txbuf);
+1546:drivers/trusty/trusty-ipc.c:773:int tipc_chan_queue_msg(struct tipc_chan *chan, struct tipc_msg_buf *mb)
+1547:drivers/trusty/trusty-ipc.c:779:	case TIPC_CONNECTED:
+1548:drivers/trusty/trusty-ipc.c:789:	case TIPC_DISCONNECTED:
+1549:drivers/trusty/trusty-ipc.c:790:	case TIPC_CONNECTING:
+1550:drivers/trusty/trusty-ipc.c:793:	case TIPC_STALE:
+1551:drivers/trusty/trusty-ipc.c:805:EXPORT_SYMBOL(tipc_chan_queue_msg);
+1552:drivers/trusty/trusty-ipc.c:808:int tipc_chan_connect(struct tipc_chan *chan, const char *name)
+1553:drivers/trusty/trusty-ipc.c:811:	struct tipc_ctrl_msg *msg;
+1554:drivers/trusty/trusty-ipc.c:812:	struct tipc_conn_req_body *body;
+1555:drivers/trusty/trusty-ipc.c:813:	struct tipc_msg_buf *txbuf;
+1556:drivers/trusty/trusty-ipc.c:815:	trace_trusty_ipc_connect(chan, name);
+1557:drivers/trusty/trusty-ipc.c:823:	body = (struct tipc_conn_req_body *)msg->body;
+1558:drivers/trusty/trusty-ipc.c:826:	msg->type = TIPC_CTRL_MSGTYPE_CONN_REQ;
+1559:drivers/trusty/trusty-ipc.c:834:	case TIPC_DISCONNECTED:
+1560:drivers/trusty/trusty-ipc.c:838:		fill_msg_hdr(txbuf, chan->local, TIPC_CTRL_ADDR);
+1561:drivers/trusty/trusty-ipc.c:846:			chan->state = TIPC_CONNECTING;
+1562:drivers/trusty/trusty-ipc.c:850:	case TIPC_CONNECTED:
+1563:drivers/trusty/trusty-ipc.c:851:	case TIPC_CONNECTING:
+1564:drivers/trusty/trusty-ipc.c:856:			if (chan->state == TIPC_CONNECTING)
+1565:drivers/trusty/trusty-ipc.c:862:	case TIPC_STALE:
+1566:drivers/trusty/trusty-ipc.c:875:		tipc_chan_put_txbuf(chan, txbuf); /* discard it */
+1567:drivers/trusty/trusty-ipc.c:879:EXPORT_SYMBOL(tipc_chan_connect);
+1568:drivers/trusty/trusty-ipc.c:881:int tipc_chan_shutdown(struct tipc_chan *chan)
+1569:drivers/trusty/trusty-ipc.c:884:	struct tipc_ctrl_msg *msg;
+1570:drivers/trusty/trusty-ipc.c:885:	struct tipc_disc_req_body *body;
+1571:drivers/trusty/trusty-ipc.c:886:	struct tipc_msg_buf *txbuf = NULL;
+1572:drivers/trusty/trusty-ipc.c:894:	if (chan->state == TIPC_CONNECTED || chan->state == TIPC_CONNECTING) {
+1573:drivers/trusty/trusty-ipc.c:897:		body = (struct tipc_disc_req_body *)msg->body;
+1574:drivers/trusty/trusty-ipc.c:899:		msg->type = TIPC_CTRL_MSGTYPE_DISC_REQ;
+1575:drivers/trusty/trusty-ipc.c:903:		fill_msg_hdr(txbuf, chan->local, TIPC_CTRL_ADDR);
+1576:drivers/trusty/trusty-ipc.c:914:	chan->state = TIPC_STALE;
+1577:drivers/trusty/trusty-ipc.c:919:		tipc_chan_put_txbuf(chan, txbuf);
+1578:drivers/trusty/trusty-ipc.c:924:EXPORT_SYMBOL(tipc_chan_shutdown);
+1579:drivers/trusty/trusty-ipc.c:926:void tipc_chan_destroy(struct tipc_chan *chan)
+1580:drivers/trusty/trusty-ipc.c:931:EXPORT_SYMBOL(tipc_chan_destroy);
+1581:drivers/trusty/trusty-ipc.c:935:struct tipc_dn_chan {
+1582:drivers/trusty/trusty-ipc.c:938:	struct tipc_chan *chan;
+1583:drivers/trusty/trusty-ipc.c:944:static int dn_wait_for_reply(struct tipc_dn_chan *dn, int timeout)
+1584:drivers/trusty/trusty-ipc.c:956:		dn->state = TIPC_STALE;
+1585:drivers/trusty/trusty-ipc.c:960:		if (dn->state == TIPC_CONNECTED)
+1586:drivers/trusty/trusty-ipc.c:962:		else if (dn->state == TIPC_DISCONNECTED)
+1587:drivers/trusty/trusty-ipc.c:975:static struct tipc_msg_buf *dn_handle_msg(void *data,
+1588:drivers/trusty/trusty-ipc.c:976:					  struct tipc_msg_buf *rxbuf)
+1589:drivers/trusty/trusty-ipc.c:978:	struct tipc_dn_chan *dn = data;
+1590:drivers/trusty/trusty-ipc.c:979:	struct tipc_msg_buf *newbuf = rxbuf;
+1591:drivers/trusty/trusty-ipc.c:982:	if (dn->state == TIPC_CONNECTED) {
+1592:drivers/trusty/trusty-ipc.c:983:		/* buffer received from trusty */
+1593:drivers/trusty/trusty-ipc.c:984:		trace_trusty_ipc_rx(dn->chan, rxbuf);
+1594:drivers/trusty/trusty-ipc.c:986:		newbuf = tipc_chan_get_rxbuf(dn->chan);
+1595:drivers/trusty/trusty-ipc.c:1006:static void dn_connected(struct tipc_dn_chan *dn)
+1596:drivers/trusty/trusty-ipc.c:1009:	dn->state = TIPC_CONNECTED;
+1597:drivers/trusty/trusty-ipc.c:1017:static void dn_disconnected(struct tipc_dn_chan *dn)
+1598:drivers/trusty/trusty-ipc.c:1020:	dn->state = TIPC_DISCONNECTED;
+1599:drivers/trusty/trusty-ipc.c:1031:static void dn_shutdown(struct tipc_dn_chan *dn)
+1600:drivers/trusty/trusty-ipc.c:1036:	dn->state = TIPC_STALE;
+1601:drivers/trusty/trusty-ipc.c:1049:	struct tipc_dn_chan *dn = data;
+1602:drivers/trusty/trusty-ipc.c:1050:	trace_trusty_ipc_handle_event(dn->chan, event);
+1603:drivers/trusty/trusty-ipc.c:1053:	case TIPC_CHANNEL_SHUTDOWN:
+1604:drivers/trusty/trusty-ipc.c:1057:	case TIPC_CHANNEL_DISCONNECTED:
+1605:drivers/trusty/trusty-ipc.c:1061:	case TIPC_CHANNEL_CONNECTED:
+1606:drivers/trusty/trusty-ipc.c:1077:static const struct tipc_chan_ops _dn_ops = {
+1607:drivers/trusty/trusty-ipc.c:1083:#define cdev_to_cdn(c) container_of((c), struct tipc_cdev_node, cdev)
+1608:drivers/trusty/trusty-ipc.c:1084:#define cdn_to_vds(cdn) container_of((cdn), struct tipc_virtio_dev, cdev_node)
+1609:drivers/trusty/trusty-ipc.c:1086:static struct tipc_virtio_dev *_dn_lookup_vds(struct tipc_cdev_node *cdn)
+1610:drivers/trusty/trusty-ipc.c:1089:	struct tipc_virtio_dev *vds = NULL;
+1611:drivers/trusty/trusty-ipc.c:1091:	mutex_lock(&tipc_devices_lock);
+1612:drivers/trusty/trusty-ipc.c:1092:	ret = idr_for_each(&tipc_devices, _match_data, cdn);
+1613:drivers/trusty/trusty-ipc.c:1097:	mutex_unlock(&tipc_devices_lock);
+1614:drivers/trusty/trusty-ipc.c:1101:static int tipc_open(struct inode *inode, struct file *filp)
+1615:drivers/trusty/trusty-ipc.c:1104:	struct tipc_virtio_dev *vds;
+1616:drivers/trusty/trusty-ipc.c:1105:	struct tipc_dn_chan *dn;
+1617:drivers/trusty/trusty-ipc.c:1106:	struct tipc_cdev_node *cdn = cdev_to_cdn(inode->i_cdev);
+1618:drivers/trusty/trusty-ipc.c:1125:	dn->state = TIPC_DISCONNECTED;
+1619:drivers/trusty/trusty-ipc.c:1146:static int dn_connect_ioctl(struct tipc_dn_chan *dn, char __user *usr_name)
+1620:drivers/trusty/trusty-ipc.c:1159:	ret = tipc_chan_connect(dn->chan, name);
+1621:drivers/trusty/trusty-ipc.c:1167:	trace_trusty_ipc_connect_end(dn->chan, ret);
+1622:drivers/trusty/trusty-ipc.c:1171:static int dn_share_fd(struct tipc_dn_chan *dn, int fd,
+1623:drivers/trusty/trusty-ipc.c:1173:		       struct tipc_shared_handle **out)
+1624:drivers/trusty/trusty-ipc.c:1176:	struct tipc_shared_handle *shared_handle = NULL;
+1625:drivers/trusty/trusty-ipc.c:1182:	trusty_shared_mem_id_t mem_id;
+1626:drivers/trusty/trusty-ipc.c:1185:	if (dn->state != TIPC_CONNECTED) {
+1627:drivers/trusty/trusty-ipc.c:1207:	ret = tipc_shared_handle_new(&shared_handle, dn->chan->vds);
+1628:drivers/trusty/trusty-ipc.c:1219:	tag = trusty_dma_buf_get_ffa_tag(shared_handle->dma_buf);
+1629:drivers/trusty/trusty-ipc.c:1220:	ret = trusty_dma_buf_get_shared_mem_id(shared_handle->dma_buf, &mem_id);
+1630:drivers/trusty/trusty-ipc.c:1266:	 * The attachment's table is already mapped, for the tipc device that
+1631:drivers/trusty/trusty-ipc.c:1271:	ret = trusty_transfer_mapped_memory(tipc_shared_handle_dev(shared_handle),
+1632:drivers/trusty/trusty-ipc.c:1286:	shared_handle->tipc.obj_id = mem_id;
+1633:drivers/trusty/trusty-ipc.c:1287:	shared_handle->tipc.size = shared_handle->dma_buf->size;
+1634:drivers/trusty/trusty-ipc.c:1288:	shared_handle->tipc.tag = tag;
+1635:drivers/trusty/trusty-ipc.c:1293:	tipc_shared_handle_drop(shared_handle);
+1636:drivers/trusty/trusty-ipc.c:1297:static ssize_t txbuf_write_iter(struct tipc_msg_buf *txbuf,
+1637:drivers/trusty/trusty-ipc.c:1315:static ssize_t txbuf_write_handles(struct tipc_msg_buf *txbuf,
+1638:drivers/trusty/trusty-ipc.c:1316:				   struct tipc_shared_handle **shm_handles,
+1639:drivers/trusty/trusty-ipc.c:1322:	size_t len = shm_cnt * sizeof(struct tipc_shm);
+1640:drivers/trusty/trusty-ipc.c:1330:		memcpy(mb_put_data(txbuf, sizeof(struct tipc_shm)),
+1641:drivers/trusty/trusty-ipc.c:1331:		       &shm_handles[idx]->tipc,
+1642:drivers/trusty/trusty-ipc.c:1332:		       sizeof(struct tipc_shm));
+1643:drivers/trusty/trusty-ipc.c:1341:			    const struct tipc_send_msg_req __user *arg)
+1644:drivers/trusty/trusty-ipc.c:1343:	struct tipc_send_msg_req req;
+1645:drivers/trusty/trusty-ipc.c:1347:	struct trusty_shm *shm = NULL;
+1646:drivers/trusty/trusty-ipc.c:1348:	struct tipc_shared_handle **shm_handles = NULL;
+1647:drivers/trusty/trusty-ipc.c:1351:	struct tipc_dn_chan *dn = filp->private_data;
+1648:drivers/trusty/trusty-ipc.c:1352:	struct tipc_virtio_dev *vds = dn->chan->vds;
+1649:drivers/trusty/trusty-ipc.c:1355:	struct tipc_msg_buf *txbuf = NULL;
+1650:drivers/trusty/trusty-ipc.c:1378:			   req.shm_cnt * sizeof(struct trusty_shm))) {
+1651:drivers/trusty/trusty-ipc.c:1413:	txbuf = tipc_chan_get_txbuf_timeout(dn->chan, timeout);
+1652:drivers/trusty/trusty-ipc.c:1439:		tipc_shared_handle_register(shm_handles[shm_idx]);
+1653:drivers/trusty/trusty-ipc.c:1441:	trace_trusty_ipc_write(dn->chan, ret, NULL, NULL);
+1654:drivers/trusty/trusty-ipc.c:1443:	ret = tipc_chan_queue_msg(dn->chan, txbuf);
+1655:drivers/trusty/trusty-ipc.c:1459:		trace_trusty_ipc_write(dn->chan, ret, txbuf, shm);
+1656:drivers/trusty/trusty-ipc.c:1464:		tipc_shared_handle_take(vds,
+1657:drivers/trusty/trusty-ipc.c:1465:					shm_handles[release_idx]->tipc.obj_id);
+1658:drivers/trusty/trusty-ipc.c:1467:	tipc_chan_put_txbuf(dn->chan, txbuf);
+1659:drivers/trusty/trusty-ipc.c:1471:		tipc_shared_handle_drop(shm_handles[shm_idx]);
+1660:drivers/trusty/trusty-ipc.c:1476:static long tipc_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
+1661:drivers/trusty/trusty-ipc.c:1478:	struct tipc_dn_chan *dn = filp->private_data;
+1662:drivers/trusty/trusty-ipc.c:1481:	case TIPC_IOC_CONNECT:
+1663:drivers/trusty/trusty-ipc.c:1483:	case TIPC_IOC_SEND_MSG:
+1664:drivers/trusty/trusty-ipc.c:1485:				       (const struct tipc_send_msg_req __user *)
+1665:drivers/trusty/trusty-ipc.c:1495:static long tipc_compat_ioctl(struct file *filp,
+1666:drivers/trusty/trusty-ipc.c:1498:	struct tipc_dn_chan *dn = filp->private_data;
+1667:drivers/trusty/trusty-ipc.c:1501:	case TIPC_IOC32_CONNECT:
+1668:drivers/trusty/trusty-ipc.c:1502:		cmd = TIPC_IOC_CONNECT;
+1669:drivers/trusty/trusty-ipc.c:1509:	return tipc_ioctl(filp, cmd, (unsigned long)compat_ptr(arg));
+1670:drivers/trusty/trusty-ipc.c:1513:static inline bool _got_rx(struct tipc_dn_chan *dn)
+1671:drivers/trusty/trusty-ipc.c:1515:	if (dn->state != TIPC_CONNECTED)
+1672:drivers/trusty/trusty-ipc.c:1524:static ssize_t tipc_read_iter(struct kiocb *iocb, struct iov_iter *iter)
+1673:drivers/trusty/trusty-ipc.c:1528:	trusty_shared_mem_id_t buf_id = ~0ULL;
+1674:drivers/trusty/trusty-ipc.c:1530:	struct tipc_msg_buf *mb = NULL;
+1675:drivers/trusty/trusty-ipc.c:1532:	struct tipc_dn_chan *dn = filp->private_data;
+1676:drivers/trusty/trusty-ipc.c:1536:	trace_trusty_ipc_read(dn->chan);
+1677:drivers/trusty/trusty-ipc.c:1539:		if (dn->state != TIPC_CONNECTED) {
+1678:drivers/trusty/trusty-ipc.c:1540:			if (dn->state == TIPC_CONNECTING)
+1679:drivers/trusty/trusty-ipc.c:1542:			else if (dn->state == TIPC_DISCONNECTED)
+1680:drivers/trusty/trusty-ipc.c:1544:			else if (dn->state == TIPC_STALE)
+1681:drivers/trusty/trusty-ipc.c:1562:	mb = list_first_entry(&dn->rx_msg_queue, struct tipc_msg_buf, node);
+1682:drivers/trusty/trusty-ipc.c:1579:	tipc_chan_put_rxbuf(dn->chan, mb);
+1683:drivers/trusty/trusty-ipc.c:1582:	trace_trusty_ipc_read_end(dn->chan, ret, buf_id, shm_cnt);
+1684:drivers/trusty/trusty-ipc.c:1587:static ssize_t tipc_write_iter(struct kiocb *iocb, struct iov_iter *iter)
+1685:drivers/trusty/trusty-ipc.c:1590:	struct tipc_dn_chan *dn = filp->private_data;
+1686:drivers/trusty/trusty-ipc.c:1592:	struct tipc_msg_buf *txbuf = NULL;
+1687:drivers/trusty/trusty-ipc.c:1599:	txbuf = tipc_chan_get_txbuf_timeout(dn->chan, timeout);
+1688:drivers/trusty/trusty-ipc.c:1613:	ret = tipc_chan_queue_msg(dn->chan, txbuf);
+1689:drivers/trusty/trusty-ipc.c:1617:	trace_trusty_ipc_write(dn->chan, len, txbuf, NULL);
+1690:drivers/trusty/trusty-ipc.c:1622:	tipc_chan_put_txbuf(dn->chan, txbuf);
+1691:drivers/trusty/trusty-ipc.c:1624:	trace_trusty_ipc_write(dn->chan, ret, NULL, NULL);
+1692:drivers/trusty/trusty-ipc.c:1628:static __poll_t tipc_poll(struct file *filp, poll_table *wait)
+1693:drivers/trusty/trusty-ipc.c:1631:	struct tipc_dn_chan *dn = filp->private_data;
+1694:drivers/trusty/trusty-ipc.c:1643:	if (dn->state != TIPC_CONNECTED)
+1695:drivers/trusty/trusty-ipc.c:1648:	trace_trusty_ipc_poll(dn->chan, mask);
+1696:drivers/trusty/trusty-ipc.c:1653:static int tipc_release(struct inode *inode, struct file *filp)
+1697:drivers/trusty/trusty-ipc.c:1655:	struct tipc_dn_chan *dn = filp->private_data;
+1698:drivers/trusty/trusty-ipc.c:1663:	tipc_chan_shutdown(dn->chan);
+1699:drivers/trusty/trusty-ipc.c:1666:	tipc_chan_destroy(dn->chan);
+1700:drivers/trusty/trusty-ipc.c:1671:static const struct file_operations tipc_fops = {
+1701:drivers/trusty/trusty-ipc.c:1672:	.open		= tipc_open,
+1702:drivers/trusty/trusty-ipc.c:1673:	.release	= tipc_release,
+1703:drivers/trusty/trusty-ipc.c:1674:	.unlocked_ioctl	= tipc_ioctl,
+1704:drivers/trusty/trusty-ipc.c:1676:	.compat_ioctl	= tipc_compat_ioctl,
+1705:drivers/trusty/trusty-ipc.c:1678:	.read_iter	= tipc_read_iter,
+1706:drivers/trusty/trusty-ipc.c:1679:	.write_iter	= tipc_write_iter,
+1707:drivers/trusty/trusty-ipc.c:1680:	.poll		= tipc_poll,
+1708:drivers/trusty/trusty-ipc.c:1686:static void chan_trigger_event(struct tipc_chan *chan, int event)
+1709:drivers/trusty/trusty-ipc.c:1694:static void _cleanup_vq(struct tipc_virtio_dev *vds, struct virtqueue *vq)
+1710:drivers/trusty/trusty-ipc.c:1696:	struct tipc_msg_buf *mb;
+1711:drivers/trusty/trusty-ipc.c:1703:			     struct tipc_cdev_node *cdn,
+1712:drivers/trusty/trusty-ipc.c:1716:	ret = idr_alloc(&tipc_devices, cdn, 0, MAX_DEVICES, GFP_KERNEL);
+1713:drivers/trusty/trusty-ipc.c:1724:	cdev_init(&cdn->cdev, &tipc_fops);
+1714:drivers/trusty/trusty-ipc.c:1728:	devt = MKDEV(tipc_major, cdn->minor);
+1715:drivers/trusty/trusty-ipc.c:1737:	cdn->dev = device_create(tipc_class, parent,
+1716:drivers/trusty/trusty-ipc.c:1738:				 devt, NULL, "trusty-ipc-%s", name);
+1717:drivers/trusty/trusty-ipc.c:1752:	idr_remove(&tipc_devices, cdn->minor);
+1718:drivers/trusty/trusty-ipc.c:1756:static void create_cdev_node(struct tipc_virtio_dev *vds,
+1719:drivers/trusty/trusty-ipc.c:1757:			     struct tipc_cdev_node *cdn)
+1720:drivers/trusty/trusty-ipc.c:1761:	mutex_lock(&tipc_devices_lock);
+1721:drivers/trusty/trusty-ipc.c:1777:	mutex_unlock(&tipc_devices_lock);
+1722:drivers/trusty/trusty-ipc.c:1780:static void destroy_cdev_node(struct tipc_virtio_dev *vds,
+1723:drivers/trusty/trusty-ipc.c:1781:			      struct tipc_cdev_node *cdn)
+1724:drivers/trusty/trusty-ipc.c:1783:	mutex_lock(&tipc_devices_lock);
+1725:drivers/trusty/trusty-ipc.c:1785:		device_destroy(tipc_class, MKDEV(tipc_major, cdn->minor));
+1726:drivers/trusty/trusty-ipc.c:1787:		idr_remove(&tipc_devices, cdn->minor);
+1727:drivers/trusty/trusty-ipc.c:1797:	mutex_unlock(&tipc_devices_lock);
+1728:drivers/trusty/trusty-ipc.c:1800:static void _go_online(struct tipc_virtio_dev *vds)
+1729:drivers/trusty/trusty-ipc.c:1812:static void _go_offline(struct tipc_virtio_dev *vds)
+1730:drivers/trusty/trusty-ipc.c:1814:	struct tipc_chan *chan;
+1731:drivers/trusty/trusty-ipc.c:1829:	while ((chan = vds_lookup_channel(vds, TIPC_ANY_ADDR))) {
+1732:drivers/trusty/trusty-ipc.c:1831:		chan->state = TIPC_STALE;
+1733:drivers/trusty/trusty-ipc.c:1833:		chan_trigger_event(chan, TIPC_CHANNEL_SHUTDOWN);
+1734:drivers/trusty/trusty-ipc.c:1844:static void _handle_conn_rsp(struct tipc_virtio_dev *vds,
+1735:drivers/trusty/trusty-ipc.c:1845:			     struct tipc_conn_rsp_body *rsp, size_t len)
+1736:drivers/trusty/trusty-ipc.c:1847:	struct tipc_chan *chan;
+1737:drivers/trusty/trusty-ipc.c:1863:		if (chan->state == TIPC_CONNECTING) {
+1738:drivers/trusty/trusty-ipc.c:1865:				chan->state = TIPC_CONNECTED;
+1739:drivers/trusty/trusty-ipc.c:1870:						   TIPC_CHANNEL_CONNECTED);
+1740:drivers/trusty/trusty-ipc.c:1872:				chan->state = TIPC_DISCONNECTED;
+1741:drivers/trusty/trusty-ipc.c:1875:						   TIPC_CHANNEL_DISCONNECTED);
+1742:drivers/trusty/trusty-ipc.c:1883:static void _handle_disc_req(struct tipc_virtio_dev *vds,
+1743:drivers/trusty/trusty-ipc.c:1884:			     struct tipc_disc_req_body *req, size_t len)
+1744:drivers/trusty/trusty-ipc.c:1886:	struct tipc_chan *chan;
+1745:drivers/trusty/trusty-ipc.c:1900:		if (chan->state == TIPC_CONNECTED ||
+1746:drivers/trusty/trusty-ipc.c:1901:			chan->state == TIPC_CONNECTING) {
+1747:drivers/trusty/trusty-ipc.c:1902:			chan->state = TIPC_DISCONNECTED;
+1748:drivers/trusty/trusty-ipc.c:1904:			chan_trigger_event(chan, TIPC_CHANNEL_DISCONNECTED);
+1749:drivers/trusty/trusty-ipc.c:1911:static void _handle_release(struct tipc_virtio_dev *vds,
+1750:drivers/trusty/trusty-ipc.c:1912:			    struct tipc_release_body *req, size_t len)
+1751:drivers/trusty/trusty-ipc.c:1914:	struct tipc_shared_handle *handle = NULL;

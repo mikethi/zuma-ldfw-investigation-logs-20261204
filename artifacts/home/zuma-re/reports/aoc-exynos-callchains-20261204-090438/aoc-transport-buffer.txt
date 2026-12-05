@@ -1,0 +1,603 @@
+=== aoc-transport-buffer ===
+Pattern: mbox_|mailbox|doorbell|shared.memory|dma_(alloc|map|sync|buf)|iommu|ring.buffer|channel.*(send|recv|read|write)
+
+161-   159	
+162-   160	static int aoc_bus_match(struct device *dev, const struct device_driver *drv);
+163-   161	static int aoc_bus_probe(struct device *dev);
+164-   162	static void aoc_bus_remove(struct device *dev);
+165-   163	
+166:   164	static int aoc_configure_iommu(struct aoc_prvdata *p, const struct firmware *fw);
+167-   165	
+168-   166	static struct bus_type aoc_bus_type = {
+169-   167		.name = "aoc",
+170-   168		.match = aoc_bus_match,
+171-   169		.probe = aoc_bus_probe,
+--
+365-   363		}
+366-   364	
+367-   365		return true;
+368-   366	}
+369-   367	
+370:   368	static void free_mailbox_channels(struct aoc_prvdata *prv);
+371-   369	
+372:   370	static int allocate_mailbox_channels(struct aoc_prvdata *prv)
+373-   371	{
+374-   372		struct device *dev = prv->dev;
+375:   373		struct mbox_slot *slot;
+376-   374		int i, rc = 0;
+377-   375	
+378:   376		for (i = 0; i < prv->aoc_mbox_channels; i++) {
+379:   377			slot = &prv->mbox_channels[i];
+380-   378			/* a freed channel drops its queue without tx_done */
+381:   379			atomic_set(&slot->doorbells, 0);
+382:   380			slot->channel = mbox_request_channel(&slot->client, i);
+383-   381			if (IS_ERR(slot->channel)) {
+384-   382				rc = PTR_ERR(slot->channel);
+385:   383				dev_err(dev, "failed to find mailbox interface %d : %d\n", i, rc);
+386-   384				slot->channel = NULL;
+387:   385				goto err_mbox_req;
+388-   386			}
+389-   387		}
+390-   388	
+391:   389	err_mbox_req:
+392-   390		if (rc != 0)
+393:   391			free_mailbox_channels(prv);
+394-   392	
+395-   393		return rc;
+396-   394	}
+397-   395	
+398:   396	static void free_mailbox_channels(struct aoc_prvdata *prv)
+399-   397	{
+400:   398		struct mbox_slot *slot;
+401-   399		int i;
+402-   400	
+403:   401		for (i = 0; i < prv->aoc_mbox_channels; i++) {
+404:   402			slot = &prv->mbox_channels[i];
+405-   403			if (slot->channel) {
+406:   404				mbox_free_channel(slot->channel);
+407-   405				slot->channel = NULL;
+408-   406			}
+409-   407		}
+410-   408	}
+411-   409	
+412:   410	static void aoc_mbox_rx_callback(struct mbox_client *cl, void *mssg)
+413-   411	{
+414:   412		struct mbox_slot *slot = container_of(cl, struct mbox_slot, client);
+415-   413		struct aoc_prvdata *prvdata = slot->prvdata;
+416-   414	
+417-   415		switch (aoc_state) {
+418-   416		case AOC_STATE_FIRMWARE_LOADED:
+419-   417			if (aoc_fw_ready()) {
+--
+427-   425		default:
+428-   426			break;
+429-   427		}
+430-   428	}
+431-   429	
+432:   430	static void aoc_mbox_tx_prepare(struct mbox_client *cl, void *mssg)
+433-   431	{
+434-   432	}
+435-   433	
+436:   434	static void aoc_mbox_tx_done(struct mbox_client *cl, void *mssg, int r)
+437-   435	{
+438:   436		struct mbox_slot *slot = container_of(cl, struct mbox_slot, client);
+439-   437	
+440-   438		if (!mssg)
+441:   439			atomic_dec_if_positive(&slot->doorbells);
+442-   440	}
+443-   441	
+444-   442	
+445-   443	static inline bool aoc_sram_was_repaired(struct aoc_prvdata *prvdata) { return false; }
+446-   444	
+--
+518-   516								   GFP_KERNEL);
+519-   517				prvdata->auth_header_virt = header_vaddr;
+520-   518			}
+521-   519			header_dma_addr = prvdata->auth_header_dma;
+522-   520		} else {
+523:   521			header_vaddr = dma_alloc_coherent(prvdata->gsa_dev,
+524-   522							  AOC_AUTH_HEADER_SIZE,
+525-   523							  &header_dma_addr, GFP_KERNEL);
+526-   524		}
+527-   525		if (!header_vaddr)
+528-   526			return -ENOMEM;
+529-   527	
+530-   528		memcpy(header_vaddr, fw->data, AOC_AUTH_HEADER_SIZE);
+531:   529		/* Publish the coherent authentication header before the mailbox request. */
+532-   530		dma_wmb();
+533-   531		prvdata->firmware_submitted = true;
+534-   532		rc = gsa_load_aoc_fw_image(prvdata->gsa_dev, header_dma_addr,
+535-   533					   prvdata->dram_resource.start + AOC_BINARY_DRAM_OFFSET);
+536-   534		if (rc)
+--
+745-   743			}
+746-   744			if (!prvdata->soc->firmware_managed_mmu) {
+747-   745				dev_info(dev, "AoC S2MPU CTRL0 %#x, opening\n",
+748-   746					 readl(prvdata->s2mpu_virt + AOC_S2MPU_CTRL0));
+749-   747				writel(0, prvdata->s2mpu_virt + AOC_S2MPU_CTRL0);
+750:   748				rc = aoc_configure_iommu(prvdata, fw);
+751-   749				if (rc) {
+752-   750					dev_err(dev, "System MMU setup failed: %d\n", rc);
+753-   751					goto free_fw;
+754-   752				}
+755-   753			}
+--
+1407-  1405		dev->dev.parent = parent;
+1408-  1406		dev->dev.bus = &aoc_bus_type;
+1409-  1407		dev->dev.release = aoc_device_release;
+1410-  1408	
+1411-  1409		dev->service_index = index;
+1412:  1410		dev->mbox_index = aoc_service_irq_index(s);
+1413-  1411		dev->service = s;
+1414-  1412		dev->ipc_base = prvdata->ipc_base;
+1415-  1413		dev->dead = false;
+1416-  1414	
+1417-  1415		if (aoc_service_is_queue(s))
+--
+1426-  1424	/*
+1427-  1425	 * The AoC's System MMU: install the windows from the image header (the same
+1428-  1426	 * map Google's driver puts in the AoC's IOMMU domain), first-level sections
+1429-  1427	 * only (gs201-aoc-sysmmu). BLK_AOC must be on.
+1430-  1428	 */
+1431:  1429	static int aoc_configure_iommu(struct aoc_prvdata *p, const struct firmware *fw)
+1432-  1430	{
+1433-  1431		struct aoc_sysmmu_window win[16];
+1434:  1432		struct iommu_entry *iommu;
+1435-  1433		size_t i, cnt;
+1436:  1434		u16 iommu_offset, iommu_size;
+1437-  1435	
+1438:  1436		if (p->iommu_configured) {
+1439-  1437			aoc_sysmmu_disable(p->mmu);
+1440:  1438			p->iommu_configured = false;
+1441-  1439		}
+1442-  1440	
+1443:  1441		iommu_offset = _aoc_fw_iommu_offset(fw);
+1444:  1442		iommu_size = _aoc_fw_iommu_size(fw);
+1445:  1443		if (!_aoc_fw_is_valid_iommu_size(fw)) {
+1446:  1444			dev_warn(p->dev, "Invalid iommu table (0x%x @ 0x%x)\n", iommu_size, iommu_offset);
+1447-  1445			return -EINVAL;
+1448-  1446		}
+1449:  1447		cnt = iommu_size / sizeof(struct iommu_entry);
+1450-  1448		if (!cnt || cnt > ARRAY_SIZE(win))
+1451-  1449			return -EINVAL;
+1452:  1450		iommu = _aoc_fw_iommu_entry(fw);
+1453-  1451	
+1454-  1452		for (i = 0; i < cnt; i++) {
+1455:  1453			win[i].iova = IOMMU_VADDR(iommu[i].value);
+1456:  1454			win[i].pa = IOMMU_PADDR(iommu[i].value);
+1457:  1455			win[i].size = IOMMU_SIZE(iommu[i].value);
+1458-  1456		}
+1459-  1457	
+1460-  1458		if (aoc_sysmmu_enable(p->mmu, win, cnt))
+1461-  1459			return -EIO;
+1462:  1460		p->iommu_configured = true;
+1463-  1461		return 0;
+1464-  1462	}
+1465-  1463	
+1466:  1464	static void aoc_clear_iommu(struct aoc_prvdata *p)
+1467-  1465	{
+1468:  1466		if (p->iommu_configured) {
+1469-  1467			aoc_sysmmu_disable(p->mmu);
+1470:  1468			p->iommu_configured = false;
+1471-  1469		}
+1472-  1470	}
+1473-  1471	
+1474-  1472	static void aoc_monitor_online(struct work_struct *work)
+1475-  1473	{
+--
+1561-  1559				dev_err(dev, "failed to register service device %s err=%d\n",
+1562-  1560					dev_name(&prvdata->services[i]->dev), ret);
+1563-  1561		}
+1564-  1562	
+1565-  1563		if (!of_property_read_bool(prvdata->dev->of_node, "skip-mmap-offload"))
+1566:  1564			if ((!prvdata->audio_offload_heap_base) && (!aoc_set_dma_buf_as_ring(prvdata)))
+1567:  1565				dev_err(dev, "failed to set the dma-buf heap as ring buffer\n");
+1568-  1566	
+1569-  1567	err:
+1570-  1568		mutex_unlock(&aoc_service_lock);
+1571-  1569	}
+1572-  1570	
+--
+1812-  1810			service_dev = service_dev_at_index(prvdata, i);
+1813-  1811			if (!service_dev)
+1814-  1812				goto exit;
+1815-  1813	
+1816-  1814			service = service_dev->service;
+1817:  1815			if (service_dev->mbox_index != offset)
+1818-  1816				continue;
+1819-  1817	
+1820-  1818			if (service_dev->handler) {
+1821-  1819				service_dev->handler(service_dev);
+1822-  1820			} else {
+--
+2396-  2394	
+2397-  2395		pr_notice("cleaning up resources\n");
+2398-  2396	
+2399-  2397		if (prvdata) {
+2400-  2398			aoc_take_offline(prvdata);
+2401:  2399			free_mailbox_channels(prvdata);
+2402-  2400	
+2403:  2401			aoc_clear_iommu(prvdata);
+2404-  2402		}
+2405-  2403	
+2406-  2404	}
+2407-  2405	
+2408-  2406	static void release_gsa_device(void *prv)
+--
+2474-  2472		atomic_dec(&prvdata->aoc_process_active);
+2475-  2473		return 0;
+2476-  2474	}
+2477-  2475	
+2478-  2476	#if 0 /* no physical dma-buf heaps on this kernel */
+2479:  2477	static void aoc_pheap_map(struct samsung_dma_buffer *buffer, void *ctx, bool should_map)
+2480-  2478	{
+2481-  2479		struct device *dev = ctx;
+2482-  2480		struct aoc_prvdata *prvdata = dev_get_drvdata(dev);
+2483-  2481		struct sg_table *sg = &buffer->sg_table;
+2484-  2482		phys_addr_t phys;
+--
+2500-  2498					     prvdata->map_handler_ctx);
+2501-  2499		}
+2502-  2500		mutex_unlock(&aoc_service_lock);
+2503-  2501	}
+2504-  2502	
+2505:  2503	static void aoc_pheap_alloc_cb(struct samsung_dma_buffer *buffer, void *ctx)
+2506-  2504	{
+2507-  2505		aoc_pheap_map(buffer, ctx, true);
+2508-  2506	}
+2509-  2507	
+2510:  2508	static void aoc_pheap_free_cb(struct samsung_dma_buffer *buffer, void *ctx)
+2511-  2509	{
+2512-  2510		aoc_pheap_map(buffer, ctx, false);
+2513-  2511	}
+2514-  2512	
+2515:  2513	static struct dma_heap *aoc_create_dma_buf_heap(struct aoc_prvdata *prvdata, const char *name,
+2516-  2514							phys_addr_t base, size_t size)
+2517-  2515	{
+2518-  2516		struct device *dev = prvdata->dev;
+2519-  2517		size_t align = SZ_16K;
+2520-  2518		struct dma_heap *heap;
+--
+2531-  2529	
+2532-  2530	/*
+2533-  2531	 * The heaps (userspace allocators for Android's HALs) are not created; their
+2534-  2532	 * bases are still laid out and passed to the firmware.
+2535-  2533	 */
+2536:  2534	bool aoc_create_dma_buf_heaps(struct aoc_prvdata *prvdata)
+2537-  2535	{
+2538-  2536		phys_addr_t base = prvdata->dram_resource.start + resource_size(&prvdata->dram_resource);
+2539-  2537	
+2540-  2538		if (resource_size(&prvdata->dram_resource) < SENSOR_DIRECT_HEAP_SIZE +
+2541-  2539				PLAYBACK_HEAP_SIZE + CAPTURE_HEAP_SIZE)
+--
+2562-  2560		}
+2563-  2561	
+2564-  2562		return true;
+2565-  2563	}
+2566-  2564	
+2567:  2565	bool aoc_set_dma_buf_as_ring(struct aoc_prvdata *prvdata)
+2568-  2566	{
+2569-  2567		struct aoc_service_dev *service_dev = NULL;
+2570-  2568		phys_addr_t phy_ring_base = 0;
+2571-  2569		size_t ring_size;
+2572-  2570	
+--
+2582-  2580		return true;
+2583-  2581	}
+2584-  2582	
+2585-  2583	#if 0 /* no physical dma-buf heaps on this kernel */
+2586-  2584	/* Returns true if `base` is located within the aoc dram carveout */
+2587:  2585	static bool is_aoc_dma_buf(struct aoc_prvdata *prvdata, phys_addr_t base) {
+2588-  2586		phys_addr_t dram_carveout_start;
+2589-  2587		phys_addr_t dram_carveout_end;
+2590-  2588	
+2591-  2589		dram_carveout_start = prvdata->dram_resource.start;
+2592-  2590		dram_carveout_end = dram_carveout_start + resource_size(&prvdata->dram_resource);
+--
+2594-  2592	}
+2595-  2593	
+2596-  2594	long aoc_unlocked_ioctl_handle_ion_fd(unsigned int cmd, unsigned long arg)
+2597-  2595	{
+2598-  2596		struct aoc_ion_handle handle;
+2599:  2597		struct dma_buf *dmabuf;
+2600:  2598		struct samsung_dma_buffer *dma_heap_buf;
+2601-  2599	
+2602-  2600		struct ion_physical_heap *phys_heap;
+2603-  2601		phys_addr_t base;
+2604-  2602		long ret = -EINVAL;
+2605-  2603		struct aoc_prvdata *prvdata = platform_get_drvdata(aoc_platform_device);
+--
+2608-  2606					_IOC_SIZE(AOC_IOCTL_ION_FD_TO_HANDLE));
+2609-  2607	
+2610-  2608		if (copy_from_user(&handle, (struct aoc_ion_handle *)arg, _IOC_SIZE(cmd)))
+2611-  2609			return ret;
+2612-  2610	
+2613:  2611		dmabuf = dma_buf_get(handle.fd);
+2614-  2612		if (IS_ERR(dmabuf))
+2615-  2613			 return -EINVAL;
+2616-  2614	
+2617-  2615		dma_heap_buf = dmabuf->priv;
+2618-  2616		handle.handle = (u64)dma_heap_buf->priv;
+--
+2625-  2623		if (dma_heap_buf->heap->priv) {
+2626-  2624			phys_heap = dma_heap_buf->heap->priv;
+2627-  2625			base = phys_heap->base;
+2628-  2626		}
+2629-  2627	
+2630:  2628		if (!(is_aoc_dma_buf(prvdata, base)))
+2631-  2629			return ret;
+2632-  2630	
+2633:  2631		dma_buf_put(dmabuf);
+2634-  2632	
+2635-  2633		if (!copy_to_user((struct aoc_ion_handle *)arg, &handle, _IOC_SIZE(cmd)))
+2636-  2634			ret = 0;
+2637-  2635	
+2638-  2636		return ret;
+--
+2641-  2639	#endif
+2642-  2640	
+2643-  2641	/*
+2644-  2642	 * gs201's AoC constants (stock device tree: pcu-base, gpio-base,
+2645-  2643	 * pcu-db-set/clr-offset, cp-aperture-start/end-offset, clock-divider);
+2646:  2644	 * the mailbox channel count is that of the mboxes property.
+2647-  2645	 */
+2648-  2646	static int aoc_read_firmware_name(struct aoc_prvdata *p,
+2649-  2647					  struct device_node *node)
+2650-  2648	{
+2651-  2649		const char *name;
+--
+2680-  2678		n = of_count_phandle_with_args(aoc_node, "mboxes", "#mbox-cells");
+2681-  2679		if (n <= 0) {
+2682-  2680			dev_err(dev, "no mboxes\n");
+2683-  2681			return -EINVAL;
+2684-  2682		}
+2685:  2683		prvdata->aoc_mbox_channels = n;
+2686:  2684		prvdata->iommu_config_persistent = false;
+2687-  2685	
+2688-  2686		return 0;
+2689-  2687	}
+2690-  2688	
+2691-  2689	static int aoc_platform_probe(struct platform_device *pdev)
+--
+2733-  2731		if (platform_probe_parse_dt(dev, aoc_node) < 0) {
+2734-  2732			rc = -EINVAL;
+2735-  2733			goto err_invalid_dt;
+2736-  2734		}
+2737-  2735	
+2738:  2736		prvdata->mbox_channels = devm_kzalloc(dev,
+2739:  2737			sizeof(struct mbox_slot) * prvdata->aoc_mbox_channels, GFP_KERNEL);
+2740:  2738		if (!prvdata->mbox_channels) {
+2741-  2739			rc = -ENOMEM;
+2742-  2740			goto err_failed_prvdata_alloc;
+2743-  2741		}
+2744-  2742	
+2745-  2743		prvdata->dev = dev;
+--
+2784-  2782				aoc_sram_resource, &prvdata->dram_resource);
+2785-  2783			rc = -ENOMEM;
+2786-  2784			goto err_mem_resources;
+2787-  2785		}
+2788-  2786	
+2789:  2787		for (i = 0; i < prvdata->aoc_mbox_channels; i++) {
+2790:  2788			prvdata->mbox_channels[i].client.dev = dev;
+2791:  2789			prvdata->mbox_channels[i].client.tx_block = false;
+2792:  2790			prvdata->mbox_channels[i].client.tx_tout = 100; /* 100ms timeout for tx */
+2793:  2791			prvdata->mbox_channels[i].client.knows_txdone = false;
+2794:  2792			prvdata->mbox_channels[i].client.rx_callback = aoc_mbox_rx_callback;
+2795:  2793			prvdata->mbox_channels[i].client.tx_done = aoc_mbox_tx_done;
+2796:  2794			prvdata->mbox_channels[i].client.tx_prepare = aoc_mbox_tx_prepare;
+2797-  2795	
+2798:  2796			prvdata->mbox_channels[i].prvdata = prvdata;
+2799:  2797			prvdata->mbox_channels[i].index = i;
+2800-  2798		}
+2801-  2799	
+2802-  2800	
+2803-  2801		rc = aoc_read_firmware_name(prvdata, aoc_node);
+2804-  2802		if (rc)
+2805-  2803			goto err_mem_resources;
+2806-  2804	
+2807:  2805		rc = allocate_mailbox_channels(prvdata);
+2808-  2806		if (rc) {
+2809:  2807			dev_err(dev, "failed to allocate mailbox channels %d\n", rc);
+2810-  2808			goto err_mem_resources;
+2811-  2809		}
+2812-  2810	
+2813-  2811		init_waitqueue_head(&prvdata->aoc_reset_wait_queue);
+2814-  2812		INIT_WORK(&prvdata->watchdog_work, aoc_watchdog);
+2815-  2813	
+2816-  2814		ret = configure_watchdog_interrupt(pdev, prvdata);
+2817-  2815		if (ret < 0)
+2818-  2816			goto err_watchdog_irq;
+2819-  2817	
+2820:  2818		prvdata->iommu_nonsecure_irq = 0;
+2821:  2819		prvdata->iommu_secure_irq = 0;
+2822-  2820		/* The System MMU's fault interrupts belong to gs201-aoc-sysmmu */
+2823-  2821		if (!prvdata->soc->firmware_managed_mmu) {
+2824-  2822			prvdata->mmu = aoc_sysmmu_get(dev);
+2825-  2823			if (IS_ERR(prvdata->mmu)) {
+2826-  2824				rc = PTR_ERR(prvdata->mmu);
+2827:  2825				goto err_watchdog_iommu_irq;
+2828-  2826			}
+2829-  2827			ret = devm_add_action_or_reset(dev, release_sysmmu, prvdata->mmu);
+2830-  2828			if (ret) {
+2831-  2829				rc = ret;
+2832:  2830				goto err_watchdog_iommu_irq;
+2833-  2831			}
+2834-  2832		}
+2835-  2833		if (!prvdata->soc->firmware_managed_mmu) {
+2836-  2834			prvdata->s2mpu_virt =
+2837-  2835				devm_platform_ioremap_resource_byname(pdev, "s2mpu");
+2838-  2836			if (IS_ERR(prvdata->s2mpu_virt)) {
+2839-  2837				rc = PTR_ERR(prvdata->s2mpu_virt);
+2840:  2838				goto err_watchdog_iommu_irq;
+2841-  2839			}
+2842-  2840		}
+2843-  2841		prvdata->chipid_virt =
+2844-  2842			devm_platform_ioremap_resource_byname(pdev, "chipid");
+2845-  2843		if (IS_ERR(prvdata->chipid_virt)) {
+2846-  2844			rc = PTR_ERR(prvdata->chipid_virt);
+2847:  2845			goto err_watchdog_iommu_irq;
+2848-  2846		}
+2849-  2847		aoc_chipid_virt = prvdata->chipid_virt;
+2850-  2848		aoc_chipid_soc = prvdata->soc;
+2851-  2849	
+2852-  2850		pr_notice("found aoc with interrupt:%d dram:%pR\n", aoc_irq,
+--
+2894-  2892	
+2895-  2893		pm_runtime_set_suspended(dev);
+2896-  2894	
+2897-  2895		aoc_configure_ssmt(pdev);
+2898-  2896	
+2899:  2897		if (!aoc_create_dma_buf_heaps(prvdata)) {
+2900:  2898			pr_err("Unable to create dma_buf heaps\n");
+2901-  2899			aoc_cleanup_resources(pdev);
+2902-  2900			return -ENOMEM;
+2903-  2901		}
+2904-  2902	
+2905-  2903		if (prvdata->soc->ordered_sensor_supplies) {
+--
+2969-  2967		return 0;
+2970-  2968	
+2971-  2969	/* err_acmp_reset: */
+2972-  2970	err_sram_dram_map:
+2973-  2971	
+2974:  2972	err_watchdog_iommu_irq:
+2975-  2973	err_watchdog_irq:
+2976-  2974	err_mem_resources:
+2977-  2975		aoc_cleanup_resources(pdev);
+2978-  2976	err_memnode:
+2979-  2977		deinit_chardev(prvdata);
+--
+3058-  3056	
+3059-  3057	MODULE_DESCRIPTION("Google AoC core driver");
+3060-  3058	MODULE_LICENSE("GPL v2");
+3061-  3059	
+3062-
+3063:===== drivers/soc/google/aoc/mailbox-wc.c =====
+3064-     1	// SPDX-License-Identifier: GPL-2.0-only
+3065-     2	/*
+3066-     3	 * Google Whitechapel Mailbox Driver
+3067-     4	 *
+3068-     5	 * Copyright (c) 2019 Google LLC
+--
+3075-    12	#define pr_fmt(fmt) "wc-mbox: " fmt
+3076-    13	
+3077-    14	#include <linux/interrupt.h>
+3078-    15	#include <linux/io.h>
+3079-    16	#include <linux/kernel.h>
+3080:    17	#include <linux/mailbox_controller.h>
+3081-    18	#include <linux/module.h>
+3082-    19	#include <linux/platform_device.h>
+3083-    20	#include <linux/slab.h>
+3084-    21	
+3085-    22	/* Register offsets */
+--
+3099-    36	/* General defines */
+3100-    37	#define MBOX_WC_INTERRUPTS 16
+3101-    38	
+3102-    39	#define DT_NON_WAKE_CHANNEL_KEY "wc-mbox-non-wake-channels"
+3103-    40	
+3104:    41	static int wc_mbox_probe(struct platform_device *dev);
+3105:    42	static void wc_mbox_remove(struct platform_device *dev);
+3106:    43	static int wc_mbox_suspend(struct platform_device *dev, pm_message_t state);
+3107:    44	static int wc_mbox_resume(struct platform_device *dev);
+3108-    45	
+3109-    46	/* Channel ops */
+3110:    47	static int wc_mbox_send_data(struct mbox_chan *chan, void *data);
+3111:    48	static int wc_mbox_startup(struct mbox_chan *chan);
+3112:    49	static void wc_mbox_shutdown(struct mbox_chan *chan);
+3113:    50	static bool wc_mbox_last_tx_done(struct mbox_chan *chan);
+3114:    51	static bool wc_mbox_peek_data(struct mbox_chan *chan);
+3115-    52	
+3116:    53	struct wc_mbox_prvdata {
+3117-    54		void __iomem *base;
+3118:    55		struct mbox_controller *mbox;
+3119-    56		u32 sleep_mask;
+3120-    57		u32 non_waking_services;
+3121-    58		int interrupt;
+3122-    59		int shared_registers;
+3123-    60	};
+3124-    61	
+3125:    62	static const struct of_device_id wc_mbox_match[] = {
+3126-    63		{
+3127-    64			.compatible = "google,gs201-aoc-mbox",
+3128-    65		},
+3129-    66		{
+3130-    67			.compatible = "google,zumapro-aoc-mbox",
+3131-    68		},
+3132-    69		{},
+3133-    70	};
+3134:    71	MODULE_DEVICE_TABLE(of, wc_mbox_match);
+3135-    72	
+3136:    73	static struct platform_driver wc_mbox_driver = {
+3137:    74		.probe = wc_mbox_probe,
+3138:    75		.remove = wc_mbox_remove,
+3139:    76		.suspend = wc_mbox_suspend,
+3140:    77		.resume = wc_mbox_resume,
+3141-    78		.driver = {
+3142-    79			.name = "wc-mbox",
+3143:    80			.of_match_table = of_match_ptr(wc_mbox_match),
+3144-    81		},
+3145-    82	};
+3146-    83	
+3147:    84	static struct mbox_chan_ops wc_mbox_chan_ops = {
+3148:    85		.send_data = wc_mbox_send_data,
+3149:    86		.startup = wc_mbox_startup,
+3150:    87		.shutdown = wc_mbox_shutdown,
+3151:    88		.last_tx_done = wc_mbox_last_tx_done,
+3152:    89		.peek_data = wc_mbox_peek_data,
+3153-    90	};
+3154-    91	
+3155-    92	/* Helper functions */
+3156:    93	static int wc_mbox_int_generate(void *base, u8 i)
+3157-    94	{
+3158-    95		if (i > MBOX_WC_INTERRUPTS)
+3159-    96			return -EINVAL;
+3160-    97	
+3161-    98		iowrite32((1 << i), base + MB_INTGR0);
+3162-    99		return 0;
+3163-   100	}
+3164-   101	
+3165:   102	static int wc_mbox_int_clear(void *base, u8 i)
+3166-   103	{
+3167-   104		if (i > MBOX_WC_INTERRUPTS)
+3168-   105			return -EINVAL;
+3169-   106	
+3170-   107		iowrite32((1 << i), base + MB_INTCR1);
+3171-   108		return 0;
+3172-   109	}
+3173-   110	
+3174:   111	static int wc_mbox_get_interrupt_mask(void *base)
+3175-   112	{
+3176-   113		return ioread32(base + MB_INTMR1);
+3177-   114	}
+3178-   115	
+3179:   116	static int wc_mbox_set_interrupt_mask(void *base, u16 mask)
+3180-   117	{
+3181-   118		u32 value = mask;
+3182-   119	
+3183-   120		iowrite32(value, base + MB_INTMR1);
+3184-   121		return 0;
+3185-   122	}
+3186-   123	
+3187:   124	static int wc_mbox_enable_interrupt(void *base, u16 index)
+3188-   125	{
+3189-   126		u32 mask;
+3190-   127	
+3191-   128		if (index > MBOX_WC_INTERRUPTS)
+3192-   129			return -1;
+3193-   130	
+3194:   131		mask = wc_mbox_get_interrupt_mask(base);
+3195-   132		mask &= ~(1 << index);
+3196:   133		wc_mbox_set_interrupt_mask(base, mask);
+3197-   134	
+3198-   135		return 0;
+3199-   136	}
+3200-   137	
+3201:   138	static int wc_mbox_disable_interrupt(void *base, u16 index)
+3202-   139	{
+3203-   140		u32 mask;
+3204-   141	
+3205-   142		if (index > MBOX_WC_INTERRUPTS)
+3206-   143			return -1;
+3207-   144	

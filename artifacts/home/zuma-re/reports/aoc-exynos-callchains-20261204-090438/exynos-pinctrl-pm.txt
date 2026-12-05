@@ -1,0 +1,603 @@
+=== exynos-pinctrl-pm ===
+Pattern: suspend|resume|sleep|pinctrl|pinconf|irq_set_wake|pm_ops|syscore|late_init|early_init
+
+149-   147		.aoc_autoload_firmware = &aoc_autoload_firmware,
+150-   148		.aoc_disable_restart = &aoc_disable_restart,
+151-   149		.aoc_panic_on_req_timeout = &aoc_panic_on_req_timeout,
+152-   150	};
+153-   151	
+154:   152	static int aoc_core_suspend(struct device *dev);
+155:   153	static int aoc_core_resume(struct device *dev);
+156-   154	
+157:   155	const static struct dev_pm_ops aoc_core_pm_ops = {
+158:   156		.suspend = aoc_core_suspend,
+159:   157		.resume = aoc_core_resume,
+160-   158	};
+161-   159	
+162-   160	static int aoc_bus_match(struct device *dev, const struct device_driver *drv);
+163-   161	static int aoc_bus_probe(struct device *dev);
+164-   162	static void aoc_bus_remove(struct device *dev);
+--
+766-   764		aoc_pass_fw_information(aoc_dram_translate(prvdata, ipc_offset),
+767-   765				fw_data, ARRAY_SIZE(fw_data));
+768-   766	
+769-   767		aoc_state = AOC_STATE_FIRMWARE_LOADED;
+770-   768	
+771:   769		/* AOC needs DRAM while booting, so prevent AP from sleep. */
+772:   770		dev_info(dev, "preventing AP from sleep for 2 sec for aoc boot\n");
+773-   771		disable_power_mode(0, POWERMODE_TYPE_SYSTEM);
+774-   772		prvdata->ipc_base = aoc_dram_translate(prvdata, ipc_offset);
+775-   773	
+776-   774		/* start AOC */
+777-   775		if (gsa_enabled) {
+--
+789-   787		/* Monitor if there is callback from aoc after 5sec */
+790-   788		cancel_delayed_work_sync(&prvdata->monitor_work);
+791-   789		schedule_delayed_work(&prvdata->monitor_work,
+792-   790				msecs_to_jiffies(5 * 1000));
+793-   791	
+794:   792		msleep(2000);
+795-   793		dev_info(dev, "re-enabling low power mode\n");
+796-   794		enable_power_mode(0, POWERMODE_TYPE_SYSTEM);
+797-   795	
+798-   796		release_firmware(fw);
+799-   797		return;
+--
+1273-  1271		.probe = aoc_platform_probe,
+1274-  1272		.remove = aoc_platform_remove,
+1275-  1273		.shutdown = aoc_platform_shutdown,
+1276-  1274		.driver = {
+1277-  1275				.name = "aoc",
+1278:  1276				.pm = &aoc_core_pm_ops,
+1279-  1277				.of_match_table = of_match_ptr(aoc_match),
+1280-  1278			},
+1281-  1279	};
+1282-  1280	
+1283-  1281	static int aoc_bus_match(struct device *dev, const struct device_driver *drv)
+--
+1691-  1689				ret = aoc_sensor_power_set(&prvdata->sensor_power, false);
+1692-  1690				if (ret) {
+1693-  1691					dev_err(prvdata->dev, "sensor power off failed: %d\n", ret);
+1694-  1692					return;
+1695-  1693				}
+1696:  1694				msleep(150);
+1697-  1695			}
+1698-  1696			ret = aoc_sensor_power_set(&prvdata->sensor_power, true);
+1699-  1697			if (ret)
+1700-  1698				dev_err(prvdata->dev, "sensor power on failed: %d\n", ret);
+1701-  1699			return;
+--
+1716-  1714				pr_err("failed to disable sensor power after %d retry.", max_retry);
+1717-  1715			} else {
+1718-  1716				pr_info("sensor power is disabled.");
+1719-  1717			}
+1720-  1718	
+1721:  1719			msleep(150);
+1722-  1720		}
+1723-  1721	
+1724-  1722		count = 0;
+1725-  1723		success = false;
+1726-  1724		while (!success && count < max_retry) {
+--
+1968-  1966				 * avoid overlapping resets.
+1969-  1967				 */
+1970-  1968				dev_err(prvdata->dev, "Triggered hysteresis for AP reset, waiting %d ms",
+1971-  1969					RESET_WAIT_TIME_MS +
+1972-  1970					prvdata->reset_wait_time_index * RESET_WAIT_TIME_INCREMENT_MS);
+1973:  1971				msleep(RESET_WAIT_TIME_MS +
+1974-  1972					prvdata->reset_wait_time_index * RESET_WAIT_TIME_INCREMENT_MS);
+1975-  1973				if (prvdata->reset_wait_time_index < RESET_WAIT_TIMES_NUM)
+1976-  1974					prvdata->reset_wait_time_index++;
+1977-  1975			} else {
+1978-  1976				prvdata->reset_wait_time_index = 0;
+--
+2002-  2000		ramdump_timeout = jiffies + (5 * HZ);
+2003-  2001		while (time_before(jiffies, ramdump_timeout)) {
+2004-  2002			valid_magic = memcmp(ramdump_header, RAMDUMP_MAGIC, sizeof(RAMDUMP_MAGIC)) == 0;
+2005-  2003			if (ramdump_header->valid == 1 && valid_magic)
+2006-  2004				break;
+2007:  2005			msleep(100);
+2008-  2006		}
+2009-  2007	
+2010-  2008		crash_info_section = &ramdump_header->sections[RAMDUMP_SECTION_CRASH_INFO_INDEX];
+2011-  2009		if (crash_info_section->type != SECTION_TYPE_CRASH_INFO)
+2012-  2010			crash_info_section = NULL;
+--
+2095-  2093		sscd_info.segs[0].vaddr = (void *)carveout_vaddr_from_aoc;
+2096-  2094		sscd_info.seg_count = 1;
+2097-  2095	
+2098-  2096		/*
+2099-  2097		 * sscd_report() returns -EAGAIN if there are no readers to consume a
+2100:  2098		 * coredump. Retry sscd_report() with a sleep to handle the race condition
+2101-  2099		 * where AoC crashes before the userspace daemon starts running.
+2102-  2100		 */
+2103-  2101		for (i = 0; i <= sscd_retries; i++) {
+2104-  2102			sscd_rc = sscd_pdata.sscd_report(&sscd_dev, sscd_info.segs,
+2105-  2103							 sscd_info.seg_count,
+2106-  2104							 SSCD_FLAGS_ELFARM64HDR,
+2107-  2105							 crash_info);
+2108-  2106			if (sscd_rc != -EAGAIN)
+2109-  2107				break;
+2110-  2108	
+2111:  2109			msleep(sscd_retry_ms);
+2112-  2110		}
+2113-  2111	
+2114-  2112		if (sscd_rc == 0) {
+2115-  2113			prvdata->total_coredumps++;
+2116-  2114			dev_info(prvdata->dev, "aoc coredump done\n");
+--
+2423-  2421	static void release_sysmmu(void *mmu)
+2424-  2422	{
+2425-  2423		aoc_sysmmu_put(mmu);
+2426-  2424	}
+2427-  2425	
+2428:  2426	static int aoc_core_suspend(struct device *dev)
+2429-  2427	{
+2430-  2428		struct aoc_prvdata *prvdata = dev_get_drvdata(dev);
+2431-  2429		size_t total_services = aoc_num_services();
+2432-  2430		int i = 0;
+2433-  2431	
+--
+2437-  2435	
+2438-  2436		for (i = 0; i < total_services; i++) {
+2439-  2437			struct aoc_service_dev *s = service_dev_at_index(prvdata, i);
+2440-  2438	
+2441-  2439			if (s && s->wake_capable)
+2442:  2440				s->suspend_rx_count = aoc_service_slots_available_to_read(s->service,
+2443-  2441											  AOC_UP);
+2444-  2442		}
+2445-  2443	
+2446-  2444	exit:
+2447-  2445		atomic_dec(&prvdata->aoc_process_active);
+2448-  2446		return 0;
+2449-  2447	}
+2450-  2448	
+2451:  2449	static int aoc_core_resume(struct device *dev)
+2452-  2450	{
+2453-  2451		struct aoc_prvdata *prvdata = dev_get_drvdata(dev);
+2454-  2452		size_t total_services = aoc_num_services();
+2455-  2453		int i = 0;
+2456-  2454	
+--
+2462-  2460			struct aoc_service_dev *s = service_dev_at_index(prvdata, i);
+2463-  2461	
+2464-  2462			if (s && s->wake_capable) {
+2465-  2463				size_t available = aoc_service_slots_available_to_read(s->service, AOC_UP);
+2466-  2464	
+2467:  2465				if (available != s->suspend_rx_count)
+2468-  2466					dev_notice(dev, "Service \"%s\" has %zu messages to read on wake\n",
+2469-  2467						   dev_name(&s->dev), available);
+2470-  2468			}
+2471-  2469		}
+2472-  2470	
+--
+2886-  2884			rc = -ENOMEM;
+2887-  2885			goto err_sram_dram_map;
+2888-  2886		}
+2889-  2887	
+2890-  2888		pm_runtime_set_active(dev);
+2891:  2889		/* Leave AoC in suspended state. Otherwise, AoC IOMMU is set to active which results in the
+2892:  2890		 * IOMMU driver trying to access IOMMU SFRs during device suspend/resume operations. The
+2893-  2891		 * latter is problematic if AoC is in monitor mode and BLK_AOC is off. */
+2894-  2892	
+2895:  2893		pm_runtime_set_suspended(dev);
+2896-  2894	
+2897-  2895		aoc_configure_ssmt(pdev);
+2898-  2896	
+2899-  2897		if (!aoc_create_dma_buf_heaps(prvdata)) {
+2900-  2898			pr_err("Unable to create dma_buf heaps\n");
+--
+3101-    38	
+3102-    39	#define DT_NON_WAKE_CHANNEL_KEY "wc-mbox-non-wake-channels"
+3103-    40	
+3104-    41	static int wc_mbox_probe(struct platform_device *dev);
+3105-    42	static void wc_mbox_remove(struct platform_device *dev);
+3106:    43	static int wc_mbox_suspend(struct platform_device *dev, pm_message_t state);
+3107:    44	static int wc_mbox_resume(struct platform_device *dev);
+3108-    45	
+3109-    46	/* Channel ops */
+3110-    47	static int wc_mbox_send_data(struct mbox_chan *chan, void *data);
+3111-    48	static int wc_mbox_startup(struct mbox_chan *chan);
+3112-    49	static void wc_mbox_shutdown(struct mbox_chan *chan);
+--
+3114-    51	static bool wc_mbox_peek_data(struct mbox_chan *chan);
+3115-    52	
+3116-    53	struct wc_mbox_prvdata {
+3117-    54		void __iomem *base;
+3118-    55		struct mbox_controller *mbox;
+3119:    56		u32 sleep_mask;
+3120-    57		u32 non_waking_services;
+3121-    58		int interrupt;
+3122-    59		int shared_registers;
+3123-    60	};
+3124-    61	
+--
+3134-    71	MODULE_DEVICE_TABLE(of, wc_mbox_match);
+3135-    72	
+3136-    73	static struct platform_driver wc_mbox_driver = {
+3137-    74		.probe = wc_mbox_probe,
+3138-    75		.remove = wc_mbox_remove,
+3139:    76		.suspend = wc_mbox_suspend,
+3140:    77		.resume = wc_mbox_resume,
+3141-    78		.driver = {
+3142-    79			.name = "wc-mbox",
+3143-    80			.of_match_table = of_match_ptr(wc_mbox_match),
+3144-    81		},
+3145-    82	};
+--
+3337-   274	
+3338-   275		status = ioread32(prvdata->base + MB_INTSR1);
+3339-   276		return (status & (1 << index)) != 0;
+3340-   277	}
+3341-   278	
+3342:   279	static int wc_mbox_suspend(struct platform_device *pdev, pm_message_t state)
+3343-   280	{
+3344-   281		u32 waking_mask;
+3345-   282		struct wc_mbox_prvdata *prvdata = platform_get_drvdata(pdev);
+3346-   283	
+3347:   284		prvdata->sleep_mask = wc_mbox_get_interrupt_mask(prvdata->base);
+3348:   285		waking_mask = prvdata->sleep_mask & ~(prvdata->non_waking_services);
+3349-   286		wc_mbox_set_interrupt_mask(prvdata->base, waking_mask);
+3350-   287		enable_irq_wake(prvdata->interrupt);
+3351-   288		return 0;
+3352-   289	}
+3353-   290	
+3354:   291	static int wc_mbox_resume(struct platform_device *pdev)
+3355-   292	{
+3356-   293		struct wc_mbox_prvdata *prvdata = platform_get_drvdata(pdev);
+3357-   294	
+3358-   295		disable_irq_wake(prvdata->interrupt);
+3359:   296		wc_mbox_set_interrupt_mask(prvdata->base, prvdata->sleep_mask);
+3360-   297		return 0;
+3361-   298	}
+3362-   299	
+3363-   300	static int wc_mbox_probe(struct platform_device *pdev)
+3364-   301	{
+--
+4351-   865		if (strcmp(dev_name(&service->dev), "com.google.usf") != 0)
+4352-   866			return 0;
+4353-   867	
+4354-   868		rc = aocc_send_cmd_msg(service, AOCC_CMD_SUSPEND_PREPARE, 0);
+4355-   869		if (rc < 0)
+4356:   870			dev_err(dev, "failed to send suspend message: %d\n", rc);
+4357-   871	
+4358-   872		return 0;
+4359-   873	}
+4360-   874	
+4361-   875	static void aocc_complete(struct device *dev)
+--
+4367-   881		if (strcmp(dev_name(&service->dev), "com.google.usf") != 0)
+4368-   882			return;
+4369-   883	
+4370-   884		rc = aocc_send_cmd_msg(service, AOCC_CMD_WAKEUP_COMPELTE, 0);
+4371-   885		if (rc < 0)
+4372:   886			dev_err(dev, "failed to send resume message: %d\n", rc);
+4373-   887	}
+4374-   888	
+4375:   889	static const struct dev_pm_ops aocc_pm_ops = {
+4376-   890		.prepare = aocc_prepare,
+4377-   891		.complete = aocc_complete,
+4378-   892	};
+4379-   893	
+4380-   894	static int __init aocc_init(void)
+--
+4394-   908			pr_err("Failed to create class\n");
+4395-   909			goto fail;
+4396-   910		}
+4397-   911	
+4398-   912		aocc_class->devnode = aocc_devnode;
+4399:   913		aocc_class->pm = &aocc_pm_ops;
+4400-   914	
+4401-   915		aoc_driver_register(&aoc_chan_driver);
+4402-   916	
+4403-   917		return 0;
+4404-   918	
+--
+7062-   181						    unsigned long smcnr,
+7063-   182						    unsigned long a0, unsigned long a1,
+7064-   183						    unsigned long a2)
+7065-   184	{
+7066-   185		unsigned long ret;
+7067:   186		int sleep_time = 1;
+7068-   187		struct trusty_state *s = platform_get_drvdata(to_platform_device(dev));
+7069-   188	
+7070-   189		while (true) {
+7071-   190			trusty_local_irq_disable_before_smc();
+7072-   191	
+--
+7090-   209			atomic_notifier_call_chain(&s->notifier, TRUSTY_CALL_RETURNED,
+7091-   210						   NULL);
+7092-   211			if (ret == SM_ERR_INTERRUPTED) {
+7093-   212				/*
+7094-   213				 * Make sure this cpu will eventually re-enter trusty
+7095:   214				 * even if the std_call resumes on another cpu.
+7096-   215				 */
+7097-   216				trusty_enqueue_nop(dev, NULL);
+7098-   217			}
+7099-   218			trusty_local_irq_enable_after_smc();
+7100-   219	
+7101-   220			if ((int)ret != SM_ERR_BUSY)
+7102-   221				break;
+7103-   222	
+7104:   223			if (sleep_time == 256)
+7105-   224				dev_warn(dev, "%s(0x%lx 0x%lx 0x%lx 0x%lx) returned busy\n",
+7106-   225					 __func__, smcnr, a0, a1, a2);
+7107-   226			dev_dbg(dev, "%s(0x%lx 0x%lx 0x%lx 0x%lx) returned busy, wait %d ms\n",
+7108:   227				__func__, smcnr, a0, a1, a2, sleep_time);
+7109-   228	
+7110:   229			msleep(sleep_time);
+7111:   230			if (sleep_time < 1000)
+7112:   231				sleep_time <<= 1;
+7113-   232	
+7114-   233			dev_dbg(dev, "%s(0x%lx 0x%lx 0x%lx 0x%lx) retry\n",
+7115-   234				__func__, smcnr, a0, a1, a2);
+7116-   235		}
+7117-   236	
+7118:   237		if (sleep_time > 256)
+7119-   238			dev_warn(dev, "%s(0x%lx 0x%lx 0x%lx 0x%lx) busy cleared\n",
+7120-   239				 __func__, smcnr, a0, a1, a2);
+7121-   240	
+7122-   241		return ret;
+7123-   242	}
+--
+8418-   104	
+8419-   105	endif # TRUSTY
+8420-   106	
+8421-   107	endmenu
+8422-
+8423:===== drivers/pinctrl/samsung/pinctrl-exynos-arm64.c =====
+8424-     1	// SPDX-License-Identifier: GPL-2.0+
+8425-     2	//
+8426:     3	// Exynos ARMv8 specific support for Samsung pinctrl/gpiolib driver
+8427-     4	// with eint support.
+8428-     5	//
+8429-     6	// Copyright (c) 2012 Samsung Electronics Co., Ltd.
+8430-     7	//		http://www.samsung.com
+8431-     8	// Copyright (c) 2012 Linaro Ltd
+8432-     9	//		http://www.linaro.org
+8433-    10	// Copyright (c) 2017 Krzysztof Kozlowski <krzk@kernel.org>
+8434-    11	//
+8435-    12	// This file contains the Samsung Exynos specific information required by the
+8436:    13	// the Samsung pinctrl/gpiolib driver. It also includes the implementation of
+8437-    14	// external gpio and wakeup interrupt support.
+8438-    15	
+8439-    16	#include <linux/slab.h>
+8440-    17	#include <linux/soc/samsung/exynos-regs-pmu.h>
+8441-    18	
+8442:    19	#include "pinctrl-samsung.h"
+8443:    20	#include "pinctrl-exynos.h"
+8444-    21	
+8445-    22	static const struct samsung_pin_bank_type bank_type_off = {
+8446-    23		.fld_width = { 4, 1, 2, 2, 2, 2, },
+8447-    24		.reg_offset = { 0x00, 0x04, 0x08, 0x0c, 0x10, 0x14, },
+8448-    25	};
+--
+8616-   193			/* pin-controller instance 0 ALIVE data */
+8617-   194			.pin_banks	= exynos2200_pin_banks0,
+8618-   195			.nr_banks	= ARRAY_SIZE(exynos2200_pin_banks0),
+8619-   196			.eint_gpio_init = exynos_eint_gpio_init,
+8620-   197			.eint_wkup_init = exynos_eint_wkup_init,
+8621:   198			.suspend	= exynos_pinctrl_suspend,
+8622:   199			.resume		= exynos_pinctrl_resume,
+8623-   200		}, {
+8624-   201			/* pin-controller instance 1 CMGP data */
+8625-   202			.pin_banks	= exynos2200_pin_banks1,
+8626-   203			.nr_banks	= ARRAY_SIZE(exynos2200_pin_banks1),
+8627-   204			.eint_gpio_init = exynos_eint_gpio_init,
+8628-   205			.eint_wkup_init = exynos_eint_wkup_init,
+8629:   206			.suspend	= exynos_pinctrl_suspend,
+8630:   207			.resume		= exynos_pinctrl_resume,
+8631-   208		}, {
+8632-   209			/* pin-controller instance 2 HSI1 data */
+8633-   210			.pin_banks	= exynos2200_pin_banks2,
+8634-   211			.nr_banks	= ARRAY_SIZE(exynos2200_pin_banks2),
+8635-   212		}, {
+8636-   213			/* pin-controller instance 3 UFS data */
+8637-   214			.pin_banks	= exynos2200_pin_banks3,
+8638-   215			.nr_banks	= ARRAY_SIZE(exynos2200_pin_banks3),
+8639-   216			.eint_gpio_init = exynos_eint_gpio_init,
+8640:   217			.suspend	= exynos_pinctrl_suspend,
+8641:   218			.resume		= exynos_pinctrl_resume,
+8642-   219		}, {
+8643-   220			/* pin-controller instance 4 HSI1UFS data */
+8644-   221			.pin_banks	= exynos2200_pin_banks4,
+8645-   222			.nr_banks	= ARRAY_SIZE(exynos2200_pin_banks4),
+8646-   223			.eint_gpio_init = exynos_eint_gpio_init,
+8647:   224			.suspend	= exynos_pinctrl_suspend,
+8648:   225			.resume		= exynos_pinctrl_resume,
+8649-   226		}, {
+8650-   227			/* pin-controller instance 5 PERIC0 data */
+8651-   228			.pin_banks	= exynos2200_pin_banks5,
+8652-   229			.nr_banks	= ARRAY_SIZE(exynos2200_pin_banks5),
+8653-   230			.eint_gpio_init = exynos_eint_gpio_init,
+8654:   231			.suspend	= exynos_pinctrl_suspend,
+8655:   232			.resume		= exynos_pinctrl_resume,
+8656-   233		}, {
+8657-   234			/* pin-controller instance 6 PERIC1 data */
+8658-   235			.pin_banks	= exynos2200_pin_banks6,
+8659-   236			.nr_banks	= ARRAY_SIZE(exynos2200_pin_banks6),
+8660-   237			.eint_gpio_init = exynos_eint_gpio_init,
+8661:   238			.suspend	= exynos_pinctrl_suspend,
+8662:   239			.resume		= exynos_pinctrl_resume,
+8663-   240		}, {
+8664-   241			/* pin-controller instance 7 PERIC2 data */
+8665-   242			.pin_banks	= exynos2200_pin_banks7,
+8666-   243			.nr_banks	= ARRAY_SIZE(exynos2200_pin_banks7),
+8667-   244			.eint_gpio_init = exynos_eint_gpio_init,
+8668:   245			.suspend	= exynos_pinctrl_suspend,
+8669:   246			.resume		= exynos_pinctrl_resume,
+8670-   247		}, {
+8671-   248			/* pin-controller instance 8 VTS data */
+8672-   249			.pin_banks	= exynos2200_pin_banks8,
+8673-   250			.nr_banks	= ARRAY_SIZE(exynos2200_pin_banks8),
+8674-   251		},
+8675-   252	};
+8676-   253	
+8677:   254	const struct samsung_pinctrl_of_match_data exynos2200_of_data __initconst = {
+8678-   255		.ctrl		= exynos2200_pin_ctrl,
+8679-   256		.num_ctrl	= ARRAY_SIZE(exynos2200_pin_ctrl),
+8680-   257	};
+8681-   258	
+8682-   259	/* pin banks of exynos5433 pin-controller - ALIVE */
+--
+8816-   393		.value	 = EXYNOS_WAKEUP_FROM_LOWPWR,
+8817-   394		.init	 = exynos_retention_init,
+8818-   395	};
+8819-   396	
+8820-   397	/*
+8821:   398	 * Samsung pinctrl driver data for Exynos5433 SoC. Exynos5433 SoC includes
+8822:   399	 * ten gpio/pin-mux/pinconfig controllers.
+8823-   400	 */
+8824-   401	static const struct samsung_pin_ctrl exynos5433_pin_ctrl[] __initconst = {
+8825-   402		{
+8826-   403			/* pin-controller instance 0 data */
+8827-   404			.pin_banks	= exynos5433_pin_banks0,
+8828-   405			.nr_banks	= ARRAY_SIZE(exynos5433_pin_banks0),
+8829-   406			.eint_wkup_init = exynos_eint_wkup_init,
+8830:   407			.suspend	= exynos_pinctrl_suspend,
+8831:   408			.resume		= exynos_pinctrl_resume,
+8832-   409			.nr_ext_resources = 1,
+8833-   410			.retention_data	= &exynos5433_retention_data,
+8834-   411		}, {
+8835-   412			/* pin-controller instance 1 data */
+8836-   413			.pin_banks	= exynos5433_pin_banks1,
+8837-   414			.nr_banks	= ARRAY_SIZE(exynos5433_pin_banks1),
+8838-   415			.eint_gpio_init = exynos_eint_gpio_init,
+8839:   416			.suspend	= exynos_pinctrl_suspend,
+8840:   417			.resume		= exynos_pinctrl_resume,
+8841-   418			.retention_data	= &exynos5433_audio_retention_data,
+8842-   419		}, {
+8843-   420			/* pin-controller instance 2 data */
+8844-   421			.pin_banks	= exynos5433_pin_banks2,
+8845-   422			.nr_banks	= ARRAY_SIZE(exynos5433_pin_banks2),
+8846-   423			.eint_gpio_init = exynos_eint_gpio_init,
+8847:   424			.suspend	= exynos_pinctrl_suspend,
+8848:   425			.resume		= exynos_pinctrl_resume,
+8849-   426			.retention_data	= &exynos5433_retention_data,
+8850-   427		}, {
+8851-   428			/* pin-controller instance 3 data */
+8852-   429			.pin_banks	= exynos5433_pin_banks3,
+8853-   430			.nr_banks	= ARRAY_SIZE(exynos5433_pin_banks3),
+8854-   431			.eint_gpio_init = exynos_eint_gpio_init,
+8855:   432			.suspend	= exynos_pinctrl_suspend,
+8856:   433			.resume		= exynos_pinctrl_resume,
+8857-   434			.retention_data	= &exynos5433_retention_data,
+8858-   435		}, {
+8859-   436			/* pin-controller instance 4 data */
+8860-   437			.pin_banks	= exynos5433_pin_banks4,
+8861-   438			.nr_banks	= ARRAY_SIZE(exynos5433_pin_banks4),
+8862-   439			.eint_gpio_init = exynos_eint_gpio_init,
+8863:   440			.suspend	= exynos_pinctrl_suspend,
+8864:   441			.resume		= exynos_pinctrl_resume,
+8865-   442			.retention_data	= &exynos5433_retention_data,
+8866-   443		}, {
+8867-   444			/* pin-controller instance 5 data */
+8868-   445			.pin_banks	= exynos5433_pin_banks5,
+8869-   446			.nr_banks	= ARRAY_SIZE(exynos5433_pin_banks5),
+8870-   447			.eint_gpio_init = exynos_eint_gpio_init,
+8871:   448			.suspend	= exynos_pinctrl_suspend,
+8872:   449			.resume		= exynos_pinctrl_resume,
+8873-   450			.retention_data	= &exynos5433_fsys_retention_data,
+8874-   451		}, {
+8875-   452			/* pin-controller instance 6 data */
+8876-   453			.pin_banks	= exynos5433_pin_banks6,
+8877-   454			.nr_banks	= ARRAY_SIZE(exynos5433_pin_banks6),
+8878-   455			.eint_gpio_init = exynos_eint_gpio_init,
+8879:   456			.suspend	= exynos_pinctrl_suspend,
+8880:   457			.resume		= exynos_pinctrl_resume,
+8881-   458			.retention_data	= &exynos5433_retention_data,
+8882-   459		}, {
+8883-   460			/* pin-controller instance 7 data */
+8884-   461			.pin_banks	= exynos5433_pin_banks7,
+8885-   462			.nr_banks	= ARRAY_SIZE(exynos5433_pin_banks7),
+8886-   463			.eint_gpio_init = exynos_eint_gpio_init,
+8887:   464			.suspend	= exynos_pinctrl_suspend,
+8888:   465			.resume		= exynos_pinctrl_resume,
+8889-   466			.retention_data	= &exynos5433_retention_data,
+8890-   467		}, {
+8891-   468			/* pin-controller instance 8 data */
+8892-   469			.pin_banks	= exynos5433_pin_banks8,
+8893-   470			.nr_banks	= ARRAY_SIZE(exynos5433_pin_banks8),
+8894-   471			.eint_gpio_init = exynos_eint_gpio_init,
+8895:   472			.suspend	= exynos_pinctrl_suspend,
+8896:   473			.resume		= exynos_pinctrl_resume,
+8897-   474			.retention_data	= &exynos5433_retention_data,
+8898-   475		}, {
+8899-   476			/* pin-controller instance 9 data */
+8900-   477			.pin_banks	= exynos5433_pin_banks9,
+8901-   478			.nr_banks	= ARRAY_SIZE(exynos5433_pin_banks9),
+8902-   479			.eint_gpio_init = exynos_eint_gpio_init,
+8903:   480			.suspend	= exynos_pinctrl_suspend,
+8904:   481			.resume		= exynos_pinctrl_resume,
+8905-   482			.retention_data	= &exynos5433_retention_data,
+8906-   483		},
+8907-   484	};
+8908-   485	
+8909:   486	const struct samsung_pinctrl_of_match_data exynos5433_of_data __initconst = {
+8910-   487		.ctrl		= exynos5433_pin_ctrl,
+8911-   488		.num_ctrl	= ARRAY_SIZE(exynos5433_pin_ctrl),
+8912-   489	};
+8913-   490	
+8914-   491	/* pin banks of exynos7 pin-controller - ALIVE */
+--
+9052-   629			.nr_banks	= ARRAY_SIZE(exynos7_pin_banks9),
+9053-   630			.eint_gpio_init = exynos_eint_gpio_init,
+9054-   631		},
+9055-   632	};
+9056-   633	
+9057:   634	const struct samsung_pinctrl_of_match_data exynos7_of_data __initconst = {
+9058-   635		.ctrl		= exynos7_pin_ctrl,
+9059-   636		.num_ctrl	= ARRAY_SIZE(exynos7_pin_ctrl),
+9060-   637	};
+9061-   638	
+9062-   639	/* pin banks of exynos7870 pin-controller 0 (ALIVE) */
+--
+9131-   708		{
+9132-   709			/* pin-controller instance 0 Alive data */
+9133-   710			.pin_banks	= exynos7870_pin_banks0,
+9134-   711			.nr_banks	= ARRAY_SIZE(exynos7870_pin_banks0),
+9135-   712			.eint_wkup_init = exynos_eint_wkup_init,
+9136:   713			.suspend	= exynos_pinctrl_suspend,
+9137:   714			.resume		= exynos_pinctrl_resume,
+9138-   715		}, {
+9139-   716			/* pin-controller instance 1 DISPAUD data */
+9140-   717			.pin_banks	= exynos7870_pin_banks1,
+9141-   718			.nr_banks	= ARRAY_SIZE(exynos7870_pin_banks1),
+9142-   719		}, {
+9143-   720			/* pin-controller instance 2 ESE data */
+9144-   721			.pin_banks	= exynos7870_pin_banks2,
+9145-   722			.nr_banks	= ARRAY_SIZE(exynos7870_pin_banks2),
+9146-   723			.eint_gpio_init = exynos_eint_gpio_init,
+9147:   724			.suspend	= exynos_pinctrl_suspend,
+9148:   725			.resume		= exynos_pinctrl_resume,
+9149-   726		}, {
+9150-   727			/* pin-controller instance 3 FSYS data */
+9151-   728			.pin_banks	= exynos7870_pin_banks3,
+9152-   729			.nr_banks	= ARRAY_SIZE(exynos7870_pin_banks3),
+9153-   730			.eint_gpio_init = exynos_eint_gpio_init,
+9154:   731			.suspend	= exynos_pinctrl_suspend,
+9155:   732			.resume		= exynos_pinctrl_resume,
+9156-   733		}, {
+9157-   734			/* pin-controller instance 4 MIF data */
+9158-   735			.pin_banks	= exynos7870_pin_banks4,
+9159-   736			.nr_banks	= ARRAY_SIZE(exynos7870_pin_banks4),
+9160-   737			.eint_gpio_init = exynos_eint_gpio_init,
+9161:   738			.suspend	= exynos_pinctrl_suspend,
+9162:   739			.resume		= exynos_pinctrl_resume,
+9163-   740		}, {
+9164-   741			/* pin-controller instance 5 NFC data */
+9165-   742			.pin_banks	= exynos7870_pin_banks5,
+9166-   743			.nr_banks	= ARRAY_SIZE(exynos7870_pin_banks5),
+9167-   744			.eint_gpio_init = exynos_eint_gpio_init,
+9168:   745			.suspend	= exynos_pinctrl_suspend,
+9169:   746			.resume		= exynos_pinctrl_resume,
+9170-   747		}, {
+9171-   748			/* pin-controller instance 6 TOP data */
+9172-   749			.pin_banks	= exynos7870_pin_banks6,
+9173-   750			.nr_banks	= ARRAY_SIZE(exynos7870_pin_banks6),
+9174-   751			.eint_gpio_init = exynos_eint_gpio_init,
+9175:   752			.suspend	= exynos_pinctrl_suspend,
+9176:   753			.resume		= exynos_pinctrl_resume,
+9177-   754		}, {
+9178-   755			/* pin-controller instance 7 TOUCH data */
+9179-   756			.pin_banks	= exynos7870_pin_banks7,

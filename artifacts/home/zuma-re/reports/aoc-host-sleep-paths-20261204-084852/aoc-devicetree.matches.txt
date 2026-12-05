@@ -1,0 +1,4 @@
+SECTION: aoc-devicetree
+PATTERN: aoc|AOC|mailbox|mbox|memory-region|reserved-memory|shared-memory|dma-ranges|iommus|iommu-map
+PATHS: arch/arm64/boot/dts/google
+

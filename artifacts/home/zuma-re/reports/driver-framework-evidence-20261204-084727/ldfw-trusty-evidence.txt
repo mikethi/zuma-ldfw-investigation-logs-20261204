@@ -1,0 +1,534 @@
+
+===== /home/builder/ldfw-secure-camera-xref/smc-ipc-dispatch-audit-20261204T095921Z.txt =====
+1:=== LDFW SMC-IPC / TRUSTY DISPATCH AUDIT ===
+4:Disassembly: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+5:ELF: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+8:d213c5f85af257a6b7dbc3ff292158c1ac5b402581de96f5f3904090b5d2d124  /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+9:cf20b553d4386c6878a46f12709ebcb97342e7603ad9fc3036283ae69f6843b0  /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+13:1. SMC-IPC / LDFW STRING REFERENCES
+56:2. SMC-IPC CALLER AND EXCHANGE HELPERS
+101:    5a90:	bl	0x2324
+177:    5fe4:	bl	0x22bc
+182:    5ff8:	bl	0x22dc
+223:    609c:	bl	0x22fc
+226:--- syscall wrappers 0x21FC–0x2458 ---
+275:    22bc:	bti	c
+283:    22dc:	bti	c
+291:    22fc:	bti	c
+293:    2304:	bti	c
+301:    2324:	bti	c
+305:    2334:	svc	#0x0
+309:    2344:	svc	#0x0
+313:    2354:	svc	#0x0
+317:    2364:	svc	#0x0
+321:    2374:	svc	#0x0
+325:    2384:	svc	#0x0
+329:    2394:	svc	#0x0
+333:    23a4:	svc	#0x0
+337:    23b4:	svc	#0x0
+341:    23c4:	svc	#0x0
+345:    23d4:	svc	#0x0
+349:    23e4:	svc	#0x0
+353:    23f4:	svc	#0x0
+357:    2404:	svc	#0x0
+361:    2414:	svc	#0x0
+365:    2424:	svc	#0x0
+381:3. OTHER SMC-IPC / RESPONSE / SEND CALLS
+385:3109:    5074:	bl	0x22bc
+386:3126:    50b8:	bl	0x22bc
+388:3160:    5140:	bl	0x22dc
+390:3214:    5218:	bl	0x22fc
+391:3218:    5228:	bl	0x2304
+393:3248:    52a0:	bl	0x2324
+401:3756:    5a90:	bl	0x2324
+407:4097:    5fe4:	bl	0x22bc
+408:4102:    5ff8:	bl	0x22dc
+410:4143:    609c:	bl	0x22fc
+411:4147:    60ac:	bl	0x2304
+468:    5670:	adr	x9, 0xa330
+668:    5984:	adr	x9, 0xa330
+976:3492:    5670:	adr	x9, 0xa330
+980:3689:    5984:	adr	x9, 0xa330
+1039:6. TIPC EVENT / CONNECTION CODE (KEPT SEPARATE)
+1474:9. LOCAL TRUSTY DISPATCHER SOURCE SEARCH
+1477:Search terms: syscall dispatch, SVC handling, syscall numbers 24/32/33/34/35
+1488:- The Secure Camera wrapper stubs issue Trusty application SVC calls.
+1489:- Wrappers 0x22BC, 0x22DC, 0x22FC, 0x2304 and 0x2324 select syscall
+1491:- The SMC-IPC/LDFW error strings are distinct from TIPC service/event strings.
+1492:- The five-entry table at 0xA330 is separately accessed through its own
+1493:  indexed helper and must not be conflated with the TIPC linked-list nodes.
+1496:- The semantic names or argument contracts of Trusty syscalls 24, 32, 33, 34, 35.
+1497:- The SMC function ID or exact EL3 register protocol.
+1501:- That the table's pointers are WIN32T window addresses.
+1504:- Trusty-side syscall dispatcher or matching kernel implementation.
+1505:- The implementation/callers of smc_read_response and the LDFW send/receive path.
+1506:- Initialization and pointer provenance for the 0xA330 records.
+1511:Report: /home/builder/ldfw-secure-camera-xref/smc-ipc-dispatch-audit-20261204T095921Z.txt
+
+===== /home/builder/ldfw-secure-camera-xref/win32t-glue-audit-20261204T095040Z.txt =====
+1:WIN32T / RISC-V GLUE AUDIT
+6:Disassembly: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+7:ELF:         /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+8:d213c5f85af257a6b7dbc3ff292158c1ac5b402581de96f5f3904090b5d2d124  /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+9:cf20b553d4386c6878a46f12709ebcb97342e7603ad9fc3036283ae69f6843b0  /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+15:  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+116:    5670:	adr	x9, 0xa330
+313:    5984:	adr	x9, 0xa330
+377:    5984:	adr	x9, 0xa330
+505:1024-BYTE WORKSPACE / BUFFER HANDLING: 0x5D00–0x5F0C
+648:SMC-IPC EXCHANGE HELPER: 0x5F0C–0x6120
+707:    5fe4:	bl	0x22bc
+712:    5ff8:	bl	0x22dc
+753:    609c:	bl	0x22fc
+757:    60ac:	bl	0x2304
+848:TRUSTY SYSCALL WRAPPERS: 0x2190–0x2450
+927:    22bc:	bti	c
+935:    22dc:	bti	c
+943:    22fc:	bti	c
+945:    2304:	bti	c
+953:    2324:	bti	c
+957:    2334:	svc	#0x0
+961:    2344:	svc	#0x0
+965:    2354:	svc	#0x0
+969:    2364:	svc	#0x0
+973:    2374:	svc	#0x0
+977:    2384:	svc	#0x0
+981:    2394:	svc	#0x0
+985:    23a4:	svc	#0x0
+989:    23b4:	svc	#0x0
+993:    23c4:	svc	#0x0
+997:    23d4:	svc	#0x0
+1001:    23e4:	svc	#0x0
+1005:    23f4:	svc	#0x0
+1009:    2404:	svc	#0x0
+1013:    2414:	svc	#0x0
+1017:    2424:	svc	#0x0
+1033:RESOURCE SYSCALL WRAPPER: 0x48F0–0x4970
+1736:ALL DISASSEMBLY REFERENCES TO TABLE / GLOBAL ADDRESSES
+1738:   3492:     5670:	adr	x9, 0xa330
+1739:   3689:     5984:	adr	x9, 0xa330
+1747:/home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf:     file format elf64-little
+1817:    730 com.android.trusty.secure_camera
+1818:    751 %s: %d: failed (%d) to connect to SMC service
+1821:    81d smc-ipc
+1822:    85e %s: %d: fail to get response from LDFW(%d)
+1828:    b23 %s: %d: send-unblocking not handled for channel %d
+1832:    c58 smc_read_response
+1833:    cac %s: %d: fail to send request to LDFW(%d)
+1834:    cea trusty/user/whitechapel/tz/app/secure_camera/plat/zuma/plat.c
+1850:2. Are their pointers assigned dynamically, or are they fixed linker/ELF addresses?
+1852:   one slot?
+1853:4. Do the five resource setup calls pass different sizes, flags, IDs, or addresses?
+1854:5. Does the 1024-byte workspace get passed to the SMC-IPC path, copied locally,
+1858:7. Is there evidence of a common WIN32T descriptor or transport abstraction?
+1864:Do not equate application SVC calls with direct SMC or EL3 calls.
+
+===== /home/builder/ldfw-secure-camera-xref/zuma-husky-source-compare-20261204T100140Z.txt =====
+1:=== ZUMA / HUSKY / TRUSTY SOURCE COMPARISON ===
+4:Audit report: /home/builder/ldfw-secure-camera-xref/smc-ipc-dispatch-audit-20261204T095921Z.txt
+10:c70535995a46d688379f5ef9d506be53761c28382ffc4230508694b8e0009c68  /home/builder/ldfw-secure-camera-xref/smc-ipc-dispatch-audit-20261204T095921Z.txt
+13:1:=== LDFW SMC-IPC / TRUSTY DISPATCH AUDIT ===
+14:4:Disassembly: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+15:5:ELF: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+16:8:d213c5f85af257a6b7dbc3ff292158c1ac5b402581de96f5f3904090b5d2d124  /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+17:9:cf20b553d4386c6878a46f12709ebcb97342e7603ad9fc3036283ae69f6843b0  /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+18:13:1. SMC-IPC / LDFW STRING REFERENCES
+19:56:2. SMC-IPC CALLER AND EXCHANGE HELPERS
+20:226:--- syscall wrappers 0x21FC–0x2458 ---
+21:381:3. OTHER SMC-IPC / RESPONSE / SEND CALLS
+30:1474:9. LOCAL TRUSTY DISPATCHER SOURCE SEARCH
+31:1477:Search terms: syscall dispatch, SVC handling, syscall numbers 24/32/33/34/35
+32:1488:- The Secure Camera wrapper stubs issue Trusty application SVC calls.
+33:1489:- Wrappers 0x22BC, 0x22DC, 0x22FC, 0x2304 and 0x2324 select syscall
+34:1491:- The SMC-IPC/LDFW error strings are distinct from TIPC service/event strings.
+35:1496:- The semantic names or argument contracts of Trusty syscalls 24, 32, 33, 34, 35.
+36:1501:- That the table's pointers are WIN32T window addresses.
+37:1504:- Trusty-side syscall dispatcher or matching kernel implementation.
+38:1505:- The implementation/callers of smc_read_response and the LDFW send/receive path.
+39:1511:Report: /home/builder/ldfw-secure-camera-xref/smc-ipc-dispatch-audit-20261204T095921Z.txt
+118:ALGORITHM.txt:56:║   ldfw          – Late-dispatch firmware                                     ║
+122:arch/arm64/boot/dts/amd/elba-flash-parts.dtsi:48:			label = "goldfw";
+131:drivers/char/hw_random/exynos-trng.c:178:		dev_info(trng->dev, "Make sure LDFW is loaded by your BL\n");
+136:drivers/soc/google/aoc/alsa/aoc_alsa_dp.c:3: * Google Whitechapel AoC ALSA Driver on PCM for dp_dma
+204:Documentation/devicetree/bindings/firmware/android,trusty-smc-v1.yaml
+207:Documentation/devicetree/bindings/firmware/brcm,kona-smc.yaml
+212:Documentation/devicetree/bindings/firmware/google,gs101-acpm-ipc.yaml
+214:Documentation/devicetree/bindings/firmware/intel,stratix10-svc.yaml
+223:Documentation/devicetree/bindings/gpio/apple,smc-gpio.yaml
+224:Documentation/devicetree/bindings/hwmon/amphenol,chipcap2.yaml
+225:Documentation/devicetree/bindings/hwmon/apple,smc-hwmon.yaml
+226:Documentation/devicetree/bindings/mailbox/microchip,sbi-ipc.yaml
+227:Documentation/devicetree/bindings/mailbox/qcom-ipcc.yaml
+228:Documentation/devicetree/bindings/mailbox/st,stm32-ipcc.yaml
+230:Documentation/devicetree/bindings/memory-controllers/arm,pl35x-smc.yaml
+231:Documentation/devicetree/bindings/mfd/apple,smc.yaml
+232:Documentation/devicetree/bindings/mfd/atmel-smc.txt
+233:Documentation/devicetree/bindings/mmc/atmel,hsmci.yaml
+234:Documentation/devicetree/bindings/mtd/fsmc-nand.txt
+236:Documentation/devicetree/bindings/nvmem/airoha,smc-efuses.yaml
+238:Documentation/devicetree/bindings/power/reset/apple,smc-reboot.yaml
+239:Documentation/devicetree/bindings/rtc/apple,smc-rtc.yaml
+243:Documentation/devicetree/bindings/soc/ti/wkup-m3-ipc.yaml
+244:Documentation/devicetree/bindings/sound/microchip,sama7g5-i2smcc.yaml
+245:Documentation/devicetree/bindings/watchdog/arm-smc-wdt.yaml
+291:Documentation/hwmon/chipcap2.rst
+292:Documentation/hwmon/macsmc-hwmon.rst
+293:Documentation/networking/smc-sysctl.rst
+294:Documentation/networking/tipc.rst
+295:Documentation/sound/cards/cmipci.rst
+298:arch/alpha/kernel/smc37c669.c
+299:arch/alpha/kernel/smc37c93x.c
+302:arch/arm/kernel/smccc-call.S
+303:arch/arm/mach-bcm/bcm_kona_smc.c
+304:arch/arm/mach-bcm/bcm_kona_smc.h
+305:arch/arm/mach-exynos/exynos-smc.S
+307:arch/arm/mach-exynos/smc.h
+308:arch/arm/mach-highbank/smc.S
+309:arch/arm/mach-omap2/omap-smc.S
+318:arch/arm64/boot/dts/qcom/glymur-ipcc.h
+319:arch/arm64/boot/dts/qcom/kaanapali-ipcc.h
+323:arch/arm64/boot/dts/qcom/qcs6490-thundercomm-minipc-g1iot.dts
+332:arch/arm64/boot/dts/ti/k3-am62-ti-ipc-firmware.dtsi
+333:arch/arm64/boot/dts/ti/k3-am62a-ti-ipc-firmware.dtsi
+334:arch/arm64/boot/dts/ti/k3-am62p-ti-ipc-firmware.dtsi
+335:arch/arm64/boot/dts/ti/k3-am64-ti-ipc-firmware.dtsi
+336:arch/arm64/boot/dts/ti/k3-am65-ti-ipc-firmware.dtsi
+337:arch/arm64/boot/dts/ti/k3-j7200-ti-ipc-firmware.dtsi
+338:arch/arm64/boot/dts/ti/k3-j721e-ti-ipc-firmware.dtsi
+339:arch/arm64/boot/dts/ti/k3-j721s2-ti-ipc-firmware.dtsi
+340:arch/arm64/boot/dts/ti/k3-j722s-ti-ipc-firmware.dtsi
+341:arch/arm64/boot/dts/ti/k3-j784s4-j742s2-ti-ipc-firmware-common.dtsi
+342:arch/arm64/boot/dts/ti/k3-j784s4-ti-ipc-firmware.dtsi
+343:arch/arm64/include/asm/rsi_smc.h
+344:arch/arm64/kernel/smccc-call.S
+345:arch/arm64/kvm/hyp/include/nvhe/arm-smccc.h
+346:arch/m68k/include/asm/amipcmcia.h
+348:arch/parisc/include/uapi/asm/ipcbuf.h
+351:arch/powerpc/include/uapi/asm/ipcbuf.h
+354:arch/s390/include/uapi/asm/ipcbuf.h
+355:arch/sh/include/asm/smc37c93x.h
+356:arch/sparc/include/uapi/asm/ipcbuf.h
+357:arch/sparc/lib/ipcsum.S
+358:arch/x86/include/asm/intel_punit_ipc.h
+359:arch/xtensa/include/uapi/asm/ipcbuf.h
+360:bootloader-husky-ripcurrent-16.4-14540574.img
+362:drivers/accel/ivpu/ivpu_ipc.c
+363:drivers/accel/ivpu/ivpu_ipc.h
+380:drivers/bcma/driver_chipcommon.c
+381:drivers/bcma/driver_chipcommon_b.c
+382:drivers/bcma/driver_chipcommon_nflash.c
+383:drivers/bcma/driver_chipcommon_pflash.c
+384:drivers/bcma/driver_chipcommon_pmu.c
+385:drivers/bcma/driver_chipcommon_sflash.c
+386:drivers/char/hw_random/arm_smccc_trng.c
+396:drivers/firmware/arm_ffa/smccc.c
+425:drivers/firmware/arm_scmi/transports/smc.c
+470:103:- **Patch level** [V] (R3/, `device.conf`): GrapheneOS's security patch, 2026-11-01, is newer than the 2026-10-05 our husky images carry (`AVB_SECURITY_PATCH=2026-10-05`, `OS_PATCH_LEVEL=2026-10`). The second phone started at 2026-10-05, the same as our images, so it didn't meet this. Whether booting the older patch level on slot B matters to the bootloader or Trusty once unlocked is not known [I].
+472:153:- **The U2 probe passes on it** [V] (UFS-PLAN U2: `omamobile.ufs-probe` and `omamobile.initramfs` on the command line, no hand-over to Arch, nothing written to UFS). The existing driver brings the link up 0.28 s into boot (`exynos-ufshc 13200000.ufs: Power mode changed to : FAST series_B G_4 L_2`); SCSI sees `KIOXIA THGJFJT1E45BATPC 0300` on three well-known LUNs and four disks, 62 partitions: `sda` has 34 (`persist` is `sda1`, `userdata` is `sda34`), `sdb` and `sdc` are the boot LUNs with 12 each (`bl1`, `pbl`, `bl2`, `dram_train`, `abl`, `bl31`, `tzsw`, `gsa`, `gsa_bl1`, `ldfw`, `dpm`, `gcf`), `sdd` has `devinfo`, `pinfo`, `blenv` and `mfg_data`. The storage guard held: the allowlist was `boot_b init_boot_b vendor_boot_b vendor_kernel_boot_b dtbo_b userdata`, the whole-disk node `/dev/sda` was removed, and only those six partitions were writable. Both watchdogs said "watchdog inactive, reset disabled" and the phone stayed up.
+473:203:- **Backup** [V]: all 60 partitions except `userdata`, `super` and the whole LUNs, about 1.5 GB. Each was hashed on the phone before and after the copy and on the laptop, and all three matched for every partition, at full size. Calibration first: `efs`, `efs_backup`, `persist`, `modem_userdata`, `devinfo`, `pinfo`, `mfg_data`, `trusty_persist`, `trusty_userdata`, `fips`, `frp`, `misc`, `blenv`.
+474:230:- **Partition sizes** [V]: `boot`, `vendor_boot` and `vendor_kernel_boot` 64 MiB each, `init_boot` 8 MiB, `dtbo` 16 MiB, `vbmeta` 64 KiB, `pvmfw` 1 MiB, `modem` 200 MiB; `super` 7.95 GiB; `userdata` 117,744,685,056 bytes (109.7 GiB). `persist` 128 MiB f2fs; `efs` and `efs_backup` 64 MiB f2fs; `modem_userdata`, `trusty_persist` and `metadata` 64 MiB; `trusty_userdata` 128 MiB. The dynamic partitions are listed for slot B only (`system_b`, `system_dlkm_b`, `system_ext_b`, `product_b`, `vendor_b`, `vendor_dlkm_b`) [V], consistent with stock running from B.
+475:253:- **Other slotted partitions**: `abl`, `bl1`, `bl2`, `bl31`, `pbl`, `gsa`, `gsa_bl1` (new against gs201 [I]), `gcf`, `ldfw`, `tzsw`, `dram_train`, `dpm`, `modem`, `pvmfw`, `vbmeta`, `vbmeta_system`, `vbmeta_vendor`.
+476:254:- **Not slotted**: `persist`, `efs`, `efs_backup`, `modem_userdata`, `devinfo`, `mfg_data`, `pinfo`, `fips`, `frp`, `klog`, `blenv`, `misc`, `metadata`, `trusty_persist`, `trusty_userdata`, `ufs_internal`, `super`, `userdata`. The backup set for CONTRIBUTING §3.3 adds `pinfo`, `trusty_persist` and `trusty_userdata` to cheetah's list [I].
+486:device/husky/AOC-PLAN.md:12:- [V] `zuma-aoc.dtsi`: `aoc@17000000`, compatible `google,aoc`; regs `blk_aoc` 0x17000000 (32 MiB), `aoc_req` 0x154B0000, `aoc_s2mpu` 0x190C0000, `ssmt_aoc` 0x19060000; watchdog interrupt; `iommus = <&sysmmu_aoc>`; `memory-region = <&aoc_reserve>` (aoc@94000000, the carve-out we already have); `gsa-enabled`, `gsa-device = <&gsa>`; 48 mailbox channels over three `google,mailbox-whitechapel` mailboxes at 0x15200000 (a32), 0x15220000 (f1), 0x15240000 (p6); `acpm-ipc-channel = <13>`; `pcu-base` 0x1400000, `gpio-base` 0x1C00000, `pcu-db-set-offset` 0x1F004, `pcu-db-clr-offset` 0x1F008, cp aperture 0x7FDF80 to 0x7FFFFF, `clock-divider` 1, `force-vnom = <0>`.
+487:device/husky/NOTES.md:153:- **The U2 probe passes on it** [V] (UFS-PLAN U2: `omamobile.ufs-probe` and `omamobile.initramfs` on the command line, no hand-over to Arch, nothing written to UFS). The existing driver brings the link up 0.28 s into boot (`exynos-ufshc 13200000.ufs: Power mode changed to : FAST series_B G_4 L_2`); SCSI sees `KIOXIA THGJFJT1E45BATPC 0300` on three well-known LUNs and four disks, 62 partitions: `sda` has 34 (`persist` is `sda1`, `userdata` is `sda34`), `sdb` and `sdc` are the boot LUNs with 12 each (`bl1`, `pbl`, `bl2`, `dram_train`, `abl`, `bl31`, `tzsw`, `gsa`, `gsa_bl1`, `ldfw`, `dpm`, `gcf`), `sdd` has `devinfo`, `pinfo`, `blenv` and `mfg_data`. The storage guard held: the allowlist was `boot_b init_boot_b vendor_boot_b vendor_kernel_boot_b dtbo_b userdata`, the whole-disk node `/dev/sda` was removed, and only those six partitions were writable. Both watchdogs said "watchdog inactive, reset disabled" and the phone stayed up.
+488:device/husky/NOTES.md:253:- **Other slotted partitions**: `abl`, `bl1`, `bl2`, `bl31`, `pbl`, `gsa`, `gsa_bl1` (new against gs201 [I]), `gcf`, `ldfw`, `tzsw`, `dram_train`, `dpm`, `modem`, `pvmfw`, `vbmeta`, `vbmeta_system`, `vbmeta_vendor`.
+491:5. TRUSTY LINUX / KERNEL IMPLEMENTATION COMPARISON
+498:### drivers/trusty/trusty.c
+499:15:#include <linux/trusty/arm_ffa.h>
+500:16:#include <linux/trusty/smcall.h>
+501:28:#include "trusty-smc.h"
+502:65:	struct mutex smc_lock;
+507:86:static inline unsigned long smc(unsigned long r0, unsigned long r1,
+508:91:	trace_trusty_smc(r0, r1, r2, r3);
+509:92:	ret = trusty_smc8(r0, r1, r2, r3, 0, 0, 0, 0).r0;
+510:93:	trace_trusty_smc_done(ret);
+511:97:s32 trusty_fast_call32(struct device *dev, u32 smcnr, u32 a0, u32 a1, u32 a2)
+512:103:	if (WARN_ON(!SMC_IS_FASTCALL(smcnr)))
+513:105:	if (WARN_ON(SMC_IS_SMC64(smcnr)))
+514:108:	return smc(smcnr, a0, a1, a2);
+515:110:EXPORT_SYMBOL(trusty_fast_call32);
+516:113:s64 trusty_fast_call64(struct device *dev, u64 smcnr, u64 a0, u64 a1, u64 a2)
+517:119:	if (WARN_ON(!SMC_IS_FASTCALL(smcnr)))
+518:121:	if (WARN_ON(!SMC_IS_SMC64(smcnr)))
+519:124:	return smc(smcnr, a0, a1, a2);
+520:126:EXPORT_SYMBOL(trusty_fast_call64);
+521:130:					   unsigned long smcnr,
+522:138:		__func__, smcnr, a0, a1, a2);
+523:140:		ret = smc(smcnr, a0, a1, a2);
+524:142:			ret = smc(SMC_SC_RESTART_FIQ, 0, 0, 0);
+525:147:			__func__, smcnr, a0, a1, a2);
+526:156:static void trusty_local_irq_disable_before_smc(void)
+527:161:static void trusty_local_irq_enable_after_smc(void)
+528:168:static void trusty_local_irq_disable_before_smc(void)
+529:173:static void trusty_local_irq_enable_after_smc(void)
+530:181:					    unsigned long smcnr,
+531:190:		trusty_local_irq_disable_before_smc();
+532:200:		ret = trusty_std_call_inner(dev, smcnr, a0, a1, a2);
+533:218:		trusty_local_irq_enable_after_smc();
+534:225:				 __func__, smcnr, a0, a1, a2);
+535:227:			__func__, smcnr, a0, a1, a2, sleep_time);
+536:234:			__func__, smcnr, a0, a1, a2);
+537:239:			 __func__, smcnr, a0, a1, a2);
+538:256:s32 trusty_std_call32(struct device *dev, u32 smcnr, u32 a0, u32 a1, u32 a2)
+539:261:	if (WARN_ON(SMC_IS_FASTCALL(smcnr)))
+540:264:	if (WARN_ON(SMC_IS_SMC64(smcnr)))
+541:275:	trace_trusty_std_call32(smcnr, a0, a1, a2);
+542:277:	if (smcnr != SMC_SC_NOP) {
+543:278:		mutex_lock(&s->smc_lock);
+544:283:		__func__, smcnr, a0, a1, a2);
+545:285:	ret = trusty_std_call_helper(dev, smcnr, a0, a1, a2);
+546:288:			__func__, smcnr, a0, a1, a2);
+547:291:		ret = trusty_std_call_helper(dev, SMC_SC_RESTART_LAST, 0, 0, 0);
+548:294:		__func__, smcnr, a0, a1, a2, ret);
+549:296:	if (smcnr == SMC_SC_NOP)
+550:299:		mutex_unlock(&s->smc_lock);
+551:305:EXPORT_SYMBOL(trusty_std_call32);
+552:314:EXPORT_SYMBOL(trusty_share_memory);
+553:317: * Send an FF-A share or lend of @sglist, whose first @nents entries carry DMA
+558:338:	struct ffa_cons_mrd *cons_mrd = comp_mrd->address_range_array;
+560:340:	struct smc_ret8 smc_ret;
+561:348:		dev_err(s->dev, "%s: old trusty version does not support non-contiguous memory objects\n",
+562:376:	mtd->sender_id = s->ffa_local_id;
+570:408:			cons_mrd[i].page_count = sg_dma_len(sg) / FFA_PAGE_SIZE;
+571:414:			u32 smc = lend ? SMC_FC_FFA_MEM_LEND :
+572:415:					 SMC_FC_FFA_MEM_SHARE;
+573:417:			trace_trusty_smc(smc, total_len, fragment_len, 0);
+574:418:			smc_ret = trusty_smc8(smc, total_len,
+575:420:			trace_trusty_smc_done(smc_ret.r0);
+576:422:			trace_trusty_smc(SMC_FC_FFA_MEM_FRAG_TX, cookie_low,
+577:424:			smc_ret = trusty_smc8(SMC_FC_FFA_MEM_FRAG_TX,
+578:427:			trace_trusty_smc_done(smc_ret.r0);
+579:429:		if (smc_ret.r0 == SMC_FC_FFA_MEM_FRAG_RX) {
+580:430:			cookie_low = smc_ret.r1;
+581:431:			cookie_high = smc_ret.r2;
+582:437:				 * SMC_FC_FFA_SUCCESS, not a request to send
+583:440:				dev_err(s->dev, "%s: fragment_len %zd/%zd, unexpected SMC_FC_FFA_MEM_FRAG_RX\n",
+584:445:		} else if (smc_ret.r0 == SMC_FC_FFA_SUCCESS) {
+585:446:			ffa_handle = smc_ret.r2 | (u64)smc_ret.r3 << 32;
+588:453:				 * Expected SMC_FC_FFA_MEM_FRAG_RX not
+589:454:				 * SMC_FC_FFA_SUCCESS.
+590:456:				dev_err(s->dev, "%s: fragment_len %zu/%zu, unexpected SMC_FC_FFA_SUCCESS, count %zu != 0\n",
+591:463:			dev_err(s->dev, "%s: fragment_len %zu/%zu, SMC_FC_FFA_MEM_SHARE failed 0x%lx 0x%lx 0x%lx",
+592:465:				smc_ret.r0, smc_ret.r1, smc_ret.r2);
+595:485:	trace_trusty_share_memory_done(len, nents, lend, ffa_handle, ret);
+596:515:EXPORT_SYMBOL(trusty_transfer_memory);
+598:522: *          table dma_buf_map_attachment() returns for a dma-buf importer
+599:528: * struct pages: the importer of a dma-buf gets only DMA addresses (with
+600:529: * CONFIG_DMABUF_DEBUG the pages are hidden from it), and the exporter has
+601:546:EXPORT_SYMBOL(trusty_transfer_mapped_memory);
+602:568:EXPORT_SYMBOL(trusty_share_memory_compat);
+603:572:	struct smc_ret8 smc_ret;
+604:578:	smc_ret = trusty_smc8(SMC_FC_FFA_MEM_RECLAIM, (u32)id, id >> 32, 0, 0,
+605:580:	if (smc_ret.r0 != SMC_FC_FFA_SUCCESS) {
+606:581:		dev_err(s->dev, "%s: SMC_FC_FFA_MEM_RECLAIM failed 0x%lx 0x%lx 0x%lx",
+607:582:			__func__, smc_ret.r0, smc_ret.r1, smc_ret.r2);
+608:583:		if (smc_ret.r0 == SMC_FC_FFA_ERROR &&
+609:584:		    smc_ret.r2 == FFA_ERROR_DENIED)
+611:629:EXPORT_SYMBOL(trusty_reclaim_memory);
+613:653:EXPORT_SYMBOL(trusty_reclaim_mapped_memory);
+614:661:EXPORT_SYMBOL(trusty_call_notifier_register);
+615:670:EXPORT_SYMBOL(trusty_call_notifier_unregister);
+616:700:EXPORT_SYMBOL(trusty_version_str_get);
+617:707:	struct smc_ret8 smc_ret;
+619:713:	smc_ret = trusty_smc8(SMC_FC_FFA_VERSION, FFA_CURRENT_VERSION, 0, 0,
+620:715:	if (FFA_VERSION_TO_MAJOR(smc_ret.r0) != FFA_CURRENT_VERSION_MAJOR) {
+622:718:			__func__, smc_ret.r0, FFA_CURRENT_VERSION);
+623:723:	/* Check that SMC_FC_FFA_MEM_SHARE is implemented */
+624:724:	smc_ret = trusty_smc8(SMC_FC_FFA_FEATURES, SMC_FC_FFA_MEM_SHARE, 0, 0,
+625:726:	if (smc_ret.r0 != SMC_FC_FFA_SUCCESS) {
+626:728:			"%s: SMC_FC_FFA_FEATURES(SMC_FC_FFA_MEM_SHARE) failed 0x%lx 0x%lx 0x%lx\n",
+627:729:			__func__, smc_ret.r0, smc_ret.r1, smc_ret.r2);
+628:740:	smc_ret = trusty_smc8(SMC_FC_FFA_ID_GET, 0, 0, 0, 0, 0, 0, 0);
+629:741:	if (smc_ret.r0 != SMC_FC_FFA_SUCCESS) {
+630:743:			"%s: SMC_FC_FFA_ID_GET failed 0x%lx 0x%lx 0x%lx\n",
+631:744:			__func__, smc_ret.r0, smc_ret.r1, smc_ret.r2);
+632:749:	s->ffa_local_id = smc_ret.r2;
+634:758:	 * through SMC_FC_FFA_FEATURES later.
+641:782:	smc_ret = trusty_smc8(SMC_FCZ_FFA_RXTX_MAP, tx_paddr, rx_paddr,
+643:784:	if (smc_ret.r0 != SMC_FC_FFA_SUCCESS) {
+644:785:		dev_err(s->dev, "%s: SMC_FCZ_FFA_RXTX_MAP failed 0x%lx 0x%lx 0x%lx\n",
+645:786:			__func__, smc_ret.r0, smc_ret.r1, smc_ret.r2);
+650:810:	struct smc_ret8 smc_ret;
+651:812:	smc_ret = trusty_smc8(SMC_FC_FFA_RXTX_UNMAP, 0, 0, 0, 0, 0, 0, 0);
+652:813:	if (smc_ret.r0 != SMC_FC_FFA_SUCCESS) {
+653:814:		dev_err(s->dev, "%s: SMC_FC_FFA_RXTX_UNMAP failed 0x%lx 0x%lx 0x%lx\n",
+654:815:			__func__, smc_ret.r0, smc_ret.r1, smc_ret.r2);
+657:828:	ret = trusty_fast_call32(dev, SMC_FC_GET_VERSION_STR, -1, 0, 0);
+658:836:		ret = trusty_fast_call32(dev, SMC_FC_GET_VERSION_STR, i, 0, 0);
+659:859:EXPORT_SYMBOL(trusty_get_api_version);
+660:868:EXPORT_SYMBOL(trusty_get_panic_status);
+661:874:	api_version = trusty_fast_call32(dev, SMC_FC_API_VERSION,
+662:876:	if (api_version == SM_ERR_UNDEFINED_SMC)
+664:940:	ret = trusty_std_call32(s->dev, SMC_SC_LOCKED_NOP, 0, 0, 0);
+665:942:		dev_err(s->dev, "%s: SMC_SC_LOCKED_NOP failed %d",
+666:1012:		 * adjust priority before making SMC call below
+667:1033:		ret = trusty_std_call32(s->dev, SMC_SC_NOP,
+668:1044:			dev_err(s->dev, "%s: SMC_SC_NOP %x failed %d",
+670:1093:EXPORT_SYMBOL(trusty_enqueue_nop);
+671:1108:EXPORT_SYMBOL(trusty_dequeue_nop);
+672:1205:	mutex_init(&s->smc_lock);
+674:1311:	mutex_destroy(&s->smc_lock);
+675:1339:	mutex_destroy(&s->smc_lock);
+676:1347:	{ .compatible = "android,trusty-smc-v1", },
+678:### drivers/trusty/trusty-ipc.c
+679:45:#define TIPC_CTRL_ADDR			53
+680:46:#define TIPC_ANY_ADDR			0xFFFFFFFF
+681:48:#define TIPC_MIN_LOCAL_ADDR		1024
+682:51:#define TIPC_IOC32_CONNECT	_IOW(TIPC_IOC_MAGIC, 0x80, compat_uptr_t)
+683:54:struct tipc_virtio_dev;
+684:56:struct tipc_dev_config {
+685:62:struct tipc_shm {
+686:63:	trusty_shared_mem_id_t obj_id;
+687:68:struct tipc_msg_hdr {
+689:78:enum tipc_ctrl_msg_types {
+690:79:	TIPC_CTRL_MSGTYPE_GO_ONLINE = 1,
+691:80:	TIPC_CTRL_MSGTYPE_GO_OFFLINE,
+692:81:	TIPC_CTRL_MSGTYPE_CONN_REQ,
+693:82:	TIPC_CTRL_MSGTYPE_CONN_RSP,
+694:83:	TIPC_CTRL_MSGTYPE_DISC_REQ,
+695:84:	TIPC_CTRL_MSGTYPE_RELEASE,
+696:87:struct tipc_ctrl_msg {
+697:93:struct tipc_conn_req_body {
+698:97:struct tipc_conn_rsp_body {
+699:105:struct tipc_disc_req_body {
+700:109:struct tipc_release_body {
+701:110:	trusty_shared_mem_id_t id;
+702:113:struct tipc_cdev_node {
+703:119:enum tipc_device_state {
+704:125:struct tipc_virtio_dev {
+705:136:	wait_queue_head_t sendq;
+706:138:	enum tipc_device_state state;
+707:139:	struct tipc_cdev_node cdev_node;
+711:146:enum tipc_chan_state {
+712:147:	TIPC_DISCONNECTED = 0,
+713:148:	TIPC_CONNECTING,
+714:149:	TIPC_CONNECTED,
+715:150:	TIPC_STALE,
+716:153:struct tipc_chan {
+717:156:	enum tipc_chan_state state;
+718:157:	struct tipc_virtio_dev *vds;
+719:158:	const struct tipc_chan_ops *ops;
+720:167:struct tipc_shared_handle {
+721:169:	struct tipc_shm tipc;
+722:170:	struct tipc_virtio_dev *vds;
+723:175:	 * trusty_shared_mem_id_t.
+724:181:static struct class *tipc_class;
+725:182:static unsigned int tipc_major;
+726:186:static DEFINE_IDR(tipc_devices);
+727:187:static DEFINE_MUTEX(tipc_devices_lock);
+728:189:static u64 (*dma_buf_get_ffa_tag)(struct dma_buf *dma_buf) = NULL;
+729:190:static int (*dma_buf_get_shared_mem_id)(struct dma_buf *dma_buf,
+730:191:	trusty_shared_mem_id_t *id) = NULL;
+731:193:static inline u64 trusty_dma_buf_get_ffa_tag(struct dma_buf *dma_buf)
+732:195:	return dma_buf_get_ffa_tag ? dma_buf_get_ffa_tag(dma_buf) : 0;
+733:198:static int trusty_dma_buf_get_shared_mem_id(struct dma_buf *dma_buf,
+734:199:					    trusty_shared_mem_id_t *id)
+735:201:	return  dma_buf_get_shared_mem_id ?
+
+===== /home/builder/ldfw-secure-camera-xref/20261204T090756Z/deep-dive.txt =====
+2:Disassembly: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+7:===== TARGET 0x221c: IMPLEMENTATION WINDOW =====
+48:000022bc: bti	c
+56:000022dc: bti	c
+64:000022fc: bti	c
+66:00002304: bti	c
+74:00002324: bti	c
+78:00002334: svc	#0x0
+87:===== TARGET 0x225c: IMPLEMENTATION WINDOW =====
+112:000022bc: bti	c
+120:000022dc: bti	c
+128:000022fc: bti	c
+130:00002304: bti	c
+138:00002324: bti	c
+142:00002334: svc	#0x0
+146:00002344: svc	#0x0
+150:00002354: svc	#0x0
+154:00002364: svc	#0x0
+158:00002374: svc	#0x0
+161:===== TARGET 0x2324: CALLERS =====
+162:000052a0: bl	0x2324
+163:00005a90: bl	0x2324
+165:===== TARGET 0x2324: IMPLEMENTATION WINDOW =====
+166:00002324: bti	c
+170:00002334: svc	#0x0
+174:00002344: svc	#0x0
+178:00002354: svc	#0x0
+182:00002364: svc	#0x0
+186:00002374: svc	#0x0
+190:00002384: svc	#0x0
+194:00002394: svc	#0x0
+198:000023a4: svc	#0x0
+202:000023b4: svc	#0x0
+206:000023c4: svc	#0x0
+210:000023d4: svc	#0x0
+214:000023e4: svc	#0x0
+218:000023f4: svc	#0x0
+222:00002404: svc	#0x0
+226:00002414: svc	#0x0
+230:00002424: svc	#0x0
+266:===== TARGET 0x2474: IMPLEMENTATION WINDOW =====
+350:===== TARGET 0x4358: IMPLEMENTATION WINDOW =====
+432:===== TARGET 0x4780: IMPLEMENTATION WINDOW =====
+513:===== TARGET 0x491c: IMPLEMENTATION WINDOW =====
+595:===== TARGET 0x5f0c: IMPLEMENTATION WINDOW =====
+650:00005fe4: bl	0x22bc
+655:00005ff8: bl	0x22dc
+672:===== TARGET 0x5fb0: IMPLEMENTATION WINDOW =====
+686:00005fe4: bl	0x22bc
+691:00005ff8: bl	0x22dc
+732:0000609c: bl	0x22fc
+736:000060ac: bl	0x2304
+755:===== TARGET 0x5968: IMPLEMENTATION WINDOW =====
+763:00005984: adr	x9, 0xa330
+833:===== TARGET 0x59e8: IMPLEMENTATION WINDOW =====
+876:00005a90: bl	0x2324
+927:===== BUFFER / MEMORY-OPERATION INSTRUCTIONS NEAR KEY ROUTINES =====
+1010:00005a90: bl	0x2324
+1126:00005fe4: bl	0x22bc
+1128:00005ff8: bl	0x22dc
+1141:0000609c: bl	0x22fc
+1143:000060ac: bl	0x2304
+
+===== /home/builder/ldfw-secure-camera-xref/20261204T090756Z/target_addresses.txt =====
+1:0x81d smc-ipc
+2:0x866 fail to get response from LDFW
+3:0xcb4 fail to send request to LDFW
+4:0x946 tipc_add_service
+5:0x730 com.android.trusty.secure_camera
+
+===== /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis =====
+2:/home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf:     file format elf64-littleaarch64
+183:    22bc:	bti	c
+191:    22dc:	bti	c
+199:    22fc:	bti	c
+201:    2304:	bti	c
+209:    2324:	bti	c
+213:    2334:	svc	#0x0
+217:    2344:	svc	#0x0
+221:    2354:	svc	#0x0
+225:    2364:	svc	#0x0
+229:    2374:	svc	#0x0
+233:    2384:	svc	#0x0
+237:    2394:	svc	#0x0
+241:    23a4:	svc	#0x0
+245:    23b4:	svc	#0x0
+249:    23c4:	svc	#0x0
+253:    23d4:	svc	#0x0
+257:    23e4:	svc	#0x0
+261:    23f4:	svc	#0x0
+265:    2404:	svc	#0x0
+269:    2414:	svc	#0x0
+273:    2424:	svc	#0x0
+3109:    5074:	bl	0x22bc
+3126:    50b8:	bl	0x22bc
+3160:    5140:	bl	0x22dc
+3214:    5218:	bl	0x22fc
+3218:    5228:	bl	0x2304
+3248:    52a0:	bl	0x2324
+3492:    5670:	adr	x9, 0xa330
+3689:    5984:	adr	x9, 0xa330
+3756:    5a90:	bl	0x2324
+4097:    5fe4:	bl	0x22bc
+4102:    5ff8:	bl	0x22dc
+4143:    609c:	bl	0x22fc
+4147:    60ac:	bl	0x2304

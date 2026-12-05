@@ -1,0 +1,1586 @@
+SEPTEMBER RESULTS INSPECTION
+Mode: READ ONLY / OFFLINE
+No scripts or downloaded content executed.
+No network access.
+No original artifacts modified.
+2026-12-04T07:38:51-05:00
+
+
+================================================================
+FILE: /home/builder/unhumans-diff-audit-20260919-133013.txt
+================================================================
+Type: regular file/home/builder/unhumans-diff-audit-20260919-133013.txtSize: 4553 bytes/home/builder/unhumans-diff-audit-20260919-133013.txtInode: 33279/home/builder/unhumans-diff-audit-20260919-133013.txtBirth: 2026-09-19 13:30:13.722090794 -0400/home/builder/unhumans-diff-audit-20260919-133013.txtMtime: 2026-09-19 13:30:23.350090758 -0400/home/builder/unhumans-diff-audit-20260919-133013.txtCtime: 2026-09-19 13:30:23.350090758 -0400/home/builder/unhumans-diff-audit-20260919-133013.txtOwner: builder:builder/home/builder/unhumans-diff-audit-20260919-133013.txtMode: 644
+59522d0e63840a8250007e79003d2b633045b7876f857bbf77b4c21c353683d9  /home/builder/unhumans-diff-audit-20260919-133013.txt
+
+--- Escaped content (non-printable bytes made visible) ---
+============================================================$
+ READ-ONLY UNHUMANS COMMIT DIFF AUDIT$
+============================================================$
+Repository : https://github.com/dh-orko/Help-me-get-rid-of-unhumans.g\
+it$
+OLD commit : 7429ccc8f740f67d6a7bb07b580a6eb9fe104a93$
+NEW commit : f432d6762dd720fa2f1127fdf40bc241fd8b2309$
+Work dir   : /home/builder/unhumans-diff-audit-20260919-133013$
+Report     : /home/builder/unhumans-diff-audit-20260919-133013.txt$
+$
+============================================================$
+ 1. TOOLCHAIN$
+============================================================$
+/usr/bin/git$
+/usr/bin/curl$
+git version 2.53.0$
+curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1\
+.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11\
+.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10$
+$
+============================================================$
+ 2. CLONE$
+============================================================$
+Cloning into '/home/builder/unhumans-diff-audit-20260919-133013/repo'\
+...$
+fatal: unable to access 'https://github.com/dh-orko/Help-me-get-rid-o\
+f-unhumans.git/': Could not resolve host: github.com$
+$
+============================================================$
+ 3. COMMIT VERIFICATION$
+============================================================$
+fatal: not a git repository (or any of the parent directories): .git$
+$
+fatal: not a git repository (or any of the parent directories): .git$
+fatal: not a git repository (or any of the parent directories): .git$
+$
+============================================================$
+ 4. COMMIT METADATA$
+============================================================$
+fatal: not a git repository (or any of the parent directories): .git$
+$
+fatal: not a git repository (or any of the parent directories): .git$
+$
+============================================================$
+ 5. FILES CHANGED$
+============================================================$
+error: Could not access '7429ccc8f740f67d6a7bb07b580a6eb9fe104a93'$
+$
+error: Could not access '7429ccc8f740f67d6a7bb07b580a6eb9fe104a93'$
+$
+============================================================$
+ 6. COMPLETE RAW DIFF$
+============================================================$
+error: Could not access '7429ccc8f740f67d6a7bb07b580a6eb9fe104a93'$
+$
+============================================================$
+ 7. URL / DOMAIN EXTRACTION$
+============================================================$
+$
+============================================================$
+ 8. NETWORK / TRANSPORT INDICATORS$
+============================================================$
+$
+============================================================$
+ 9. DYNAMIC EXECUTION INDICATORS$
+============================================================$
+$
+============================================================$
+ 10. STORAGE / IDENTITY / SESSION INDICATORS$
+============================================================$
+$
+============================================================$
+ 11. COORDINATION / MESSAGE INDICATORS$
+============================================================$
+$
+============================================================$
+ 12. GOOGLE / GAPI INDICATORS$
+============================================================$
+$
+============================================================$
+ 13. ENCODING / OBFUSCATION INDICATORS$
+============================================================$
+$
+============================================================$
+ 14. SHELL / PROCESS / NATIVE EXECUTION INDICATORS$
+============================================================$
+$
+============================================================$
+ 15. ADDED LINES ONLY$
+============================================================$
+$
+============================================================$
+ 16. REMOVED LINES ONLY$
+============================================================$
+$
+============================================================$
+ 17. EXACT DIFF OBJECT$
+============================================================$
+fatal: not a git repository (or any of the parent directories): .git$
+$
+============================================================$
+ AUDIT COMPLETE$
+============================================================$
+Complete diff : /home/builder/unhumans-diff-audit-20260919-133013/com\
+plete.diff$
+Added lines   : /home/builder/unhumans-diff-audit-20260919-133013/add\
+ed-lines.txt$
+Removed lines : /home/builder/unhumans-diff-audit-20260919-133013/rem\
+oved-lines.txt$
+Report        : /home/builder/unhumans-diff-audit-20260919-133013.txt$
+$
+
+--- Hexadecimal content (first 4096 bytes) ---
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 52 45  >============. RE<
+ 41 44 2d 4f 4e 4c 59 20 55 4e 48 55 4d 41 4e 53  >AD-ONLY UNHUMANS<
+ 20 43 4f 4d 4d 49 54 20 44 49 46 46 20 41 55 44  > COMMIT DIFF AUD<
+ 49 54 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >IT.=============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a  >===============.<
+ 52 65 70 6f 73 69 74 6f 72 79 20 3a 20 68 74 74  >Repository : htt<
+ 70 73 3a 2f 2f 67 69 74 68 75 62 2e 63 6f 6d 2f  >ps://github.com/<
+ 64 68 2d 6f 72 6b 6f 2f 48 65 6c 70 2d 6d 65 2d  >dh-orko/Help-me-<
+ 67 65 74 2d 72 69 64 2d 6f 66 2d 75 6e 68 75 6d  >get-rid-of-unhum<
+ 61 6e 73 2e 67 69 74 0a 4f 4c 44 20 63 6f 6d 6d  >ans.git.OLD comm<
+ 69 74 20 3a 20 37 34 32 39 63 63 63 38 66 37 34  >it : 7429ccc8f74<
+ 30 66 36 37 64 36 61 37 62 62 30 37 62 35 38 30  >0f67d6a7bb07b580<
+ 61 36 65 62 39 66 65 31 30 34 61 39 33 0a 4e 45  >a6eb9fe104a93.NE<
+ 57 20 63 6f 6d 6d 69 74 20 3a 20 66 34 33 32 64  >W commit : f432d<
+ 36 37 36 32 64 64 37 32 30 66 61 32 66 31 31 32  >6762dd720fa2f112<
+ 37 66 64 66 34 30 62 63 32 34 31 66 64 38 62 32  >7fdf40bc241fd8b2<
+ 33 30 39 0a 57 6f 72 6b 20 64 69 72 20 20 20 3a  >309.Work dir   :<
+ 20 2f 68 6f 6d 65 2f 62 75 69 6c 64 65 72 2f 75  > /home/builder/u<
+ 6e 68 75 6d 61 6e 73 2d 64 69 66 66 2d 61 75 64  >nhumans-diff-aud<
+ 69 74 2d 32 30 32 36 30 39 31 39 2d 31 33 33 30  >it-20260919-1330<
+ 31 33 0a 52 65 70 6f 72 74 20 20 20 20 20 3a 20  >13.Report     : <
+ 2f 68 6f 6d 65 2f 62 75 69 6c 64 65 72 2f 75 6e  >/home/builder/un<
+ 68 75 6d 61 6e 73 2d 64 69 66 66 2d 61 75 64 69  >humans-diff-audi<
+ 74 2d 32 30 32 36 30 39 31 39 2d 31 33 33 30 31  >t-20260919-13301<
+ 33 2e 74 78 74 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d  >3.txt..=========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 0a 20 31 2e 20 54 4f 4f 4c 43 48 41 49  >===. 1. TOOLCHAI<
+ 4e 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >N.==============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 2f  >==============./<
+ 75 73 72 2f 62 69 6e 2f 67 69 74 0a 2f 75 73 72  >usr/bin/git./usr<
+ 2f 62 69 6e 2f 63 75 72 6c 0a 67 69 74 20 76 65  >/bin/curl.git ve<
+ 72 73 69 6f 6e 20 32 2e 35 33 2e 30 0a 63 75 72  >rsion 2.53.0.cur<
+ 6c 20 38 2e 31 38 2e 30 20 28 78 38 36 5f 36 34  >l 8.18.0 (x86_64<
+ 2d 70 63 2d 6c 69 6e 75 78 2d 67 6e 75 29 20 6c  >-pc-linux-gnu) l<
+ 69 62 63 75 72 6c 2f 38 2e 31 38 2e 30 20 4f 70  >ibcurl/8.18.0 Op<
+ 65 6e 53 53 4c 2f 33 2e 35 2e 35 20 7a 6c 69 62  >enSSL/3.5.5 zlib<
+ 2f 31 2e 33 2e 31 20 62 72 6f 74 6c 69 2f 31 2e  >/1.3.1 brotli/1.<
+ 32 2e 30 20 7a 73 74 64 2f 31 2e 35 2e 37 20 6c  >2.0 zstd/1.5.7 l<
+ 69 62 69 64 6e 32 2f 32 2e 33 2e 38 20 6c 69 62  >ibidn2/2.3.8 lib<
+ 70 73 6c 2f 30 2e 32 31 2e 32 20 6c 69 62 73 73  >psl/0.21.2 libss<
+ 68 32 2f 31 2e 31 31 2e 31 20 6e 67 68 74 74 70  >h2/1.11.1 nghttp<
+ 32 2f 31 2e 36 38 2e 30 20 6c 69 62 72 74 6d 70  >2/1.68.0 librtmp<
+ 2f 32 2e 33 20 6d 69 74 2d 6b 72 62 35 2f 31 2e  >/2.3 mit-krb5/1.<
+ 32 32 2e 31 20 4f 70 65 6e 4c 44 41 50 2f 32 2e  >22.1 OpenLDAP/2.<
+ 36 2e 31 30 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >6.10..==========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 0a 20 32 2e 20 43 4c 4f 4e 45 0a 3d 3d 3d  >==. 2. CLONE.===<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 43 6c 6f 6e 69 6e  >=========.Clonin<
+ 67 20 69 6e 74 6f 20 27 2f 68 6f 6d 65 2f 62 75  >g into '/home/bu<
+ 69 6c 64 65 72 2f 75 6e 68 75 6d 61 6e 73 2d 64  >ilder/unhumans-d<
+ 69 66 66 2d 61 75 64 69 74 2d 32 30 32 36 30 39  >iff-audit-202609<
+ 31 39 2d 31 33 33 30 31 33 2f 72 65 70 6f 27 2e  >19-133013/repo'.<
+ 2e 2e 0a 66 61 74 61 6c 3a 20 75 6e 61 62 6c 65  >...fatal: unable<
+ 20 74 6f 20 61 63 63 65 73 73 20 27 68 74 74 70  > to access 'http<
+ 73 3a 2f 2f 67 69 74 68 75 62 2e 63 6f 6d 2f 64  >s://github.com/d<
+ 68 2d 6f 72 6b 6f 2f 48 65 6c 70 2d 6d 65 2d 67  >h-orko/Help-me-g<
+ 65 74 2d 72 69 64 2d 6f 66 2d 75 6e 68 75 6d 61  >et-rid-of-unhuma<
+ 6e 73 2e 67 69 74 2f 27 3a 20 43 6f 75 6c 64 20  >ns.git/': Could <
+ 6e 6f 74 20 72 65 73 6f 6c 76 65 20 68 6f 73 74  >not resolve host<
+ 3a 20 67 69 74 68 75 62 2e 63 6f 6d 0a 0a 3d 3d  >: github.com..==<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 33 2e 20 43  >==========. 3. C<
+ 4f 4d 4d 49 54 20 56 45 52 49 46 49 43 41 54 49  >OMMIT VERIFICATI<
+ 4f 4e 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >ON.=============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a  >===============.<
+ 66 61 74 61 6c 3a 20 6e 6f 74 20 61 20 67 69 74  >fatal: not a git<
+ 20 72 65 70 6f 73 69 74 6f 72 79 20 28 6f 72 20  > repository (or <
+ 61 6e 79 20 6f 66 20 74 68 65 20 70 61 72 65 6e  >any of the paren<
+ 74 20 64 69 72 65 63 74 6f 72 69 65 73 29 3a 20  >t directories): <
+ 2e 67 69 74 0a 0a 66 61 74 61 6c 3a 20 6e 6f 74  >.git..fatal: not<
+ 20 61 20 67 69 74 20 72 65 70 6f 73 69 74 6f 72  > a git repositor<
+ 79 20 28 6f 72 20 61 6e 79 20 6f 66 20 74 68 65  >y (or any of the<
+ 20 70 61 72 65 6e 74 20 64 69 72 65 63 74 6f 72  > parent director<
+ 69 65 73 29 3a 20 2e 67 69 74 0a 66 61 74 61 6c  >ies): .git.fatal<
+ 3a 20 6e 6f 74 20 61 20 67 69 74 20 72 65 70 6f  >: not a git repo<
+ 73 69 74 6f 72 79 20 28 6f 72 20 61 6e 79 20 6f  >sitory (or any o<
+ 66 20 74 68 65 20 70 61 72 65 6e 74 20 64 69 72  >f the parent dir<
+ 65 63 74 6f 72 69 65 73 29 3a 20 2e 67 69 74 0a  >ectories): .git.<
+ 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >.===============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 34  >=============. 4<
+ 2e 20 43 4f 4d 4d 49 54 20 4d 45 54 41 44 41 54  >. COMMIT METADAT<
+ 41 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >A.==============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 66  >==============.f<
+ 61 74 61 6c 3a 20 6e 6f 74 20 61 20 67 69 74 20  >atal: not a git <
+ 72 65 70 6f 73 69 74 6f 72 79 20 28 6f 72 20 61  >repository (or a<
+ 6e 79 20 6f 66 20 74 68 65 20 70 61 72 65 6e 74  >ny of the parent<
+ 20 64 69 72 65 63 74 6f 72 69 65 73 29 3a 20 2e  > directories): .<
+ 67 69 74 0a 0a 66 61 74 61 6c 3a 20 6e 6f 74 20  >git..fatal: not <
+ 61 20 67 69 74 20 72 65 70 6f 73 69 74 6f 72 79  >a git repository<
+ 20 28 6f 72 20 61 6e 79 20 6f 66 20 74 68 65 20  > (or any of the <
+ 70 61 72 65 6e 74 20 64 69 72 65 63 74 6f 72 69  >parent directori<
+ 65 73 29 3a 20 2e 67 69 74 0a 0a 3d 3d 3d 3d 3d  >es): .git..=====<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 0a 20 35 2e 20 46 49 4c 45  >=======. 5. FILE<
+ 53 20 43 48 41 4e 47 45 44 0a 3d 3d 3d 3d 3d 3d  >S CHANGED.======<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 0a 65 72 72 6f 72 3a 20 43 6f  >======.error: Co<
+ 75 6c 64 20 6e 6f 74 20 61 63 63 65 73 73 20 27  >uld not access '<
+ 37 34 32 39 63 63 63 38 66 37 34 30 66 36 37 64  >7429ccc8f740f67d<
+ 36 61 37 62 62 30 37 62 35 38 30 61 36 65 62 39  >6a7bb07b580a6eb9<
+ 66 65 31 30 34 61 39 33 27 0a 0a 65 72 72 6f 72  >fe104a93'..error<
+ 3a 20 43 6f 75 6c 64 20 6e 6f 74 20 61 63 63 65  >: Could not acce<
+ 73 73 20 27 37 34 32 39 63 63 63 38 66 37 34 30  >ss '7429ccc8f740<
+ 66 36 37 64 36 61 37 62 62 30 37 62 35 38 30 61  >f67d6a7bb07b580a<
+ 36 65 62 39 66 65 31 30 34 61 39 33 27 0a 0a 3d  >6eb9fe104a93'..=<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 36 2e 20  >===========. 6. <
+ 43 4f 4d 50 4c 45 54 45 20 52 41 57 20 44 49 46  >COMPLETE RAW DIF<
+ 46 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >F.==============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 65  >==============.e<
+ 72 72 6f 72 3a 20 43 6f 75 6c 64 20 6e 6f 74 20  >rror: Could not <
+ 61 63 63 65 73 73 20 27 37 34 32 39 63 63 63 38  >access '7429ccc8<
+ 66 37 34 30 66 36 37 64 36 61 37 62 62 30 37 62  >f740f67d6a7bb07b<
+ 35 38 30 61 36 65 62 39 66 65 31 30 34 61 39 33  >580a6eb9fe104a93<
+ 27 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >'..=============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a  >===============.<
+ 20 37 2e 20 55 52 4c 20 2f 20 44 4f 4d 41 49 4e  > 7. URL / DOMAIN<
+ 20 45 58 54 52 41 43 54 49 4f 4e 0a 3d 3d 3d 3d  > EXTRACTION.====<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 0a 0a 3d 3d 3d 3d 3d 3d  >========..======<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 0a 20 38 2e 20 4e 45 54 57 4f  >======. 8. NETWO<
+ 52 4b 20 2f 20 54 52 41 4e 53 50 4f 52 54 20 49  >RK / TRANSPORT I<
+ 4e 44 49 43 41 54 4f 52 53 0a 3d 3d 3d 3d 3d 3d  >NDICATORS.======<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d  >======..========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 0a 20 39 2e 20 44 59 4e 41 4d 49 43  >====. 9. DYNAMIC<
+ 20 45 58 45 43 55 54 49 4f 4e 20 49 4e 44 49 43  > EXECUTION INDIC<
+ 41 54 4f 52 53 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >ATORS.==========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >==..============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 0a 20 31 30 2e 20 53 54 4f 52 41 47 45 20 2f 20  >. 10. STORAGE / <
+ 49 44 45 4e 54 49 54 59 20 2f 20 53 45 53 53 49  >IDENTITY / SESSI<
+ 4f 4e 20 49 4e 44 49 43 41 54 4f 52 53 0a 3d 3d  >ON INDICATORS.==<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 0a 3d 3d 3d 3d  >==========..====<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 31 31 2e 20 43 4f  >========. 11. CO<
+ 4f 52 44 49 4e 41 54 49 4f 4e 20 2f 20 4d 45 53  >ORDINATION / MES<
+ 53 41 47 45 20 49 4e 44 49 43 41 54 4f 52 53 0a  >SAGE INDICATORS.<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 0a 3d 3d  >============..==<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 31 32 2e 20  >==========. 12. <
+ 47 4f 4f 47 4c 45 20 2f 20 47 41 50 49 20 49 4e  >GOOGLE / GAPI IN<
+ 44 49 43 41 54 4f 52 53 0a 3d 3d 3d 3d 3d 3d 3d  >DICATORS.=======<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d  >=====..=========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 0a 20 31 33 2e 20 45 4e 43 4f 44 49 4e  >===. 13. ENCODIN<
+ 47 20 2f 20 4f 42 46 55 53 43 41 54 49 4f 4e 20  >G / OBFUSCATION <
+ 49 4e 44 49 43 41 54 4f 52 53 0a 3d 3d 3d 3d 3d  >INDICATORS.=====<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 0a 0a 3d 3d 3d 3d 3d 3d 3d  >=======..=======<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 0a 20 31 34 2e 20 53 48 45 4c 4c  >=====. 14. SHELL<
+ 20 2f 20 50 52 4f 43 45 53 53 20 2f 20 4e 41 54  > / PROCESS / NAT<
+ 49 56 45 20 45 58 45 43 55 54 49 4f 4e 20 49 4e  >IVE EXECUTION IN<
+ 44 49 43 41 54 4f 52 53 0a 3d 3d 3d 3d 3d 3d 3d  >DICATORS.=======<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d  >=====..=========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 0a 20 31 35 2e 20 41 44 44 45 44 20 4c  >===. 15. ADDED L<
+ 49 4e 45 53 20 4f 4e 4c 59 0a 3d 3d 3d 3d 3d 3d  >INES ONLY.======<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d  >======..========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 0a 20 31 36 2e 20 52 45 4d 4f 56 45  >====. 16. REMOVE<
+ 44 20 4c 49 4e 45 53 20 4f 4e 4c 59 0a 3d 3d 3d  >D LINES ONLY.===<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 0a 3d 3d 3d 3d 3d  >=========..=====<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 0a 20 31 37 2e 20 45 58 41  >=======. 17. EXA<
+ 43 54 20 44 49 46 46 20 4f 42 4a 45 43 54 0a 3d  >CT DIFF OBJECT.=<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 66 61 74 61  >===========.fata<
+ 6c 3a 20 6e 6f 74 20 61 20 67 69 74 20 72 65 70  >l: not a git rep<
+ 6f 73 69 74 6f 72 79 20 28 6f 72 20 61 6e 79 20  >ository (or any <
+ 6f 66 20 74 68 65 20 70 61 72 65 6e 74 20 64 69  >of the parent di<
+ 72 65 63 74 6f 72 69 65 73 29 3a 20 2e 67 69 74  >rectories): .git<
+
+================================================================
+FILE: /home/builder/audit-unhumans-commit-diff-v1-latest.txt
+================================================================
+Type: regular file/home/builder/audit-unhumans-commit-diff-v1-latest.txtSize: 4613 bytes/home/builder/audit-unhumans-commit-diff-v1-latest.txtInode: 33242/home/builder/audit-unhumans-commit-diff-v1-latest.txtBirth: 2026-09-19 13:30:13.310090793 -0400/home/builder/audit-unhumans-commit-diff-v1-latest.txtMtime: 2026-09-19 13:30:23.350090758 -0400/home/builder/audit-unhumans-commit-diff-v1-latest.txtCtime: 2026-09-19 13:30:23.350090758 -0400/home/builder/audit-unhumans-commit-diff-v1-latest.txtOwner: builder:builder/home/builder/audit-unhumans-commit-diff-v1-latest.txtMode: 644
+5f493e340d33c49127ab5091e6409289daaaed537ff79e6116dddb9109082f47  /home/builder/audit-unhumans-commit-diff-v1-latest.txt
+
+--- Escaped content (non-printable bytes made visible) ---
+============================================================$
+ READ-ONLY UNHUMANS COMMIT DIFF AUDIT$
+============================================================$
+Repository : https://github.com/dh-orko/Help-me-get-rid-of-unhumans.g\
+it$
+OLD commit : 7429ccc8f740f67d6a7bb07b580a6eb9fe104a93$
+NEW commit : f432d6762dd720fa2f1127fdf40bc241fd8b2309$
+Work dir   : /home/builder/unhumans-diff-audit-20260919-133013$
+Report     : /home/builder/unhumans-diff-audit-20260919-133013.txt$
+$
+============================================================$
+ 1. TOOLCHAIN$
+============================================================$
+/usr/bin/git$
+/usr/bin/curl$
+git version 2.53.0$
+curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1\
+.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11\
+.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10$
+$
+============================================================$
+ 2. CLONE$
+============================================================$
+Cloning into '/home/builder/unhumans-diff-audit-20260919-133013/repo'\
+...$
+fatal: unable to access 'https://github.com/dh-orko/Help-me-get-rid-o\
+f-unhumans.git/': Could not resolve host: github.com$
+$
+============================================================$
+ 3. COMMIT VERIFICATION$
+============================================================$
+fatal: not a git repository (or any of the parent directories): .git$
+$
+fatal: not a git repository (or any of the parent directories): .git$
+fatal: not a git repository (or any of the parent directories): .git$
+$
+============================================================$
+ 4. COMMIT METADATA$
+============================================================$
+fatal: not a git repository (or any of the parent directories): .git$
+$
+fatal: not a git repository (or any of the parent directories): .git$
+$
+============================================================$
+ 5. FILES CHANGED$
+============================================================$
+error: Could not access '7429ccc8f740f67d6a7bb07b580a6eb9fe104a93'$
+$
+error: Could not access '7429ccc8f740f67d6a7bb07b580a6eb9fe104a93'$
+$
+============================================================$
+ 6. COMPLETE RAW DIFF$
+============================================================$
+error: Could not access '7429ccc8f740f67d6a7bb07b580a6eb9fe104a93'$
+$
+============================================================$
+ 7. URL / DOMAIN EXTRACTION$
+============================================================$
+$
+============================================================$
+ 8. NETWORK / TRANSPORT INDICATORS$
+============================================================$
+$
+============================================================$
+ 9. DYNAMIC EXECUTION INDICATORS$
+============================================================$
+$
+============================================================$
+ 10. STORAGE / IDENTITY / SESSION INDICATORS$
+============================================================$
+$
+============================================================$
+ 11. COORDINATION / MESSAGE INDICATORS$
+============================================================$
+$
+============================================================$
+ 12. GOOGLE / GAPI INDICATORS$
+============================================================$
+$
+============================================================$
+ 13. ENCODING / OBFUSCATION INDICATORS$
+============================================================$
+$
+============================================================$
+ 14. SHELL / PROCESS / NATIVE EXECUTION INDICATORS$
+============================================================$
+$
+============================================================$
+ 15. ADDED LINES ONLY$
+============================================================$
+$
+============================================================$
+ 16. REMOVED LINES ONLY$
+============================================================$
+$
+============================================================$
+ 17. EXACT DIFF OBJECT$
+============================================================$
+fatal: not a git repository (or any of the parent directories): .git$
+$
+============================================================$
+ AUDIT COMPLETE$
+============================================================$
+Complete diff : /home/builder/unhumans-diff-audit-20260919-133013/com\
+plete.diff$
+Added lines   : /home/builder/unhumans-diff-audit-20260919-133013/add\
+ed-lines.txt$
+Removed lines : /home/builder/unhumans-diff-audit-20260919-133013/rem\
+oved-lines.txt$
+Report        : /home/builder/unhumans-diff-audit-20260919-133013.txt$
+$
+$
+Audit finished. Your current shell/session remains active.$
+
+--- Hexadecimal content (first 4096 bytes) ---
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 52 45  >============. RE<
+ 41 44 2d 4f 4e 4c 59 20 55 4e 48 55 4d 41 4e 53  >AD-ONLY UNHUMANS<
+ 20 43 4f 4d 4d 49 54 20 44 49 46 46 20 41 55 44  > COMMIT DIFF AUD<
+ 49 54 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >IT.=============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a  >===============.<
+ 52 65 70 6f 73 69 74 6f 72 79 20 3a 20 68 74 74  >Repository : htt<
+ 70 73 3a 2f 2f 67 69 74 68 75 62 2e 63 6f 6d 2f  >ps://github.com/<
+ 64 68 2d 6f 72 6b 6f 2f 48 65 6c 70 2d 6d 65 2d  >dh-orko/Help-me-<
+ 67 65 74 2d 72 69 64 2d 6f 66 2d 75 6e 68 75 6d  >get-rid-of-unhum<
+ 61 6e 73 2e 67 69 74 0a 4f 4c 44 20 63 6f 6d 6d  >ans.git.OLD comm<
+ 69 74 20 3a 20 37 34 32 39 63 63 63 38 66 37 34  >it : 7429ccc8f74<
+ 30 66 36 37 64 36 61 37 62 62 30 37 62 35 38 30  >0f67d6a7bb07b580<
+ 61 36 65 62 39 66 65 31 30 34 61 39 33 0a 4e 45  >a6eb9fe104a93.NE<
+ 57 20 63 6f 6d 6d 69 74 20 3a 20 66 34 33 32 64  >W commit : f432d<
+ 36 37 36 32 64 64 37 32 30 66 61 32 66 31 31 32  >6762dd720fa2f112<
+ 37 66 64 66 34 30 62 63 32 34 31 66 64 38 62 32  >7fdf40bc241fd8b2<
+ 33 30 39 0a 57 6f 72 6b 20 64 69 72 20 20 20 3a  >309.Work dir   :<
+ 20 2f 68 6f 6d 65 2f 62 75 69 6c 64 65 72 2f 75  > /home/builder/u<
+ 6e 68 75 6d 61 6e 73 2d 64 69 66 66 2d 61 75 64  >nhumans-diff-aud<
+ 69 74 2d 32 30 32 36 30 39 31 39 2d 31 33 33 30  >it-20260919-1330<
+ 31 33 0a 52 65 70 6f 72 74 20 20 20 20 20 3a 20  >13.Report     : <
+ 2f 68 6f 6d 65 2f 62 75 69 6c 64 65 72 2f 75 6e  >/home/builder/un<
+ 68 75 6d 61 6e 73 2d 64 69 66 66 2d 61 75 64 69  >humans-diff-audi<
+ 74 2d 32 30 32 36 30 39 31 39 2d 31 33 33 30 31  >t-20260919-13301<
+ 33 2e 74 78 74 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d  >3.txt..=========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 0a 20 31 2e 20 54 4f 4f 4c 43 48 41 49  >===. 1. TOOLCHAI<
+ 4e 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >N.==============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 2f  >==============./<
+ 75 73 72 2f 62 69 6e 2f 67 69 74 0a 2f 75 73 72  >usr/bin/git./usr<
+ 2f 62 69 6e 2f 63 75 72 6c 0a 67 69 74 20 76 65  >/bin/curl.git ve<
+ 72 73 69 6f 6e 20 32 2e 35 33 2e 30 0a 63 75 72  >rsion 2.53.0.cur<
+ 6c 20 38 2e 31 38 2e 30 20 28 78 38 36 5f 36 34  >l 8.18.0 (x86_64<
+ 2d 70 63 2d 6c 69 6e 75 78 2d 67 6e 75 29 20 6c  >-pc-linux-gnu) l<
+ 69 62 63 75 72 6c 2f 38 2e 31 38 2e 30 20 4f 70  >ibcurl/8.18.0 Op<
+ 65 6e 53 53 4c 2f 33 2e 35 2e 35 20 7a 6c 69 62  >enSSL/3.5.5 zlib<
+ 2f 31 2e 33 2e 31 20 62 72 6f 74 6c 69 2f 31 2e  >/1.3.1 brotli/1.<
+ 32 2e 30 20 7a 73 74 64 2f 31 2e 35 2e 37 20 6c  >2.0 zstd/1.5.7 l<
+ 69 62 69 64 6e 32 2f 32 2e 33 2e 38 20 6c 69 62  >ibidn2/2.3.8 lib<
+ 70 73 6c 2f 30 2e 32 31 2e 32 20 6c 69 62 73 73  >psl/0.21.2 libss<
+ 68 32 2f 31 2e 31 31 2e 31 20 6e 67 68 74 74 70  >h2/1.11.1 nghttp<
+ 32 2f 31 2e 36 38 2e 30 20 6c 69 62 72 74 6d 70  >2/1.68.0 librtmp<
+ 2f 32 2e 33 20 6d 69 74 2d 6b 72 62 35 2f 31 2e  >/2.3 mit-krb5/1.<
+ 32 32 2e 31 20 4f 70 65 6e 4c 44 41 50 2f 32 2e  >22.1 OpenLDAP/2.<
+ 36 2e 31 30 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >6.10..==========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 0a 20 32 2e 20 43 4c 4f 4e 45 0a 3d 3d 3d  >==. 2. CLONE.===<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 43 6c 6f 6e 69 6e  >=========.Clonin<
+ 67 20 69 6e 74 6f 20 27 2f 68 6f 6d 65 2f 62 75  >g into '/home/bu<
+ 69 6c 64 65 72 2f 75 6e 68 75 6d 61 6e 73 2d 64  >ilder/unhumans-d<
+ 69 66 66 2d 61 75 64 69 74 2d 32 30 32 36 30 39  >iff-audit-202609<
+ 31 39 2d 31 33 33 30 31 33 2f 72 65 70 6f 27 2e  >19-133013/repo'.<
+ 2e 2e 0a 66 61 74 61 6c 3a 20 75 6e 61 62 6c 65  >...fatal: unable<
+ 20 74 6f 20 61 63 63 65 73 73 20 27 68 74 74 70  > to access 'http<
+ 73 3a 2f 2f 67 69 74 68 75 62 2e 63 6f 6d 2f 64  >s://github.com/d<
+ 68 2d 6f 72 6b 6f 2f 48 65 6c 70 2d 6d 65 2d 67  >h-orko/Help-me-g<
+ 65 74 2d 72 69 64 2d 6f 66 2d 75 6e 68 75 6d 61  >et-rid-of-unhuma<
+ 6e 73 2e 67 69 74 2f 27 3a 20 43 6f 75 6c 64 20  >ns.git/': Could <
+ 6e 6f 74 20 72 65 73 6f 6c 76 65 20 68 6f 73 74  >not resolve host<
+ 3a 20 67 69 74 68 75 62 2e 63 6f 6d 0a 0a 3d 3d  >: github.com..==<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 33 2e 20 43  >==========. 3. C<
+ 4f 4d 4d 49 54 20 56 45 52 49 46 49 43 41 54 49  >OMMIT VERIFICATI<
+ 4f 4e 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >ON.=============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a  >===============.<
+ 66 61 74 61 6c 3a 20 6e 6f 74 20 61 20 67 69 74  >fatal: not a git<
+ 20 72 65 70 6f 73 69 74 6f 72 79 20 28 6f 72 20  > repository (or <
+ 61 6e 79 20 6f 66 20 74 68 65 20 70 61 72 65 6e  >any of the paren<
+ 74 20 64 69 72 65 63 74 6f 72 69 65 73 29 3a 20  >t directories): <
+ 2e 67 69 74 0a 0a 66 61 74 61 6c 3a 20 6e 6f 74  >.git..fatal: not<
+ 20 61 20 67 69 74 20 72 65 70 6f 73 69 74 6f 72  > a git repositor<
+ 79 20 28 6f 72 20 61 6e 79 20 6f 66 20 74 68 65  >y (or any of the<
+ 20 70 61 72 65 6e 74 20 64 69 72 65 63 74 6f 72  > parent director<
+ 69 65 73 29 3a 20 2e 67 69 74 0a 66 61 74 61 6c  >ies): .git.fatal<
+ 3a 20 6e 6f 74 20 61 20 67 69 74 20 72 65 70 6f  >: not a git repo<
+ 73 69 74 6f 72 79 20 28 6f 72 20 61 6e 79 20 6f  >sitory (or any o<
+ 66 20 74 68 65 20 70 61 72 65 6e 74 20 64 69 72  >f the parent dir<
+ 65 63 74 6f 72 69 65 73 29 3a 20 2e 67 69 74 0a  >ectories): .git.<
+ 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >.===============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 34  >=============. 4<
+ 2e 20 43 4f 4d 4d 49 54 20 4d 45 54 41 44 41 54  >. COMMIT METADAT<
+ 41 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >A.==============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 66  >==============.f<
+ 61 74 61 6c 3a 20 6e 6f 74 20 61 20 67 69 74 20  >atal: not a git <
+ 72 65 70 6f 73 69 74 6f 72 79 20 28 6f 72 20 61  >repository (or a<
+ 6e 79 20 6f 66 20 74 68 65 20 70 61 72 65 6e 74  >ny of the parent<
+ 20 64 69 72 65 63 74 6f 72 69 65 73 29 3a 20 2e  > directories): .<
+ 67 69 74 0a 0a 66 61 74 61 6c 3a 20 6e 6f 74 20  >git..fatal: not <
+ 61 20 67 69 74 20 72 65 70 6f 73 69 74 6f 72 79  >a git repository<
+ 20 28 6f 72 20 61 6e 79 20 6f 66 20 74 68 65 20  > (or any of the <
+ 70 61 72 65 6e 74 20 64 69 72 65 63 74 6f 72 69  >parent directori<
+ 65 73 29 3a 20 2e 67 69 74 0a 0a 3d 3d 3d 3d 3d  >es): .git..=====<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 0a 20 35 2e 20 46 49 4c 45  >=======. 5. FILE<
+ 53 20 43 48 41 4e 47 45 44 0a 3d 3d 3d 3d 3d 3d  >S CHANGED.======<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 0a 65 72 72 6f 72 3a 20 43 6f  >======.error: Co<
+ 75 6c 64 20 6e 6f 74 20 61 63 63 65 73 73 20 27  >uld not access '<
+ 37 34 32 39 63 63 63 38 66 37 34 30 66 36 37 64  >7429ccc8f740f67d<
+ 36 61 37 62 62 30 37 62 35 38 30 61 36 65 62 39  >6a7bb07b580a6eb9<
+ 66 65 31 30 34 61 39 33 27 0a 0a 65 72 72 6f 72  >fe104a93'..error<
+ 3a 20 43 6f 75 6c 64 20 6e 6f 74 20 61 63 63 65  >: Could not acce<
+ 73 73 20 27 37 34 32 39 63 63 63 38 66 37 34 30  >ss '7429ccc8f740<
+ 66 36 37 64 36 61 37 62 62 30 37 62 35 38 30 61  >f67d6a7bb07b580a<
+ 36 65 62 39 66 65 31 30 34 61 39 33 27 0a 0a 3d  >6eb9fe104a93'..=<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 36 2e 20  >===========. 6. <
+ 43 4f 4d 50 4c 45 54 45 20 52 41 57 20 44 49 46  >COMPLETE RAW DIF<
+ 46 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >F.==============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 65  >==============.e<
+ 72 72 6f 72 3a 20 43 6f 75 6c 64 20 6e 6f 74 20  >rror: Could not <
+ 61 63 63 65 73 73 20 27 37 34 32 39 63 63 63 38  >access '7429ccc8<
+ 66 37 34 30 66 36 37 64 36 61 37 62 62 30 37 62  >f740f67d6a7bb07b<
+ 35 38 30 61 36 65 62 39 66 65 31 30 34 61 39 33  >580a6eb9fe104a93<
+ 27 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >'..=============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a  >===============.<
+ 20 37 2e 20 55 52 4c 20 2f 20 44 4f 4d 41 49 4e  > 7. URL / DOMAIN<
+ 20 45 58 54 52 41 43 54 49 4f 4e 0a 3d 3d 3d 3d  > EXTRACTION.====<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 0a 0a 3d 3d 3d 3d 3d 3d  >========..======<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 0a 20 38 2e 20 4e 45 54 57 4f  >======. 8. NETWO<
+ 52 4b 20 2f 20 54 52 41 4e 53 50 4f 52 54 20 49  >RK / TRANSPORT I<
+ 4e 44 49 43 41 54 4f 52 53 0a 3d 3d 3d 3d 3d 3d  >NDICATORS.======<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d  >======..========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 0a 20 39 2e 20 44 59 4e 41 4d 49 43  >====. 9. DYNAMIC<
+ 20 45 58 45 43 55 54 49 4f 4e 20 49 4e 44 49 43  > EXECUTION INDIC<
+ 41 54 4f 52 53 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >ATORS.==========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >==..============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 0a 20 31 30 2e 20 53 54 4f 52 41 47 45 20 2f 20  >. 10. STORAGE / <
+ 49 44 45 4e 54 49 54 59 20 2f 20 53 45 53 53 49  >IDENTITY / SESSI<
+ 4f 4e 20 49 4e 44 49 43 41 54 4f 52 53 0a 3d 3d  >ON INDICATORS.==<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 0a 3d 3d 3d 3d  >==========..====<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 31 31 2e 20 43 4f  >========. 11. CO<
+ 4f 52 44 49 4e 41 54 49 4f 4e 20 2f 20 4d 45 53  >ORDINATION / MES<
+ 53 41 47 45 20 49 4e 44 49 43 41 54 4f 52 53 0a  >SAGE INDICATORS.<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 0a 3d 3d  >============..==<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 31 32 2e 20  >==========. 12. <
+ 47 4f 4f 47 4c 45 20 2f 20 47 41 50 49 20 49 4e  >GOOGLE / GAPI IN<
+ 44 49 43 41 54 4f 52 53 0a 3d 3d 3d 3d 3d 3d 3d  >DICATORS.=======<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d  >=====..=========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 0a 20 31 33 2e 20 45 4e 43 4f 44 49 4e  >===. 13. ENCODIN<
+ 47 20 2f 20 4f 42 46 55 53 43 41 54 49 4f 4e 20  >G / OBFUSCATION <
+ 49 4e 44 49 43 41 54 4f 52 53 0a 3d 3d 3d 3d 3d  >INDICATORS.=====<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 0a 0a 3d 3d 3d 3d 3d 3d 3d  >=======..=======<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 0a 20 31 34 2e 20 53 48 45 4c 4c  >=====. 14. SHELL<
+ 20 2f 20 50 52 4f 43 45 53 53 20 2f 20 4e 41 54  > / PROCESS / NAT<
+ 49 56 45 20 45 58 45 43 55 54 49 4f 4e 20 49 4e  >IVE EXECUTION IN<
+ 44 49 43 41 54 4f 52 53 0a 3d 3d 3d 3d 3d 3d 3d  >DICATORS.=======<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d  >=====..=========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 0a 20 31 35 2e 20 41 44 44 45 44 20 4c  >===. 15. ADDED L<
+ 49 4e 45 53 20 4f 4e 4c 59 0a 3d 3d 3d 3d 3d 3d  >INES ONLY.======<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d  >======..========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 0a 20 31 36 2e 20 52 45 4d 4f 56 45  >====. 16. REMOVE<
+ 44 20 4c 49 4e 45 53 20 4f 4e 4c 59 0a 3d 3d 3d  >D LINES ONLY.===<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 0a 3d 3d 3d 3d 3d  >=========..=====<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 0a 20 31 37 2e 20 45 58 41  >=======. 17. EXA<
+ 43 54 20 44 49 46 46 20 4f 42 4a 45 43 54 0a 3d  >CT DIFF OBJECT.=<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 66 61 74 61  >===========.fata<
+ 6c 3a 20 6e 6f 74 20 61 20 67 69 74 20 72 65 70  >l: not a git rep<
+ 6f 73 69 74 6f 72 79 20 28 6f 72 20 61 6e 79 20  >ository (or any <
+ 6f 66 20 74 68 65 20 70 61 72 65 6e 74 20 64 69  >of the parent di<
+ 72 65 63 74 6f 72 69 65 73 29 3a 20 2e 67 69 74  >rectories): .git<
+
+================================================================
+FILE: /home/builder/unhumans-diff-audit-v2-20260919-133153.txt
+================================================================
+Type: regular file/home/builder/unhumans-diff-audit-v2-20260919-133153.txtSize: 5119 bytes/home/builder/unhumans-diff-audit-v2-20260919-133153.txtInode: 35337/home/builder/unhumans-diff-audit-v2-20260919-133153.txtBirth: 2026-09-19 13:31:53.382090000 -0400/home/builder/unhumans-diff-audit-v2-20260919-133153.txtMtime: 2026-09-19 13:32:30.842089116 -0400/home/builder/unhumans-diff-audit-v2-20260919-133153.txtCtime: 2026-09-19 13:32:30.842089116 -0400/home/builder/unhumans-diff-audit-v2-20260919-133153.txtOwner: builder:builder/home/builder/unhumans-diff-audit-v2-20260919-133153.txtMode: 644
+b2a47033e3784db8828b73f392dd0d41b872931440dfd9580c40185224999847  /home/builder/unhumans-diff-audit-v2-20260919-133153.txt
+
+--- Escaped content (non-printable bytes made visible) ---
+============================================================$
+ READ-ONLY UNHUMANS EXACT COMMIT DIFF AUDIT V2$
+============================================================$
+Repository : dh-orko/Help-me-get-rid-of-unhumans$
+OLD commit : 7429ccc8f740f67d6a7bb07b580a6eb9fe104a93$
+NEW commit : f432d6762dd720fa2f1127fdf40bc241fd8b2309$
+Compare    : https://github.com/dh-orko/Help-me-get-rid-of-unhumans/c\
+ompare/7429ccc8f740f67d6a7bb07b580a6eb9fe104a93...f432d6762dd720fa2f1\
+127fdf40bc241fd8b2309$
+Work dir   : /home/builder/unhumans-diff-audit-v2-20260919-133153$
+Report     : /home/builder/unhumans-diff-audit-v2-20260919-133153.txt$
+$
+============================================================$
+ 1. TOOLCHAIN$
+============================================================$
+/usr/bin/curl$
+/usr/bin/getent$
+/usr/bin/python3$
+curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1\
+.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11\
+.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10$
+Python 3.14.4$
+$
+============================================================$
+ 2. DNS TEST - github.com$
+============================================================$
+$
+DNS RESULT: FAILED$
+$
+============================================================$
+ 3. HTTPS HEAD TEST - github.com$
+============================================================$
+curl: (6) Could not resolve host: github.com$
+$
+============================================================$
+ 4. HTTPS GET TEST - GitHub API$
+============================================================$
+curl: (6) Could not resolve host: api.github.com$
+--- HTTP RESPONSE HEADERS ---$
+$
+--- API RESPONSE PREVIEW ---$
+$
+$
+============================================================$
+ 5. RETRIEVE EXACT COMPARISON PAGE$
+============================================================$
+curl: (6) Could not resolve host: github.com$
+--- HTTP RESPONSE HEADERS ---$
+$
+COMPARE RETRIEVAL: FAILED / EMPTY RESPONSE$
+$
+============================================================$
+ 6. RETRIEVE EXACT COMMIT API OBJECTS$
+============================================================$
+curl: (6) Could not resolve host: api.github.com$
+curl: (6) Could not resolve host: api.github.com$
+/home/builder/audit-unhumans-commit-diff-v2.sh: line 131: /home/build\
+er/unhumans-diff-audit-v2-20260919-133153/old-commit.json: No such fi\
+le or directory$
+OLD API bytes: 0$
+/home/builder/audit-unhumans-commit-diff-v2.sh: line 132: /home/build\
+er/unhumans-diff-audit-v2-20260919-133153/new-commit.json: No such fi\
+le or directory$
+NEW API bytes: 0$
+$
+============================================================$
+ 7. RAW GITHUB COMPARE CONTENT$
+============================================================$
+No comparison HTML available.$
+$
+============================================================$
+ 8. EXTRACT URLs FROM RETRIEVED COMPARISON$
+============================================================$
+Skipped: comparison was not retrieved.$
+$
+============================================================$
+ 9. SEARCH NETWORK / TRANSPORT INDICATORS$
+============================================================$
+Skipped: comparison was not retrieved.$
+$
+============================================================$
+ 10. SEARCH DYNAMIC EXECUTION INDICATORS$
+============================================================$
+Skipped: comparison was not retrieved.$
+$
+============================================================$
+ 11. SEARCH IDENTITY / SESSION / STORAGE INDICATORS$
+============================================================$
+Skipped: comparison was not retrieved.$
+$
+============================================================$
+ 12. SEARCH COORDINATION INDICATORS$
+============================================================$
+Skipped: comparison was not retrieved.$
+$
+============================================================$
+ 13. SEARCH GOOGLE / GAPI INDICATORS$
+============================================================$
+Skipped: comparison was not retrieved.$
+$
+============================================================$
+ 14. SEARCH ENCODING / OBFUSCATION INDICATORS$
+============================================================$
+Skipped: comparison was not retrieved.$
+$
+============================================================$
+ 15. SAVE HUMAN-READABLE TEXT$
+============================================================$
+Skipped: comparison was not retrieved.$
+$
+============================================================$
+ 16. FILE INVENTORY$
+============================================================$
+api-head.txt\t0 bytes$
+compare-head.txt\t0 bytes$
+dns-github.txt\t0 bytes$
+github-head.txt\t0 bytes$
+$
+============================================================$
+ AUDIT RESULT$
+============================================================$
+STATUS: GitHub comparison page was NOT retrieved.$
+No code-level conclusion should be drawn from this run.$
+$
+If DNS failed, use the saved DNS result.$
+If DNS succeeded but HTTPS failed, inspect the saved headers.$
+$
+WORK DIRECTORY: /home/builder/unhumans-diff-audit-v2-20260919-133153$
+REPORT: /home/builder/unhumans-diff-audit-v2-20260919-133153.txt$
+============================================================$
+
+--- Hexadecimal content (first 4096 bytes) ---
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 52 45  >============. RE<
+ 41 44 2d 4f 4e 4c 59 20 55 4e 48 55 4d 41 4e 53  >AD-ONLY UNHUMANS<
+ 20 45 58 41 43 54 20 43 4f 4d 4d 49 54 20 44 49  > EXACT COMMIT DI<
+ 46 46 20 41 55 44 49 54 20 56 32 0a 3d 3d 3d 3d  >FF AUDIT V2.====<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 0a 52 65 70 6f 73 69 74  >========.Reposit<
+ 6f 72 79 20 3a 20 64 68 2d 6f 72 6b 6f 2f 48 65  >ory : dh-orko/He<
+ 6c 70 2d 6d 65 2d 67 65 74 2d 72 69 64 2d 6f 66  >lp-me-get-rid-of<
+ 2d 75 6e 68 75 6d 61 6e 73 0a 4f 4c 44 20 63 6f  >-unhumans.OLD co<
+ 6d 6d 69 74 20 3a 20 37 34 32 39 63 63 63 38 66  >mmit : 7429ccc8f<
+ 37 34 30 66 36 37 64 36 61 37 62 62 30 37 62 35  >740f67d6a7bb07b5<
+ 38 30 61 36 65 62 39 66 65 31 30 34 61 39 33 0a  >80a6eb9fe104a93.<
+ 4e 45 57 20 63 6f 6d 6d 69 74 20 3a 20 66 34 33  >NEW commit : f43<
+ 32 64 36 37 36 32 64 64 37 32 30 66 61 32 66 31  >2d6762dd720fa2f1<
+ 31 32 37 66 64 66 34 30 62 63 32 34 31 66 64 38  >127fdf40bc241fd8<
+ 62 32 33 30 39 0a 43 6f 6d 70 61 72 65 20 20 20  >b2309.Compare   <
+ 20 3a 20 68 74 74 70 73 3a 2f 2f 67 69 74 68 75  > : https://githu<
+ 62 2e 63 6f 6d 2f 64 68 2d 6f 72 6b 6f 2f 48 65  >b.com/dh-orko/He<
+ 6c 70 2d 6d 65 2d 67 65 74 2d 72 69 64 2d 6f 66  >lp-me-get-rid-of<
+ 2d 75 6e 68 75 6d 61 6e 73 2f 63 6f 6d 70 61 72  >-unhumans/compar<
+ 65 2f 37 34 32 39 63 63 63 38 66 37 34 30 66 36  >e/7429ccc8f740f6<
+ 37 64 36 61 37 62 62 30 37 62 35 38 30 61 36 65  >7d6a7bb07b580a6e<
+ 62 39 66 65 31 30 34 61 39 33 2e 2e 2e 66 34 33  >b9fe104a93...f43<
+ 32 64 36 37 36 32 64 64 37 32 30 66 61 32 66 31  >2d6762dd720fa2f1<
+ 31 32 37 66 64 66 34 30 62 63 32 34 31 66 64 38  >127fdf40bc241fd8<
+ 62 32 33 30 39 0a 57 6f 72 6b 20 64 69 72 20 20  >b2309.Work dir  <
+ 20 3a 20 2f 68 6f 6d 65 2f 62 75 69 6c 64 65 72  > : /home/builder<
+ 2f 75 6e 68 75 6d 61 6e 73 2d 64 69 66 66 2d 61  >/unhumans-diff-a<
+ 75 64 69 74 2d 76 32 2d 32 30 32 36 30 39 31 39  >udit-v2-20260919<
+ 2d 31 33 33 31 35 33 0a 52 65 70 6f 72 74 20 20  >-133153.Report  <
+ 20 20 20 3a 20 2f 68 6f 6d 65 2f 62 75 69 6c 64  >   : /home/build<
+ 65 72 2f 75 6e 68 75 6d 61 6e 73 2d 64 69 66 66  >er/unhumans-diff<
+ 2d 61 75 64 69 74 2d 76 32 2d 32 30 32 36 30 39  >-audit-v2-202609<
+ 31 39 2d 31 33 33 31 35 33 2e 74 78 74 0a 0a 3d  >19-133153.txt..=<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 31 2e 20  >===========. 1. <
+ 54 4f 4f 4c 43 48 41 49 4e 0a 3d 3d 3d 3d 3d 3d  >TOOLCHAIN.======<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 0a 2f 75 73 72 2f 62 69 6e 2f  >======./usr/bin/<
+ 63 75 72 6c 0a 2f 75 73 72 2f 62 69 6e 2f 67 65  >curl./usr/bin/ge<
+ 74 65 6e 74 0a 2f 75 73 72 2f 62 69 6e 2f 70 79  >tent./usr/bin/py<
+ 74 68 6f 6e 33 0a 63 75 72 6c 20 38 2e 31 38 2e  >thon3.curl 8.18.<
+ 30 20 28 78 38 36 5f 36 34 2d 70 63 2d 6c 69 6e  >0 (x86_64-pc-lin<
+ 75 78 2d 67 6e 75 29 20 6c 69 62 63 75 72 6c 2f  >ux-gnu) libcurl/<
+ 38 2e 31 38 2e 30 20 4f 70 65 6e 53 53 4c 2f 33  >8.18.0 OpenSSL/3<
+ 2e 35 2e 35 20 7a 6c 69 62 2f 31 2e 33 2e 31 20  >.5.5 zlib/1.3.1 <
+ 62 72 6f 74 6c 69 2f 31 2e 32 2e 30 20 7a 73 74  >brotli/1.2.0 zst<
+ 64 2f 31 2e 35 2e 37 20 6c 69 62 69 64 6e 32 2f  >d/1.5.7 libidn2/<
+ 32 2e 33 2e 38 20 6c 69 62 70 73 6c 2f 30 2e 32  >2.3.8 libpsl/0.2<
+ 31 2e 32 20 6c 69 62 73 73 68 32 2f 31 2e 31 31  >1.2 libssh2/1.11<
+ 2e 31 20 6e 67 68 74 74 70 32 2f 31 2e 36 38 2e  >.1 nghttp2/1.68.<
+ 30 20 6c 69 62 72 74 6d 70 2f 32 2e 33 20 6d 69  >0 librtmp/2.3 mi<
+ 74 2d 6b 72 62 35 2f 31 2e 32 32 2e 31 20 4f 70  >t-krb5/1.22.1 Op<
+ 65 6e 4c 44 41 50 2f 32 2e 36 2e 31 30 0a 50 79  >enLDAP/2.6.10.Py<
+ 74 68 6f 6e 20 33 2e 31 34 2e 34 0a 0a 3d 3d 3d  >thon 3.14.4..===<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 32 2e 20 44 4e  >=========. 2. DN<
+ 53 20 54 45 53 54 20 2d 20 67 69 74 68 75 62 2e  >S TEST - github.<
+ 63 6f 6d 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >com.============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 0a 0a 44 4e 53 20 52 45 53 55 4c 54 3a 20 46 41  >..DNS RESULT: FA<
+ 49 4c 45 44 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >ILED..==========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 0a 20 33 2e 20 48 54 54 50 53 20 48 45 41  >==. 3. HTTPS HEA<
+ 44 20 54 45 53 54 20 2d 20 67 69 74 68 75 62 2e  >D TEST - github.<
+ 63 6f 6d 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >com.============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 0a 63 75 72 6c 3a 20 28 36 29 20 43 6f 75 6c 64  >.curl: (6) Could<
+ 20 6e 6f 74 20 72 65 73 6f 6c 76 65 20 68 6f 73  > not resolve hos<
+ 74 3a 20 67 69 74 68 75 62 2e 63 6f 6d 0a 0a 3d  >t: github.com..=<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 34 2e 20  >===========. 4. <
+ 48 54 54 50 53 20 47 45 54 20 54 45 53 54 20 2d  >HTTPS GET TEST -<
+ 20 47 69 74 48 75 62 20 41 50 49 0a 3d 3d 3d 3d  > GitHub API.====<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 0a 63 75 72 6c 3a 20 28  >========.curl: (<
+ 36 29 20 43 6f 75 6c 64 20 6e 6f 74 20 72 65 73  >6) Could not res<
+ 6f 6c 76 65 20 68 6f 73 74 3a 20 61 70 69 2e 67  >olve host: api.g<
+ 69 74 68 75 62 2e 63 6f 6d 0a 2d 2d 2d 20 48 54  >ithub.com.--- HT<
+ 54 50 20 52 45 53 50 4f 4e 53 45 20 48 45 41 44  >TP RESPONSE HEAD<
+ 45 52 53 20 2d 2d 2d 0a 0a 2d 2d 2d 20 41 50 49  >ERS ---..--- API<
+ 20 52 45 53 50 4f 4e 53 45 20 50 52 45 56 49 45  > RESPONSE PREVIE<
+ 57 20 2d 2d 2d 0a 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d  >W ---...========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 0a 20 35 2e 20 52 45 54 52 49 45 56  >====. 5. RETRIEV<
+ 45 20 45 58 41 43 54 20 43 4f 4d 50 41 52 49 53  >E EXACT COMPARIS<
+ 4f 4e 20 50 41 47 45 0a 3d 3d 3d 3d 3d 3d 3d 3d  >ON PAGE.========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 0a 63 75 72 6c 3a 20 28 36 29 20 43  >====.curl: (6) C<
+ 6f 75 6c 64 20 6e 6f 74 20 72 65 73 6f 6c 76 65  >ould not resolve<
+ 20 68 6f 73 74 3a 20 67 69 74 68 75 62 2e 63 6f  > host: github.co<
+ 6d 0a 2d 2d 2d 20 48 54 54 50 20 52 45 53 50 4f  >m.--- HTTP RESPO<
+ 4e 53 45 20 48 45 41 44 45 52 53 20 2d 2d 2d 0a  >NSE HEADERS ---.<
+ 0a 43 4f 4d 50 41 52 45 20 52 45 54 52 49 45 56  >.COMPARE RETRIEV<
+ 41 4c 3a 20 46 41 49 4c 45 44 20 2f 20 45 4d 50  >AL: FAILED / EMP<
+ 54 59 20 52 45 53 50 4f 4e 53 45 0a 0a 3d 3d 3d  >TY RESPONSE..===<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 36 2e 20 52 45  >=========. 6. RE<
+ 54 52 49 45 56 45 20 45 58 41 43 54 20 43 4f 4d  >TRIEVE EXACT COM<
+ 4d 49 54 20 41 50 49 20 4f 42 4a 45 43 54 53 0a  >MIT API OBJECTS.<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 63 75 72  >============.cur<
+ 6c 3a 20 28 36 29 20 43 6f 75 6c 64 20 6e 6f 74  >l: (6) Could not<
+ 20 72 65 73 6f 6c 76 65 20 68 6f 73 74 3a 20 61  > resolve host: a<
+ 70 69 2e 67 69 74 68 75 62 2e 63 6f 6d 0a 63 75  >pi.github.com.cu<
+ 72 6c 3a 20 28 36 29 20 43 6f 75 6c 64 20 6e 6f  >rl: (6) Could no<
+ 74 20 72 65 73 6f 6c 76 65 20 68 6f 73 74 3a 20  >t resolve host: <
+ 61 70 69 2e 67 69 74 68 75 62 2e 63 6f 6d 0a 2f  >api.github.com./<
+ 68 6f 6d 65 2f 62 75 69 6c 64 65 72 2f 61 75 64  >home/builder/aud<
+ 69 74 2d 75 6e 68 75 6d 61 6e 73 2d 63 6f 6d 6d  >it-unhumans-comm<
+ 69 74 2d 64 69 66 66 2d 76 32 2e 73 68 3a 20 6c  >it-diff-v2.sh: l<
+ 69 6e 65 20 31 33 31 3a 20 2f 68 6f 6d 65 2f 62  >ine 131: /home/b<
+ 75 69 6c 64 65 72 2f 75 6e 68 75 6d 61 6e 73 2d  >uilder/unhumans-<
+ 64 69 66 66 2d 61 75 64 69 74 2d 76 32 2d 32 30  >diff-audit-v2-20<
+ 32 36 30 39 31 39 2d 31 33 33 31 35 33 2f 6f 6c  >260919-133153/ol<
+ 64 2d 63 6f 6d 6d 69 74 2e 6a 73 6f 6e 3a 20 4e  >d-commit.json: N<
+ 6f 20 73 75 63 68 20 66 69 6c 65 20 6f 72 20 64  >o such file or d<
+ 69 72 65 63 74 6f 72 79 0a 4f 4c 44 20 41 50 49  >irectory.OLD API<
+ 20 62 79 74 65 73 3a 20 30 0a 2f 68 6f 6d 65 2f  > bytes: 0./home/<
+ 62 75 69 6c 64 65 72 2f 61 75 64 69 74 2d 75 6e  >builder/audit-un<
+ 68 75 6d 61 6e 73 2d 63 6f 6d 6d 69 74 2d 64 69  >humans-commit-di<
+ 66 66 2d 76 32 2e 73 68 3a 20 6c 69 6e 65 20 31  >ff-v2.sh: line 1<
+ 33 32 3a 20 2f 68 6f 6d 65 2f 62 75 69 6c 64 65  >32: /home/builde<
+ 72 2f 75 6e 68 75 6d 61 6e 73 2d 64 69 66 66 2d  >r/unhumans-diff-<
+ 61 75 64 69 74 2d 76 32 2d 32 30 32 36 30 39 31  >audit-v2-2026091<
+ 39 2d 31 33 33 31 35 33 2f 6e 65 77 2d 63 6f 6d  >9-133153/new-com<
+ 6d 69 74 2e 6a 73 6f 6e 3a 20 4e 6f 20 73 75 63  >mit.json: No suc<
+ 68 20 66 69 6c 65 20 6f 72 20 64 69 72 65 63 74  >h file or direct<
+ 6f 72 79 0a 4e 45 57 20 41 50 49 20 62 79 74 65  >ory.NEW API byte<
+ 73 3a 20 30 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >s: 0..==========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 0a 20 37 2e 20 52 41 57 20 47 49 54 48 55  >==. 7. RAW GITHU<
+ 42 20 43 4f 4d 50 41 52 45 20 43 4f 4e 54 45 4e  >B COMPARE CONTEN<
+ 54 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >T.==============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 4e  >==============.N<
+ 6f 20 63 6f 6d 70 61 72 69 73 6f 6e 20 48 54 4d  >o comparison HTM<
+ 4c 20 61 76 61 69 6c 61 62 6c 65 2e 0a 0a 3d 3d  >L available...==<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 38 2e 20 45  >==========. 8. E<
+ 58 54 52 41 43 54 20 55 52 4c 73 20 46 52 4f 4d  >XTRACT URLs FROM<
+ 20 52 45 54 52 49 45 56 45 44 20 43 4f 4d 50 41  > RETRIEVED COMPA<
+ 52 49 53 4f 4e 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >RISON.==========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 0a 53 6b 69 70 70 65 64 3a 20 63 6f 6d 70  >==.Skipped: comp<
+ 61 72 69 73 6f 6e 20 77 61 73 20 6e 6f 74 20 72  >arison was not r<
+ 65 74 72 69 65 76 65 64 2e 0a 0a 3d 3d 3d 3d 3d  >etrieved...=====<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 0a 20 39 2e 20 53 45 41 52  >=======. 9. SEAR<
+ 43 48 20 4e 45 54 57 4f 52 4b 20 2f 20 54 52 41  >CH NETWORK / TRA<
+ 4e 53 50 4f 52 54 20 49 4e 44 49 43 41 54 4f 52  >NSPORT INDICATOR<
+ 53 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >S.==============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 53  >==============.S<
+ 6b 69 70 70 65 64 3a 20 63 6f 6d 70 61 72 69 73  >kipped: comparis<
+ 6f 6e 20 77 61 73 20 6e 6f 74 20 72 65 74 72 69  >on was not retri<
+ 65 76 65 64 2e 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d  >eved...=========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 0a 20 31 30 2e 20 53 45 41 52 43 48 20  >===. 10. SEARCH <
+ 44 59 4e 41 4d 49 43 20 45 58 45 43 55 54 49 4f  >DYNAMIC EXECUTIO<
+ 4e 20 49 4e 44 49 43 41 54 4f 52 53 0a 3d 3d 3d  >N INDICATORS.===<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 53 6b 69 70 70 65  >=========.Skippe<
+ 64 3a 20 63 6f 6d 70 61 72 69 73 6f 6e 20 77 61  >d: comparison wa<
+ 73 20 6e 6f 74 20 72 65 74 72 69 65 76 65 64 2e  >s not retrieved.<
+ 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >..==============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20  >==============. <
+ 31 31 2e 20 53 45 41 52 43 48 20 49 44 45 4e 54  >11. SEARCH IDENT<
+ 49 54 59 20 2f 20 53 45 53 53 49 4f 4e 20 2f 20  >ITY / SESSION / <
+ 53 54 4f 52 41 47 45 20 49 4e 44 49 43 41 54 4f  >STORAGE INDICATO<
+ 52 53 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >RS.=============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a  >===============.<
+ 53 6b 69 70 70 65 64 3a 20 63 6f 6d 70 61 72 69  >Skipped: compari<
+ 73 6f 6e 20 77 61 73 20 6e 6f 74 20 72 65 74 72  >son was not retr<
+ 69 65 76 65 64 2e 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d  >ieved...========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 0a 20 31 32 2e 20 53 45 41 52 43 48  >====. 12. SEARCH<
+ 20 43 4f 4f 52 44 49 4e 41 54 49 4f 4e 20 49 4e  > COORDINATION IN<
+ 44 49 43 41 54 4f 52 53 0a 3d 3d 3d 3d 3d 3d 3d  >DICATORS.=======<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 0a 53 6b 69 70 70 65 64 3a 20 63  >=====.Skipped: c<
+ 6f 6d 70 61 72 69 73 6f 6e 20 77 61 73 20 6e 6f  >omparison was no<
+ 74 20 72 65 74 72 69 65 76 65 64 2e 0a 0a 3d 3d  >t retrieved...==<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 31 33 2e 20  >==========. 13. <
+ 53 45 41 52 43 48 20 47 4f 4f 47 4c 45 20 2f 20  >SEARCH GOOGLE / <
+ 47 41 50 49 20 49 4e 44 49 43 41 54 4f 52 53 0a  >GAPI INDICATORS.<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 53 6b 69  >============.Ski<
+ 70 70 65 64 3a 20 63 6f 6d 70 61 72 69 73 6f 6e  >pped: comparison<
+ 20 77 61 73 20 6e 6f 74 20 72 65 74 72 69 65 76  > was not retriev<
+ 65 64 2e 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >ed...===========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 0a 20 31 34 2e 20 53 45 41 52 43 48 20 45 4e  >=. 14. SEARCH EN<
+ 43 4f 44 49 4e 47 20 2f 20 4f 42 46 55 53 43 41  >CODING / OBFUSCA<
+ 54 49 4f 4e 20 49 4e 44 49 43 41 54 4f 52 53 0a  >TION INDICATORS.<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+
+================================================================
+FILE: /home/builder/audit-unhumans-commit-diff-v2-latest.txt
+================================================================
+Type: regular file/home/builder/audit-unhumans-commit-diff-v2-latest.txtSize: 5179 bytes/home/builder/audit-unhumans-commit-diff-v2-latest.txtInode: 35335/home/builder/audit-unhumans-commit-diff-v2-latest.txtBirth: 2026-09-19 13:31:53.358090001 -0400/home/builder/audit-unhumans-commit-diff-v2-latest.txtMtime: 2026-09-19 13:32:30.842089116 -0400/home/builder/audit-unhumans-commit-diff-v2-latest.txtCtime: 2026-09-19 13:32:30.842089116 -0400/home/builder/audit-unhumans-commit-diff-v2-latest.txtOwner: builder:builder/home/builder/audit-unhumans-commit-diff-v2-latest.txtMode: 644
+85f3095a041cc46620eaecfa4ef7d5fa37e748445e621ef077ab5f2cdafebeb5  /home/builder/audit-unhumans-commit-diff-v2-latest.txt
+
+--- Escaped content (non-printable bytes made visible) ---
+============================================================$
+ READ-ONLY UNHUMANS EXACT COMMIT DIFF AUDIT V2$
+============================================================$
+Repository : dh-orko/Help-me-get-rid-of-unhumans$
+OLD commit : 7429ccc8f740f67d6a7bb07b580a6eb9fe104a93$
+NEW commit : f432d6762dd720fa2f1127fdf40bc241fd8b2309$
+Compare    : https://github.com/dh-orko/Help-me-get-rid-of-unhumans/c\
+ompare/7429ccc8f740f67d6a7bb07b580a6eb9fe104a93...f432d6762dd720fa2f1\
+127fdf40bc241fd8b2309$
+Work dir   : /home/builder/unhumans-diff-audit-v2-20260919-133153$
+Report     : /home/builder/unhumans-diff-audit-v2-20260919-133153.txt$
+$
+============================================================$
+ 1. TOOLCHAIN$
+============================================================$
+/usr/bin/curl$
+/usr/bin/getent$
+/usr/bin/python3$
+curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1\
+.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11\
+.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10$
+Python 3.14.4$
+$
+============================================================$
+ 2. DNS TEST - github.com$
+============================================================$
+$
+DNS RESULT: FAILED$
+$
+============================================================$
+ 3. HTTPS HEAD TEST - github.com$
+============================================================$
+curl: (6) Could not resolve host: github.com$
+$
+============================================================$
+ 4. HTTPS GET TEST - GitHub API$
+============================================================$
+curl: (6) Could not resolve host: api.github.com$
+--- HTTP RESPONSE HEADERS ---$
+$
+--- API RESPONSE PREVIEW ---$
+$
+$
+============================================================$
+ 5. RETRIEVE EXACT COMPARISON PAGE$
+============================================================$
+curl: (6) Could not resolve host: github.com$
+--- HTTP RESPONSE HEADERS ---$
+$
+COMPARE RETRIEVAL: FAILED / EMPTY RESPONSE$
+$
+============================================================$
+ 6. RETRIEVE EXACT COMMIT API OBJECTS$
+============================================================$
+curl: (6) Could not resolve host: api.github.com$
+curl: (6) Could not resolve host: api.github.com$
+/home/builder/audit-unhumans-commit-diff-v2.sh: line 131: /home/build\
+er/unhumans-diff-audit-v2-20260919-133153/old-commit.json: No such fi\
+le or directory$
+OLD API bytes: 0$
+/home/builder/audit-unhumans-commit-diff-v2.sh: line 132: /home/build\
+er/unhumans-diff-audit-v2-20260919-133153/new-commit.json: No such fi\
+le or directory$
+NEW API bytes: 0$
+$
+============================================================$
+ 7. RAW GITHUB COMPARE CONTENT$
+============================================================$
+No comparison HTML available.$
+$
+============================================================$
+ 8. EXTRACT URLs FROM RETRIEVED COMPARISON$
+============================================================$
+Skipped: comparison was not retrieved.$
+$
+============================================================$
+ 9. SEARCH NETWORK / TRANSPORT INDICATORS$
+============================================================$
+Skipped: comparison was not retrieved.$
+$
+============================================================$
+ 10. SEARCH DYNAMIC EXECUTION INDICATORS$
+============================================================$
+Skipped: comparison was not retrieved.$
+$
+============================================================$
+ 11. SEARCH IDENTITY / SESSION / STORAGE INDICATORS$
+============================================================$
+Skipped: comparison was not retrieved.$
+$
+============================================================$
+ 12. SEARCH COORDINATION INDICATORS$
+============================================================$
+Skipped: comparison was not retrieved.$
+$
+============================================================$
+ 13. SEARCH GOOGLE / GAPI INDICATORS$
+============================================================$
+Skipped: comparison was not retrieved.$
+$
+============================================================$
+ 14. SEARCH ENCODING / OBFUSCATION INDICATORS$
+============================================================$
+Skipped: comparison was not retrieved.$
+$
+============================================================$
+ 15. SAVE HUMAN-READABLE TEXT$
+============================================================$
+Skipped: comparison was not retrieved.$
+$
+============================================================$
+ 16. FILE INVENTORY$
+============================================================$
+api-head.txt\t0 bytes$
+compare-head.txt\t0 bytes$
+dns-github.txt\t0 bytes$
+github-head.txt\t0 bytes$
+$
+============================================================$
+ AUDIT RESULT$
+============================================================$
+STATUS: GitHub comparison page was NOT retrieved.$
+No code-level conclusion should be drawn from this run.$
+$
+If DNS failed, use the saved DNS result.$
+If DNS succeeded but HTTPS failed, inspect the saved headers.$
+$
+WORK DIRECTORY: /home/builder/unhumans-diff-audit-v2-20260919-133153$
+REPORT: /home/builder/unhumans-diff-audit-v2-20260919-133153.txt$
+============================================================$
+$
+Audit finished. Your current shell/session remains active.$
+
+--- Hexadecimal content (first 4096 bytes) ---
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 52 45  >============. RE<
+ 41 44 2d 4f 4e 4c 59 20 55 4e 48 55 4d 41 4e 53  >AD-ONLY UNHUMANS<
+ 20 45 58 41 43 54 20 43 4f 4d 4d 49 54 20 44 49  > EXACT COMMIT DI<
+ 46 46 20 41 55 44 49 54 20 56 32 0a 3d 3d 3d 3d  >FF AUDIT V2.====<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 0a 52 65 70 6f 73 69 74  >========.Reposit<
+ 6f 72 79 20 3a 20 64 68 2d 6f 72 6b 6f 2f 48 65  >ory : dh-orko/He<
+ 6c 70 2d 6d 65 2d 67 65 74 2d 72 69 64 2d 6f 66  >lp-me-get-rid-of<
+ 2d 75 6e 68 75 6d 61 6e 73 0a 4f 4c 44 20 63 6f  >-unhumans.OLD co<
+ 6d 6d 69 74 20 3a 20 37 34 32 39 63 63 63 38 66  >mmit : 7429ccc8f<
+ 37 34 30 66 36 37 64 36 61 37 62 62 30 37 62 35  >740f67d6a7bb07b5<
+ 38 30 61 36 65 62 39 66 65 31 30 34 61 39 33 0a  >80a6eb9fe104a93.<
+ 4e 45 57 20 63 6f 6d 6d 69 74 20 3a 20 66 34 33  >NEW commit : f43<
+ 32 64 36 37 36 32 64 64 37 32 30 66 61 32 66 31  >2d6762dd720fa2f1<
+ 31 32 37 66 64 66 34 30 62 63 32 34 31 66 64 38  >127fdf40bc241fd8<
+ 62 32 33 30 39 0a 43 6f 6d 70 61 72 65 20 20 20  >b2309.Compare   <
+ 20 3a 20 68 74 74 70 73 3a 2f 2f 67 69 74 68 75  > : https://githu<
+ 62 2e 63 6f 6d 2f 64 68 2d 6f 72 6b 6f 2f 48 65  >b.com/dh-orko/He<
+ 6c 70 2d 6d 65 2d 67 65 74 2d 72 69 64 2d 6f 66  >lp-me-get-rid-of<
+ 2d 75 6e 68 75 6d 61 6e 73 2f 63 6f 6d 70 61 72  >-unhumans/compar<
+ 65 2f 37 34 32 39 63 63 63 38 66 37 34 30 66 36  >e/7429ccc8f740f6<
+ 37 64 36 61 37 62 62 30 37 62 35 38 30 61 36 65  >7d6a7bb07b580a6e<
+ 62 39 66 65 31 30 34 61 39 33 2e 2e 2e 66 34 33  >b9fe104a93...f43<
+ 32 64 36 37 36 32 64 64 37 32 30 66 61 32 66 31  >2d6762dd720fa2f1<
+ 31 32 37 66 64 66 34 30 62 63 32 34 31 66 64 38  >127fdf40bc241fd8<
+ 62 32 33 30 39 0a 57 6f 72 6b 20 64 69 72 20 20  >b2309.Work dir  <
+ 20 3a 20 2f 68 6f 6d 65 2f 62 75 69 6c 64 65 72  > : /home/builder<
+ 2f 75 6e 68 75 6d 61 6e 73 2d 64 69 66 66 2d 61  >/unhumans-diff-a<
+ 75 64 69 74 2d 76 32 2d 32 30 32 36 30 39 31 39  >udit-v2-20260919<
+ 2d 31 33 33 31 35 33 0a 52 65 70 6f 72 74 20 20  >-133153.Report  <
+ 20 20 20 3a 20 2f 68 6f 6d 65 2f 62 75 69 6c 64  >   : /home/build<
+ 65 72 2f 75 6e 68 75 6d 61 6e 73 2d 64 69 66 66  >er/unhumans-diff<
+ 2d 61 75 64 69 74 2d 76 32 2d 32 30 32 36 30 39  >-audit-v2-202609<
+ 31 39 2d 31 33 33 31 35 33 2e 74 78 74 0a 0a 3d  >19-133153.txt..=<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 31 2e 20  >===========. 1. <
+ 54 4f 4f 4c 43 48 41 49 4e 0a 3d 3d 3d 3d 3d 3d  >TOOLCHAIN.======<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 0a 2f 75 73 72 2f 62 69 6e 2f  >======./usr/bin/<
+ 63 75 72 6c 0a 2f 75 73 72 2f 62 69 6e 2f 67 65  >curl./usr/bin/ge<
+ 74 65 6e 74 0a 2f 75 73 72 2f 62 69 6e 2f 70 79  >tent./usr/bin/py<
+ 74 68 6f 6e 33 0a 63 75 72 6c 20 38 2e 31 38 2e  >thon3.curl 8.18.<
+ 30 20 28 78 38 36 5f 36 34 2d 70 63 2d 6c 69 6e  >0 (x86_64-pc-lin<
+ 75 78 2d 67 6e 75 29 20 6c 69 62 63 75 72 6c 2f  >ux-gnu) libcurl/<
+ 38 2e 31 38 2e 30 20 4f 70 65 6e 53 53 4c 2f 33  >8.18.0 OpenSSL/3<
+ 2e 35 2e 35 20 7a 6c 69 62 2f 31 2e 33 2e 31 20  >.5.5 zlib/1.3.1 <
+ 62 72 6f 74 6c 69 2f 31 2e 32 2e 30 20 7a 73 74  >brotli/1.2.0 zst<
+ 64 2f 31 2e 35 2e 37 20 6c 69 62 69 64 6e 32 2f  >d/1.5.7 libidn2/<
+ 32 2e 33 2e 38 20 6c 69 62 70 73 6c 2f 30 2e 32  >2.3.8 libpsl/0.2<
+ 31 2e 32 20 6c 69 62 73 73 68 32 2f 31 2e 31 31  >1.2 libssh2/1.11<
+ 2e 31 20 6e 67 68 74 74 70 32 2f 31 2e 36 38 2e  >.1 nghttp2/1.68.<
+ 30 20 6c 69 62 72 74 6d 70 2f 32 2e 33 20 6d 69  >0 librtmp/2.3 mi<
+ 74 2d 6b 72 62 35 2f 31 2e 32 32 2e 31 20 4f 70  >t-krb5/1.22.1 Op<
+ 65 6e 4c 44 41 50 2f 32 2e 36 2e 31 30 0a 50 79  >enLDAP/2.6.10.Py<
+ 74 68 6f 6e 20 33 2e 31 34 2e 34 0a 0a 3d 3d 3d  >thon 3.14.4..===<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 32 2e 20 44 4e  >=========. 2. DN<
+ 53 20 54 45 53 54 20 2d 20 67 69 74 68 75 62 2e  >S TEST - github.<
+ 63 6f 6d 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >com.============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 0a 0a 44 4e 53 20 52 45 53 55 4c 54 3a 20 46 41  >..DNS RESULT: FA<
+ 49 4c 45 44 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >ILED..==========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 0a 20 33 2e 20 48 54 54 50 53 20 48 45 41  >==. 3. HTTPS HEA<
+ 44 20 54 45 53 54 20 2d 20 67 69 74 68 75 62 2e  >D TEST - github.<
+ 63 6f 6d 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >com.============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 0a 63 75 72 6c 3a 20 28 36 29 20 43 6f 75 6c 64  >.curl: (6) Could<
+ 20 6e 6f 74 20 72 65 73 6f 6c 76 65 20 68 6f 73  > not resolve hos<
+ 74 3a 20 67 69 74 68 75 62 2e 63 6f 6d 0a 0a 3d  >t: github.com..=<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 34 2e 20  >===========. 4. <
+ 48 54 54 50 53 20 47 45 54 20 54 45 53 54 20 2d  >HTTPS GET TEST -<
+ 20 47 69 74 48 75 62 20 41 50 49 0a 3d 3d 3d 3d  > GitHub API.====<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 0a 63 75 72 6c 3a 20 28  >========.curl: (<
+ 36 29 20 43 6f 75 6c 64 20 6e 6f 74 20 72 65 73  >6) Could not res<
+ 6f 6c 76 65 20 68 6f 73 74 3a 20 61 70 69 2e 67  >olve host: api.g<
+ 69 74 68 75 62 2e 63 6f 6d 0a 2d 2d 2d 20 48 54  >ithub.com.--- HT<
+ 54 50 20 52 45 53 50 4f 4e 53 45 20 48 45 41 44  >TP RESPONSE HEAD<
+ 45 52 53 20 2d 2d 2d 0a 0a 2d 2d 2d 20 41 50 49  >ERS ---..--- API<
+ 20 52 45 53 50 4f 4e 53 45 20 50 52 45 56 49 45  > RESPONSE PREVIE<
+ 57 20 2d 2d 2d 0a 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d  >W ---...========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 0a 20 35 2e 20 52 45 54 52 49 45 56  >====. 5. RETRIEV<
+ 45 20 45 58 41 43 54 20 43 4f 4d 50 41 52 49 53  >E EXACT COMPARIS<
+ 4f 4e 20 50 41 47 45 0a 3d 3d 3d 3d 3d 3d 3d 3d  >ON PAGE.========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 0a 63 75 72 6c 3a 20 28 36 29 20 43  >====.curl: (6) C<
+ 6f 75 6c 64 20 6e 6f 74 20 72 65 73 6f 6c 76 65  >ould not resolve<
+ 20 68 6f 73 74 3a 20 67 69 74 68 75 62 2e 63 6f  > host: github.co<
+ 6d 0a 2d 2d 2d 20 48 54 54 50 20 52 45 53 50 4f  >m.--- HTTP RESPO<
+ 4e 53 45 20 48 45 41 44 45 52 53 20 2d 2d 2d 0a  >NSE HEADERS ---.<
+ 0a 43 4f 4d 50 41 52 45 20 52 45 54 52 49 45 56  >.COMPARE RETRIEV<
+ 41 4c 3a 20 46 41 49 4c 45 44 20 2f 20 45 4d 50  >AL: FAILED / EMP<
+ 54 59 20 52 45 53 50 4f 4e 53 45 0a 0a 3d 3d 3d  >TY RESPONSE..===<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 36 2e 20 52 45  >=========. 6. RE<
+ 54 52 49 45 56 45 20 45 58 41 43 54 20 43 4f 4d  >TRIEVE EXACT COM<
+ 4d 49 54 20 41 50 49 20 4f 42 4a 45 43 54 53 0a  >MIT API OBJECTS.<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 63 75 72  >============.cur<
+ 6c 3a 20 28 36 29 20 43 6f 75 6c 64 20 6e 6f 74  >l: (6) Could not<
+ 20 72 65 73 6f 6c 76 65 20 68 6f 73 74 3a 20 61  > resolve host: a<
+ 70 69 2e 67 69 74 68 75 62 2e 63 6f 6d 0a 63 75  >pi.github.com.cu<
+ 72 6c 3a 20 28 36 29 20 43 6f 75 6c 64 20 6e 6f  >rl: (6) Could no<
+ 74 20 72 65 73 6f 6c 76 65 20 68 6f 73 74 3a 20  >t resolve host: <
+ 61 70 69 2e 67 69 74 68 75 62 2e 63 6f 6d 0a 2f  >api.github.com./<
+ 68 6f 6d 65 2f 62 75 69 6c 64 65 72 2f 61 75 64  >home/builder/aud<
+ 69 74 2d 75 6e 68 75 6d 61 6e 73 2d 63 6f 6d 6d  >it-unhumans-comm<
+ 69 74 2d 64 69 66 66 2d 76 32 2e 73 68 3a 20 6c  >it-diff-v2.sh: l<
+ 69 6e 65 20 31 33 31 3a 20 2f 68 6f 6d 65 2f 62  >ine 131: /home/b<
+ 75 69 6c 64 65 72 2f 75 6e 68 75 6d 61 6e 73 2d  >uilder/unhumans-<
+ 64 69 66 66 2d 61 75 64 69 74 2d 76 32 2d 32 30  >diff-audit-v2-20<
+ 32 36 30 39 31 39 2d 31 33 33 31 35 33 2f 6f 6c  >260919-133153/ol<
+ 64 2d 63 6f 6d 6d 69 74 2e 6a 73 6f 6e 3a 20 4e  >d-commit.json: N<
+ 6f 20 73 75 63 68 20 66 69 6c 65 20 6f 72 20 64  >o such file or d<
+ 69 72 65 63 74 6f 72 79 0a 4f 4c 44 20 41 50 49  >irectory.OLD API<
+ 20 62 79 74 65 73 3a 20 30 0a 2f 68 6f 6d 65 2f  > bytes: 0./home/<
+ 62 75 69 6c 64 65 72 2f 61 75 64 69 74 2d 75 6e  >builder/audit-un<
+ 68 75 6d 61 6e 73 2d 63 6f 6d 6d 69 74 2d 64 69  >humans-commit-di<
+ 66 66 2d 76 32 2e 73 68 3a 20 6c 69 6e 65 20 31  >ff-v2.sh: line 1<
+ 33 32 3a 20 2f 68 6f 6d 65 2f 62 75 69 6c 64 65  >32: /home/builde<
+ 72 2f 75 6e 68 75 6d 61 6e 73 2d 64 69 66 66 2d  >r/unhumans-diff-<
+ 61 75 64 69 74 2d 76 32 2d 32 30 32 36 30 39 31  >audit-v2-2026091<
+ 39 2d 31 33 33 31 35 33 2f 6e 65 77 2d 63 6f 6d  >9-133153/new-com<
+ 6d 69 74 2e 6a 73 6f 6e 3a 20 4e 6f 20 73 75 63  >mit.json: No suc<
+ 68 20 66 69 6c 65 20 6f 72 20 64 69 72 65 63 74  >h file or direct<
+ 6f 72 79 0a 4e 45 57 20 41 50 49 20 62 79 74 65  >ory.NEW API byte<
+ 73 3a 20 30 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >s: 0..==========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 0a 20 37 2e 20 52 41 57 20 47 49 54 48 55  >==. 7. RAW GITHU<
+ 42 20 43 4f 4d 50 41 52 45 20 43 4f 4e 54 45 4e  >B COMPARE CONTEN<
+ 54 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >T.==============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 4e  >==============.N<
+ 6f 20 63 6f 6d 70 61 72 69 73 6f 6e 20 48 54 4d  >o comparison HTM<
+ 4c 20 61 76 61 69 6c 61 62 6c 65 2e 0a 0a 3d 3d  >L available...==<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 38 2e 20 45  >==========. 8. E<
+ 58 54 52 41 43 54 20 55 52 4c 73 20 46 52 4f 4d  >XTRACT URLs FROM<
+ 20 52 45 54 52 49 45 56 45 44 20 43 4f 4d 50 41  > RETRIEVED COMPA<
+ 52 49 53 4f 4e 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >RISON.==========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 0a 53 6b 69 70 70 65 64 3a 20 63 6f 6d 70  >==.Skipped: comp<
+ 61 72 69 73 6f 6e 20 77 61 73 20 6e 6f 74 20 72  >arison was not r<
+ 65 74 72 69 65 76 65 64 2e 0a 0a 3d 3d 3d 3d 3d  >etrieved...=====<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 0a 20 39 2e 20 53 45 41 52  >=======. 9. SEAR<
+ 43 48 20 4e 45 54 57 4f 52 4b 20 2f 20 54 52 41  >CH NETWORK / TRA<
+ 4e 53 50 4f 52 54 20 49 4e 44 49 43 41 54 4f 52  >NSPORT INDICATOR<
+ 53 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >S.==============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 53  >==============.S<
+ 6b 69 70 70 65 64 3a 20 63 6f 6d 70 61 72 69 73  >kipped: comparis<
+ 6f 6e 20 77 61 73 20 6e 6f 74 20 72 65 74 72 69  >on was not retri<
+ 65 76 65 64 2e 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d  >eved...=========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 0a 20 31 30 2e 20 53 45 41 52 43 48 20  >===. 10. SEARCH <
+ 44 59 4e 41 4d 49 43 20 45 58 45 43 55 54 49 4f  >DYNAMIC EXECUTIO<
+ 4e 20 49 4e 44 49 43 41 54 4f 52 53 0a 3d 3d 3d  >N INDICATORS.===<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 53 6b 69 70 70 65  >=========.Skippe<
+ 64 3a 20 63 6f 6d 70 61 72 69 73 6f 6e 20 77 61  >d: comparison wa<
+ 73 20 6e 6f 74 20 72 65 74 72 69 65 76 65 64 2e  >s not retrieved.<
+ 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >..==============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20  >==============. <
+ 31 31 2e 20 53 45 41 52 43 48 20 49 44 45 4e 54  >11. SEARCH IDENT<
+ 49 54 59 20 2f 20 53 45 53 53 49 4f 4e 20 2f 20  >ITY / SESSION / <
+ 53 54 4f 52 41 47 45 20 49 4e 44 49 43 41 54 4f  >STORAGE INDICATO<
+ 52 53 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >RS.=============<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a  >===============.<
+ 53 6b 69 70 70 65 64 3a 20 63 6f 6d 70 61 72 69  >Skipped: compari<
+ 73 6f 6e 20 77 61 73 20 6e 6f 74 20 72 65 74 72  >son was not retr<
+ 69 65 76 65 64 2e 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d  >ieved...========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 0a 20 31 32 2e 20 53 45 41 52 43 48  >====. 12. SEARCH<
+ 20 43 4f 4f 52 44 49 4e 41 54 49 4f 4e 20 49 4e  > COORDINATION IN<
+ 44 49 43 41 54 4f 52 53 0a 3d 3d 3d 3d 3d 3d 3d  >DICATORS.=======<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 0a 53 6b 69 70 70 65 64 3a 20 63  >=====.Skipped: c<
+ 6f 6d 70 61 72 69 73 6f 6e 20 77 61 73 20 6e 6f  >omparison was no<
+ 74 20 72 65 74 72 69 65 76 65 64 2e 0a 0a 3d 3d  >t retrieved...==<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 20 31 33 2e 20  >==========. 13. <
+ 53 45 41 52 43 48 20 47 4f 4f 47 4c 45 20 2f 20  >SEARCH GOOGLE / <
+ 47 41 50 49 20 49 4e 44 49 43 41 54 4f 52 53 0a  >GAPI INDICATORS.<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 0a 53 6b 69  >============.Ski<
+ 70 70 65 64 3a 20 63 6f 6d 70 61 72 69 73 6f 6e  >pped: comparison<
+ 20 77 61 73 20 6e 6f 74 20 72 65 74 72 69 65 76  > was not retriev<
+ 65 64 2e 0a 0a 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >ed...===========<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+ 3d 0a 20 31 34 2e 20 53 45 41 52 43 48 20 45 4e  >=. 14. SEARCH EN<
+ 43 4f 44 49 4e 47 20 2f 20 4f 42 46 55 53 43 41  >CODING / OBFUSCA<
+ 54 49 4f 4e 20 49 4e 44 49 43 41 54 4f 52 53 0a  >TION INDICATORS.<
+ 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d 3d  >================<
+*
+
+================================================================
+FILE: /home/builder/unhumans-diff-audit-20260919-133013/complete.diff
+================================================================
+Type: regular file/home/builder/unhumans-diff-audit-20260919-133013/complete.diffSize: 67 bytes/home/builder/unhumans-diff-audit-20260919-133013/complete.diffInode: 33332/home/builder/unhumans-diff-audit-20260919-133013/complete.diffBirth: 2026-09-19 13:30:23.078090759 -0400/home/builder/unhumans-diff-audit-20260919-133013/complete.diffMtime: 2026-09-19 13:30:23.078090759 -0400/home/builder/unhumans-diff-audit-20260919-133013/complete.diffCtime: 2026-09-19 13:30:23.078090759 -0400/home/builder/unhumans-diff-audit-20260919-133013/complete.diffOwner: builder:builder/home/builder/unhumans-diff-audit-20260919-133013/complete.diffMode: 644
+bc97378045ab2b184ca20d398b708437ef6cb24ce9e56b4edeb6aca7ddab8a96  /home/builder/unhumans-diff-audit-20260919-133013/complete.diff
+
+--- Escaped content (non-printable bytes made visible) ---
+error: Could not access '7429ccc8f740f67d6a7bb07b580a6eb9fe104a93'$
+
+--- Hexadecimal content (first 4096 bytes) ---
+ 65 72 72 6f 72 3a 20 43 6f 75 6c 64 20 6e 6f 74  >error: Could not<
+ 20 61 63 63 65 73 73 20 27 37 34 32 39 63 63 63  > access '7429ccc<
+ 38 66 37 34 30 66 36 37 64 36 61 37 62 62 30 37  >8f740f67d6a7bb07<
+ 62 35 38 30 61 36 65 62 39 66 65 31 30 34 61 39  >b580a6eb9fe104a9<
+ 33 27 0a                                         >3'.<
+
+================================================================
+FILE: /home/builder/unhumans-diff-audit-20260919-133013/added-lines.txt
+================================================================
+Type: regular empty file/home/builder/unhumans-diff-audit-20260919-133013/added-lines.txtSize: 0 bytes/home/builder/unhumans-diff-audit-20260919-133013/added-lines.txtInode: 33577/home/builder/unhumans-diff-audit-20260919-133013/added-lines.txtBirth: 2026-09-19 13:30:23.334090758 -0400/home/builder/unhumans-diff-audit-20260919-133013/added-lines.txtMtime: 2026-09-19 13:30:23.334090758 -0400/home/builder/unhumans-diff-audit-20260919-133013/added-lines.txtCtime: 2026-09-19 13:30:23.334090758 -0400/home/builder/unhumans-diff-audit-20260919-133013/added-lines.txtOwner: builder:builder/home/builder/unhumans-diff-audit-20260919-133013/added-lines.txtMode: 644
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/builder/unhumans-diff-audit-20260919-133013/added-lines.txt
+[EMPTY FILE]
+
+================================================================
+FILE: /home/builder/unhumans-diff-audit-20260919-133013/removed-lines.txt
+================================================================
+Type: regular empty file/home/builder/unhumans-diff-audit-20260919-133013/removed-lines.txtSize: 0 bytes/home/builder/unhumans-diff-audit-20260919-133013/removed-lines.txtInode: 33599/home/builder/unhumans-diff-audit-20260919-133013/removed-lines.txtBirth: 2026-09-19 13:30:23.346090758 -0400/home/builder/unhumans-diff-audit-20260919-133013/removed-lines.txtMtime: 2026-09-19 13:30:23.346090758 -0400/home/builder/unhumans-diff-audit-20260919-133013/removed-lines.txtCtime: 2026-09-19 13:30:23.346090758 -0400/home/builder/unhumans-diff-audit-20260919-133013/removed-lines.txtOwner: builder:builder/home/builder/unhumans-diff-audit-20260919-133013/removed-lines.txtMode: 644
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/builder/unhumans-diff-audit-20260919-133013/removed-lines.txt
+[EMPTY FILE]
+
+================================================================
+FILE: /home/builder/unhumans-diff-audit-v2-20260919-133153/dns-github.txt
+================================================================
+Type: regular empty file/home/builder/unhumans-diff-audit-v2-20260919-133153/dns-github.txtSize: 0 bytes/home/builder/unhumans-diff-audit-v2-20260919-133153/dns-github.txtInode: 35338/home/builder/unhumans-diff-audit-v2-20260919-133153/dns-github.txtBirth: 2026-09-19 13:31:53.462089997 -0400/home/builder/unhumans-diff-audit-v2-20260919-133153/dns-github.txtMtime: 2026-09-19 13:31:53.462089997 -0400/home/builder/unhumans-diff-audit-v2-20260919-133153/dns-github.txtCtime: 2026-09-19 13:31:53.462089997 -0400/home/builder/unhumans-diff-audit-v2-20260919-133153/dns-github.txtOwner: builder:builder/home/builder/unhumans-diff-audit-v2-20260919-133153/dns-github.txtMode: 644
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/builder/unhumans-diff-audit-v2-20260919-133153/dns-github.txt
+[EMPTY FILE]
+
+================================================================
+FILE: /home/builder/unhumans-diff-audit-v2-20260919-133153/github-head.txt
+================================================================
+Type: regular empty file/home/builder/unhumans-diff-audit-v2-20260919-133153/github-head.txtSize: 0 bytes/home/builder/unhumans-diff-audit-v2-20260919-133153/github-head.txtInode: 35339/home/builder/unhumans-diff-audit-v2-20260919-133153/github-head.txtBirth: 2026-09-19 13:31:59.842089761 -0400/home/builder/unhumans-diff-audit-v2-20260919-133153/github-head.txtMtime: 2026-09-19 13:31:59.842089761 -0400/home/builder/unhumans-diff-audit-v2-20260919-133153/github-head.txtCtime: 2026-09-19 13:31:59.842089761 -0400/home/builder/unhumans-diff-audit-v2-20260919-133153/github-head.txtOwner: builder:builder/home/builder/unhumans-diff-audit-v2-20260919-133153/github-head.txtMode: 644
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/builder/unhumans-diff-audit-v2-20260919-133153/github-head.txt
+[EMPTY FILE]
+
+================================================================
+FILE: /home/builder/unhumans-diff-audit-v2-20260919-133153/api-head.txt
+================================================================
+Type: regular empty file/home/builder/unhumans-diff-audit-v2-20260919-133153/api-head.txtSize: 0 bytes/home/builder/unhumans-diff-audit-v2-20260919-133153/api-head.txtInode: 35340/home/builder/unhumans-diff-audit-v2-20260919-133153/api-head.txtBirth: 2026-09-19 13:32:06.026089525 -0400/home/builder/unhumans-diff-audit-v2-20260919-133153/api-head.txtMtime: 2026-09-19 13:32:06.026089525 -0400/home/builder/unhumans-diff-audit-v2-20260919-133153/api-head.txtCtime: 2026-09-19 13:32:06.026089525 -0400/home/builder/unhumans-diff-audit-v2-20260919-133153/api-head.txtOwner: builder:builder/home/builder/unhumans-diff-audit-v2-20260919-133153/api-head.txtMode: 644
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/builder/unhumans-diff-audit-v2-20260919-133153/api-head.txt
+[EMPTY FILE]
+
+================================================================
+FILE: /home/builder/unhumans-diff-audit-v2-20260919-133153/compare-head.txt
+================================================================
+Type: regular empty file/home/builder/unhumans-diff-audit-v2-20260919-133153/compare-head.txtSize: 0 bytes/home/builder/unhumans-diff-audit-v2-20260919-133153/compare-head.txtInode: 35341/home/builder/unhumans-diff-audit-v2-20260919-133153/compare-head.txtBirth: 2026-09-19 13:32:12.210089330 -0400/home/builder/unhumans-diff-audit-v2-20260919-133153/compare-head.txtMtime: 2026-09-19 13:32:12.210089330 -0400/home/builder/unhumans-diff-audit-v2-20260919-133153/compare-head.txtCtime: 2026-09-19 13:32:12.210089330 -0400/home/builder/unhumans-diff-audit-v2-20260919-133153/compare-head.txtOwner: builder:builder/home/builder/unhumans-diff-audit-v2-20260919-133153/compare-head.txtMode: 644
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /home/builder/unhumans-diff-audit-v2-20260919-133153/compare-head.txt
+[EMPTY FILE]
+
+================================================================
+V1 WORKSPACE INVENTORY
+================================================================
+f | inode=33332 | size=67 | birth=%W | /home/builder/unhumans-diff-audit-20260919-133013/complete.diff
+f | inode=33577 | size=0 | birth=%W | /home/builder/unhumans-diff-audit-20260919-133013/added-lines.txt
+f | inode=33599 | size=0 | birth=%W | /home/builder/unhumans-diff-audit-20260919-133013/removed-lines.txt
+
+================================================================
+V2 WORKSPACE INVENTORY
+================================================================
+f | inode=35338 | size=0 | birth=%W | /home/builder/unhumans-diff-audit-v2-20260919-133153/dns-github.txt
+f | inode=35339 | size=0 | birth=%W | /home/builder/unhumans-diff-audit-v2-20260919-133153/github-head.txt
+f | inode=35340 | size=0 | birth=%W | /home/builder/unhumans-diff-audit-v2-20260919-133153/api-head.txt
+f | inode=35341 | size=0 | birth=%W | /home/builder/unhumans-diff-audit-v2-20260919-133153/compare-head.txt
+
+================================================================
+REPORT INDICATOR EXTRACTION
+================================================================
+
+SOURCE REPORT: /home/builder/unhumans-diff-audit-20260919-133013.txt
+2: READ-ONLY UNHUMANS COMMIT DIFF AUDIT
+4:Repository : https://github.com/dh-orko/Help-me-get-rid-of-unhumans.git
+5:OLD commit : 7429ccc8f740f67d6a7bb07b580a6eb9fe104a93
+6:NEW commit : f432d6762dd720fa2f1127fdf40bc241fd8b2309
+14:/usr/bin/curl
+16:curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10
+19: 2. CLONE
+22:fatal: unable to access 'https://github.com/dh-orko/Help-me-get-rid-of-unhumans.git/': Could not resolve host: github.com
+25: 3. COMMIT VERIFICATION
+27:fatal: not a git repository (or any of the parent directories): .git
+29:fatal: not a git repository (or any of the parent directories): .git
+30:fatal: not a git repository (or any of the parent directories): .git
+33: 4. COMMIT METADATA
+35:fatal: not a git repository (or any of the parent directories): .git
+37:fatal: not a git repository (or any of the parent directories): .git
+42:error: Could not access '7429ccc8f740f67d6a7bb07b580a6eb9fe104a93'
+44:error: Could not access '7429ccc8f740f67d6a7bb07b580a6eb9fe104a93'
+47: 6. COMPLETE RAW DIFF
+49:error: Could not access '7429ccc8f740f67d6a7bb07b580a6eb9fe104a93'
+94:fatal: not a git repository (or any of the parent directories): .git
+97: AUDIT COMPLETE
+99:Complete diff : /home/builder/unhumans-diff-audit-20260919-133013/complete.diff
+
+SOURCE REPORT: /home/builder/unhumans-diff-audit-v2-20260919-133153.txt
+2: READ-ONLY UNHUMANS EXACT COMMIT DIFF AUDIT V2
+5:OLD commit : 7429ccc8f740f67d6a7bb07b580a6eb9fe104a93
+6:NEW commit : f432d6762dd720fa2f1127fdf40bc241fd8b2309
+7:Compare    : https://github.com/dh-orko/Help-me-get-rid-of-unhumans/compare/7429ccc8f740f67d6a7bb07b580a6eb9fe104a93...f432d6762dd720fa2f1127fdf40bc241fd8b2309
+14:/usr/bin/curl
+17:curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10
+21: 2. DNS TEST - github.com
+24:DNS RESULT: FAILED
+27: 3. HTTPS HEAD TEST - github.com
+29:curl: (6) Could not resolve host: github.com
+32: 4. HTTPS GET TEST - GitHub API
+34:curl: (6) Could not resolve host: api.github.com
+35:--- HTTP RESPONSE HEADERS ---
+37:--- API RESPONSE PREVIEW ---
+43:curl: (6) Could not resolve host: github.com
+44:--- HTTP RESPONSE HEADERS ---
+46:COMPARE RETRIEVAL: FAILED / EMPTY RESPONSE
+49: 6. RETRIEVE EXACT COMMIT API OBJECTS
+51:curl: (6) Could not resolve host: api.github.com
+52:curl: (6) Could not resolve host: api.github.com
+53:/home/builder/audit-unhumans-commit-diff-v2.sh: line 131: /home/builder/unhumans-diff-audit-v2-20260919-133153/old-commit.json: No such file or directory
+54:OLD API bytes: 0
+55:/home/builder/audit-unhumans-commit-diff-v2.sh: line 132: /home/builder/unhumans-diff-audit-v2-20260919-133153/new-commit.json: No such file or directory
+56:NEW API bytes: 0
+59: 7. RAW GITHUB COMPARE CONTENT
+106:api-head.txt	0 bytes
+107:compare-head.txt	0 bytes
+108:dns-github.txt	0 bytes
+109:github-head.txt	0 bytes
+114:STATUS: GitHub comparison page was NOT retrieved.
+117:If DNS failed, use the saved DNS result.
+118:If DNS succeeded but HTTPS failed, inspect the saved headers.
+
+================================================================
+END
+================================================================

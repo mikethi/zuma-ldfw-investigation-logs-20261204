@@ -1,0 +1,84 @@
+ZUMA-RE NATIVE TOOLCHAIN
+UTC: 20261204T101708Z
+Host: Linux herenow 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 GNU/Linux
+Distribution:
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+
+=== EXECUTABLES ===
+
+[llvm-objdump]
+Path: /usr/bin/llvm-objdump
+Ubuntu LLVM version 21.1.8
+  Optimized build.
+
+[llvm-readelf]
+Path: /usr/bin/llvm-readelf
+Ubuntu LLVM version 21.1.8
+  Optimized build.
+
+[llvm-nm]
+Path: /usr/bin/llvm-nm
+llvm-nm, compatible with GNU nm
+Ubuntu LLVM version 21.1.8
+
+[llvm-objcopy]
+Path: /usr/bin/llvm-objcopy
+llvm-objcopy, compatible with GNU objcopy
+Ubuntu LLVM version 21.1.8
+
+[aarch64-linux-gnu-objdump]
+Path: /usr/bin/aarch64-linux-gnu-objdump
+GNU objdump (GNU Binutils for Ubuntu) 2.46
+Copyright (C) 2026 Free Software Foundation, Inc.
+
+[aarch64-linux-gnu-readelf]
+Path: /usr/bin/aarch64-linux-gnu-readelf
+GNU readelf (GNU Binutils for Ubuntu) 2.46
+Copyright (C) 2026 Free Software Foundation, Inc.
+
+[riscv64-linux-gnu-objdump]
+Path: /usr/bin/riscv64-linux-gnu-objdump
+GNU objdump (GNU Binutils for Ubuntu) 2.46
+Copyright (C) 2026 Free Software Foundation, Inc.
+
+[riscv64-linux-gnu-readelf]
+Path: /usr/bin/riscv64-linux-gnu-readelf
+GNU readelf (GNU Binutils for Ubuntu) 2.46
+Copyright (C) 2026 Free Software Foundation, Inc.
+
+[readelf]
+Path: /usr/bin/readelf
+GNU readelf (GNU Binutils for Ubuntu) 2.46
+Copyright (C) 2026 Free Software Foundation, Inc.
+
+[objdump]
+Path: /usr/bin/objdump
+GNU objdump (GNU Binutils for Ubuntu) 2.46
+Copyright (C) 2026 Free Software Foundation, Inc.
+
+[zstd]
+Path: /usr/bin/zstd
+*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***
+
+[lz4]
+Path: /usr/bin/lz4
+*** lz4 v1.10.0 64-bit multithread, by Yann Collet ***
+
+[git]
+Path: /usr/bin/git
+git version 2.53.0
+
+=== PYTHON ANALYSIS LIBRARIES ===
+/home/builder/zuma-re/.venv/bin/python: Error while finding module specification for 'zuma_re.cli' (ModuleNotFoundError: No module named 'zuma_re')

@@ -1,0 +1,13 @@
+arch/arm64/boot/dts/exynos/google/gs201-cheetah.dts
+arch/arm64/boot/dts/exynos/google/gs201-felix.dts
+arch/arm64/boot/dts/exynos/google/gs201-lynx.dts
+arch/arm64/boot/dts/exynos/google/gs201-panther.dts
+arch/arm64/boot/dts/exynos/google/gs201-pinctrl.dtsi
+arch/arm64/boot/dts/exynos/google/gs201.dtsi
+arch/arm64/boot/dts/exynos/google/zuma-akita.dts
+arch/arm64/boot/dts/exynos/google/zuma-husky.dts
+arch/arm64/boot/dts/exynos/google/zuma-pinctrl.dtsi
+arch/arm64/boot/dts/exynos/google/zuma.dtsi
+arch/arm64/boot/dts/exynos/google/zumapro-reserved-memory.dtsi
+arch/arm64/boot/dts/exynos/google/zumapro-tegu.dts
+arch/arm64/boot/dts/exynos/google/zumapro.dtsi

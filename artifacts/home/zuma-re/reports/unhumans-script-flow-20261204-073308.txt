@@ -1,0 +1,582 @@
+UNHUMANS SCRIPT FLOW AUDIT
+Mode: READ ONLY
+No scripts executed.
+No network access.
+No original evidence modified.
+Date: 2026-12-04T07:33:08-05:00
+
+============================================================
+SCRIPT: /home/builder/audit-unhumans-commit-diff-v1.sh
+============================================================
+Size: 7300/home/builder/audit-unhumans-commit-diff-v1.shInode: 33241/home/builder/audit-unhumans-commit-diff-v1.shBirth: 2026-09-19 13:30:11.938090789 -0400/home/builder/audit-unhumans-commit-diff-v1.shMtime: 2026-09-19 13:30:12.134090790 -0400/home/builder/audit-unhumans-commit-diff-v1.shCtime: 2026-09-19 13:30:12.182090790 -0400/home/builder/audit-unhumans-commit-diff-v1.shOwner: builder:builder/home/builder/audit-unhumans-commit-diff-v1.shMode: 755
+4fae22c5081bdb41146bdbb114cee6f7c19e0c0204736a87b885091e11c24230  /home/builder/audit-unhumans-commit-diff-v1.sh
+
+--- COMPLETE SOURCE, WITH LINE NUMBERS ---
+     1	#!/usr/bin/env bash
+     2	set -u
+     3	set -o pipefail
+     4	
+     5	REPO='https://github.com/dh-orko/Help-me-get-rid-of-unhumans.git'
+     6	OLD='7429ccc8f740f67d6a7bb07b580a6eb9fe104a93'
+     7	NEW='f432d6762dd720fa2f1127fdf40bc241fd8b2309'
+     8	
+     9	STAMP="$(date +%Y%m%d-%H%M%S)"
+    10	WORK="$HOME/unhumans-diff-audit-$STAMP"
+    11	REPORT="$HOME/unhumans-diff-audit-$STAMP.txt"
+    12	
+    13	mkdir -p "$WORK"
+    14	
+    15	{
+    16	    echo '============================================================'
+    17	    echo ' READ-ONLY UNHUMANS COMMIT DIFF AUDIT'
+    18	    echo '============================================================'
+    19	    echo "Repository : $REPO"
+    20	    echo "OLD commit : $OLD"
+    21	    echo "NEW commit : $NEW"
+    22	    echo "Work dir   : $WORK"
+    23	    echo "Report     : $REPORT"
+    24	    echo
+    25	
+    26	    echo '============================================================'
+    27	    echo ' 1. TOOLCHAIN'
+    28	    echo '============================================================'
+    29	    command -v git || true
+    30	    command -v curl || true
+    31	    git --version 2>&1 || true
+    32	    curl --version 2>&1 | head -n 1 || true
+    33	    echo
+    34	
+    35	    echo '============================================================'
+    36	    echo ' 2. CLONE'
+    37	    echo '============================================================'
+    38	    git clone --filter=blob:none --no-checkout "$REPO" "$WORK/repo" 2>&1 || true
+    39	    cd "$WORK/repo" 2>/dev/null || true
+    40	
+    41	    echo
+    42	    echo '============================================================'
+    43	    echo ' 3. COMMIT VERIFICATION'
+    44	    echo '============================================================'
+    45	    git fetch --no-tags origin "$OLD" "$NEW" 2>&1 || true
+    46	    echo
+    47	    git cat-file -t "$OLD" 2>&1 || true
+    48	    git cat-file -t "$NEW" 2>&1 || true
+    49	    echo
+    50	
+    51	    echo '============================================================'
+    52	    echo ' 4. COMMIT METADATA'
+    53	    echo '============================================================'
+    54	    git show -s --format=fuller "$OLD" 2>&1 || true
+    55	    echo
+    56	    git show -s --format=fuller "$NEW" 2>&1 || true
+    57	    echo
+    58	
+    59	    echo '============================================================'
+    60	    echo ' 5. FILES CHANGED'
+    61	    echo '============================================================'
+    62	    git diff --name-status "$OLD" "$NEW" 2>&1 || true
+    63	    echo
+    64	    git diff --stat "$OLD" "$NEW" 2>&1 || true
+    65	    echo
+    66	
+    67	    echo '============================================================'
+    68	    echo ' 6. COMPLETE RAW DIFF'
+    69	    echo '============================================================'
+    70	    git diff --no-ext-diff --unified=80 "$OLD" "$NEW" 2>&1 \
+    71	        | tee "$WORK/complete.diff"
+    72	    echo
+    73	
+    74	    echo '============================================================'
+    75	    echo ' 7. URL / DOMAIN EXTRACTION'
+    76	    echo '============================================================'
+    77	    grep -Eo 'https?://[^"'\''[:space:]<>)]+' "$WORK/complete.diff" \
+    78	        | sort -u || true
+    79	    echo
+    80	
+    81	    echo '============================================================'
+    82	    echo ' 8. NETWORK / TRANSPORT INDICATORS'
+    83	    echo '============================================================'
+    84	    grep -Ein \
+    85	        'fetch[[:space:]]*\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|ajax|jsonp|cors|crossorigin|postMessage|MessageChannel|BroadcastChannel|navigator\.sendBeacon|http://|https://' \
+    86	        "$WORK/complete.diff" || true
+    87	    echo
+    88	
+    89	    echo '============================================================'
+    90	    echo ' 9. DYNAMIC EXECUTION INDICATORS'
+    91	    echo '============================================================'
+    92	    grep -Ein \
+    93	        '(^|[^[:alnum:]_])(eval|Function)[[:space:]]*\(|new[[:space:]]+Function|setTimeout[[:space:]]*\([^,]+,|setInterval[[:space:]]*\([^,]+,|import[[:space:]]*\(|createElement[[:space:]]*\([[:space:]]*["'\'']script|\.src[[:space:]]*=|document\.write|innerHTML|outerHTML' \
+    94	        "$WORK/complete.diff" || true
+    95	    echo
+    96	
+    97	    echo '============================================================'
+    98	    echo ' 10. STORAGE / IDENTITY / SESSION INDICATORS'
+    99	    echo '============================================================'
+   100	    grep -Ein \
+   101	        'localStorage|sessionStorage|indexedDB|document\.cookie|cookie|session|token|auth|oauth|authorization|bearer|api[_-]?key|client[_-]?id|user[_-]?id|member[_-]?id|uuid|random' \
+   102	        "$WORK/complete.diff" || true
+   103	    echo
+   104	
+   105	    echo '============================================================'
+   106	    echo ' 11. COORDINATION / MESSAGE INDICATORS'
+   107	    echo '============================================================'
+   108	    grep -Ein \
+   109	        'poll|polling|subscribe|subscription|publish|message|command|queue|channel|broadcast|peer|rendezvous|heartbeat|keepalive|long.?poll|stream|listener|onmessage|onopen|onclose|onerror' \
+   110	        "$WORK/complete.diff" || true
+   111	    echo
+   112	
+   113	    echo '============================================================'
+   114	    echo ' 12. GOOGLE / GAPI INDICATORS'
+   115	    echo '============================================================'
+   116	    grep -Ein \
+   117	        'gapi|googleapis|google\.com|googleusercontent|accounts\.google|oauth|plus\.google|content\.googleapis' \
+   118	        "$WORK/complete.diff" || true
+   119	    echo
+   120	
+   121	    echo '============================================================'
+   122	    echo ' 13. ENCODING / OBFUSCATION INDICATORS'
+   123	    echo '============================================================'
+   124	    grep -Ein \
+   125	        'base64|atob|btoa|decodeURIComponent|encodeURIComponent|fromCharCode|charCodeAt|hex|unescape|escape|rot13|crypto|subtle|digest|encrypt|decrypt' \
+   126	        "$WORK/complete.diff" || true
+   127	    echo
+   128	
+   129	    echo '============================================================'
+   130	    echo ' 14. SHELL / PROCESS / NATIVE EXECUTION INDICATORS'
+   131	    echo '============================================================'
+   132	    grep -Ein \
+   133	        'child_process|spawn[[:space:]]*\(|exec[[:space:]]*\(|execFile|fork[[:space:]]*\(|process\.|require[[:space:]]*\(|shell|powershell|cmd\.exe|/bin/sh|/bin/bash|wget|curl' \
+   134	        "$WORK/complete.diff" || true
+   135	    echo
+   136	
+   137	    echo '============================================================'
+   138	    echo ' 15. ADDED LINES ONLY'
+   139	    echo '============================================================'
+   140	    git diff --no-ext-diff --unified=0 "$OLD" "$NEW" 2>&1 \
+   141	        | grep '^+' \
+   142	        | grep -v '^+++' \
+   143	        | tee "$WORK/added-lines.txt" || true
+   144	    echo
+   145	
+   146	    echo '============================================================'
+   147	    echo ' 16. REMOVED LINES ONLY'
+   148	    echo '============================================================'
+   149	    git diff --no-ext-diff --unified=0 "$OLD" "$NEW" 2>&1 \
+   150	        | grep '^-' \
+   151	        | grep -v '^---' \
+   152	        | tee "$WORK/removed-lines.txt" || true
+   153	    echo
+   154	
+   155	    echo '============================================================'
+   156	    echo ' 17. EXACT DIFF OBJECT'
+   157	    echo '============================================================'
+   158	    git diff-tree --no-commit-id --name-status -r "$NEW" 2>&1 || true
+   159	    echo
+   160	
+   161	    echo '============================================================'
+   162	    echo ' AUDIT COMPLETE'
+   163	    echo '============================================================'
+   164	    echo "Complete diff : $WORK/complete.diff"
+   165	    echo "Added lines   : $WORK/added-lines.txt"
+   166	    echo "Removed lines : $WORK/removed-lines.txt"
+   167	    echo "Report        : $REPORT"
+   168	    echo
+   169	
+   170	} 2>&1 | tee "$REPORT"
+   171	
+   172	printf '\nAudit finished. Your current shell/session remains active.\n'
+
+--- EXECUTION / WORKSPACE / OUTPUT DEFINITIONS ---
+5:REPO='https://github.com/dh-orko/Help-me-get-rid-of-unhumans.git'
+6:OLD='7429ccc8f740f67d6a7bb07b580a6eb9fe104a93'
+7:NEW='f432d6762dd720fa2f1127fdf40bc241fd8b2309'
+10:WORK="$HOME/unhumans-diff-audit-$STAMP"
+11:REPORT="$HOME/unhumans-diff-audit-$STAMP.txt"
+13:mkdir -p "$WORK"
+29:    command -v git || true
+30:    command -v curl || true
+31:    git --version 2>&1 || true
+32:    curl --version 2>&1 | head -n 1 || true
+38:    git clone --filter=blob:none --no-checkout "$REPO" "$WORK/repo" 2>&1 || true
+39:    cd "$WORK/repo" 2>/dev/null || true
+45:    git fetch --no-tags origin "$OLD" "$NEW" 2>&1 || true
+47:    git cat-file -t "$OLD" 2>&1 || true
+48:    git cat-file -t "$NEW" 2>&1 || true
+54:    git show -s --format=fuller "$OLD" 2>&1 || true
+56:    git show -s --format=fuller "$NEW" 2>&1 || true
+62:    git diff --name-status "$OLD" "$NEW" 2>&1 || true
+64:    git diff --stat "$OLD" "$NEW" 2>&1 || true
+70:    git diff --no-ext-diff --unified=80 "$OLD" "$NEW" 2>&1 \
+71:        | tee "$WORK/complete.diff"
+140:    git diff --no-ext-diff --unified=0 "$OLD" "$NEW" 2>&1 \
+143:        | tee "$WORK/added-lines.txt" || true
+149:    git diff --no-ext-diff --unified=0 "$OLD" "$NEW" 2>&1 \
+152:        | tee "$WORK/removed-lines.txt" || true
+158:    git diff-tree --no-commit-id --name-status -r "$NEW" 2>&1 || true
+170:} 2>&1 | tee "$REPORT"
+
+============================================================
+SCRIPT: /home/builder/audit-unhumans-commit-diff-v2.sh
+============================================================
+Size: 11353/home/builder/audit-unhumans-commit-diff-v2.shInode: 35334/home/builder/audit-unhumans-commit-diff-v2.shBirth: 2026-09-19 13:31:52.650090027 -0400/home/builder/audit-unhumans-commit-diff-v2.shMtime: 2026-09-19 13:31:52.658090027 -0400/home/builder/audit-unhumans-commit-diff-v2.shCtime: 2026-09-19 13:31:52.762090023 -0400/home/builder/audit-unhumans-commit-diff-v2.shOwner: builder:builder/home/builder/audit-unhumans-commit-diff-v2.shMode: 755
+765adfc11df8ecf1c8ac2a7c621a9d7988dc941473d63570df0ee515493a7b06  /home/builder/audit-unhumans-commit-diff-v2.sh
+
+--- COMPLETE SOURCE, WITH LINE NUMBERS ---
+     1	#!/usr/bin/env bash
+     2	set -u
+     3	set -o pipefail
+     4	
+     5	REPO='dh-orko/Help-me-get-rid-of-unhumans'
+     6	OLD='7429ccc8f740f67d6a7bb07b580a6eb9fe104a93'
+     7	NEW='f432d6762dd720fa2f1127fdf40bc241fd8b2309'
+     8	
+     9	COMPARE_URL="https://github.com/$REPO/compare/$OLD...$NEW"
+    10	API_OLD="https://api.github.com/repos/$REPO/commits/$OLD"
+    11	API_NEW="https://api.github.com/repos/$REPO/commits/$NEW"
+    12	
+    13	STAMP="$(date +%Y%m%d-%H%M%S)"
+    14	WORK="$HOME/unhumans-diff-audit-v2-$STAMP"
+    15	REPORT="$HOME/unhumans-diff-audit-v2-$STAMP.txt"
+    16	
+    17	mkdir -p "$WORK"
+    18	
+    19	{
+    20	    echo '============================================================'
+    21	    echo ' READ-ONLY UNHUMANS EXACT COMMIT DIFF AUDIT V2'
+    22	    echo '============================================================'
+    23	    echo "Repository : $REPO"
+    24	    echo "OLD commit : $OLD"
+    25	    echo "NEW commit : $NEW"
+    26	    echo "Compare    : $COMPARE_URL"
+    27	    echo "Work dir   : $WORK"
+    28	    echo "Report     : $REPORT"
+    29	    echo
+    30	
+    31	    echo '============================================================'
+    32	    echo ' 1. TOOLCHAIN'
+    33	    echo '============================================================'
+    34	    command -v curl || true
+    35	    command -v getent || true
+    36	    command -v python3 || true
+    37	    curl --version 2>&1 | head -n 1 || true
+    38	    python3 --version 2>&1 || true
+    39	    echo
+    40	
+    41	    echo '============================================================'
+    42	    echo ' 2. DNS TEST - github.com'
+    43	    echo '============================================================'
+    44	    if command -v getent >/dev/null 2>&1; then
+    45	        getent ahosts github.com 2>&1 | tee "$WORK/dns-github.txt"
+    46	        DNS_STATUS=${PIPESTATUS[0]}
+    47	    else
+    48	        echo 'getent unavailable; using Python DNS resolver'
+    49	        python3 - <<'PY' 2>&1 | tee "$WORK/dns-github.txt"
+    50	import socket
+    51	try:
+    52	    print(socket.getaddrinfo("github.com", 443))
+    53	except Exception as e:
+    54	    print("DNS ERROR:", repr(e))
+    55	PY
+    56	        DNS_STATUS=${PIPESTATUS[0]}
+    57	    fi
+    58	
+    59	    echo
+    60	    if [ "${DNS_STATUS:-1}" -eq 0 ]; then
+    61	        echo 'DNS RESULT: SUCCESS'
+    62	    else
+    63	        echo 'DNS RESULT: FAILED'
+    64	    fi
+    65	    echo
+    66	
+    67	    echo '============================================================'
+    68	    echo ' 3. HTTPS HEAD TEST - github.com'
+    69	    echo '============================================================'
+    70	    curl -I --connect-timeout 10 --max-time 30 \
+    71	        -sS -D "$WORK/github-head.txt" -o /dev/null \
+    72	        https://github.com/ 2>&1 || true
+    73	    cat "$WORK/github-head.txt" 2>/dev/null || true
+    74	    echo
+    75	
+    76	    echo '============================================================'
+    77	    echo ' 4. HTTPS GET TEST - GitHub API'
+    78	    echo '============================================================'
+    79	    curl -L --connect-timeout 10 --max-time 45 \
+    80	        -sS -D "$WORK/api-head.txt" \
+    81	        -o "$WORK/api-test.json" \
+    82	        -H 'Accept: application/vnd.github+json' \
+    83	        -H 'User-Agent: read-only-unhumans-audit-v2' \
+    84	        "$API_OLD" 2>&1 || true
+    85	
+    86	    echo '--- HTTP RESPONSE HEADERS ---'
+    87	    cat "$WORK/api-head.txt" 2>/dev/null || true
+    88	    echo
+    89	    echo '--- API RESPONSE PREVIEW ---'
+    90	    head -c 2000 "$WORK/api-test.json" 2>/dev/null || true
+    91	    echo
+    92	    echo
+    93	
+    94	    echo '============================================================'
+    95	    echo ' 5. RETRIEVE EXACT COMPARISON PAGE'
+    96	    echo '============================================================'
+    97	    curl -L --connect-timeout 10 --max-time 90 \
+    98	        -sS -D "$WORK/compare-head.txt" \
+    99	        -o "$WORK/compare.html" \
+   100	        -H 'User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/140 Safari/537.36' \
+   101	        -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' \
+   102	        "$COMPARE_URL" 2>&1 || true
+   103	
+   104	    echo '--- HTTP RESPONSE HEADERS ---'
+   105	    cat "$WORK/compare-head.txt" 2>/dev/null || true
+   106	    echo
+   107	
+   108	    if [ -s "$WORK/compare.html" ]; then
+   109	        echo "COMPARE HTML BYTES: $(wc -c < "$WORK/compare.html")"
+   110	        echo 'COMPARE RETRIEVAL: SUCCESS'
+   111	    else
+   112	        echo 'COMPARE RETRIEVAL: FAILED / EMPTY RESPONSE'
+   113	    fi
+   114	    echo
+   115	
+   116	    echo '============================================================'
+   117	    echo ' 6. RETRIEVE EXACT COMMIT API OBJECTS'
+   118	    echo '============================================================'
+   119	    curl -L --connect-timeout 10 --max-time 45 \
+   120	        -sS -o "$WORK/old-commit.json" \
+   121	        -H 'Accept: application/vnd.github+json' \
+   122	        -H 'User-Agent: read-only-unhumans-audit-v2' \
+   123	        "$API_OLD" 2>&1 || true
+   124	
+   125	    curl -L --connect-timeout 10 --max-time 45 \
+   126	        -sS -o "$WORK/new-commit.json" \
+   127	        -H 'Accept: application/vnd.github+json' \
+   128	        -H 'User-Agent: read-only-unhumans-audit-v2' \
+   129	        "$API_NEW" 2>&1 || true
+   130	
+   131	    echo "OLD API bytes: $(wc -c < "$WORK/old-commit.json" 2>/dev/null || printf '0')"
+   132	    echo "NEW API bytes: $(wc -c < "$WORK/new-commit.json" 2>/dev/null || printf '0')"
+   133	    echo
+   134	
+   135	    echo '============================================================'
+   136	    echo ' 7. RAW GITHUB COMPARE CONTENT'
+   137	    echo '============================================================'
+   138	    if [ -s "$WORK/compare.html" ]; then
+   139	        sed -n '1,120p' "$WORK/compare.html" \
+   140	            | tee "$WORK/compare-preview.html"
+   141	    else
+   142	        echo 'No comparison HTML available.'
+   143	    fi
+   144	    echo
+   145	
+   146	    echo '============================================================'
+   147	    echo ' 8. EXTRACT URLs FROM RETRIEVED COMPARISON'
+   148	    echo '============================================================'
+   149	    if [ -s "$WORK/compare.html" ]; then
+   150	        grep -Eo 'https?://[^"'\''<>[:space:]]+' \
+   151	            "$WORK/compare.html" \
+   152	            | sed 's/&amp;/\&/g' \
+   153	            | sort -u \
+   154	            | tee "$WORK/urls.txt" || true
+   155	    else
+   156	        echo 'Skipped: comparison was not retrieved.'
+   157	    fi
+   158	    echo
+   159	
+   160	    echo '============================================================'
+   161	    echo ' 9. SEARCH NETWORK / TRANSPORT INDICATORS'
+   162	    echo '============================================================'
+   163	    if [ -s "$WORK/compare.html" ]; then
+   164	        grep -Ein \
+   165	            'fetch[[:space:]]*\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|ajax|jsonp|postMessage|MessageChannel|BroadcastChannel|crossorigin|CORS|polling|long.?poll|stream' \
+   166	            "$WORK/compare.html" \
+   167	            | tee "$WORK/network-indicators.txt" || true
+   168	    else
+   169	        echo 'Skipped: comparison was not retrieved.'
+   170	    fi
+   171	    echo
+   172	
+   173	    echo '============================================================'
+   174	    echo ' 10. SEARCH DYNAMIC EXECUTION INDICATORS'
+   175	    echo '============================================================'
+   176	    if [ -s "$WORK/compare.html" ]; then
+   177	        grep -Ein \
+   178	            '(^|[^[:alnum:]_])(eval|Function)[[:space:]]*\(|new[[:space:]]+Function|document\.write|createElement[[:space:]]*\([[:space:]]*["'\'']script|\.src[[:space:]]*=|innerHTML|outerHTML|import[[:space:]]*\(' \
+   179	            "$WORK/compare.html" \
+   180	            | tee "$WORK/execution-indicators.txt" || true
+   181	    else
+   182	        echo 'Skipped: comparison was not retrieved.'
+   183	    fi
+   184	    echo
+   185	
+   186	    echo '============================================================'
+   187	    echo ' 11. SEARCH IDENTITY / SESSION / STORAGE INDICATORS'
+   188	    echo '============================================================'
+   189	    if [ -s "$WORK/compare.html" ]; then
+   190	        grep -Ein \
+   191	            'localStorage|sessionStorage|indexedDB|document\.cookie|cookie|session|token|oauth|authorization|bearer|api[_-]?key|client[_-]?id|user[_-]?id|member[_-]?id|uuid' \
+   192	            "$WORK/compare.html" \
+   193	            | tee "$WORK/identity-indicators.txt" || true
+   194	    else
+   195	        echo 'Skipped: comparison was not retrieved.'
+   196	    fi
+   197	    echo
+   198	
+   199	    echo '============================================================'
+   200	    echo ' 12. SEARCH COORDINATION INDICATORS'
+   201	    echo '============================================================'
+   202	    if [ -s "$WORK/compare.html" ]; then
+   203	        grep -Ein \
+   204	            'subscribe|subscription|publish|message|command|queue|channel|broadcast|peer|rendezvous|heartbeat|keepalive|listener|onmessage|onopen|onclose|onerror' \
+   205	            "$WORK/compare.html" \
+   206	            | tee "$WORK/coordination-indicators.txt" || true
+   207	    else
+   208	        echo 'Skipped: comparison was not retrieved.'
+   209	    fi
+   210	    echo
+   211	
+   212	    echo '============================================================'
+   213	    echo ' 13. SEARCH GOOGLE / GAPI INDICATORS'
+   214	    echo '============================================================'
+   215	    if [ -s "$WORK/compare.html" ]; then
+   216	        grep -Ein \
+   217	            'gapi|googleapis|google\.com|googleusercontent|accounts\.google|oauth|plus\.google|content\.googleapis' \
+   218	            "$WORK/compare.html" \
+   219	            | tee "$WORK/google-indicators.txt" || true
+   220	    else
+   221	        echo 'Skipped: comparison was not retrieved.'
+   222	    fi
+   223	    echo
+   224	
+   225	    echo '============================================================'
+   226	    echo ' 14. SEARCH ENCODING / OBFUSCATION INDICATORS'
+   227	    echo '============================================================'
+   228	    if [ -s "$WORK/compare.html" ]; then
+   229	        grep -Ein \
+   230	            'base64|atob|btoa|decodeURIComponent|encodeURIComponent|fromCharCode|charCodeAt|unescape|escape|crypto|subtle|digest|encrypt|decrypt' \
+   231	            "$WORK/compare.html" \
+   232	            | tee "$WORK/encoding-indicators.txt" || true
+   233	    else
+   234	        echo 'Skipped: comparison was not retrieved.'
+   235	    fi
+   236	    echo
+   237	
+   238	    echo '============================================================'
+   239	    echo ' 15. SAVE HUMAN-READABLE TEXT'
+   240	    echo '============================================================'
+   241	    if [ -s "$WORK/compare.html" ]; then
+   242	        if command -v python3 >/dev/null 2>&1; then
+   243	            python3 - "$WORK/compare.html" "$WORK/compare-text.txt" <<'PY'
+   244	import re
+   245	import sys
+   246	from html import unescape
+   247	
+   248	src, dst = sys.argv[1], sys.argv[2]
+   249	
+   250	with open(src, "r", encoding="utf-8", errors="replace") as f:
+   251	    s = f.read()
+   252	
+   253	s = unescape(s)
+   254	s = re.sub(r"(?is)<script.*?</script>", "\n", s)
+   255	s = re.sub(r"(?is)<style.*?</style>", "\n", s)
+   256	s = re.sub(r"(?s)<[^>]+>", "\n", s)
+   257	s = re.sub(r"\n[ \t]*\n+", "\n", s)
+   258	
+   259	with open(dst, "w", encoding="utf-8") as f:
+   260	    f.write(s)
+   261	PY
+   262	            echo "Text extraction: $WORK/compare-text.txt"
+   263	        fi
+   264	    else
+   265	        echo 'Skipped: comparison was not retrieved.'
+   266	    fi
+   267	    echo
+   268	
+   269	    echo '============================================================'
+   270	    echo ' 16. FILE INVENTORY'
+   271	    echo '============================================================'
+   272	    find "$WORK" -maxdepth 1 -type f -printf '%f\t%s bytes\n' \
+   273	        | sort || true
+   274	    echo
+   275	
+   276	    echo '============================================================'
+   277	    echo ' AUDIT RESULT'
+   278	    echo '============================================================'
+   279	    if [ -s "$WORK/compare.html" ]; then
+   280	        echo 'STATUS: GitHub comparison page was retrieved.'
+   281	        echo 'The saved comparison can now be analyzed offline.'
+   282	    else
+   283	        echo 'STATUS: GitHub comparison page was NOT retrieved.'
+   284	        echo 'No code-level conclusion should be drawn from this run.'
+   285	        echo
+   286	        echo 'If DNS failed, use the saved DNS result.'
+   287	        echo 'If DNS succeeded but HTTPS failed, inspect the saved headers.'
+   288	    fi
+   289	
+   290	    echo
+   291	    echo "WORK DIRECTORY: $WORK"
+   292	    echo "REPORT: $REPORT"
+   293	    echo '============================================================'
+   294	
+   295	} 2>&1 | tee "$REPORT"
+   296	
+   297	printf '\nAudit finished. Your current shell/session remains active.\n'
+
+--- EXECUTION / WORKSPACE / OUTPUT DEFINITIONS ---
+5:REPO='dh-orko/Help-me-get-rid-of-unhumans'
+6:OLD='7429ccc8f740f67d6a7bb07b580a6eb9fe104a93'
+7:NEW='f432d6762dd720fa2f1127fdf40bc241fd8b2309'
+14:WORK="$HOME/unhumans-diff-audit-v2-$STAMP"
+15:REPORT="$HOME/unhumans-diff-audit-v2-$STAMP.txt"
+17:mkdir -p "$WORK"
+34:    command -v curl || true
+37:    curl --version 2>&1 | head -n 1 || true
+45:        getent ahosts github.com 2>&1 | tee "$WORK/dns-github.txt"
+49:        python3 - <<'PY' 2>&1 | tee "$WORK/dns-github.txt"
+70:    curl -I --connect-timeout 10 --max-time 30 \
+79:    curl -L --connect-timeout 10 --max-time 45 \
+97:    curl -L --connect-timeout 10 --max-time 90 \
+119:    curl -L --connect-timeout 10 --max-time 45 \
+125:    curl -L --connect-timeout 10 --max-time 45 \
+140:            | tee "$WORK/compare-preview.html"
+154:            | tee "$WORK/urls.txt" || true
+167:            | tee "$WORK/network-indicators.txt" || true
+180:            | tee "$WORK/execution-indicators.txt" || true
+193:            | tee "$WORK/identity-indicators.txt" || true
+206:            | tee "$WORK/coordination-indicators.txt" || true
+219:            | tee "$WORK/google-indicators.txt" || true
+232:            | tee "$WORK/encoding-indicators.txt" || true
+295:} 2>&1 | tee "$REPORT"
+
+============================================================
+SHELL HISTORY REFERENCES
+============================================================
+
+HISTORY FILE: /home/builder/.bash_history
+No matching command text.
+
+============================================================
+RELATED HOME-DIRECTORY WORKSPACES
+============================================================
+d 33278 4096 2026-09-19T13:30:23.3460907580 /home/builder/unhumans-diff-audit-20260919-133013
+d 35336 4096 2026-09-19T13:32:12.2100893300 /home/builder/unhumans-diff-audit-v2-20260919-133153
+f 14833 2827 2026-12-04T07:33:07.0570688520 /home/builder/zuma-re/audit-unhumans-script-flow.sh
+f 33241 7300 2026-09-19T13:30:12.1340907900 /home/builder/audit-unhumans-commit-diff-v1.sh
+f 33242 4613 2026-09-19T13:30:23.3500907580 /home/builder/audit-unhumans-commit-diff-v1-latest.txt
+f 33279 4553 2026-09-19T13:30:23.3500907580 /home/builder/unhumans-diff-audit-20260919-133013.txt
+f 35334 11353 2026-09-19T13:31:52.6580900270 /home/builder/audit-unhumans-commit-diff-v2.sh
+f 35335 5179 2026-09-19T13:32:30.8420891160 /home/builder/audit-unhumans-commit-diff-v2-latest.txt
+f 35337 5119 2026-09-19T13:32:30.8420891160 /home/builder/unhumans-diff-audit-v2-20260919-133153.txt
+
+============================================================
+RELATED REPORTS
+============================================================
+14801 14158 2026-12-04T07:16:44.8010684630 /home/builder/zuma-re/reports/dec1-filename-script-20261204-071644.txt
+14802 534 2026-12-04T07:16:44.8047223630 /home/builder/zuma-re/reports/dec1-filename-candidate-inode-20261204-071644.bin
+14803 534 2026-12-04T07:16:44.8047996630 /home/builder/zuma-re/reports/dec1-filename-candidate-birthtime-20261204-071644.bin
+14804 1675 2026-12-04T07:16:44.8210684630 /home/builder/zuma-re/reports/dec1-filename-hex-inventory-20261204-071644.txt
+14808 99538987 2026-12-04T07:26:24.0290718810 /home/builder/zuma-re/reports/filename-stream-consumer-20261204-072015.txt
+14812 283 2026-12-04T07:26:24.0290718810 /home/builder/zuma-re/reports/dec1-filename-creation-20261204-072414.txt
+14816 0 2026-12-04T07:27:02.0050720520 /home/builder/zuma-re/reports/dec1-filename-creation-20261204-072701.txt
+14825 14293 2026-12-04T07:28:56.0810711510 /home/builder/zuma-re/reports/network-hit-context-20261204-072844.txt
+14831 7910 2026-12-04T07:31:19.5410705770 /home/builder/zuma-re/reports/network-script-link-audit-20261204-073118.txt
+14836 27726 2026-12-04T07:33:08.5730689190 /home/builder/zuma-re/reports/unhumans-script-flow-20261204-073308.txt
+
+END OF AUDIT

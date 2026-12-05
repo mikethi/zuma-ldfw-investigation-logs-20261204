@@ -1,0 +1,743 @@
+DECEMBER 1 FILENAME CREATION CONTEXT AUDIT
+Started: 2026-12-04T07:45:53-05:00
+Mode: READ ONLY
+Report: /home/builder/zuma-re/reports/dec1-filename-creation-context-20261204-074553.txt
+No suspicious file or script will be executed.
+No network requests will be made.
+
+
+========== 1. EXACT KNOWN SCRIPT AND LOG METADATA ==========
+PATH=/home/builder/lwiz-device-tree-pipeline-d.sh
+TYPE=regular file
+INODE=5858043
+SIZE=3548
+OWNER=builder:builder
+MODE=755
+BIRTH=2026-12-01 17:01:30.489959254 -0500
+MTIME=2026-12-01 17:01:30.537959250 -0500
+CTIME=2026-12-01 17:01:30.605959244 -0500
+4f50b5fcb9fa68ac3234b4160bddd550e35edcb7a6dab65314bc2b35ccf46eca  /home/builder/lwiz-device-tree-pipeline-d.sh
+NOT FOUND: /home/builder/lwiz-device-tree-pipeline-d.sh.log
+PATH=/home/builder/identify-lwiz-source-on-d.sh
+TYPE=regular file
+INODE=5858045
+SIZE=1405
+OWNER=builder:builder
+MODE=755
+BIRTH=2026-12-01 17:02:40.625961224 -0500
+MTIME=2026-12-01 17:02:40.669961224 -0500
+CTIME=2026-12-01 17:02:40.689961223 -0500
+fabb2059158e682cbffc65f6f582cd49e888da6bdd177be9ea73505f08c3c371  /home/builder/identify-lwiz-source-on-d.sh
+PATH=/home/builder/lwiz-device-tree-pipeline.sh
+TYPE=regular file
+INODE=5858040
+SIZE=15832
+OWNER=builder:builder
+MODE=755
+BIRTH=2026-12-01 16:58:58.521961287 -0500
+MTIME=2026-12-03 06:05:29.573313982 -0500
+CTIME=2026-12-03 06:05:29.653313980 -0500
+f1d789f0db82657f256a0fbad1aefce0905b1224c7eb5659d9a5e6db6b25f17d  /home/builder/lwiz-device-tree-pipeline.sh
+
+
+========== 2. RELEVANT SCRIPT CONTENTS ==========
+
+--- BEGIN /home/builder/lwiz-device-tree-pipeline-d.sh ---
+     1	#!/usr/bin/env bash
+     2	# READ-ONLY LWIZ inventory runner.
+     3	# Automatically discovers tidl_expanded_regions on D:.
+     4	# No source changes, builds, module loading, flashing, or rebooting.
+     5	
+     6	set -u
+     7	umask 077
+     8	
+     9	TARGET="tidl_expanded_regions"
+    10	SEARCH_ROOT="/mnt/d"
+    11	KERNEL_SRC="${KERNEL_SRC:-$HOME/src/android_kernel_google_zuma-16.0.0-sultan}"
+    12	MODULE_DIR="${MODULE_DIR:-/mnt/d/husky_native_runtime/lib/modules/6.1-husky}"
+    13	PIPELINE="${PIPELINE:-$HOME/lwiz-device-tree-pipeline.sh}"
+    14	
+    15	timestamp="$(date +%Y%m%d-%H%M%S)"
+    16	LOG="$HOME/lwiz-device-tree-pipeline-d-${timestamp}.log"
+    17	
+    18	exec > >(tee -a "$LOG") 2>&1
+    19	
+    20	echo "===== LWIZ DEVICE TREE PIPELINE: D: PATH CORRECTION ====="
+    21	date --iso-8601=seconds
+    22	echo "SEARCH_ROOT=$SEARCH_ROOT"
+    23	echo "KERNEL_SRC=$KERNEL_SRC"
+    24	echo "MODULE_DIR=$MODULE_DIR"
+    25	echo "PIPELINE=$PIPELINE"
+    26	echo "LOG=$LOG"
+    27	echo "MODE=READ-ONLY"
+    28	
+    29	if [[ ! -d "$SEARCH_ROOT" ]]; then
+    30	    echo "ERROR: D: is not mounted at $SEARCH_ROOT"
+    31	    echo "Check: ls -la /mnt"
+    32	    exit 1
+    33	fi
+    34	
+    35	if [[ ! -f "$PIPELINE" ]]; then
+    36	    echo "ERROR: Pipeline script not found: $PIPELINE"
+    37	    exit 1
+    38	fi
+    39	
+    40	if [[ ! -d "$KERNEL_SRC" ]]; then
+    41	    echo "ERROR: Kernel source directory not found: $KERNEL_SRC"
+    42	    echo "Override with: KERNEL_SRC=/actual/kernel/path"
+    43	    exit 1
+    44	fi
+    45	
+    46	if [[ ! -d "$MODULE_DIR" ]]; then
+    47	    echo "ERROR: Module directory not found: $MODULE_DIR"
+    48	    echo "Override with: MODULE_DIR=/actual/modules/path"
+    49	    exit 1
+    50	fi
+    51	
+    52	# Honor an explicit override; otherwise search D:.
+    53	if [[ -n "${DT_ROOT:-}" ]]; then
+    54	    if [[ ! -d "$DT_ROOT" ]]; then
+    55	        echo "ERROR: Supplied DT_ROOT does not exist: $DT_ROOT"
+    56	        exit 1
+    57	    fi
+    58	    FOUND="$DT_ROOT"
+    59	else
+    60	    echo
+    61	    echo "Searching D: for directory named $TARGET ..."
+    62	    mapfile -d '' MATCHES < <(
+    63	        find "$SEARCH_ROOT" \
+    64	            -type d \
+    65	            -name "$TARGET" \
+    66	            -not -path '*/.git/*' \
+    67	            -print0 2>/dev/null
+    68	    )
+    69	
+    70	    if (( ${#MATCHES[@]} == 0 )); then
+    71	        echo "ERROR: $TARGET was not found anywhere under $SEARCH_ROOT"
+    72	        echo
+    73	        echo "Nearby candidate directories:"
+    74	        find "$SEARCH_ROOT" -maxdepth 6 -type d \
+    75	            \( -iname '*tidl*' -o -iname '*expanded*region*' \) \
+    76	            -not -path '*/.git/*' -print 2>/dev/null | head -100
+    77	        echo
+    78	        echo "No pipeline run performed."
+    79	        exit 2
+    80	    fi
+    81	
+    82	    if (( ${#MATCHES[@]} > 1 )); then
+    83	        echo "Multiple matching directories found:"
+    84	        printf '  %s\n' "${MATCHES[@]}"
+    85	        echo
+    86	        echo "Set DT_ROOT explicitly to select the intended directory."
+    87	        echo "No pipeline run performed."
+    88	        exit 3
+    89	    fi
+    90	
+    91	    FOUND="${MATCHES[0]}"
+    92	fi
+    93	
+    94	echo
+    95	echo "Selected DT_ROOT=$FOUND"
+    96	echo
+    97	echo "Checking for readable inventory inputs..."
+    98	
+    99	file_count="$(
+   100	    find "$FOUND" -type f \
+   101	        \( -iname '*.dts' -o -iname '*.dtsi' -o -iname '*.dtso' \
+   102	           -o -iname '*.dtb' -o -iname '*.dtbo' -o -iname '*.txt' \
+   103	           -o -iname '*.prop' \) \
+   104	        -print 2>/dev/null | wc -l
+   105	)"
+   106	echo "Candidate device-tree/text files: $file_count"
+   107	
+   108	if [[ "$file_count" -eq 0 ]]; then
+   109	    echo "WARNING: No expected DTS/DTB/text files found."
+   110	    echo "Directory sample:"
+   111	    find "$FOUND" -maxdepth 3 -type f -print 2>/dev/null | head -60
+   112	    echo "No pipeline run performed; inspect the source layout first."
+   113	    exit 4
+   114	fi
+   115	
+   116	echo
+   117	echo "===== RUNNING ORIGINAL INVENTORY PIPELINE ====="
+   118	
+   119	DT_ROOT="$FOUND" \
+   120	KERNEL_SRC="$KERNEL_SRC" \
+   121	MODULE_DIR="$MODULE_DIR" \
+   122	bash "$PIPELINE"
+   123	
+   124	status=$?
+   125	
+   126	echo
+   127	echo "===== PIPELINE EXIT STATUS: $status ====="
+   128	echo "Log: $LOG"
+   129	exit "$status"
+
+--- END /home/builder/lwiz-device-tree-pipeline-d.sh ---
+
+--- BEGIN /home/builder/identify-lwiz-source-on-d.sh ---
+     1	#!/usr/bin/env bash
+     2	# READ-ONLY D: source discovery. No changes to files.
+     3	set -u
+     4	umask 077
+     5	
+     6	ROOT="/mnt/d"
+     7	echo "===== IDENTIFY LWIZ SOURCE ON D: ====="
+     8	date --iso-8601=seconds
+     9	
+    10	if [[ ! -d "$ROOT" ]]; then
+    11	    echo "ERROR: $ROOT is not mounted."
+    12	    exit 1
+    13	fi
+    14	
+    15	echo
+    16	echo "===== 1. D: MOUNT ====="
+    17	findmnt "$ROOT" 2>/dev/null || mount | grep -F "$ROOT" || true
+    18	
+    19	echo
+    20	echo "===== 2. D: TOP-LEVEL CONTENTS ====="
+    21	ls -lah "$ROOT" 2>&1 | head -100
+    22	
+    23	echo
+    24	echo "===== 3. LIKELY SOURCE DIRECTORIES ====="
+    25	find "$ROOT" -maxdepth 8 -type d \
+    26	    \( -iname '*tidl*' \
+    27	       -o -iname '*lwiz*' \
+    28	       -o -iname '*expanded*region*' \
+    29	       -o -iname 'readboot' \) \
+    30	    -not -path '*/.git/*' \
+    31	    -not -path '*/$RECYCLE.BIN/*' \
+    32	    -print 2>/dev/null | head -200
+    33	
+    34	echo
+    35	echo "===== 4. DEVICE-TREE FILE LOCATIONS (MAX DEPTH 8) ====="
+    36	find "$ROOT" -maxdepth 8 -type f \
+    37	    \( -iname '*.dts' -o -iname '*.dtsi' \
+    38	       -o -iname '*.dtso' -o -iname '*.dtb' \
+    39	       -o -iname '*.dtbo' \) \
+    40	    -not -path '*/.git/*' \
+    41	    -not -path '*/$RECYCLE.BIN/*' \
+    42	    -print 2>/dev/null | head -200
+    43	
+    44	echo
+    45	echo "===== 5. POSSIBLE INVENTORY / REGION FILES ====="
+    46	find "$ROOT" -maxdepth 8 -type f \
+    47	    \( -iname '*region*' -o -iname '*inventory*' \
+    48	       -o -iname '*state*' -o -iname '*lwiz*' \) \
+    49	    -not -path '*/.git/*' \
+    50	    -not -path '*/$RECYCLE.BIN/*' \
+    51	    -print 2>/dev/null | head -200
+    52	
+    53	echo
+    54	echo "===== END ====="
+
+--- END /home/builder/identify-lwiz-source-on-d.sh ---
+
+--- BEGIN /home/builder/lwiz-device-tree-pipeline.sh ---
+     1	#!/usr/bin/env bash
+     2	set -Eeuo pipefail
+     3	umask 077
+     4	
+     5	# LWIZ DEVICE TREE STATE INVENTORY
+     6	# READ-ONLY INPUT AUDIT
+     7	# No build, flash, reboot, or modification of source files / active .config.
+     8	
+     9	SRC="/root/readboot/tidl_expanded_regions"
+    10	KERNEL="$HOME/omamobile-kernel/linux"
+    11	STAMP="$(date +%Y%m%d-%H%M%S)"
+    12	OUT="$HOME/lwiz-device-tree-inventory-$STAMP"
+    13	
+    14	mkdir -p "$OUT"
+    15	LOG="$OUT/run.log"
+    16	exec > >(tee -a "$LOG") 2>&1
+    17	
+    18	echo "============================================================"
+    19	echo "LWIZ DEVICE TREE STATE INVENTORY"
+    20	echo "============================================================"
+    21	echo "Date:   $(date --iso-8601=seconds)"
+    22	echo "Input:  $SRC"
+    23	echo "Kernel: $KERNEL"
+    24	echo "Output: $OUT"
+    25	echo
+    26	
+    27	if [[ ! -d "$SRC" ]]; then
+    28	    echo "ERROR: input directory does not exist: $SRC"
+    29	    exit 1
+    30	fi
+    31	
+    32	if [[ ! -r "$SRC" || ! -x "$SRC" ]]; then
+    33	    echo "ERROR: input directory is not readable/traversable by $(id -un)."
+    34	    echo "Check permissions on /root, /root/readboot and the input directory."
+    35	    exit 1
+    36	fi
+    37	
+    38	if [[ ! -d "$KERNEL" ]]; then
+    39	    echo "WARNING: kernel source not found at $KERNEL"
+    40	    echo "The input inventory will run, but driver and Kconfig matching will be limited."
+    41	fi
+    42	
+    43	export LWIZ_SRC="$SRC"
+    44	export LWIZ_KERNEL="$KERNEL"
+    45	export LWIZ_OUT="$OUT"
+    46	
+    47	python3 - <<'PY'
+    48	import os, re, json, hashlib
+    49	from pathlib import Path
+    50	from collections import defaultdict
+    51	
+    52	src = Path(os.environ["LWIZ_SRC"])
+    53	kernel = Path(os.environ["LWIZ_KERNEL"])
+    54	out = Path(os.environ["LWIZ_OUT"])
+    55	
+    56	TEXT_EXTS = {
+    57	    ".dts", ".dtsi", ".dtso", ".yaml", ".yml", ".txt", ".json",
+    58	    ".conf", ".config", ".h", ".c", ".cc", ".cpp", ".mk", ".xml",
+    59	    ".md", ".defconfig", ".cfg"
+    60	}
+    61	MAX_TEXT = 8 * 1024 * 1024
+    62	
+    63	groups = {
+    64	    "state": {
+    65	        "watchdog": ["watchdog", "wdt"],
+    66	        "thermal": ["thermal", "cooling", "trip-point", "throttle"],
+    67	        "Trusty": ["trusty", "trusty-ipc"],
+    68	        "TIPC": ["tipc", "trusty-ipc"],
+    69	        "Keymaster": ["keymaster", "km4"],
+    70	        "Secretkeeper": ["secretkeeper", "secret-keeper"],
+    71	        "GSA_GSC": ["gsa", "gsc", "google-security"],
+    72	        "boot_state": ["boot-state", "bootmode", "boot-mode", "chosen",
+    73	                       "androidboot", "bootargs", "verifiedboot"]
+    74	    },
+    75	    "control": {
+    76	        "clocks": ["clock", "clocks", "assigned-clocks", "clock-names"],
+    77	        "PLL": ["pll", "pll-clock"],
+    78	        "regulators": ["regulator", "regulators", "supply"],
+    79	        "DVFS": ["dvfs", "opp-table", "operating-points", "devfreq"],
+    80	        "reset": ["reset", "resets", "reset-gpios"],
+    81	        "GPIO": ["gpio", "gpios", "gpio-hog"]
+    82	    },
+    83	    "resource": {
+    84	        "reserved_memory": ["reserved-memory", "memory-region", "no-map"],
+    85	        "DMA": ["dma", "dma-ranges", "dma-coherent", "iommus"],
+    86	        "IOMMU": ["iommu", "iommus", "iommu-map", "iommu-group"]
+    87	    }
+    88	}
+    89	
+    90	driver_terms = {
+    91	    "watchdog": ["watchdog", "wdt"],
+    92	    "thermal": ["thermal", "cooling", "trip-point"],
+    93	    "Trusty": ["trusty", "trusty-ipc"],
+    94	    "TIPC": ["tipc"],
+    95	    "Keymaster": ["keymaster"],
+    96	    "Secretkeeper": ["secretkeeper", "secret-keeper"],
+    97	    "GSA_GSC": ["gsa", "gsc"],
+    98	    "boot_state": ["bootargs", "chosen", "verifiedboot", "boot-mode"],
+    99	    "clocks": ["clock", "clk"],
+   100	    "PLL": ["pll"],
+   101	    "regulators": ["regulator"],
+   102	    "DVFS": ["dvfs", "devfreq", "opp-table"],
+   103	    "reset": ["reset-controller", "reset"],
+   104	    "GPIO": ["gpio"],
+   105	    "reserved_memory": ["reserved-memory", "memory-region"],
+   106	    "DMA": ["dma", "dmaengine"],
+   107	    "IOMMU": ["iommu", "io-pgtable"]
+   108	}
+   109	
+   110	def read_text(path):
+   111	    try:
+   112	        if path.stat().st_size > MAX_TEXT:
+   113	            return None
+   114	        return path.read_text(errors="replace")
+   115	    except (OSError, UnicodeError):
+   116	        return None
+   117	
+   118	def sha256(path):
+   119	    h = hashlib.sha256()
+   120	    try:
+   121	        with path.open("rb") as f:
+   122	            for chunk in iter(lambda: f.read(1024 * 1024), b""):
+   123	                h.update(chunk)
+   124	        return h.hexdigest()
+   125	    except OSError:
+   126	        return None
+   127	
+   128	def files_under(root):
+   129	    result = []
+   130	    for base, dirs, names in os.walk(root, followlinks=False):
+   131	        dirs[:] = [d for d in dirs if not (Path(base) / d).is_symlink()]
+   132	        for name in names:
+   133	            p = Path(base) / name
+   134	            if p.is_file() and not p.is_symlink():
+   135	                result.append(p)
+   136	    return sorted(result)
+   137	
+   138	source_files = files_under(src)
+   139	inventory = []
+   140	source_text = []
+   141	
+   142	for p in source_files:
+   143	    rel = str(p.relative_to(src))
+   144	    size = p.stat().st_size
+   145	    inventory.append({
+   146	        "path": rel,
+   147	        "size_bytes": size,
+   148	        "sha256": sha256(p)
+   149	    })
+   150	    if p.suffix.lower() in TEXT_EXTS or p.name in ("Makefile", "Kconfig"):
+   151	        data = read_text(p)
+   152	        if data is not None:
+   153	            source_text.append((rel, data))
+   154	
+   155	(out / "input_manifest.json").write_text(
+   156	    json.dumps(inventory, indent=2) + "\n"
+   157	)
+   158	
+   159	# Stage 1: parse state variables and source evidence.
+   160	state_map = {}
+   161	for category, items in groups.items():
+   162	    state_map[category] = {}
+   163	    for label, terms in items.items():
+   164	        hits = []
+   165	        for rel, data in source_text:
+   166	            for n, line in enumerate(data.splitlines(), 1):
+   167	                low = line.lower()
+   168	                if any(t.lower() in low for t in terms):
+   169	                    hits.append({
+   170	                        "file": rel,
+   171	                        "line": n,
+   172	                        "text": line.strip()[:500]
+   173	                    })
+   174	                    if len(hits) >= 300:
+   175	                        break
+   176	            if len(hits) >= 300:
+   177	                break
+   178	        state_map[category][label] = {
+   179	            "detected": bool(hits),
+   180	            "evidence_count_capped": len(hits),
+   181	            "evidence": hits
+   182	        }
+   183	
+   184	(out / "lwiz_state_map.json").write_text(
+   185	    json.dumps(state_map, indent=2) + "\n"
+   186	)
+   187	
+   188	# Extract DT-compatible strings and resource references.
+   189	dt_properties = defaultdict(list)
+   190	compatible_records = []
+   191	phandle_properties = {
+   192	    "clocks", "assigned-clocks", "resets", "power-domains",
+   193	    "iommus", "memory-region", "mboxes", "interrupt-parent",
+   194	    "phys", "dmas", "pwms", "gpio", "gpios"
+   195	}
+   196	
+   197	for rel, data in source_text:
+   198	    for n, line in enumerate(data.splitlines(), 1):
+   199	        m = re.search(r'compatible\s*=\s*"([^"]+)"', line)
+   200	        if m:
+   201	            compatible_records.append({
+   202	                "file": rel, "line": n, "compatible": m.group(1)
+   203	            })
+   204	        prop = re.match(r"\s*([a-zA-Z0-9,_-]+)\s*=", line)
+   205	        if prop and prop.group(1) in phandle_properties:
+   206	            dt_properties[prop.group(1)].append({
+   207	                "file": rel, "line": n, "text": line.strip()[:500]
+   208	            })
+   209	
+   210	(out / "dt_compatible_inventory.json").write_text(
+   211	    json.dumps(compatible_records, indent=2) + "\n"
+   212	)
+   213	(out / "dt_resource_properties.json").write_text(
+   214	    json.dumps(dict(dt_properties), indent=2) + "\n"
+   215	)
+   216	
+   217	# Stage 2: create a dependency/evidence graph.
+   218	# Edges based on co-occurrence are explicitly marked inferred.
+   219	graph = {"nodes": [], "edges": []}
+   220	node_ids = set()
+   221	
+   222	def add_node(node_id, label, kind, evidence=None):
+   223	    if node_id not in node_ids:
+   224	        node_ids.add(node_id)
+   225	        graph["nodes"].append({
+   226	            "id": node_id, "label": label, "kind": kind,
+   227	            "evidence": evidence or []
+   228	        })
+   229	
+   230	def add_edge(a, b, relation, confidence, evidence):
+   231	    graph["edges"].append({
+   232	        "from": a, "to": b, "relation": relation,
+   233	        "confidence": confidence, "evidence": evidence
+   234	    })
+   235	
+   236	for category, items in state_map.items():
+   237	    for label, record in items.items():
+   238	        sid = f"{category}.{label}"
+   239	        add_node(sid, label, category, record["evidence"][:5])
+   240	
+   241	for prop, records in dt_properties.items():
+   242	    rid = f"resource_property.{prop}"
+   243	    add_node(rid, prop, "device-tree-resource", records[:5])
+   244	
+   245	    # The property is evidence that a resource relationship is declared,
+   246	    # but the actual phandle target must be resolved in the DTS.
+   247	    related = {
+   248	        "clocks": ["control.clocks", "control.PLL"],
+   249	        "assigned-clocks": ["control.clocks", "control.PLL"],
+   250	        "resets": ["control.reset"],
+   251	        "power-domains": ["control.DVFS"],
+   252	        "iommus": ["resource.IOMMU", "resource.DMA"],
+   253	        "memory-region": ["resource.reserved_memory"],
+   254	        "dmas": ["resource.DMA"],
+   255	        "mboxes": ["state.GSA_GSC", "state.Trusty"],
+   256	        "gpios": ["control.GPIO"],
+   257	        "gpio": ["control.GPIO"]
+   258	    }.get(prop, [])
+   259	    for target in related:
+   260	        add_node(target, target.split(".")[-1], "state-or-resource")
+   261	        add_edge(rid, target, "DT property category association",
+   262	                 "inferred", records[:3])
+   263	
+   264	# Stage 3: match Linux kernel drivers and source symbols.
+   265	kernel_files = []
+   266	if kernel.is_dir():
+   267	    for p in files_under(kernel):
+   268	        if p.suffix.lower() in {".c", ".h", ".dts", ".dtsi", ".yaml", ".yml"} \
+   269	                or p.name in ("Kconfig", "Makefile"):
+   270	            kernel_files.append(p)
+   271	
+   272	driver_matches = {}
+   273	for domain, terms in driver_terms.items():
+   274	    matches = []
+   275	    for p in kernel_files:
+   276	        data = read_text(p)
+   277	        if data is None:
+   278	            continue
+   279	        lines = data.splitlines()
+   280	        found = []
+   281	        for n, line in enumerate(lines, 1):
+   282	            if any(t.lower() in line.lower() for t in terms):
+   283	                found.append({"line": n, "text": line.strip()[:400]})
+   284	                if len(found) >= 12:
+   285	                    break
+   286	        if found:
+   287	            matches.append({
+   288	                "path": str(p.relative_to(kernel)),
+   289	                "matching_lines": found
+   290	            })
+   291	    driver_matches[domain] = matches
+   292	
+   293	    sid = f"driver_domain.{domain}"
+   294	    add_node(sid, domain, "kernel-driver-match")
+   295	    state_ref = None
+   296	    for category in ("state", "control", "resource"):
+   297	        if domain in state_map.get(category, {}):
+   298	            state_ref = f"{category}.{domain}"
+   299	            break
+   300	    if state_ref:
+   301	        add_edge(state_ref, sid, "keyword/source match",
+   302	                 "candidate-only", [
+   303	                     {"kernel_matches": len(matches)}
+   304	                 ])
+   305	
+   306	(out / "lwiz_driver_matches.json").write_text(
+   307	    json.dumps(driver_matches, indent=2) + "\n"
+   308	)
+   309	
+   310	# Stage 4: extract Kconfig symbols from matching Kconfig blocks.
+   311	kconfig_files = [p for p in kernel_files if p.name == "Kconfig"]
+   312	candidate_symbols = {}
+   313	for p in kconfig_files:
+   314	    data = read_text(p)
+   315	    if data is None:
+   316	        continue
+   317	    lines = data.splitlines()
+   318	    current = None
+   319	    block = []
+   320	    blocks = []
+   321	
+   322	    for line in lines + ["config __LWIZ_END_SENTINEL"]:
+   323	        m = re.match(r"^\s*(?:menuconfig|config)\s+([A-Z0-9_]+)", line)
+   324	        if m:
+   325	            if current:
+   326	                blocks.append((current, block))
+   327	            current = m.group(1)
+   328	            block = [line]
+   329	        elif current:
+   330	            block.append(line)
+   331	    for symbol, content in blocks:
+   332	        joined = "\n".join(content).lower()
+   333	        matching_domains = []
+   334	        for domain, terms in driver_terms.items():
+   335	            if any(t.lower() in joined for t in terms):
+   336	                matching_domains.append(domain)
+   337	        if matching_domains:
+   338	            candidate_symbols[symbol] = {
+   339	                "kconfig_file": str(p.relative_to(kernel)),
+   340	                "domains": sorted(set(matching_domains)),
+   341	                "evidence": "Kconfig block contains subsystem keyword",
+   342	                "activation": "REVIEW REQUIRED; not automatically enabled"
+   343	            }
+   344	
+   345	(out / "lwiz_config_requirements.json").write_text(
+   346	    json.dumps(candidate_symbols, indent=2) + "\n"
+   347	)
+   348	
+   349	with (out / "lwiz_config_requirements.txt").open("w") as f:
+   350	    f.write("# LWIZ candidate CONFIG requirements\n")
+   351	    f.write("# Review dependencies, architecture and device-tree bindings.\n")
+   352	    f.write("# No symbols are enabled automatically by this audit.\n\n")
+   353	    for sym, info in sorted(candidate_symbols.items()):
+   354	        f.write(f"# CONFIG_{sym} — review candidate\n")
+   355	        f.write(f"# Kconfig: {info['kconfig_file']}\n")
+   356	        f.write(f"# Domains: {', '.join(info['domains'])}\n\n")
+   357	
+   358	# Stage 5: construct a VM hardware model from observed declarations.
+   359	vm_model = {
+   360	    "model": "LWIZ candidate hardware model",
+   361	    "source_root": str(src),
+   362	    "kernel_root": str(kernel),
+   363	    "compatible_strings": compatible_records,
+   364	    "resource_properties": dict(dt_properties),
+   365	    "state_domains": state_map,
+   366	    "limitations": [
+   367	        "A declared DT property does not prove the referenced hardware works.",
+   368	        "Phandle targets and address ranges require full DTS/DTB resolution.",
+   369	        "Firmware execution and secure-world policy are not inferred from names.",
+   370	        "A kernel driver match does not prove runtime binding or successful boot."
+   371	    ]
+   372	}
+   373	(out / "lwiz_vm_hardware_model.json").write_text(
+   374	    json.dumps(vm_model, indent=2) + "\n"
+   375	)
+   376	
+   377	# Stage 6: produce a candidate augmented config without modifying .config.
+   378	config_candidates = [
+   379	    kernel / ".config",
+   380	    kernel / "out" / ".config"
+   381	]
+   382	base_config = next((p for p in config_candidates if p.is_file()), None)
+   383	
+   384	candidate_path = out / "lwiz_kernel.config"
+   385	with candidate_path.open("w") as f:
+   386	    f.write("# LWIZ AUGMENTED KERNEL CONFIGURATION CANDIDATE\n")
+   387	    f.write("# Generated from source keyword/Kconfig correlation.\n")
+   388	    f.write("# Not a validated defconfig. Review before use.\n")
+   389	    f.write("# Active kernel .config was not modified.\n\n")
+   390	
+   391	    if base_config:
+   392	        f.write(f"# Base config copied from: {base_config}\n")
+   393	        try:
+   394	            f.write(base_config.read_text(errors="replace"))
+   395	            f.write("\n")
+   396	        except OSError as e:
+   397	            f.write(f"# Could not read base config: {e}\n")
+   398	    else:
+   399	        f.write("# No existing kernel .config found at inspected locations.\n")
+   400	
+   401	    f.write("\n# ---- LWIZ CONFIG REVIEW CANDIDATES ----\n")
+   402	    for sym, info in sorted(candidate_symbols.items()):
+   403	        f.write(f"# CONFIG_{sym}: candidate only; inspect dependencies\n")
+   404	
+   405	(out / "lwiz_dependency_graph.json").write_text(
+   406	    json.dumps(graph, indent=2) + "\n"
+   407	)
+   408	
+   409	# DOT rendering for graph viewers.
+   410	with (out / "lwiz_dependency_graph.dot").open("w") as f:
+   411	    f.write("digraph LWIZ {\n  rankdir=LR;\n")
+   412	    for node in graph["nodes"]:
+   413	        label = node["label"].replace('"', '\\"')
+   414	        f.write(f'  "{node["id"]}" [label="{label}"];\n')
+   415	    for edge in graph["edges"]:
+   416	        a = edge["from"].replace('"', '\\"')
+   417	        b = edge["to"].replace('"', '\\"')
+   418	        label = edge["relation"].replace('"', '\\"')
+   419	        f.write(f'  "{a}" -> "{b}" [label="{label}"];\n')
+   420	    f.write("}\n")
+   421	
+   422	summary = {
+   423	    "source_files": len(source_files),
+   424	    "text_files_parsed": len(source_text),
+   425	    "kernel_source_files_scanned": len(kernel_files),
+   426	    "compatible_strings": len(compatible_records),
+   427	    "dt_resource_property_occurrences": sum(map(len, dt_properties.values())),
+   428	    "driver_domains_with_matches": sum(bool(v) for v in driver_matches.values()),
+   429	    "driver_match_files_total": sum(len(v) for v in driver_matches.values()),
+   430	    "kconfig_candidate_symbols": len(candidate_symbols),
+   431	    "dependency_graph_nodes": len(graph["nodes"]),
+   432	    "dependency_graph_edges": len(graph["edges"]),
+   433	    "base_config_found": str(base_config) if base_config else None
+   434	}
+   435	(out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+   436	
+   437	print("\n===== LWIZ PIPELINE SUMMARY =====")
+   438	for k, v in summary.items():
+   439	    print(f"{k}: {v}")
+   440	print("\n===== GENERATED ARTIFACTS =====")
+   441	for p in sorted(out.iterdir()):
+   442	    if p.is_file():
+   443	        print(f"{p.name:40s} {p.stat().st_size:>12,} bytes")
+   444	PY
+   445	
+   446	echo
+   447	echo "============================================================"
+   448	echo "LWIZ INVENTORY COMPLETE"
+   449	echo "Output: $OUT"
+   450	echo "Log:    $LOG"
+   451	echo "============================================================"
+   452	echo
+   453	echo "This is a candidate analysis, not a validated boot configuration."
+   454	echo "No source files or active kernel configuration were modified."
+
+--- END /home/builder/lwiz-device-tree-pipeline.sh ---
+
+
+========== 3. RELEVANT SCRIPT LOG ==========
+Log not found: /home/builder/lwiz-device-tree-pipeline-d.sh.log
+
+
+========== 4. SHELL HISTORY FILE INVENTORY ==========
+/home/builder/pmos-build-run/build46-kernel-initramfs-contract-20261021-114543/kernel-build-history.txt	builder:builder	11713 bytes	mtime=2026-10-21 11:46:13.0368410950
+/home/builder/pmos-build-run/build88-targeted-source-recovery-20261025-003924/history-evidence.txt	builder:builder	174 bytes	mtime=2026-10-25 00:42:49.8538946420
+/home/builder/pmos-build-run/build89-hash-transaction-audit-20261029-120344/hash-history.patch	builder:builder	18910 bytes	mtime=2026-10-29 12:03:45.0141437660
+/home/builder/pmos-build-run/build89-hash-transaction-audit-20261029-120344/relevant-history.txt	builder:builder	255 bytes	mtime=2026-10-29 12:03:44.9822629660
+/home/builder/logs/audit-v7-addition-git-history-20261201-085741.log	builder:builder	13715 bytes	mtime=2026-12-01 09:02:49.7539599010
+/home/builder/logs/audit-v7-nested-plan-history-20261201-090558.log	builder:builder	42659 bytes	mtime=2026-12-01 09:09:18.5259608500
+/home/builder/.python_history	builder:builder	3321 bytes	mtime=2026-10-29 13:27:25.0243391130
+/home/builder/aosp-husky/husky-source-audit-20261009-022843/manifest-history-subjects.txt	builder:builder	831 bytes	mtime=2026-10-09 02:43:01.7663152170
+/home/builder/aosp-husky/husky-source-provenance-20261008-081431/manifest-history-husky.txt	builder:builder	524 bytes	mtime=2026-10-08 08:37:08.2671918110
+/home/builder/audit-grapheneos-husky-gki61176-history-v5.sh	builder:builder	10383 bytes	mtime=2026-09-23 10:14:55.2075809100
+/home/builder/audit-v7-nested-plan-history.sh	builder:builder	4018 bytes	mtime=2026-12-01 09:05:56.7059580540
+/home/builder/audit-grapheneos-husky-gki61176-history-v5-live.txt	builder:builder	8648 bytes	mtime=2026-09-23 10:15:08.0635809060
+/home/builder/husky-android-repo-source-audit-20261109-091937/git-history.txt	builder:builder	0 bytes	mtime=2026-11-09 09:19:37.8087396300
+/home/builder/zuma-re/reports/lwiz-pipeline-history-audit-20261204-064438.txt	builder:builder	85532 bytes	mtime=2026-12-04 06:46:48.4210705770
+/home/builder/zuma-re/audit-lwiz-pipeline-history.sh	builder:builder	5036 bytes	mtime=2026-12-04 06:44:37.2650667730
+/home/builder/audit-v7-addition-git-history.sh	builder:builder	4944 bytes	mtime=2026-12-01 08:57:41.1139596650
+/home/builder/audit-grapheneos-husky-gki61176-history-v4-live.txt	builder:builder	8764 bytes	mtime=2026-09-23 10:13:57.2515807360
+/home/builder/audit-grapheneos-husky-gki61176-history-v4.sh	builder:builder	14263 bytes	mtime=2026-09-23 10:13:41.7355806580
+/home/builder/.bash_history	builder:builder	63255 bytes	mtime=2026-12-04 05:18:11.7570693520
+
+
+========== 5. SHELL HISTORY MATCHES ==========
+
+HISTORY FILE: '/home/builder/.bash_history'
+  TOKEN b'find ': 9 occurrence(s)
+  TOKEN b' -o ': 6 occurrence(s)
+  TOKEN b' -print': 5 occurrence(s)
+  LINE 23: b'    raise SystemExit("Could not find original disassembly command block")'
+  LINE 54: b'if [[ ! -s "$DIS" ]]; then     echo "Disassembly file not found: $DIS";     echo "Locate it with: find \\"$OUT\\" -maxdepth 2 -type f"; else     echo "=== LDFW ERROR-STRING REFERENCES ===";     grep -nEi \'0x866|0x0*866|0xcb4|0x0*cb4\' "$DIS" || true;      echo;     echo "=== CONTEXT AROUND MATCHES ===";     while IFS=: read -r line rest; do         [[ "$line" =~ ^[0-9]+$ ]] || continue;         start=$((line > 35 ? line - 35 : 1));         end=$((line + 35));         sed -n "${start},${end}p" "$DIS";         echo "-----";     done < <(grep -nEi \'0x866|0x0*866|0xcb4|0x0*cb4\' "$DIS" || true); fi'
+  LINE 323: b'DIS="$(find "$ROOT" -type f -name secure_camera.dis -printf \'%T@ %p\\n\' \\'
+  LINE 325: b'ELF="$(find "$ROOT" -type f -name secure_camera.elf -printf \'%T@ %p\\n\' \\'
+  LINE 858: b'        find "$NATIVE_FW" -type f \\'
+  LINE 859: b"            \\( -iname '*tzsw*' -o -iname '*ldfw*' -o -iname '*camera*' \\"
+  LINE 860: b"               -o -iname '*trusty*' -o -iname '*gsa*' -o -iname '*zuma*' \\"
+  LINE 861: b"               -o -iname '*husky*' \\) \\"
+  LINE 862: b"            -printf '%p\\t%s bytes\\n' 2>/dev/null | head -n 250"
+  LINE 1636: b'find "$REPO" -maxdepth 3 -type f     ! -path \'*/.venv/*\'     ! -path \'*/vendor/wheels/*\'     -printf \'%P\\n\' | sort'
+  LINE 1680: b'    raise SystemExit("ERROR: Could not find environment() in cli.py")'
+  LINE 1684: b'    raise SystemExit("ERROR: Could not find main() after environment()")'
+  LINE 1818: b"    find . -maxdepth 1 -type f -name '*.whl' -print0 |"
+Traceback (most recent call last):
+  File "<stdin>", line 19, in <module>
+  File "<frozen os>", line 383, in walk
+KeyboardInterrupt

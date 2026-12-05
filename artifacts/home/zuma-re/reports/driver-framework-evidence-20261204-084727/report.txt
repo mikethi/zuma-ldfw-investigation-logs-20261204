@@ -1,0 +1,31 @@
+DRIVER FRAMEWORK EVIDENCE AUDIT
+Generated: 2026-12-04T08:47:35-05:00
+Mode: READ ONLY
+
+Inputs:
+  Firmware root: /mnt/c/husky_native_runtime/husky_native_runtime/firmware
+  Kernel source: /home/builder/omamobile-kernel/linux
+  Secure Camera xref: /home/builder/ldfw-secure-camera-xref
+
+Evidence files:
+  Metadata: /home/builder/zuma-re/reports/driver-framework-evidence-20261204-084727/input-metadata.txt
+  AoC strings: /home/builder/zuma-re/reports/driver-framework-evidence-20261204-084727/firmware-evidence.txt
+  LDFW/Trusty matches: /home/builder/zuma-re/reports/driver-framework-evidence-20261204-084727/ldfw-trusty-evidence.txt
+  Kernel source matches: /home/builder/zuma-re/reports/driver-framework-evidence-20261204-084727/kernel-source-matches.txt
+  Device tree matches: /home/builder/zuma-re/reports/driver-framework-evidence-20261204-084727/device-tree-matches.txt
+  Framework map: /home/builder/zuma-re/reports/driver-framework-evidence-20261204-084727/framework-map.txt
+
+Interpretation:
+  AoC USF strings are evidence of a firmware-side DMA/shared-memory
+  service interface. They do not establish an LDFW call path.
+  Kernel matches identify candidate framework implementations only.
+  Device-tree matches identify declarations, not runtime transitions.
+  LDFW syscall numbers and table entries remain unresolved until
+  matched to the Trusty dispatcher and data-flow implementation.
+
+Next decisive evidence:
+  1. Match USF DMA handles to host-side AoC driver operations.
+  2. Resolve the Trusty syscall dispatcher and syscall argument ABI.
+  3. Trace the LDFW buffer/window values into actual send/receive calls.
+  4. Match sleep pinctrl transitions to the relevant device and PM path.
+  5. Find explicit inactive-slot write, verification and activation code.

@@ -1,0 +1,209 @@
+Generated: 2026-12-04T08:47:27-05:00
+
+Kernel repository:
+## omamobile...mikethi/omamobile [ahead 1, behind 1]
+ M Documentation/ABI/README
+ M Documentation/admin-guide/README.rst
+ M Documentation/dev-tools/lkmm/docs/explanation.rst
+ M Documentation/dev-tools/lkmm/docs/readme.rst
+ M Documentation/dev-tools/lkmm/readme.rst
+ M Documentation/devicetree/bindings/iio/chemical/plantower,pms7003.yaml
+ M Documentation/gpu/intel-display/plane.rst
+ M Documentation/litmus-tests/README
+ M Documentation/translations/it_IT/admin-guide/README.rst
+ M Documentation/translations/zh_CN/admin-guide/README.rst
+ M Documentation/translations/zh_TW/admin-guide/README.rst
+ M Documentation/userspace-api/media/v4l/pixfmt-v4l2-mplane.rst
+ M Documentation/userspace-api/media/v4l/pixfmt-yuv-planar.rst
+ M Documentation/userspace-api/media/v4l/planar-apis.rst
+ M Documentation/virt/kvm/devices/README
+ M README
+ M arch/m68k/fpsp040/README
+ M arch/m68k/hp300/README.hp300
+ M arch/m68k/ifpsp060/README
+ M arch/m68k/ifpsp060/src/README-SRC
+ M arch/m68k/q40/README
+ M arch/parisc/math-emu/README
+ M arch/powerpc/boot/README
+ M arch/powerpc/boot/planetcore.c
+ M arch/powerpc/boot/planetcore.h
+ M drivers/bcma/README
+ M drivers/block/rnbd/README
+ M drivers/comedi/drivers/ni_routing/README
+ M drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.c
+ M drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_plane.h
+ M drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_plane_test.c
+ M drivers/gpu/drm/amd/display/dc/dc_plane.h
+ M drivers/gpu/drm/amd/display/dc/dc_plane_priv.h
+ M drivers/gpu/drm/amd/display/dc/dml2_0/README.md
+ M drivers/gpu/drm/arm/display/komeda/komeda_plane.c
+ M drivers/gpu/drm/arm/malidp_planes.c
+ M drivers/gpu/drm/armada/armada_plane.c
+ M drivers/gpu/drm/armada/armada_plane.h
+ M drivers/gpu/drm/atmel-hlcdc/atmel_hlcdc_plane.c
+ M drivers/gpu/drm/drm_plane.c
+ M drivers/gpu/drm/drm_plane_helper.c
+ M drivers/gpu/drm/exynos/exynos_drm_plane.c
+ M drivers/gpu/drm/exynos/exynos_drm_plane.h
+ M drivers/gpu/drm/fsl-dcu/fsl_dcu_drm_plane.c
+ M drivers/gpu/drm/fsl-dcu/fsl_dcu_drm_plane.h
+ M drivers/gpu/drm/i915/display/i9xx_plane.c
+ M drivers/gpu/drm/i915/display/i9xx_plane.h
+ M drivers/gpu/drm/i915/display/i9xx_plane_regs.h
+ M drivers/gpu/drm/i915/display/intel_initial_plane.c
+ M drivers/gpu/drm/i915/display/intel_initial_plane.h
+ M drivers/gpu/drm/i915/display/intel_plane.c
+ M drivers/gpu/drm/i915/display/intel_plane.h
+ M drivers/gpu/drm/i915/display/skl_universal_plane.c
+ M drivers/gpu/drm/i915/display/skl_universal_plane.h
+ M drivers/gpu/drm/i915/display/skl_universal_plane_regs.h
+ M drivers/gpu/drm/i915/gt/shaders/README
+ M drivers/gpu/drm/i915/i915_initial_plane.c
+ M drivers/gpu/drm/i915/i915_initial_plane.h
+ M drivers/gpu/drm/imx/dc/dc-plane.c
+ M drivers/gpu/drm/imx/dcss/dcss-plane.c
+ M drivers/gpu/drm/imx/ipuv3/ipuv3-plane.c
+ M drivers/gpu/drm/imx/ipuv3/ipuv3-plane.h
+ M drivers/gpu/drm/kmb/kmb_plane.c
+ M drivers/gpu/drm/kmb/kmb_plane.h
+ M drivers/gpu/drm/loongson/lsdc_plane.c
+ M drivers/gpu/drm/mediatek/mtk_plane.c
+ M drivers/gpu/drm/mediatek/mtk_plane.h
+ M drivers/gpu/drm/meson/meson_plane.c
+ M drivers/gpu/drm/meson/meson_plane.h
+ M drivers/gpu/drm/msm/disp/dpu1/dpu_plane.c
+ M drivers/gpu/drm/msm/disp/dpu1/dpu_plane.h
+ M drivers/gpu/drm/msm/disp/mdp4/mdp4_plane.c
+ M drivers/gpu/drm/msm/disp/mdp5/mdp5_plane.c
+ M drivers/gpu/drm/omapdrm/omap_plane.c
+ M drivers/gpu/drm/omapdrm/omap_plane.h
+ M drivers/gpu/drm/renesas/rcar-du/rcar_du_plane.c
+ M drivers/gpu/drm/renesas/rcar-du/rcar_du_plane.h
+ M drivers/gpu/drm/renesas/shmobile/shmob_drm_plane.c
+ M drivers/gpu/drm/renesas/shmobile/shmob_drm_plane.h
+ M drivers/gpu/drm/sti/sti_plane.c
+ M drivers/gpu/drm/sti/sti_plane.h
+ M drivers/gpu/drm/tegra/plane.c
+ M drivers/gpu/drm/tegra/plane.h
+ M drivers/gpu/drm/tests/drm_plane_helper_test.c
+ M drivers/gpu/drm/tidss/tidss_plane.c
+ M drivers/gpu/drm/tidss/tidss_plane.h
+ M drivers/gpu/drm/tilcdc/tilcdc_plane.c
+ M drivers/gpu/drm/vc4/tests/vc4_mock_plane.c
+ M drivers/gpu/drm/vc4/vc4_plane.c
+ M drivers/gpu/drm/verisilicon/vs_cursor_plane.c
+ M drivers/gpu/drm/verisilicon/vs_cursor_plane_regs.h
+ M drivers/gpu/drm/verisilicon/vs_plane.c
+ M drivers/gpu/drm/verisilicon/vs_plane.h
+ M drivers/gpu/drm/verisilicon/vs_primary_plane.c
+ M drivers/gpu/drm/verisilicon/vs_primary_plane_regs.h
+ M drivers/gpu/drm/virtio/virtgpu_plane.c
+ M drivers/gpu/drm/vkms/vkms_plane.c
+ M drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.c
+ M drivers/gpu/drm/vmwgfx/vmwgfx_cursor_plane.h
+ M drivers/gpu/drm/xe/display/xe_initial_plane.c
+ M drivers/gpu/drm/xe/display/xe_initial_plane.h
+ M drivers/hid/bpf/progs/README
+ M drivers/hid/hid-plantronics.c
+ M drivers/infiniband/ulp/rtrs/README
+ M drivers/net/ethernet/amd/hplance.c
+ M drivers/net/ethernet/amd/hplance.h
+ M drivers/net/wireless/marvell/libertas/README
+ M drivers/net/wireless/marvell/mwifiex/README
+ M drivers/parisc/README.dino
+ M drivers/staging/axis-fifo/README
+ M drivers/staging/fbtft/README
+ M drivers/staging/media/atomisp/pci/isp/kernels/qplane/qplane_2/ia_css_qplane.host.c
+ M drivers/staging/media/atomisp/pci/isp/kernels/qplane/qplane_2/ia_css_qplane.host.h
+ M drivers/staging/media/atomisp/pci/isp/kernels/qplane/qplane_2/ia_css_qplane_param.h
+ M drivers/staging/media/atomisp/pci/isp/kernels/qplane/qplane_2/ia_css_qplane_types.h
+ M drivers/staging/nvec/README
+ M drivers/staging/sm750fb/readme
+ M drivers/video/fbdev/atafb_iplan2p2.c
+ M drivers/video/fbdev/atafb_iplan2p4.c
+ M drivers/video/fbdev/atafb_iplan2p8.c
+ M drivers/video/fbdev/c2p_iplan2.c
+ M drivers/video/fbdev/c2p_planar.c
+ M fs/cramfs/README
+ M fs/jffs2/README.Locking
+ M fs/unicode/README.utf8data
+ M include/drm/drm_plane.h
+ M include/drm/drm_plane_helper.h
+ M kernel/bpf/preload/iterators/README
+ M rust/pin-init/README.md
+ M rust/proc-macro2/README.md
+ M rust/quote/README.md
+ M rust/syn/README.md
+ M rust/zerocopy-derive/README.md
+ M rust/zerocopy/README.md
+ M samples/bpf/README.rst
+ M samples/pktgen/README.rst
+ M samples/vfio-mdev/README.rst
+ M scripts/ksymoops/README
+ M scripts/selinux/README
+ M tools/arch/x86/dell-uart-backlight-emulator/README
+ M tools/include/uapi/README
+ M tools/memory-model/Documentation/README
+ M tools/memory-model/Documentation/explanation.txt
+ M tools/memory-model/README
+ M tools/memory-model/litmus-tests/README
+ M tools/memory-model/scripts/README
+ M tools/net/sunrpc/xdrgen/README
+ M tools/perf/pmu-events/README
+ M tools/perf/scripts/perl/Perf-Trace-Util/README
+ M tools/perf/tests/config-fragments/README
+ M tools/perf/tests/shell/attr/README
+ M tools/power/cpupower/README
+ M tools/power/cpupower/bench/README-BENCH
+ M tools/power/cpupower/bindings/python/README
+ M tools/power/pm-graph/README
+ M tools/sched_ext/README.md
+ M tools/testing/ktest/examples/README
+ M tools/testing/kunit/test_data/test_is_test_passed-missing_plan.log
+ M tools/testing/kunit/test_data/test_is_test_passed-no_tests_no_plan.log
+ M tools/testing/memblock/README
+ M tools/testing/selftests/arm64/README
+ M tools/testing/selftests/arm64/fp/README
+ M tools/testing/selftests/arm64/signal/README
+ M tools/testing/selftests/bpf/README.rst
+ M tools/testing/selftests/coredump/README.rst
+ M tools/testing/selftests/drivers/net/README.rst
+ M tools/testing/selftests/ftrace/README
+ M tools/testing/selftests/futex/README
+ M tools/testing/selftests/livepatch/README
+ M tools/testing/selftests/net/forwarding/README
+ M tools/testing/selftests/net/rds/README.txt
+ M tools/testing/selftests/powerpc/nx-gzip/README
+ M tools/testing/selftests/resctrl/README
+ M tools/testing/selftests/riscv/README
+ M tools/testing/selftests/tc-testing/README
+ M tools/testing/selftests/tc-testing/plugin-lib/README-PLUGINS
+ M tools/testing/selftests/zram/README
+ M tools/testing/vsock/README
+ M tools/thermal/tmon/README
+ M tools/tracing/rtla/README.txt
+ M tools/usb/usbip/README
+ M tools/verification/rv/README.txt
+ M tools/virtio/ringtest/README
+ M tools/virtio/virtio-trace/README
+?? linux-omarchy-mobile
+?? make_flashable_images.sh
+?? stage_and_validate_husky.sh
+HEAD=9450a2f14af3178b0ff65ff5e1117bf9696dea58
+SUBJECT=arm64: dts: exynos: google: zuma: Add a sleep pin state to the UFS node
+
+Input hashes:
+1d2ea12539f05c8b74faa8a06e1ecb67d5989167acbf3384a0746203458a4571  /mnt/c/husky_native_runtime/husky_native_runtime/firmware/aoc.bin
+SIZE=29076032 MTIME=2008-12-31 20:00:00.000000000 -0500 FILE=/mnt/c/husky_native_runtime/husky_native_runtime/firmware/aoc.bin
+cf20b553d4386c6878a46f12709ebcb97342e7603ad9fc3036283ae69f6843b0  /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+SIZE=43208 MTIME=2026-12-04 04:07:56.760361910 -0500 FILE=/home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+d213c5f85af257a6b7dbc3ff292158c1ac5b402581de96f5f3904090b5d2d124  /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+SIZE=196993 MTIME=2026-12-04 04:14:56.849069919 -0500 FILE=/home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+c70535995a46d688379f5ef9d506be53761c28382ffc4230508694b8e0009c68  /home/builder/ldfw-secure-camera-xref/smc-ipc-dispatch-audit-20261204T095921Z.txt
+SIZE=48105 MTIME=2026-12-04 04:59:23.725069118 -0500 FILE=/home/builder/ldfw-secure-camera-xref/smc-ipc-dispatch-audit-20261204T095921Z.txt
+5d1c727c7fed45fe5c6e01b5151c2befef0a2b344dace45ef96918125c1983cb  /home/builder/ldfw-secure-camera-xref/win32t-glue-audit-20261204T095040Z.txt
+SIZE=59231 MTIME=2026-12-04 04:50:40.653068943 -0500 FILE=/home/builder/ldfw-secure-camera-xref/win32t-glue-audit-20261204T095040Z.txt
+f8d3563c1568a324e9e49db9e6a64793820b15dd7c888e112db6ff70b07a3614  /home/builder/ldfw-secure-camera-xref/zuma-husky-source-compare-20261204T100140Z.txt
+SIZE=206748 MTIME=2026-12-04 05:09:45.689069421 -0500 FILE=/home/builder/ldfw-secure-camera-xref/zuma-husky-source-compare-20261204T100140Z.txt
+66527b5930904372b8a1686480e8a76584df44c37bf230702a363e646bffcfc3  /home/builder/zuma-re/reports/cross-firmware-window-dma-20261204-082445/matches.txt
+SIZE=143540 MTIME=2026-12-04 08:27:35.761071017 -0500 FILE=/home/builder/zuma-re/reports/cross-firmware-window-dma-20261204-082445/matches.txt

@@ -1,0 +1,493 @@
+HUSKY ST54L / WIRELESS SOURCE RELEVANCE AUDIT
+Generated: 2026-12-03T08:11:52-05:00
+Read-only: no build, commit, push, flash, or reboot
+
+=== 1. ST54L DRIVER IMPLEMENTATION ===
+// SPDX-License-Identifier: GPL-2.0-only
+/*
+ * Generic driver for NXP NCI NFC chips
+ *
+ * Copyright (C) 2014  NXP Semiconductors  All rights reserved.
+ *
+ * Authors: Clément Perrochaud <clement.perrochaud@nxp.com>
+ *
+ * Derived from PN544 device driver:
+ * Copyright (C) 2012  Intel Corporation. All rights reserved.
+ */
+
+#include <linux/delay.h>
+#include <linux/module.h>
+#include <linux/nfc.h>
+#include <linux/property.h>
+
+#include <net/nfc/nci_core.h>
+
+#include "nxp-nci.h"
+
+#define NXP_NCI_HDR_LEN	4
+
+#define NXP_NCI_NFC_PROTOCOLS (NFC_PROTO_JEWEL_MASK | \
+			       NFC_PROTO_MIFARE_MASK | \
+			       NFC_PROTO_FELICA_MASK | \
+			       NFC_PROTO_ISO14443_MASK | \
+			       NFC_PROTO_ISO14443_B_MASK | \
+			       NFC_PROTO_ISO15693_MASK | \
+			       NFC_PROTO_NFC_DEP_MASK)
+
+#define NXP_NCI_RF_PLL_UNLOCKED_NTF nci_opcode_pack(NCI_GID_RF_MGMT, 0x21)
+#define NXP_NCI_RF_TXLDO_ERROR_NTF nci_opcode_pack(NCI_GID_RF_MGMT, 0x23)
+
+static int nxp_nci_open(struct nci_dev *ndev)
+{
+	struct nxp_nci_info *info = nci_get_drvdata(ndev);
+	int r = 0;
+
+	mutex_lock(&info->info_lock);
+
+	if (info->mode != NXP_NCI_MODE_COLD) {
+		r = -EBUSY;
+		goto open_exit;
+	}
+
+	if (info->phy_ops->set_mode)
+		r = info->phy_ops->set_mode(info->phy_id, NXP_NCI_MODE_NCI);
+
+	info->mode = NXP_NCI_MODE_NCI;
+
+open_exit:
+	mutex_unlock(&info->info_lock);
+	return r;
+}
+
+static int nxp_nci_close(struct nci_dev *ndev)
+{
+	struct nxp_nci_info *info = nci_get_drvdata(ndev);
+	int r = 0;
+
+	mutex_lock(&info->info_lock);
+
+	if (info->phy_ops->set_mode)
+		r = info->phy_ops->set_mode(info->phy_id, NXP_NCI_MODE_COLD);
+
+	info->mode = NXP_NCI_MODE_COLD;
+
+	mutex_unlock(&info->info_lock);
+	return r;
+}
+
+static int nxp_nci_send(struct nci_dev *ndev, struct sk_buff *skb)
+{
+	struct nxp_nci_info *info = nci_get_drvdata(ndev);
+	int r;
+
+	if (!info->phy_ops->write) {
+		kfree_skb(skb);
+		return -EOPNOTSUPP;
+	}
+
+	if (info->mode != NXP_NCI_MODE_NCI) {
+		kfree_skb(skb);
+		return -EINVAL;
+	}
+
+	r = info->phy_ops->write(info->phy_id, skb);
+	if (r < 0) {
+		kfree_skb(skb);
+		return r;
+	}
+
+	consume_skb(skb);
+	return 0;
+}
+
+static int nxp_nci_rf_pll_unlocked_ntf(struct nci_dev *ndev,
+				       struct sk_buff *skb)
+{
+	nfc_err(&ndev->nfc_dev->dev,
+		"PLL didn't lock. Missing or unstable clock?\n");
+
+	return 0;
+}
+
+static int nxp_nci_rf_txldo_error_ntf(struct nci_dev *ndev,
+				      struct sk_buff *skb)
+{
+	nfc_err(&ndev->nfc_dev->dev,
+		"RF transmitter couldn't start. Bad power and/or configuration?\n");
+
+	return 0;
+}
+
+static const struct nci_driver_ops nxp_nci_core_ops[] = {
+	{
+		.opcode = NXP_NCI_RF_PLL_UNLOCKED_NTF,
+		.ntf = nxp_nci_rf_pll_unlocked_ntf,
+	},
+	{
+		.opcode = NXP_NCI_RF_TXLDO_ERROR_NTF,
+		.ntf = nxp_nci_rf_txldo_error_ntf,
+	},
+};
+
+#define ST54L_NCI_PROP_NFC_MODE_SET	0x02
+#define ST54L_NFC_MODE_SET		0x02
+
+/*
+ * PROP_NFC_MODE_SET_RSP: on success the request ends with the controller's
+ * CORE_RESET_NTF, which the NCI core completes (nci_core_reset_ntf_packet()),
+ * bounded by nci_prop_cmd()'s timeout; ST's HAL waits for that NTF too.
+ */
+static int nxp_nci_st54l_mode_rsp(struct nci_dev *ndev, struct sk_buff *skb)
+{
+	struct nxp_nci_info *info = nci_get_drvdata(ndev);
+	u8 status = skb->len ? skb->data[0] : NCI_STATUS_SYNTAX_ERROR;
+
+	if (!info->st54l)
+		return -ENOTSUPP;
+	if (status != NCI_STATUS_OK)
+		nci_req_complete(ndev, status);
+
+	return 0;
+}
+
+static const struct nci_driver_ops nxp_nci_prop_ops[] = {
+	{
+		.opcode = nci_opcode_pack(NCI_GID_PROPRIETARY,
+					  ST54L_NCI_PROP_NFC_MODE_SET),
+		.rsp = nxp_nci_st54l_mode_rsp,
+	},
+};
+
+/*
+ * The ST54L speaks the same plain NCI over I2C, but needs two things ST's
+ * HAL does after init. First its NFC mode turned on (PROP_NFC_MODE_SET, as
+ * the HAL's halWrapperDataCallback does), after which the controller resets
+ * (CORE_RESET_NTF) and is initialised again; without it, the controller
+ * stops answering on I2C about 2 s after init whenever no discovery runs.
+ * Then the configuration the HAL sends: its proprietary 0xa1 (0x1e), 0xa2
+ * (0x19) and 0x80 (0x01), and TOTAL_DURATION 500 ms; without that it polls
+ * and never reports a target.
+ */
+static int nxp_nci_post_setup(struct nci_dev *ndev)
+{
+	static const u8 st54l_mode_on[] = { ST54L_NFC_MODE_SET, 0x01 };
+	static const u8 init_v2[] = { 0x00, 0x00 };
+	static const u8 st54l_conf[] = {
+		0x04,			/* number of parameters */
+		0xa1, 0x01, 0x1e,
+		0xa2, 0x01, 0x19,
+		0x80, 0x01, 0x01,
+		0x00, 0x02, 0xf4, 0x01,	/* TOTAL_DURATION: 500 ms */
+	};
+	struct nxp_nci_info *info = nci_get_drvdata(ndev);
+	int r;
+
+	if (!info->st54l)
+		return 0;
+
+	r = nci_prop_cmd(ndev, ST54L_NCI_PROP_NFC_MODE_SET,
+			 sizeof(st54l_mode_on), st54l_mode_on);
+	if (r)
+		return r;
+	/*
+	 * The controller has reset (CORE_RESET_NTF) and is initialised again,
+	 * as NCI 2.0 (nci_core_init() sends the 1.x form, which it rejects).
+	 */
+	r = nci_core_cmd(ndev, NCI_OP_CORE_INIT_CMD, sizeof(init_v2), init_v2);
+	if (r)
+		return r;
+
+	return nci_core_cmd(ndev, NCI_OP_CORE_SET_CONFIG_CMD,
+			    sizeof(st54l_conf), st54l_conf);
+}
+
+static const struct nci_ops nxp_nci_ops = {
+	.open = nxp_nci_open,
+	.close = nxp_nci_close,
+	.send = nxp_nci_send,
+	.fw_download = nxp_nci_fw_download,
+	.post_setup = nxp_nci_post_setup,
+	.core_ops = nxp_nci_core_ops,
+	.n_core_ops = ARRAY_SIZE(nxp_nci_core_ops),
+	.prop_ops = nxp_nci_prop_ops,
+	.n_prop_ops = ARRAY_SIZE(nxp_nci_prop_ops),
+};
+
+int nxp_nci_probe(void *phy_id, struct device *pdev,
+		  const struct nxp_nci_phy_ops *phy_ops,
+		  unsigned int max_payload,
+		  struct nci_dev **ndev)
+{
+	struct nxp_nci_info *info;
+	int r;
+
+	info = devm_kzalloc(pdev, sizeof(struct nxp_nci_info), GFP_KERNEL);
+	if (!info)
+		return -ENOMEM;
+
+	info->phy_id = phy_id;
+	info->pdev = pdev;
+	info->phy_ops = phy_ops;
+	info->max_payload = max_payload;
+	info->st54l = device_is_compatible(pdev, "st,st54l");
+	INIT_WORK(&info->fw_info.work, nxp_nci_fw_work);
+	init_completion(&info->fw_info.cmd_completion);
+	mutex_init(&info->info_lock);
+
+	if (info->phy_ops->set_mode) {
+		r = info->phy_ops->set_mode(info->phy_id, NXP_NCI_MODE_COLD);
+		if (r < 0)
+			return r;
+	}
+
+	info->mode = NXP_NCI_MODE_COLD;
+
+	info->ndev = nci_allocate_device(&nxp_nci_ops, NXP_NCI_NFC_PROTOCOLS,
+					 NXP_NCI_HDR_LEN, 0);
+	if (!info->ndev)
+		return -ENOMEM;
+
+	nci_set_parent_dev(info->ndev, pdev);
+	nci_set_drvdata(info->ndev, info);
+	r = nci_register_device(info->ndev);
+	if (r < 0) {
+		nci_free_device(info->ndev);
+		return r;
+	}
+
+	*ndev = info->ndev;
+	return r;
+}
+EXPORT_SYMBOL(nxp_nci_probe);
+
+void nxp_nci_remove(struct nci_dev *ndev)
+{
+	struct nxp_nci_info *info = nci_get_drvdata(ndev);
+
+	if (info->mode == NXP_NCI_MODE_FW)
+		nxp_nci_fw_work_complete(info, -ESHUTDOWN);
+	cancel_work_sync(&info->fw_info.work);
+
+	/*
+	 * nci_unregister_device() closes an open device through
+	 * nxp_nci_close(), which takes info_lock itself: unregister first.
+	 */
+	nci_unregister_device(ndev);
+
+=== 2. ST54L DEVICE-TREE COMPATIBLES ===
+/home/builder/omamobile-kernel/linux/arch/arm64/boot/dts/qcom/sm8250-sony-xperia-edo.dtsi:462:		compatible = "nxp,nxp-nci-i2c";
+/home/builder/omamobile-kernel/linux/arch/arm64/boot/dts/qcom/msm8976-longcheer-l9360.dts:146:		compatible = "nxp,pn547", "nxp,nxp-nci-i2c";
+/home/builder/omamobile-kernel/linux/arch/arm64/boot/dts/qcom/sdm845-google-common.dtsi:398:		compatible = "nxp,pn557", "nxp,nxp-nci-i2c";
+/home/builder/omamobile-kernel/linux/arch/arm64/boot/dts/qcom/msm8916-samsung-serranove.dts:197:			compatible = "nxp,pn547", "nxp,nxp-nci-i2c";
+/home/builder/omamobile-kernel/linux/arch/arm64/boot/dts/qcom/msm8916-huawei-g7.dts:201:		compatible = "nxp,pn547", "nxp,nxp-nci-i2c";
+/home/builder/omamobile-kernel/linux/arch/arm64/boot/dts/qcom/msm8939-samsung-a7.dts:120:			compatible = "nxp,pn547", "nxp,nxp-nci-i2c";
+/home/builder/omamobile-kernel/linux/arch/arm64/boot/dts/qcom/sm8150-sony-xperia-kumano.dtsi:496:		compatible = "nxp,nxp-nci-i2c";
+/home/builder/omamobile-kernel/linux/arch/arm64/boot/dts/qcom/msm8996-xiaomi-common.dtsi:191:		compatible = "nxp,nxp-nci-i2c";
+/home/builder/omamobile-kernel/linux/arch/arm64/boot/dts/qcom/sdm845-oneplus-common.dtsi:493:		compatible = "nxp,pn553", "nxp,nxp-nci-i2c";
+/home/builder/omamobile-kernel/linux/arch/arm64/boot/dts/qcom/msm8998-oneplus-common.dtsi:208:		compatible = "nxp,nxp-nci-i2c";
+/home/builder/omamobile-kernel/linux/arch/arm64/boot/dts/qcom/sdm632-fairphone-fp3.dts:146:		compatible = "nxp,nq310", "nxp,nxp-nci-i2c";
+/home/builder/omamobile-kernel/linux/arch/arm64/boot/dts/qcom/sm7325-nothing-spacewar.dts:956:			     "nxp,nxp-nci-i2c";
+/home/builder/omamobile-kernel/linux/arch/arm64/boot/dts/qcom/sdm845-shift-axolotl.dts:477:		compatible = "nxp,pn553", "nxp,nxp-nci-i2c";
+/home/builder/omamobile-kernel/linux/arch/arm64/boot/dts/exynos/google/zumapro-tegu.dts:600:	 * The ST54L NFC controller: plain NCI over I2C, nxp-nci's transport.
+/home/builder/omamobile-kernel/linux/arch/arm64/boot/dts/exynos/google/zumapro-tegu.dts:605:		compatible = "st,st54l", "nxp,nxp-nci-i2c";
+/home/builder/omamobile-kernel/linux/arch/arm64/boot/dts/exynos/google/zuma-husky.dts:708:	 * nxp-nci's transport, as on the 9a and the zumapro-tegu node. Pins
+/home/builder/omamobile-kernel/linux/arch/arm64/boot/dts/exynos/google/zuma-husky.dts:720:		compatible = "st,st54l", "nxp,nxp-nci-i2c";
+
+=== 3. HUSKY DEVICE-TREE ST54L REFERENCES ===
+
+=== 4. HUSKY ST54L FIRMWARE ASSETS ===
+/mnt/d/husky_native_runtime/husky_native_runtime/firmware/st54l_conf.bin	2142 bytes
+/mnt/d/husky_native_runtime/husky_native_runtime/firmware/st54l_fw.bin	261825 bytes
+/mnt/d/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/KPN.binarypb	6 bytes
+/mnt/d/husky_native_runtime/husky_native_runtime/firmware/uecapconfig/KPN_NL.binarypb	49818 bytes
+
+=== 5. BCM4389 / BROADCOM DRIVER REFERENCES ===
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/include/brcm_hw_ids.h:62:#define BRCM_CC_4389_CHIP_ID		0x4389
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/include/brcm_hw_ids.h:107:#define BRCM_PCIE_4389_DEVICE_ID	0x4441
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/Kconfig:25:source "drivers/net/wireless/broadcom/brcm80211/brcmfmac/Kconfig"
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/Makefile:12:obj-$(CONFIG_BRCMFMAC)	+= brcmfmac/
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c:99:	struct brcmfmac_sdio_pd *pdata;
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c:176:		struct brcmfmac_sdio_pd *pdata;
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c:367: * @sdiodev: brcmfmac sdio device
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c:98:	/* brcmfmac43602-pcie.ap.bin from linux-firmware.git commit ea1178515b88 */
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c:100:	/* brcmfmac4366b-pcie.bin from linux-firmware.git commit 52442afee990 */
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c:102:	/* brcmfmac4366b-pcie.bin from linux-firmware.git commit 211de1679a68 */
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c:104:	/* brcmfmac4366c-pcie.bin from linux-firmware.git commit 211de1679a68 */
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c:162:	 * same WLC version test as Broadcom's driver (bcmdhd
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c:164:	 * on 16, or 17 and later. The BCM4389 (its 20.101.90 firmware
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c:170:	if ((drv->bus_if->chip == BRCM_CC_4389_CHIP_ID ||
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c:383:	/* Host-built 802.3 + LLC/SNAP TX headers: the BCM4389 and BCM4398 for now */
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c:384:	if (drvr->bus_if->chip != BRCM_CC_4389_CHIP_ID &&
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c:38:BRCMF_FW_DEF(43143, "brcmfmac43143");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c:39:BRCMF_FW_DEF(43236B, "brcmfmac43236b");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c:40:BRCMF_FW_DEF(43242A, "brcmfmac43242a");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c:41:BRCMF_FW_DEF(43569, "brcmfmac43569");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/usb.c:42:BRCMF_FW_DEF(4373, "brcmfmac4373");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Kconfig:9:	  brcmfmac.ko.
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:58:BRCMF_FW_DEF(43602, "brcmfmac43602-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:59:BRCMF_FW_DEF(4350, "brcmfmac4350-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:60:BRCMF_FW_DEF(4350C, "brcmfmac4350c2-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:61:BRCMF_FW_CLM_DEF(4355, "brcmfmac4355-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:62:BRCMF_FW_CLM_DEF(4355C1, "brcmfmac4355c1-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:63:BRCMF_FW_CLM_DEF(4356, "brcmfmac4356-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:64:BRCMF_FW_CLM_DEF(43570, "brcmfmac43570-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:65:BRCMF_FW_DEF(4358, "brcmfmac4358-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:66:BRCMF_FW_DEF(4359, "brcmfmac4359-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:67:BRCMF_FW_DEF(4359C, "brcmfmac4359c-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:68:BRCMF_FW_CLM_DEF(4364B2, "brcmfmac4364b2-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:69:BRCMF_FW_CLM_DEF(4364B3, "brcmfmac4364b3-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:70:BRCMF_FW_DEF(4365B, "brcmfmac4365b-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:71:BRCMF_FW_DEF(4365C, "brcmfmac4365c-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:72:BRCMF_FW_DEF(4366B, "brcmfmac4366b-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:73:BRCMF_FW_DEF(4366C, "brcmfmac4366c-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:74:BRCMF_FW_DEF(4371, "brcmfmac4371-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:75:BRCMF_FW_CLM_DEF(43752, "brcmfmac43752-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:76:BRCMF_FW_CLM_DEF(4377B3, "brcmfmac4377b3-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:77:BRCMF_FW_CLM_DEF(4378B1, "brcmfmac4378b1-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:78:BRCMF_FW_CLM_DEF(4378B3, "brcmfmac4378b3-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:79:BRCMF_FW_CLM_DEF(4387C2, "brcmfmac4387c2-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:80:BRCMF_FW_CLM_DEF(4389C1, "brcmfmac4389c1-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:82:BRCMF_FW_CLM_DEF(4383, "brcmfmac4383-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:84:BRCMF_FW_CLM_DEF(4398D0, "brcmfmac4398d0-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:85:BRCMF_FW_CLM_DEF(54591, "brcmfmac54591-pcie");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:88:MODULE_FIRMWARE(BRCMF_FW_DEFAULT_PATH "brcmfmac*-pcie.txt");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:89:MODULE_FIRMWARE(BRCMF_FW_DEFAULT_PATH "brcmfmac*-pcie.*.txt");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:92:MODULE_FIRMWARE(BRCMF_FW_DEFAULT_PATH "brcmfmac*-pcie.*.bin");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:93:MODULE_FIRMWARE(BRCMF_FW_DEFAULT_PATH "brcmfmac*-pcie.*.clm_blob");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:94:MODULE_FIRMWARE(BRCMF_FW_DEFAULT_PATH "brcmfmac*-pcie.*.txcap_blob");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:126:	BRCMF_FW_ENTRY(BRCM_CC_4389_CHIP_ID, 0xFFFFFFFF, 4389C1),
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:589: * address in the BAR1 window register. The BCM4389 has 2.6 MiB of RAM at
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:858: * The BCM4389 and the BCM4398 after it are reset, told the host is ready and
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:861:static bool brcmf_pcie_is_4389_family(struct brcmf_pciedev_info *devinfo)
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:863:	return devinfo->pdev->device == BRCM_PCIE_4389_DEVICE_ID ||
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:868: * Chips with several backplane power domains (the BCM4389 and BCM4398) power the
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:876:	case BRCM_PCIE_4389_DEVICE_ID:
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:949: * Function level reset as Broadcom's driver does it for the BCM4389
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:950: * (bcmdhd dhd_pcie.c dhd_bus_perform_flr()): set Initiate FLR, wait 70 ms,
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:958: * chipcommon watchdog (bcmdhd dhdpcie_dongle_reset(), cc_wd_reset false).
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:965:	return brcmf_pcie_is_4389_family(devinfo) ||
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:1035:	 * BCM4389 and BCM4383 are reset the way Broadcom's driver resets
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:1036:	 * them, with an FLR: after a chipcommon watchdog reset the BCM4389's
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:1330:/* API9 firmware defers TX allocation until host ready, as does BCM4389. */
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:1334:	return brcmf_pcie_is_4389_family(devinfo) ||
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:1343:		/* bcmdhd dhd_bus_hostready() writes this value */
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:1346:				       brcmf_pcie_is_4389_family(devinfo) ?
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:1386: * BCM4389 on INTx: completions were seen to go unprocessed until a later
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:1452:			    brcmf_pcie_is_4389_family(devinfo) &&
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:1978: * area revision 6 and later (bcmdhd dhd_msgbuf.c dhd_set_host_cap()): the
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:2294:	 * firmware asks for the shared-memory mailbox. The BCM4389 firmware
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:2304:	 * The BCM4389 firmware does not, and ignores the DAR doorbells.
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:3035:	devinfo->poll_enabled = brcmf_pcie_is_4389_family(devinfo);
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:3571:		 * unexpected host ready), and brcmfmac's own bus reset doesn't
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:3715:	BRCMF_PCIE_DEVICE(BRCM_PCIE_4389_DEVICE_ID, WCC_SEED),
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c:295:	/* D2H sync (bcmdhd dhd_prot_d2h_sync_*()): mode, and next epochs */
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c:796: * driver does (bcmdhd dhd_common.c dhd_ether_to_8023_hdr(), dhd_msgbuf.c
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:604:BRCMF_FW_DEF(43143, "brcmfmac43143-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:605:BRCMF_FW_DEF(43241B0, "brcmfmac43241b0-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:606:BRCMF_FW_DEF(43241B4, "brcmfmac43241b4-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:607:BRCMF_FW_DEF(43241B5, "brcmfmac43241b5-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:608:BRCMF_FW_DEF(4329, "brcmfmac4329-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:609:BRCMF_FW_DEF(4330, "brcmfmac4330-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:610:BRCMF_FW_DEF(4334, "brcmfmac4334-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:611:BRCMF_FW_DEF(43340, "brcmfmac43340-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:612:BRCMF_FW_DEF(4335, "brcmfmac4335-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:613:BRCMF_FW_DEF(43362, "brcmfmac43362-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:614:BRCMF_FW_DEF(4339, "brcmfmac4339-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:615:BRCMF_FW_DEF(43430A0, "brcmfmac43430a0-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:617:BRCMF_FW_CLM_DEF(43430A1, "brcmfmac43430-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:618:BRCMF_FW_DEF(43430B0, "brcmfmac43430b0-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:619:BRCMF_FW_CLM_DEF(43439, "brcmfmac43439-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:620:BRCMF_FW_CLM_DEF(43455, "brcmfmac43455-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:621:BRCMF_FW_DEF(43456, "brcmfmac43456-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:622:BRCMF_FW_CLM_DEF(4354, "brcmfmac4354-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:623:BRCMF_FW_CLM_DEF(4356, "brcmfmac4356-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:624:BRCMF_FW_DEF(4359, "brcmfmac4359-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:625:BRCMF_FW_CLM_DEF(4373, "brcmfmac4373-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:626:BRCMF_FW_CLM_DEF(43012, "brcmfmac43012-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:627:BRCMF_FW_CLM_DEF(43752, "brcmfmac43752-sdio");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:630:MODULE_FIRMWARE(BRCMF_FW_DEFAULT_PATH "brcmfmac*-sdio.*.txt");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:633:MODULE_FIRMWARE(BRCMF_FW_DEFAULT_PATH "brcmfmac*-sdio.*.bin");
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:1303: * brcmfmac sdio bus specific header
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:2416: * Broadcom's driver fills it (bcmdhd wl_cfg80211.c
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:8110:	struct brcmfmac_pd_cc *country_codes;
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c:8111:	struct brcmfmac_pd_cc_entry *cc;
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Makefile:12:obj-$(CONFIG_BRCMFMAC) += brcmfmac.o
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Makefile:13:brcmfmac-objs += \
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Makefile:29:brcmfmac-$(CONFIG_BRCMFMAC_PROTO_BCDC) += \
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Makefile:32:brcmfmac-$(CONFIG_BRCMFMAC_PROTO_MSGBUF) += \
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Makefile:36:brcmfmac-$(CONFIG_BRCMFMAC_SDIO) += \
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Makefile:39:brcmfmac-$(CONFIG_BRCMFMAC_USB) += \
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Makefile:41:brcmfmac-$(CONFIG_BRCMFMAC_PCIE) += \
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Makefile:43:brcmfmac-$(CONFIG_BRCMDBG) += \
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Makefile:45:brcmfmac-$(CONFIG_BRCM_TRACING) += \
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Makefile:47:brcmfmac-$(CONFIG_OF) += \
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Makefile:49:brcmfmac-$(CONFIG_DMI) += \
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Makefile:51:brcmfmac-$(CONFIG_ACPI) += \
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Makefile:59:brcmfmac-$(CONFIG_BRCMFMAC) += wcc/core.o
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Makefile:60:brcmfmac-$(CONFIG_BRCMFMAC) += cyw/core.o
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/Makefile:61:brcmfmac-$(CONFIG_BRCMFMAC) += bca/core.o
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bca/Makefile:10:obj-m += brcmfmac-bca.o
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bca/Makefile:11:brcmfmac-bca-objs += \
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.h:9:#include <linux/platform_data/brcmfmac.h>
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.h:53:	struct brcmfmac_pd_cc *country_codes;
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.h:60:		struct brcmfmac_sdio_pd sdio;
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/Makefile:10:obj-m += brcmfmac-cyw.o
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/Makefile:11:brcmfmac-cyw-objs += \
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c:167:/* SYSMEM coreinfo as laid out on the BCM4389: RAM bank count in bits 4:0,
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c:242: * Broadcom's GPL bcmdhd (nciutils.c, hal_nci_cmn.h, hndoobr.h).
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c:620:/* bcmdhd's nci_core_reset_enable(), less the final release */
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c:826:	case BRCM_CC_4389_CHIP_ID:
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c:915:	case BRCM_CC_4389_CHIP_ID:
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:77:static struct brcmfmac_platform_data *brcmfmac_pdata;
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:502:	if ((brcmfmac_pdata) && (brcmfmac_pdata->fw_alternative_path) &&
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:505:			brcmfmac_pdata->fw_alternative_path,
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:515:	struct brcmfmac_pd_device *device_pd;
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:540:	if (brcmfmac_pdata) {
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:541:		for (i = 0; i < brcmfmac_pdata->device_count; i++) {
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:542:			device_pd = &brcmfmac_pdata->devices[i];
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:580:	brcmfmac_pdata = dev_get_platdata(&pdev->dev);
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:582:	if (brcmfmac_pdata->power_on)
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:583:		brcmfmac_pdata->power_on();
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:592:	if (brcmfmac_pdata->power_off)
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:593:		brcmfmac_pdata->power_off();
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:603:static int __init brcmfmac_module_init(void)
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:618:		if (brcmfmac_pdata)
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:625:static void __exit brcmfmac_module_exit(void)
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:628:	if (brcmfmac_pdata)
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:632:module_init(brcmfmac_module_init);
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:633:module_exit(brcmfmac_module_exit);
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/of.c:23:	struct brcmfmac_pd_cc_entry *cce;
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/of.c:24:	struct brcmfmac_pd_cc *cc;
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/of.c:95:	struct brcmfmac_sdio_pd *sdio = &settings->bus.sdio;
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwvid.c:69:		ret = request_module("brcmfmac-%s", fwvid_list[fwvid].name);
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/tracepoint.h:27:#define TRACE_SYSTEM	brcmfmac
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/wcc/Makefile:10:obj-m += brcmfmac-wcc.o
+/home/builder/omamobile-kernel/linux/drivers/net/wireless/broadcom/brcm80211/brcmfmac/wcc/Makefile:11:brcmfmac-wcc-objs += \
+
+=== 6. HUSKY WIFI DEVICE-TREE REFERENCES ===
+/mnt/d/husky_native_runtime/husky_native_runtime/firmware/carrierconfig/confseqs_symbolic_link_mapping:170:3d83851048f1b416f6f88994389c1ccb3fb628ff <- kt.multislot
+/mnt/d/husky_native_runtime/husky_native_runtime/firmware/carrierconfig/confseqs_symbolic_link_mapping:497:5f2ce3380c24364389ecd79d95822fc8e96663b8 <- telia_se.sim2
+/mnt/d/husky_native_runtime/husky_native_runtime/firmware/fw_bcmdhd.map_4398_b0:41084:0044249b r p_str.34389
+/mnt/d/husky_native_runtime/husky_native_runtime/firmware/fw_bcmdhd.map_4398_c0:45524:00438938 W wlc$wlc_toe_config_attach
+/mnt/d/husky_native_runtime/husky_native_runtime/firmware/fw_bcmdhd.map_4398_c0:45525:00438946 W wlc$wlc_amsdu_cap_init
+/mnt/d/husky_native_runtime/husky_native_runtime/firmware/fw_bcmdhd.map_4398_c0:45526:00438974 W wlc$wlc_attach_sar_init
+/mnt/d/husky_native_runtime/husky_native_runtime/firmware/fw_bcmdhd.map_4398_c0:45527:00438984 W wlc$wlc_stf_tx_duty_cycle_init
+/mnt/d/husky_native_runtime/husky_native_runtime/firmware/fw_bcmdhd.map_4398_d0:46545:00438938 W wlc_prot_attach
+/mnt/d/husky_native_runtime/husky_native_runtime/firmware/fw_bcmdhd.map_4398_d0:46546:004389d8 W wlc_prot_g_attach
+/mnt/d/husky_native_runtime/husky_native_runtime/firmware/SensorHub.patch:6570:6D6D65722E637070000000002DE9F0438946ADF5097D04
+
+=== 7. RALINK / REALTEK MATCHES IN HUSKY TREE ===
+
+=== 8. ST54L DRIVER CONFIGURATION ===
+/home/builder/omamobile-kernel/linux/drivers/nfc/Makefile:17:obj-$(CONFIG_NFC_NXP_NCI)	+= nxp-nci/
+/home/builder/omamobile-kernel/linux/drivers/nfc/nxp-nci/Kconfig:2:config NFC_NXP_NCI
+/home/builder/omamobile-kernel/linux/drivers/nfc/nxp-nci/Kconfig:15:config NFC_NXP_NCI_I2C
+/home/builder/omamobile-kernel/linux/drivers/nfc/nxp-nci/Kconfig:17:	depends on NFC_NXP_NCI && I2C
+/home/builder/omamobile-kernel/linux/drivers/nfc/nxp-nci/Makefile:9:obj-$(CONFIG_NFC_NXP_NCI) += nxp-nci.o
+/home/builder/omamobile-kernel/linux/drivers/nfc/nxp-nci/Makefile:10:obj-$(CONFIG_NFC_NXP_NCI_I2C) += nxp-nci_i2c.o
+
+=== 9. RELEVANT HUSKY INIT / HAL REFERENCES ===
+
+=== REPORT ===
+/home/builder/husky-st54l-wireless-audit-20261203-081151/report.txt
+Audit complete.

@@ -1,0 +1,500 @@
+2:PATTERN: pinctrl-names|pinctrl-[0-9]+|pinctrl_pm_select_sleep_state|pinctrl_pm_select_default_state|PIN_CONFIG|sleep.*state|state.*sleep|suspend|resume|pm_runtime
+5:drivers/gpio/Kconfig:1088:	  the Intel SCH suspend power supply. These GPIOs remain
+6:drivers/gpio/Kconfig:1089:	  active during S3. The suspend-powered GPIOs can be used to wake the
+7:drivers/gpio/Kconfig:1093:	  core power rail and 9 from suspend power supply.
+8:drivers/gpio/Kconfig:1097:	  suspend power supply.
+9:drivers/gpio/Kconfig:1100:	  power well and 6 from the suspend power well.
+18:drivers/gpio/gpio-arizona.c:42:		pm_runtime_put_autosuspend(chip->parent);
+20:drivers/gpio/gpio-arizona.c:64:			dev_err(chip->parent, "Failed to resume: %d\n", ret);
+21:drivers/gpio/gpio-arizona.c:65:			pm_runtime_put_autosuspend(chip->parent);
+22:drivers/gpio/gpio-arizona.c:74:			pm_runtime_put_autosuspend(chip->parent);
+23:drivers/gpio/gpio-arizona.c:80:			pm_runtime_put_autosuspend(chip->parent);
+24:drivers/gpio/gpio-arizona.c:84:		pm_runtime_put_autosuspend(chip->parent);
+26:drivers/gpio/gpio-arizona.c:109:			dev_err(chip->parent, "Failed to resume: %d\n", ret);
+28:drivers/gpio/gpio-arizona.c:121:		pm_runtime_put_autosuspend(chip->parent);
+47:drivers/gpio/gpio-brcmstb.c:57:	bool suspended;
+48:drivers/gpio/gpio-brcmstb.c:265:	 * Do not do anything specific for now, suspend/resume callbacks will
+49:drivers/gpio/gpio-brcmstb.c:297:		if (priv->suspended && bank->wake_active & status) {
+50:drivers/gpio/gpio-brcmstb.c:298:			priv->suspended = false;
+51:drivers/gpio/gpio-brcmstb.c:572:static int brcmstb_gpio_suspend(struct device *dev)
+52:drivers/gpio/gpio-brcmstb.c:577:		priv->suspended = true;
+53:drivers/gpio/gpio-brcmstb.c:582:static int brcmstb_gpio_suspend_noirq(struct device *dev)
+54:drivers/gpio/gpio-brcmstb.c:586:	/* Catch any wakeup sources occurring between suspend and noirq */
+55:drivers/gpio/gpio-brcmstb.c:587:	if (!priv->suspended)
+56:drivers/gpio/gpio-brcmstb.c:601:static int brcmstb_gpio_resume(struct device *dev)
+57:drivers/gpio/gpio-brcmstb.c:609:	priv->suspended = false;
+58:drivers/gpio/gpio-brcmstb.c:621:	.suspend = pm_sleep_ptr(brcmstb_gpio_suspend),
+59:drivers/gpio/gpio-brcmstb.c:622:	.suspend_noirq = pm_sleep_ptr(brcmstb_gpio_suspend_noirq),
+60:drivers/gpio/gpio-brcmstb.c:623:	.resume_noirq = pm_sleep_ptr(brcmstb_gpio_resume),
+61:drivers/gpio/gpio-bt8xx.c:217:static int bt8xxgpio_suspend(struct device *dev)
+62:drivers/gpio/gpio-bt8xx.c:234:static int bt8xxgpio_resume(struct device *dev)
+63:drivers/gpio/gpio-bt8xx.c:251:static DEFINE_SIMPLE_DEV_PM_OPS(bt8xxgpio_pm_ops, bt8xxgpio_suspend, bt8xxgpio_resume);
+67:drivers/gpio/gpio-cs5535.c:62:	 * According to the CS5536 errata (#36), after suspend
+69:drivers/gpio/gpio-davinci.c:455: * NOTE:  for suspend/resume, probably best to make a platform_device with
+70:drivers/gpio/gpio-davinci.c:456: * suspend_late/resume_resume calls hooking into results of the set_wake()
+71:drivers/gpio/gpio-davinci.c:647:static int davinci_gpio_suspend(struct device *dev)
+72:drivers/gpio/gpio-davinci.c:657:static int davinci_gpio_resume(struct device *dev)
+73:drivers/gpio/gpio-davinci.c:667:static DEFINE_SIMPLE_DEV_PM_OPS(davinci_gpio_dev_pm_ops, davinci_gpio_suspend,
+74:drivers/gpio/gpio-davinci.c:668:			 davinci_gpio_resume);
+76:drivers/gpio/gpio-dwapb.c:81:/* Store GPIO context across system-wide suspend/resume transitions */
+78:drivers/gpio/gpio-dwapb.c:776:static int dwapb_gpio_suspend(struct device *dev)
+79:drivers/gpio/gpio-dwapb.c:813:static int dwapb_gpio_suspend_noirq(struct device *dev)
+80:drivers/gpio/gpio-dwapb.c:845:static int dwapb_gpio_resume_noirq(struct device *dev)
+81:drivers/gpio/gpio-dwapb.c:860:static int dwapb_gpio_resume(struct device *dev)
+82:drivers/gpio/gpio-dwapb.c:900:	SYSTEM_SLEEP_PM_OPS(dwapb_gpio_suspend, dwapb_gpio_resume)
+83:drivers/gpio/gpio-dwapb.c:901:	NOIRQ_SYSTEM_SLEEP_PM_OPS(dwapb_gpio_suspend_noirq,
+84:drivers/gpio/gpio-dwapb.c:902:				  dwapb_gpio_resume_noirq)
+91:drivers/gpio/gpio-fxl6408.c:136:static int fxl6408_resume(struct device *dev)
+92:drivers/gpio/gpio-fxl6408.c:144:static DEFINE_SIMPLE_DEV_PM_OPS(fxl6408_pm_ops, NULL, fxl6408_resume);
+93:drivers/gpio/gpio-graniterapids.c:57: * @pad_backup: backup of the register state for suspend
+94:drivers/gpio/gpio-graniterapids.c:368:static int gnr_gpio_suspend(struct device *dev)
+95:drivers/gpio/gpio-graniterapids.c:381:static int gnr_gpio_resume(struct device *dev)
+96:drivers/gpio/gpio-graniterapids.c:394:static DEFINE_SIMPLE_DEV_PM_OPS(gnr_gpio_pm_ops, gnr_gpio_suspend, gnr_gpio_resume);
+98:drivers/gpio/gpio-htc-egpio.c:366:static int egpio_suspend(struct device *dev)
+99:drivers/gpio/gpio-htc-egpio.c:375:static int egpio_resume(struct device *dev)
+100:drivers/gpio/gpio-htc-egpio.c:383:	   the CPLD was powered off during suspend */
+101:drivers/gpio/gpio-htc-egpio.c:388:static DEFINE_SIMPLE_DEV_PM_OPS(egpio_pm_ops, egpio_suspend, egpio_resume);
+139:drivers/gpio/gpio-ml-ioh.c:72: *				when suspend.
+140:drivers/gpio/gpio-ml-ioh.c:487:static int ioh_gpio_suspend(struct device *dev)
+141:drivers/gpio/gpio-ml-ioh.c:499:static int ioh_gpio_resume(struct device *dev)
+142:drivers/gpio/gpio-ml-ioh.c:513:static DEFINE_SIMPLE_DEV_PM_OPS(ioh_gpio_pm_ops, ioh_gpio_suspend, ioh_gpio_resume);
+143:drivers/gpio/gpio-mlxbf.c:96:static int mlxbf_gpio_suspend(struct platform_device *pdev, pm_message_t state)
+144:drivers/gpio/gpio-mlxbf.c:115:static int mlxbf_gpio_resume(struct platform_device *pdev)
+145:drivers/gpio/gpio-mlxbf.c:148:	.suspend  = mlxbf_gpio_suspend,
+146:drivers/gpio/gpio-mlxbf.c:149:	.resume   = mlxbf_gpio_resume,
+147:drivers/gpio/gpio-mlxbf2.c:426:static int mlxbf2_gpio_suspend(struct device *dev)
+148:drivers/gpio/gpio-mlxbf2.c:438:static int mlxbf2_gpio_resume(struct device *dev)
+149:drivers/gpio/gpio-mlxbf2.c:449:static DEFINE_SIMPLE_DEV_PM_OPS(mlxbf2_pm_ops, mlxbf2_gpio_suspend, mlxbf2_gpio_resume);
+153:drivers/gpio/gpio-mpc8xxx.c:463:static int mpc8xxx_suspend(struct device *dev)
+154:drivers/gpio/gpio-mpc8xxx.c:473:static int mpc8xxx_resume(struct device *dev)
+155:drivers/gpio/gpio-mpc8xxx.c:484:				 mpc8xxx_suspend, mpc8xxx_resume, NULL);
+156:drivers/gpio/gpio-msc313.c:26: * gpio state when resuming from suspend to memory.
+157:drivers/gpio/gpio-msc313.c:694: * SoC goes into suspend to memory mode so we need to save some
+158:drivers/gpio/gpio-msc313.c:695: * of the register bits before suspending and put it back when resuming
+159:drivers/gpio/gpio-msc313.c:697:static int msc313_gpio_suspend(struct device *dev)
+160:drivers/gpio/gpio-msc313.c:708:static int msc313_gpio_resume(struct device *dev)
+161:drivers/gpio/gpio-msc313.c:719:static DEFINE_SIMPLE_DEV_PM_OPS(msc313_gpio_ops, msc313_gpio_suspend, msc313_gpio_resume);
+162:drivers/gpio/gpio-mvebu.c:107:	/* Used to preserve GPIO/PWM registers across suspend/resume */
+163:drivers/gpio/gpio-mvebu.c:126:	/* Used to preserve GPIO registers across suspend/resume */
+164:drivers/gpio/gpio-mvebu.c:784:static void __maybe_unused mvebu_pwm_suspend(struct mvebu_gpio_chip *mvchip)
+165:drivers/gpio/gpio-mvebu.c:796:static void __maybe_unused mvebu_pwm_resume(struct mvebu_gpio_chip *mvchip)
+166:drivers/gpio/gpio-mvebu.c:982:static int mvebu_gpio_suspend(struct platform_device *pdev, pm_message_t state)
+167:drivers/gpio/gpio-mvebu.c:1029:		mvebu_pwm_suspend(mvchip);
+168:drivers/gpio/gpio-mvebu.c:1034:static int mvebu_gpio_resume(struct platform_device *pdev)
+169:drivers/gpio/gpio-mvebu.c:1102:		mvebu_pwm_resume(mvchip);
+170:drivers/gpio/gpio-mvebu.c:1363:	.suspend        = mvebu_gpio_suspend,
+171:drivers/gpio/gpio-mvebu.c:1364:	.resume         = mvebu_gpio_resume,
+173:drivers/gpio/gpio-mxc.c:315: * wake-up enabled. When system is suspended, only selected GPIO interrupts
+174:drivers/gpio/gpio-mxc.c:389:	return pm_runtime_resume_and_get(chip->parent);
+176:drivers/gpio/gpio-mxc.c:458:	pm_runtime_get_noresume(&pdev->dev);
+179:drivers/gpio/gpio-mxc.c:529:	pm_runtime_put_autosuspend(&pdev->dev);
+182:drivers/gpio/gpio-mxc.c:622:static int mxc_gpio_runtime_suspend(struct device *dev)
+183:drivers/gpio/gpio-mxc.c:633:static int mxc_gpio_runtime_resume(struct device *dev)
+184:drivers/gpio/gpio-mxc.c:650:static int mxc_gpio_noirq_suspend(struct device *dev)
+185:drivers/gpio/gpio-mxc.c:661:static int mxc_gpio_noirq_resume(struct device *dev)
+186:drivers/gpio/gpio-mxc.c:674:	NOIRQ_SYSTEM_SLEEP_PM_OPS(mxc_gpio_noirq_suspend, mxc_gpio_noirq_resume)
+187:drivers/gpio/gpio-mxc.c:675:	RUNTIME_PM_OPS(mxc_gpio_runtime_suspend, mxc_gpio_runtime_resume, NULL)
+188:drivers/gpio/gpio-mxc.c:678:static int mxc_gpio_syscore_suspend(void *data)
+189:drivers/gpio/gpio-mxc.c:695:static void mxc_gpio_syscore_resume(void *data)
+190:drivers/gpio/gpio-mxc.c:713:	.suspend = mxc_gpio_syscore_suspend,
+191:drivers/gpio/gpio-mxc.c:714:	.resume = mxc_gpio_syscore_resume,
+192:drivers/gpio/gpio-mxs.c:168: * wake-up enabled. When system is suspended, only selected GPIO interrupts
+196:drivers/gpio/gpio-omap.c:64:	unsigned int is_suspended:1;
+197:drivers/gpio/gpio-omap.c:65:	unsigned int needs_resume:1;
+198:drivers/gpio/gpio-omap.c:310:		 * after resume if the input level changes
+200:drivers/gpio/gpio-omap.c:572:		      "gpio irq%i while runtime suspended?\n", irq))
+203:drivers/gpio/gpio-omap.c:749:static int omap_mpuio_suspend_noirq(struct device *dev)
+204:drivers/gpio/gpio-omap.c:763:static int omap_mpuio_resume_noirq(struct device *dev)
+205:drivers/gpio/gpio-omap.c:778:	.suspend_noirq = omap_mpuio_suspend_noirq,
+206:drivers/gpio/gpio-omap.c:779:	.resume_noirq = omap_mpuio_resume_noirq,
+213:drivers/gpio/gpio-omap.c:1194:	 * On the first resume during the probe, the context has not
+214:drivers/gpio/gpio-omap.c:1289:	if (bank->is_suspended)
+221:drivers/gpio/gpio-omap.c:1508:static int omap_gpio_runtime_suspend(struct device *dev)
+222:drivers/gpio/gpio-omap.c:1515:	bank->is_suspended = true;
+223:drivers/gpio/gpio-omap.c:1521:static int omap_gpio_runtime_resume(struct device *dev)
+224:drivers/gpio/gpio-omap.c:1528:	bank->is_suspended = false;
+225:drivers/gpio/gpio-omap.c:1534:static int omap_gpio_suspend(struct device *dev)
+226:drivers/gpio/gpio-omap.c:1538:	if (bank->is_suspended)
+227:drivers/gpio/gpio-omap.c:1541:	bank->needs_resume = 1;
+228:drivers/gpio/gpio-omap.c:1543:	return omap_gpio_runtime_suspend(dev);
+229:drivers/gpio/gpio-omap.c:1546:static int omap_gpio_resume(struct device *dev)
+230:drivers/gpio/gpio-omap.c:1550:	if (!bank->needs_resume)
+231:drivers/gpio/gpio-omap.c:1553:	bank->needs_resume = 0;
+232:drivers/gpio/gpio-omap.c:1555:	return omap_gpio_runtime_resume(dev);
+233:drivers/gpio/gpio-omap.c:1559:	RUNTIME_PM_OPS(omap_gpio_runtime_suspend, omap_gpio_runtime_resume, NULL)
+234:drivers/gpio/gpio-omap.c:1560:	LATE_SYSTEM_SLEEP_PM_OPS(omap_gpio_suspend, omap_gpio_resume)
+242:drivers/gpio/gpio-pca953x.c:1407:static int pca953x_suspend(struct device *dev)
+243:drivers/gpio/gpio-pca953x.c:1421:static int pca953x_resume(struct device *dev)
+244:drivers/gpio/gpio-pca953x.c:1441:static DEFINE_SIMPLE_DEV_PM_OPS(pca953x_pm_ops, pca953x_suspend, pca953x_resume);
+245:drivers/gpio/gpio-pch.c:86: *				when suspend.
+246:drivers/gpio/gpio-pch.c:405:static int pch_gpio_suspend(struct device *dev)
+247:drivers/gpio/gpio-pch.c:417:static int pch_gpio_resume(struct device *dev)
+248:drivers/gpio/gpio-pch.c:431:static DEFINE_SIMPLE_DEV_PM_OPS(pch_gpio_pm_ops, pch_gpio_suspend, pch_gpio_resume);
+249:drivers/gpio/gpio-pl061.c:365:static int pl061_suspend(struct device *dev)
+250:drivers/gpio/gpio-pl061.c:386:static int pl061_resume(struct device *dev)
+251:drivers/gpio/gpio-pl061.c:408:static DEFINE_SIMPLE_DEV_PM_OPS(pl061_dev_pm_ops, pl061_suspend, pl061_resume);
+253:drivers/gpio/gpio-pxa.c:750:static int pxa_gpio_suspend(void *data)
+254:drivers/gpio/gpio-pxa.c:771:static void pxa_gpio_resume(void *data)
+255:drivers/gpio/gpio-pxa.c:791:#define pxa_gpio_suspend	NULL
+256:drivers/gpio/gpio-pxa.c:792:#define pxa_gpio_resume		NULL
+257:drivers/gpio/gpio-pxa.c:796:	.suspend	= pxa_gpio_suspend,
+258:drivers/gpio/gpio-pxa.c:797:	.resume		= pxa_gpio_resume,
+269:drivers/gpio/gpio-rcar.c:594:static int gpio_rcar_suspend(struct device *dev)
+270:drivers/gpio/gpio-rcar.c:613:static int gpio_rcar_resume(struct device *dev)
+271:drivers/gpio/gpio-rcar.c:653:static DEFINE_SIMPLE_DEV_PM_OPS(gpio_rcar_pm_ops, gpio_rcar_suspend,
+272:drivers/gpio/gpio-rcar.c:654:				gpio_rcar_resume);
+273:drivers/gpio/gpio-reg.c:185:int gpio_reg_resume(struct gpio_chip *gc)
+275:drivers/gpio/gpio-rockchip.c:486:static void rockchip_irq_suspend(struct irq_data *d)
+276:drivers/gpio/gpio-rockchip.c:495:static void rockchip_irq_resume(struct irq_data *d)
+277:drivers/gpio/gpio-rockchip.c:554:	gc->chip_types[0].chip.irq_suspend = rockchip_irq_suspend;
+278:drivers/gpio/gpio-rockchip.c:555:	gc->chip_types[0].chip.irq_resume = rockchip_irq_resume;
+286:drivers/gpio/gpio-rtd1625.c:624:static int rtd1625_gpio_suspend(struct device *dev)
+287:drivers/gpio/gpio-rtd1625.c:640:static int rtd1625_gpio_resume(struct device *dev)
+288:drivers/gpio/gpio-rtd1625.c:656:static DEFINE_NOIRQ_DEV_PM_OPS(rtd1625_gpio_pm_ops, rtd1625_gpio_suspend, rtd1625_gpio_resume);
+289:drivers/gpio/gpio-sa1100.c:264:static int sa1100_gpio_suspend(void *data)
+290:drivers/gpio/gpio-sa1100.c:283:static void sa1100_gpio_resume(void *data)
+291:drivers/gpio/gpio-sa1100.c:289:	.suspend	= sa1100_gpio_suspend,
+292:drivers/gpio/gpio-sa1100.c:290:	.resume		= sa1100_gpio_resume,
+293:drivers/gpio/gpio-sch.c:43:	unsigned short resume_base;
+294:drivers/gpio/gpio-sch.c:55:	if (gpio >= sch->resume_base) {
+295:drivers/gpio/gpio-sch.c:56:		gpio -= sch->resume_base;
+296:drivers/gpio/gpio-sch.c:65:	if (gpio >= sch->resume_base)
+297:drivers/gpio/gpio-sch.c:66:		gpio -= sch->resume_base;
+298:drivers/gpio/gpio-sch.c:265:	unsigned long core_status, resume_status;
+299:drivers/gpio/gpio-sch.c:274:	resume_status = ioread32(sch->regs + RESUME_BANK_OFFSET + GTS);
+300:drivers/gpio/gpio-sch.c:278:	pending = (resume_status << sch->resume_base) | core_status;
+301:drivers/gpio/gpio-sch.c:353:		sch->resume_base = 10;
+302:drivers/gpio/gpio-sch.c:365:		 * Enable SUS_GPIO3 resume powered gpio explicitly
+303:drivers/gpio/gpio-sch.c:371:		sch->resume_base = 5;
+304:drivers/gpio/gpio-sch.c:376:		sch->resume_base = 21;
+305:drivers/gpio/gpio-sch.c:381:		sch->resume_base = 2;
+310:drivers/gpio/gpio-tangier.c:46: * struct tng_gpio_context - Context to be saved during suspend-resume
+315:drivers/gpio/gpio-tangier.c:466:static int tng_gpio_suspend(struct device *dev)
+316:drivers/gpio/gpio-tangier.c:489:static int tng_gpio_resume(struct device *dev)
+317:drivers/gpio/gpio-tangier.c:512:EXPORT_NS_GPL_SIMPLE_DEV_PM_OPS(tng_gpio_pm_ops, tng_gpio_suspend, tng_gpio_resume, GPIO_TANGIER);
+318:drivers/gpio/gpio-tangier.h:96: * @ctx: Context to be saved during suspend-resume
+323:drivers/gpio/gpio-tegra.c:449:static int tegra_gpio_resume(struct device *dev)
+324:drivers/gpio/gpio-tegra.c:484:static int tegra_gpio_suspend(struct device *dev)
+325:drivers/gpio/gpio-tegra.c:668:	SET_NOIRQ_SYSTEM_SLEEP_PM_OPS(tegra_gpio_suspend, tegra_gpio_resume)
+334:drivers/gpio/gpio-tqmx86.c:282:static int tqmx86_gpio_runtime_suspend(struct device *dev)
+335:drivers/gpio/gpio-tqmx86.c:287:static int tqmx86_gpio_runtime_resume(struct device *dev)
+336:drivers/gpio/gpio-tqmx86.c:293:	RUNTIME_PM_OPS(tqmx86_gpio_runtime_suspend, tqmx86_gpio_runtime_resume, NULL)
+339:drivers/gpio/gpio-uniphier.c:429:static int uniphier_gpio_suspend(struct device *dev)
+340:drivers/gpio/gpio-uniphier.c:451:static int uniphier_gpio_resume(struct device *dev)
+341:drivers/gpio/gpio-uniphier.c:476:	LATE_SYSTEM_SLEEP_PM_OPS(uniphier_gpio_suspend, uniphier_gpio_resume)
+356:drivers/gpio/gpio-xgene.c:133:static int xgene_gpio_suspend(struct device *dev)
+357:drivers/gpio/gpio-xgene.c:146:static int xgene_gpio_resume(struct device *dev)
+358:drivers/gpio/gpio-xgene.c:159:static DEFINE_SIMPLE_DEV_PM_OPS(xgene_gpio_pm, xgene_gpio_suspend, xgene_gpio_resume);
+363:drivers/gpio/gpio-xilinx.c:289:static int xgpio_suspend(struct device *dev)
+364:drivers/gpio/gpio-xilinx.c:296:		return pm_runtime_force_suspend(dev);
+365:drivers/gpio/gpio-xilinx.c:300:		return pm_runtime_force_suspend(dev);
+369:drivers/gpio/gpio-xilinx.c:330:static int xgpio_resume(struct device *dev)
+370:drivers/gpio/gpio-xilinx.c:337:		return pm_runtime_force_resume(dev);
+371:drivers/gpio/gpio-xilinx.c:341:		return pm_runtime_force_resume(dev);
+372:drivers/gpio/gpio-xilinx.c:346:static int xgpio_runtime_suspend(struct device *dev)
+373:drivers/gpio/gpio-xilinx.c:355:static int xgpio_runtime_resume(struct device *dev)
+374:drivers/gpio/gpio-xilinx.c:363:	SYSTEM_SLEEP_PM_OPS(xgpio_suspend, xgpio_resume)
+375:drivers/gpio/gpio-xilinx.c:364:	RUNTIME_PM_OPS(xgpio_runtime_suspend, xgpio_runtime_resume, NULL)
+376:drivers/gpio/gpio-xilinx.c:621:	pm_runtime_get_noresume(dev);
+383:drivers/gpio/gpio-zynq.c:586:	ret = pm_runtime_resume_and_get(chip->parent);
+385:drivers/gpio/gpio-zynq.c:739:static int zynq_gpio_suspend(struct device *dev)
+386:drivers/gpio/gpio-zynq.c:754:		return pm_runtime_force_suspend(dev);
+387:drivers/gpio/gpio-zynq.c:760:static int zynq_gpio_resume(struct device *dev)
+388:drivers/gpio/gpio-zynq.c:775:		ret = pm_runtime_force_resume(dev);
+389:drivers/gpio/gpio-zynq.c:783:static int zynq_gpio_runtime_suspend(struct device *dev)
+390:drivers/gpio/gpio-zynq.c:792:static int zynq_gpio_runtime_resume(struct device *dev)
+391:drivers/gpio/gpio-zynq.c:801:	return pm_runtime_resume_and_get(chip->parent);
+393:drivers/gpio/gpio-zynq.c:810:	SYSTEM_SLEEP_PM_OPS(zynq_gpio_suspend, zynq_gpio_resume)
+394:drivers/gpio/gpio-zynq.c:811:	RUNTIME_PM_OPS(zynq_gpio_runtime_suspend, zynq_gpio_runtime_resume, NULL)
+397:drivers/gpio/gpio-zynq.c:954:	ret = pm_runtime_resume_and_get(&pdev->dev);
+410:drivers/gpio/gpiolib-acpi-core.c:1080:			/* avoid suspend issues with GPIOs when systems are using S3 */
+411:drivers/gpio/gpiolib-acpi-quirks.c:188:		 * When suspending by closing the LID, the power to the USB
+412:drivers/gpio/gpiolib-acpi-quirks.c:194:		 * alternative is suspend simply not working, which is worse.
+433:drivers/gpio/gpiolib.c:3356: * gpiod_set_transitory - Lose or retain GPIO state on suspend or reset
+434:drivers/gpio/gpiolib.c:3358: * @transitory: True to lose state on suspend or reset, false for persistence
+863:drivers/pinctrl/cirrus/pinctrl-cs42l43.c:232:	ret = pm_runtime_resume_and_get(priv->dev);
+864:drivers/pinctrl/cirrus/pinctrl-cs42l43.c:234:		dev_err(priv->dev, "Failed to resume for direction: %d\n", ret);
+870:drivers/pinctrl/cirrus/pinctrl-cs42l43.c:469:	ret = pm_runtime_resume_and_get(priv->dev);
+871:drivers/pinctrl/cirrus/pinctrl-cs42l43.c:471:		dev_err(priv->dev, "Failed to resume for get: %d\n", ret);
+873:drivers/pinctrl/cirrus/pinctrl-cs42l43.c:496:	ret = pm_runtime_resume_and_get(priv->dev);
+912:drivers/pinctrl/cix/pinctrl-sky1.c:511:static int __maybe_unused sky1_pinctrl_suspend(struct device *dev)
+913:drivers/pinctrl/cix/pinctrl-sky1.c:518:static int __maybe_unused sky1_pinctrl_resume(struct device *dev)
+914:drivers/pinctrl/cix/pinctrl-sky1.c:526:	SET_LATE_SYSTEM_SLEEP_PM_OPS(sky1_pinctrl_suspend,
+915:drivers/pinctrl/cix/pinctrl-sky1.c:527:					sky1_pinctrl_resume)
+934:drivers/pinctrl/freescale/pinctrl-imx.c:801:static int imx_pinctrl_suspend(struct device *dev)
+935:drivers/pinctrl/freescale/pinctrl-imx.c:808:static int imx_pinctrl_resume(struct device *dev)
+936:drivers/pinctrl/freescale/pinctrl-imx.c:816:	LATE_SYSTEM_SLEEP_PM_OPS(imx_pinctrl_suspend, imx_pinctrl_resume)
+951:drivers/pinctrl/intel/pinctrl-baytrail.c:1630:static int byt_gpio_suspend(struct device *dev)
+952:drivers/pinctrl/intel/pinctrl-baytrail.c:1662:static int byt_gpio_resume(struct device *dev)
+953:drivers/pinctrl/intel/pinctrl-baytrail.c:1711:	LATE_SYSTEM_SLEEP_PM_OPS(byt_gpio_suspend, byt_gpio_resume)
+968:drivers/pinctrl/intel/pinctrl-cherryview.c:1675:static int chv_pinctrl_suspend_noirq(struct device *dev)
+969:drivers/pinctrl/intel/pinctrl-cherryview.c:1702:static int chv_pinctrl_resume_noirq(struct device *dev)
+970:drivers/pinctrl/intel/pinctrl-cherryview.c:1713:	 * upon exiting suspend.
+971:drivers/pinctrl/intel/pinctrl-cherryview.c:1754:			       chv_pinctrl_suspend_noirq, chv_pinctrl_resume_noirq);
+988:drivers/pinctrl/intel/pinctrl-intel.c:1778:	 * BIOS during resume and those are not always locked down so leave
+989:drivers/pinctrl/intel/pinctrl-intel.c:1791:	 * after suspend, i.e. by an unknown reason the Rx value becomes
+990:drivers/pinctrl/intel/pinctrl-intel.c:1806:static int intel_pinctrl_suspend_noirq(struct device *dev)
+991:drivers/pinctrl/intel/pinctrl-intel.c:1915:static int intel_pinctrl_resume_noirq(struct device *dev)
+992:drivers/pinctrl/intel/pinctrl-intel.c:1961:	NOIRQ_SYSTEM_SLEEP_PM_OPS(intel_pinctrl_suspend_noirq, intel_pinctrl_resume_noirq)
+993:drivers/pinctrl/intel/pinctrl-intel.h:234: * struct intel_pinctrl_context - context to be saved during suspend-resume
+1000:drivers/pinctrl/intel/pinctrl-lynxpoint.c:805:static int lp_gpio_resume(struct device *dev)
+1001:drivers/pinctrl/intel/pinctrl-lynxpoint.c:812:	/* on some hardware suspend clears input sensing, re-enable it here */
+1002:drivers/pinctrl/intel/pinctrl-lynxpoint.c:819:static DEFINE_SIMPLE_DEV_PM_OPS(lp_gpio_pm_ops, NULL, lp_gpio_resume);
+1021:drivers/pinctrl/mediatek/mtk-eint.c:379:				 * interrupt (as would mtk_eint_resume do anyway later
+1022:drivers/pinctrl/mediatek/mtk-eint.c:380:				 * in the resume sequence).
+1023:drivers/pinctrl/mediatek/mtk-eint.c:428:int mtk_eint_do_suspend(struct mtk_eint *eint)
+1024:drivers/pinctrl/mediatek/mtk-eint.c:434:EXPORT_SYMBOL_GPL(mtk_eint_do_suspend);
+1025:drivers/pinctrl/mediatek/mtk-eint.c:436:int mtk_eint_do_resume(struct mtk_eint *eint)
+1026:drivers/pinctrl/mediatek/mtk-eint.c:442:EXPORT_SYMBOL_GPL(mtk_eint_do_resume);
+1027:drivers/pinctrl/mediatek/mtk-eint.h:93:int mtk_eint_do_suspend(struct mtk_eint *eint);
+1028:drivers/pinctrl/mediatek/mtk-eint.h:94:int mtk_eint_do_resume(struct mtk_eint *eint);
+1029:drivers/pinctrl/mediatek/mtk-eint.h:106:static inline int mtk_eint_do_suspend(struct mtk_eint *eint)
+1030:drivers/pinctrl/mediatek/mtk-eint.h:111:static inline int mtk_eint_do_resume(struct mtk_eint *eint)
+1089:drivers/pinctrl/mediatek/pinctrl-mtk-common.c:916:static int mtk_eint_suspend(struct device *device)
+1090:drivers/pinctrl/mediatek/pinctrl-mtk-common.c:920:	return mtk_eint_do_suspend(pctl->eint);
+1091:drivers/pinctrl/mediatek/pinctrl-mtk-common.c:923:static int mtk_eint_resume(struct device *device)
+1092:drivers/pinctrl/mediatek/pinctrl-mtk-common.c:927:	return mtk_eint_do_resume(pctl->eint);
+1093:drivers/pinctrl/mediatek/pinctrl-mtk-common.c:931:	NOIRQ_SYSTEM_SLEEP_PM_OPS(mtk_eint_suspend, mtk_eint_resume)
+1152:drivers/pinctrl/mediatek/pinctrl-paris.c:1088:static int mtk_paris_pinctrl_suspend(struct device *device)
+1153:drivers/pinctrl/mediatek/pinctrl-paris.c:1092:	return mtk_eint_do_suspend(pctl->eint);
+1154:drivers/pinctrl/mediatek/pinctrl-paris.c:1095:static int mtk_paris_pinctrl_resume(struct device *device)
+1155:drivers/pinctrl/mediatek/pinctrl-paris.c:1099:	return mtk_eint_do_resume(pctl->eint);
+1156:drivers/pinctrl/mediatek/pinctrl-paris.c:1103:	NOIRQ_SYSTEM_SLEEP_PM_OPS(mtk_paris_pinctrl_suspend, mtk_paris_pinctrl_resume)
+1217:drivers/pinctrl/mvebu/pinctrl-armada-37xx.c:1018:static int armada_3700_pinctrl_suspend(struct device *dev)
+1218:drivers/pinctrl/mvebu/pinctrl-armada-37xx.c:1040:static int armada_3700_pinctrl_resume(struct device *dev)
+1219:drivers/pinctrl/mvebu/pinctrl-armada-37xx.c:1056:	 * Input levels may change during suspend, which is not monitored at
+1220:drivers/pinctrl/mvebu/pinctrl-armada-37xx.c:1108: * Since pinctrl is an infrastructure module, its resume should be issued prior
+1221:drivers/pinctrl/mvebu/pinctrl-armada-37xx.c:1112:			       armada_3700_pinctrl_suspend, armada_3700_pinctrl_resume);
+1222:drivers/pinctrl/mvebu/pinctrl-armada-xp.c:539:static int armada_xp_pinctrl_suspend(struct platform_device *pdev,
+1223:drivers/pinctrl/mvebu/pinctrl-armada-xp.c:554:static int armada_xp_pinctrl_resume(struct platform_device *pdev)
+1224:drivers/pinctrl/mvebu/pinctrl-armada-xp.c:640:	.suspend = armada_xp_pinctrl_suspend,
+1225:drivers/pinctrl/mvebu/pinctrl-armada-xp.c:641:	.resume = armada_xp_pinctrl_resume,
+1232:drivers/pinctrl/nomadik/pinctrl-nomadik.c:1187:static int nmk_pinctrl_suspend(struct device *dev)
+1233:drivers/pinctrl/nomadik/pinctrl-nomadik.c:1198:static int nmk_pinctrl_resume(struct device *dev)
+1234:drivers/pinctrl/nomadik/pinctrl-nomadik.c:1288:			nmk_pinctrl_suspend,
+1235:drivers/pinctrl/nomadik/pinctrl-nomadik.c:1289:			nmk_pinctrl_resume);
+1260:drivers/pinctrl/nuvoton/pinctrl-ma35.c:1173:int ma35_pinctrl_suspend(struct device *dev)
+1261:drivers/pinctrl/nuvoton/pinctrl-ma35.c:1180:int ma35_pinctrl_resume(struct device *dev)
+1262:drivers/pinctrl/nuvoton/pinctrl-ma35.h:49:int ma35_pinctrl_suspend(struct device *dev);
+1263:drivers/pinctrl/nuvoton/pinctrl-ma35.h:50:int ma35_pinctrl_resume(struct device *dev);
+1264:drivers/pinctrl/nuvoton/pinctrl-ma35d1.c:1820:static DEFINE_NOIRQ_DEV_PM_OPS(ma35_pinctrl_pm_ops, ma35_pinctrl_suspend, ma35_pinctrl_resume);
+1317:drivers/pinctrl/nxp/pinctrl-s32.h:59:int s32_pinctrl_resume(struct device *dev);
+1318:drivers/pinctrl/nxp/pinctrl-s32.h:60:int s32_pinctrl_suspend(struct device *dev);
+1319:drivers/pinctrl/nxp/pinctrl-s32cc.c:88: * struct s32_pinctrl_context - pad config save/restore for suspend/resume
+1324:drivers/pinctrl/nxp/pinctrl-s32cc.c:520:	/* All pins are persistent over suspend */
+1335:drivers/pinctrl/nxp/pinctrl-s32cc.c:705:int s32_pinctrl_suspend(struct device *dev)
+1336:drivers/pinctrl/nxp/pinctrl-s32cc.c:732:int s32_pinctrl_resume(struct device *dev)
+1337:drivers/pinctrl/nxp/pinctrl-s32g2.c:802:	LATE_SYSTEM_SLEEP_PM_OPS(s32_pinctrl_suspend, s32_pinctrl_resume)
+1408:drivers/pinctrl/pinctrl-amd.c:32:#include <linux/suspend.h>
+1409:drivers/pinctrl/pinctrl-amd.c:602:	 * prevent the system from suspending.
+1410:drivers/pinctrl/pinctrl-amd.c:644:			/* caused wake on resume context for shared IRQ */
+1411:drivers/pinctrl/pinctrl-amd.c:674:	/* did not cause wake on resume context for shared IRQ */
+1420:drivers/pinctrl/pinctrl-amd.c:963:static int amd_gpio_suspend_hibernate_common(struct device *dev, bool is_suspend)
+1421:drivers/pinctrl/pinctrl-amd.c:969:	u32 wake_mask = is_suspend ? WAKE_SOURCE_SUSPEND : WAKE_SOURCE_HIBERNATE;
+1422:drivers/pinctrl/pinctrl-amd.c:985:				  pin, is_suspend ? "suspend" : "hibernate");
+1423:drivers/pinctrl/pinctrl-amd.c:989:		 * debounce enabled over suspend has shown issues with a GPIO
+1424:drivers/pinctrl/pinctrl-amd.c:996:				  pin, is_suspend ? "suspend" : "hibernate");
+1425:drivers/pinctrl/pinctrl-amd.c:1005:static int amd_gpio_suspend(struct device *dev)
+1426:drivers/pinctrl/pinctrl-amd.c:1010:	return amd_gpio_suspend_hibernate_common(dev, true);
+1427:drivers/pinctrl/pinctrl-amd.c:1015:	return amd_gpio_suspend_hibernate_common(dev, false);
+1428:drivers/pinctrl/pinctrl-amd.c:1018:static int amd_gpio_resume(struct device *dev)
+1429:drivers/pinctrl/pinctrl-amd.c:1041:	.suspend_late = amd_gpio_suspend,
+1430:drivers/pinctrl/pinctrl-amd.c:1042:	.resume_early = amd_gpio_resume,
+1431:drivers/pinctrl/pinctrl-amd.c:1044:	.thaw_early = amd_gpio_resume,
+1432:drivers/pinctrl/pinctrl-amd.c:1046:	.restore_early = amd_gpio_resume,
+1463:drivers/pinctrl/pinctrl-at91-pio4.c:124: * @pm_suspend_backup: backup/restore register values on suspend/resume
+1464:drivers/pinctrl/pinctrl-at91-pio4.c:146:	} *pm_suspend_backup;
+1486:drivers/pinctrl/pinctrl-at91-pio4.c:994:static int __maybe_unused atmel_pctrl_suspend(struct device *dev)
+1487:drivers/pinctrl/pinctrl-at91-pio4.c:1004:		atmel_pioctrl->pm_suspend_backup[i].imr =
+1488:drivers/pinctrl/pinctrl-at91-pio4.c:1008:		atmel_pioctrl->pm_suspend_backup[i].odsr =
+1489:drivers/pinctrl/pinctrl-at91-pio4.c:1013:			atmel_pioctrl->pm_suspend_backup[i].cfgr[j] =
+1490:drivers/pinctrl/pinctrl-at91-pio4.c:1022:static int __maybe_unused atmel_pctrl_resume(struct device *dev)
+1491:drivers/pinctrl/pinctrl-at91-pio4.c:1029:				 atmel_pioctrl->pm_suspend_backup[i].imr);
+1492:drivers/pinctrl/pinctrl-at91-pio4.c:1031:				 atmel_pioctrl->pm_suspend_backup[i].odsr);
+1493:drivers/pinctrl/pinctrl-at91-pio4.c:1036:					 atmel_pioctrl->pm_suspend_backup[i].cfgr[j]);
+1494:drivers/pinctrl/pinctrl-at91-pio4.c:1044:	SET_SYSTEM_SLEEP_PM_OPS(atmel_pctrl_suspend, atmel_pctrl_resume)
+1495:drivers/pinctrl/pinctrl-at91-pio4.c:1197:	atmel_pioctrl->pm_suspend_backup = devm_kcalloc(dev,
+1496:drivers/pinctrl/pinctrl-at91-pio4.c:1199:			sizeof(*atmel_pioctrl->pm_suspend_backup),
+1497:drivers/pinctrl/pinctrl-at91-pio4.c:1201:	if (!atmel_pioctrl->pm_suspend_backup)
+1498:drivers/pinctrl/pinctrl-at91.c:48: * @backups: interrupts disabled in suspend
+1499:drivers/pinctrl/pinctrl-at91.c:1659:static int at91_gpio_suspend(struct device *dev)
+1500:drivers/pinctrl/pinctrl-at91.c:1677:static int at91_gpio_resume(struct device *dev)
+1501:drivers/pinctrl/pinctrl-at91.c:1909:static DEFINE_NOIRQ_DEV_PM_OPS(at91_gpio_pm_ops, at91_gpio_suspend, at91_gpio_resume);
+1597:drivers/pinctrl/pinctrl-eic7700.c:425:		/* All pins are persistent over suspend */
+1727:drivers/pinctrl/pinctrl-max77620.c:38:#define MAX77620_SUSPEND_FPS_SOURCE		(PIN_CONFIG_END + 4)
+1728:drivers/pinctrl/pinctrl-max77620.c:39:#define MAX77620_SUSPEND_FPS_POWER_ON_SLOTS	(PIN_CONFIG_END + 5)
+1729:drivers/pinctrl/pinctrl-max77620.c:40:#define MAX77620_SUSPEND_FPS_POWER_DOWN_SLOTS	(PIN_CONFIG_END + 6)
+1730:drivers/pinctrl/pinctrl-max77620.c:60:		.property = "maxim,suspend-fps-source",
+1731:drivers/pinctrl/pinctrl-max77620.c:63:		.property = "maxim,suspend-fps-power-up-slot",
+1732:drivers/pinctrl/pinctrl-max77620.c:66:		.property = "maxim,suspend-fps-power-down-slot",
+1733:drivers/pinctrl/pinctrl-max77620.c:96:	int suspend_fps_src;
+1734:drivers/pinctrl/pinctrl-max77620.c:97:	int suspend_power_up_slots;
+1735:drivers/pinctrl/pinctrl-max77620.c:98:	int suspend_power_down_slots;
+1740:drivers/pinctrl/pinctrl-max77620.c:354:			param_val = fps_config->suspend_fps_src;
+1741:drivers/pinctrl/pinctrl-max77620.c:363:			param_val = fps_config->suspend_power_up_slots;
+1742:drivers/pinctrl/pinctrl-max77620.c:372:			param_val = fps_config->suspend_power_down_slots;
+1745:drivers/pinctrl/pinctrl-max77620.c:481:						&fps_config->suspend_fps_src);
+1746:drivers/pinctrl/pinctrl-max77620.c:488:				fps_config->suspend_fps_src = param_val;
+1747:drivers/pinctrl/pinctrl-max77620.c:490:				fps_config->suspend_power_up_slots = param_val;
+1748:drivers/pinctrl/pinctrl-max77620.c:492:				fps_config->suspend_power_down_slots =
+1753:drivers/pinctrl/pinctrl-max77620.c:580:		mpci->fps_config[i].suspend_fps_src = -1;
+1754:drivers/pinctrl/pinctrl-max77620.c:581:		mpci->fps_config[i].suspend_power_up_slots = -1;
+1755:drivers/pinctrl/pinctrl-max77620.c:582:		mpci->fps_config[i].suspend_power_down_slots = -1;
+1756:drivers/pinctrl/pinctrl-max77620.c:596:static int max77620_suspend_fps_param[] = {
+1757:drivers/pinctrl/pinctrl-max77620.c:608:static int max77620_pinctrl_suspend(struct device *dev)
+1758:drivers/pinctrl/pinctrl-max77620.c:618:				mpci, pin, max77620_suspend_fps_param[p]);
+1759:drivers/pinctrl/pinctrl-max77620.c:624:static int max77620_pinctrl_resume(struct device *dev)
+1760:drivers/pinctrl/pinctrl-max77620.c:643:		max77620_pinctrl_suspend, max77620_pinctrl_resume)
+1872:drivers/pinctrl/pinctrl-rockchip.c:4651:static int __maybe_unused rockchip_pinctrl_suspend(struct device *dev)
+1873:drivers/pinctrl/pinctrl-rockchip.c:4660:	 * RK3288 GPIO6_C6 mux would be modified by Maskrom when resume, so save
+1874:drivers/pinctrl/pinctrl-rockchip.c:4661:	 * the setting here, and restore it at resume.
+1875:drivers/pinctrl/pinctrl-rockchip.c:4675:static int __maybe_unused rockchip_pinctrl_resume(struct device *dev)
+1876:drivers/pinctrl/pinctrl-rockchip.c:4691:static SIMPLE_DEV_PM_OPS(rockchip_pinctrl_dev_pm_ops, rockchip_pinctrl_suspend,
+1877:drivers/pinctrl/pinctrl-rockchip.c:4692:			 rockchip_pinctrl_resume);
+1878:drivers/pinctrl/pinctrl-rockchip.h:305: * @saved_masks: Saved content of GPIO_INTEN at suspend time.
+1951:drivers/pinctrl/pinctrl-single.c:1458: * pcs_irq_set_wake() - toggle the suspend and resume wake up
+1952:drivers/pinctrl/pinctrl-single.c:1462: * Note that this should be called only for suspend and resume.
+1953:drivers/pinctrl/pinctrl-single.c:1703:static int pinctrl_single_suspend_noirq(struct device *dev)
+1954:drivers/pinctrl/pinctrl-single.c:1718:static int pinctrl_single_resume_noirq(struct device *dev)
+1955:drivers/pinctrl/pinctrl-single.c:1729:			       pinctrl_single_suspend_noirq,
+1956:drivers/pinctrl/pinctrl-single.c:1730:			       pinctrl_single_resume_noirq);
+1957:drivers/pinctrl/pinctrl-stmfx.c:97:	/* Backup of GPIO_* registers for suspend/resume */
+1971:drivers/pinctrl/pinctrl-stmfx.c:814:static int stmfx_pinctrl_suspend(struct device *dev)
+1972:drivers/pinctrl/pinctrl-stmfx.c:828:static int stmfx_pinctrl_resume(struct device *dev)
+1973:drivers/pinctrl/pinctrl-stmfx.c:844:			 stmfx_pinctrl_suspend, stmfx_pinctrl_resume);
+2044:drivers/pinctrl/qcom/pinctrl-lpass-lpi.c:73:	ret = pm_runtime_resume_and_get(state->dev);
+2045:drivers/pinctrl/qcom/pinctrl-lpass-lpi.c:79:	return pm_runtime_put_autosuspend(state->dev);
+2046:drivers/pinctrl/qcom/pinctrl-lpass-lpi.c:134:	ret = pm_runtime_resume_and_get(pctrl->dev);
+2047:drivers/pinctrl/qcom/pinctrl-lpass-lpi.c:167:	return pm_runtime_put_autosuspend(pctrl->dev);
+2054:drivers/pinctrl/qcom/pinctrl-lpass-lpi.c:251:	ret = pm_runtime_resume_and_get(pctrl->dev);
+2055:drivers/pinctrl/qcom/pinctrl-lpass-lpi.c:264:	return pm_runtime_put_autosuspend(pctrl->dev);
+2064:drivers/pinctrl/qcom/pinctrl-lpass-lpi.c:319:	ret = pm_runtime_resume_and_get(pctrl->dev);
+2065:drivers/pinctrl/qcom/pinctrl-lpass-lpi.c:338:	return pm_runtime_put_autosuspend(pctrl->dev);
+2070:drivers/pinctrl/qcom/pinctrl-lpass-lpi.c:542:	pm_runtime_set_autosuspend_delay(dev, 100);
+2071:drivers/pinctrl/qcom/pinctrl-lpass-lpi.c:543:	pm_runtime_use_autosuspend(dev);
+2074:drivers/pinctrl/qcom/pinctrl-milos-lpass-lpi.c:249:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2101:drivers/pinctrl/qcom/pinctrl-msm.c:1209:	 * some GPIOs would like to wakeup the system from suspend
+2102:drivers/pinctrl/qcom/pinctrl-msm.c:1572:static __maybe_unused int msm_pinctrl_suspend(struct device *dev)
+2103:drivers/pinctrl/qcom/pinctrl-msm.c:1579:static __maybe_unused int msm_pinctrl_resume(struct device *dev)
+2104:drivers/pinctrl/qcom/pinctrl-msm.c:1586:SIMPLE_DEV_PM_OPS(msm_pinctrl_dev_pm_ops, msm_pinctrl_suspend,
+2105:drivers/pinctrl/qcom/pinctrl-msm.c:1587:		  msm_pinctrl_resume);
+2107:drivers/pinctrl/qcom/pinctrl-sc7280-lpass-lpi.c:145:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2109:drivers/pinctrl/qcom/pinctrl-sc8280xp-lpass-lpi.c:179:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2111:drivers/pinctrl/qcom/pinctrl-sdm660-lpass-lpi.c:151:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2113:drivers/pinctrl/qcom/pinctrl-sdm670-lpass-lpi.c:157:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2115:drivers/pinctrl/qcom/pinctrl-sm4250-lpass-lpi.c:227:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2117:drivers/pinctrl/qcom/pinctrl-sm6115-lpass-lpi.c:147:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2119:drivers/pinctrl/qcom/pinctrl-sm6350-lpass-lpi.c:141:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2121:drivers/pinctrl/qcom/pinctrl-sm8250-lpass-lpi.c:140:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2123:drivers/pinctrl/qcom/pinctrl-sm8450-lpass-lpi.c:208:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2125:drivers/pinctrl/qcom/pinctrl-sm8550-lpass-lpi.c:216:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2127:drivers/pinctrl/qcom/pinctrl-sm8650-lpass-lpi.c:223:	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+2232:drivers/pinctrl/realtek/pinctrl-rtd.c:681:static int realtek_pinctrl_suspend(struct device *dev)
+2233:drivers/pinctrl/realtek/pinctrl-rtd.c:713:static int realtek_pinctrl_resume(struct device *dev)
+2234:drivers/pinctrl/realtek/pinctrl-rtd.c:745:	NOIRQ_SYSTEM_SLEEP_PM_OPS(realtek_pinctrl_suspend, realtek_pinctrl_resume)
+2643:drivers/pinctrl/renesas/core.c:701:static int sh_pfc_suspend_init(struct sh_pfc *pfc)
+2644:drivers/pinctrl/renesas/core.c:706:	if (!psci_ops.cpu_suspend)
+2645:drivers/pinctrl/renesas/core.c:723:static int sh_pfc_suspend_noirq(struct device *dev)
+2646:drivers/pinctrl/renesas/core.c:732:static int sh_pfc_resume_noirq(struct device *dev)
+2647:drivers/pinctrl/renesas/core.c:742:static int sh_pfc_suspend_init(struct sh_pfc *pfc) { return 0; }
+2648:drivers/pinctrl/renesas/core.c:743:static int sh_pfc_suspend_noirq(struct device *dev) { return 0; }
+2649:drivers/pinctrl/renesas/core.c:744:static int sh_pfc_resume_noirq(struct device *dev) { return 0; }
+2650:drivers/pinctrl/renesas/core.c:748:static DEFINE_NOIRQ_DEV_PM_OPS(sh_pfc_pm, sh_pfc_suspend_noirq, sh_pfc_resume_noirq);
+2651:drivers/pinctrl/renesas/core.c:1340:	ret = sh_pfc_suspend_init(pfc);
+2664:drivers/pinctrl/renesas/pinctrl-rzg2l.c:358: * struct rzg2l_pinctrl_reg_cache - register cache structure (to be used in suspend/resume)
+2709:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3407:static void rzg2l_pinctrl_pm_setup_regs(struct rzg2l_pinctrl *pctrl, bool suspend)
+2710:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3437:		if (suspend)
+2711:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3438:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + PFC(off), cache->pfc[port]);
+2712:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3444:		if (suspend)
+2713:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3445:			RZG2L_PCTRL_REG_ACCESS8(suspend, pctrl->base + PMC(off), cache->pmc[port]);
+2714:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3450:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + IOLH(off),
+2715:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3453:				RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + IOLH(off) + 4,
+2716:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3459:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + PUPD(off),
+2717:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3462:				RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + PUPD(off) + 4,
+2718:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3467:		RZG2L_PCTRL_REG_ACCESS16(suspend, pctrl->base + PM(off), cache->pm[port]);
+2719:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3468:		RZG2L_PCTRL_REG_ACCESS8(suspend, pctrl->base + P(off), cache->p[port]);
+2720:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3471:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + IEN(off),
+2721:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3474:				RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + IEN(off) + 4,
+2722:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3480:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + SMT(off),
+2723:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3483:				RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + SMT(off) + 4,
+2724:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3489:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + SR(off),
+2725:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3492:				RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + SR(off) + 4,
+2726:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3498:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + NOD(off),
+2727:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3501:				RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + NOD(off) + 4,
+2728:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3508:static void rzg2l_pinctrl_pm_setup_dedicated_regs(struct rzg2l_pinctrl *pctrl, bool suspend)
+2729:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3547:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + IOLH(off),
+2730:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3551:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + IEN(off),
+2731:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3555:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + SR(off),
+2732:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3559:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + NOD(off),
+2733:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3563:			RZG2L_PCTRL_REG_ACCESS32(suspend, pctrl->base + PUPD(off),
+2734:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3569:				RZG2L_PCTRL_REG_ACCESS32(suspend,
+2735:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3574:				RZG2L_PCTRL_REG_ACCESS32(suspend,
+2736:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3579:				RZG2L_PCTRL_REG_ACCESS32(suspend,
+2737:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3584:				RZG2L_PCTRL_REG_ACCESS32(suspend,
+2738:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3589:				RZG2L_PCTRL_REG_ACCESS32(suspend,
+2739:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3658:static int rzg2l_pinctrl_suspend_noirq(struct device *dev)
+2740:drivers/pinctrl/renesas/pinctrl-rzg2l.c:3697:static int rzg2l_pinctrl_resume_noirq(struct device *dev)
+2741:drivers/pinctrl/renesas/pinctrl-rzg2l.c:4036:	NOIRQ_SYSTEM_SLEEP_PM_OPS(rzg2l_pinctrl_suspend_noirq, rzg2l_pinctrl_resume_noirq)
+2772:drivers/pinctrl/renesas/pinctrl-rzt2h.c:1272:static int rzt2h_pinctrl_suspend_noirq(struct device *dev)
+2773:drivers/pinctrl/renesas/pinctrl-rzt2h.c:1283:	NOIRQ_SYSTEM_SLEEP_PM_OPS(rzt2h_pinctrl_suspend_noirq, NULL)
+2818:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:150:		.suspend	= exynos_pinctrl_suspend,
+2819:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:151:		.resume		= exynos_pinctrl_resume,
+2820:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:231:		.suspend	= exynos_pinctrl_suspend,
+2821:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:232:		.resume		= exynos_pinctrl_resume,
+2822:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:240:		.suspend	= exynos_pinctrl_suspend,
+2823:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:241:		.resume		= exynos_pinctrl_resume,
+2824:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:343:		.suspend	= exynos_pinctrl_suspend,
+2825:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:344:		.resume		= exynos_pinctrl_resume,
+2826:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:352:		.suspend	= exynos_pinctrl_suspend,
+2827:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:353:		.resume		= exynos_pinctrl_resume,
+2828:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:440:		.suspend	= exynos_pinctrl_suspend,
+2829:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:441:		.resume		= exynos_pinctrl_resume,
+2830:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:449:		.suspend	= exynos_pinctrl_suspend,
+2831:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:450:		.resume		= exynos_pinctrl_resume,
+2832:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:457:		.suspend	= exynos_pinctrl_suspend,
+2833:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:458:		.resume		= exynos_pinctrl_resume,
+2834:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:465:		.suspend	= exynos_pinctrl_suspend,
+2835:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:466:		.resume		= exynos_pinctrl_resume,
+2836:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:546:		.suspend	= exynos_pinctrl_suspend,
+2837:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:547:		.resume		= exynos_pinctrl_resume,
+2838:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:554:		.suspend	= exynos_pinctrl_suspend,
+2839:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:555:		.resume		= exynos_pinctrl_resume,
+2840:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:562:		.suspend	= exynos_pinctrl_suspend,
+2841:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:563:		.resume		= exynos_pinctrl_resume,
+2842:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:569:		.suspend	= exynos_pinctrl_suspend,
+2843:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:570:		.resume		= exynos_pinctrl_resume,
+2844:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:634:		.suspend	= exynos_pinctrl_suspend,
+2845:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:635:		.resume		= exynos_pinctrl_resume,
+2846:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:641:		.suspend	= exynos_pinctrl_suspend,
+2847:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:642:		.resume		= exynos_pinctrl_resume,
+2848:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:648:		.suspend	= exynos_pinctrl_suspend,
+2849:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:649:		.resume		= exynos_pinctrl_resume,
+2850:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:739:		.suspend	= exynos_pinctrl_suspend,
+2851:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:740:		.resume		= exynos_pinctrl_resume,
+2852:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:746:		.suspend	= exynos_pinctrl_suspend,
+2853:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:747:		.resume		= exynos_pinctrl_resume,
+2854:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:753:		.suspend	= exynos_pinctrl_suspend,
+2855:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:754:		.resume		= exynos_pinctrl_resume,
+2856:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:760:		.suspend	= exynos_pinctrl_suspend,
+2857:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:761:		.resume		= exynos_pinctrl_resume,
+2858:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:866:		.suspend	= exynos_pinctrl_suspend,
+2859:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:867:		.resume		= exynos_pinctrl_resume,
+2860:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:874:		.suspend	= exynos_pinctrl_suspend,
+2861:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:875:		.resume		= exynos_pinctrl_resume,
+2862:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:882:		.suspend	= exynos_pinctrl_suspend,
+2863:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:883:		.resume		= exynos_pinctrl_resume,
+2864:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:890:		.suspend	= exynos_pinctrl_suspend,
+2865:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:891:		.resume		= exynos_pinctrl_resume,
+2866:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:898:		.suspend	= exynos_pinctrl_suspend,
+2867:drivers/pinctrl/samsung/pinctrl-exynos-arm.c:899:		.resume		= exynos_pinctrl_resume,
+2868:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:198:		.suspend	= exynos_pinctrl_suspend,
+2869:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:199:		.resume		= exynos_pinctrl_resume,
+2870:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:206:		.suspend	= exynos_pinctrl_suspend,
+2871:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:207:		.resume		= exynos_pinctrl_resume,
+2872:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:217:		.suspend	= exynos_pinctrl_suspend,
+2873:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:218:		.resume		= exynos_pinctrl_resume,
+2874:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:224:		.suspend	= exynos_pinctrl_suspend,
+2875:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:225:		.resume		= exynos_pinctrl_resume,
+2876:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:231:		.suspend	= exynos_pinctrl_suspend,
+2877:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:232:		.resume		= exynos_pinctrl_resume,
+2878:drivers/pinctrl/samsung/pinctrl-exynos-arm64.c:238:		.suspend	= exynos_pinctrl_suspend,

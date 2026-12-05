@@ -1,0 +1,121 @@
+NETWORK SCRIPT LINK AUDIT
+Mode: READ ONLY
+No scripts executed; no network access performed.
+No original evidence files modified.
+Date: 2026-12-04T07:31:18-05:00
+
+
+============================================================
+FILE: /home/builder/download-and-flash.sh
+============================================================
+SIZE: 2606 bytes/home/builder/download-and-flash.shINODE: 3373242/home/builder/download-and-flash.shOWNER: builder:builder/home/builder/download-and-flash.shMODE: 755/home/builder/download-and-flash.shBIRTH: 2026-11-12 18:06:24.067721078 -0500/home/builder/download-and-flash.shMTIME: 2026-11-12 18:22:45.583717602 -0500/home/builder/download-and-flash.shCTIME: 2026-11-12 18:22:52.431717392 -0500
+CURRENT_SHA256: 6715a8701553fbf5e642c60c7b2772ca8a75dd285a8b0081aebb8bf5c30acbef
+REPORT_SHA256: 6715a8701553fbf5e642c60c7b2772ca8a75dd285a8b0081aebb8bf5c30acbef
+HASH_COMPARISON: MATCH
+
+--- References to suspicious filenames, paths, or candidates ---
+No matching references.
+
+--- Network, transfer, and upload-related source lines ---
+13:FACTORY_URL="${FACTORY_URL:-https://dl.google.com/dl/android/aosp/husky-cp3a.261005.005-factory-4b94ad0e.zip}"
+41:curl -fL --http1.1 -C - -# -o "$ZIP_NAME" "$FACTORY_URL" || error "Download failed."
+
+--- File-reading and data-encoding source lines ---
+57:INNER_ZIP=$(find . -name "image-husky-*.zip" | head -n 1)
+
+============================================================
+FILE: /home/builder/audit-mikethi-omamobile-fork.sh
+============================================================
+SIZE: 4556 bytes/home/builder/audit-mikethi-omamobile-fork.shINODE: 14091/home/builder/audit-mikethi-omamobile-fork.shOWNER: builder:builder/home/builder/audit-mikethi-omamobile-fork.shMODE: 755/home/builder/audit-mikethi-omamobile-fork.shBIRTH: 2026-11-26 09:30:10.390506239 -0500/home/builder/audit-mikethi-omamobile-fork.shMTIME: 2026-11-26 09:30:16.210506493 -0500/home/builder/audit-mikethi-omamobile-fork.shCTIME: 2026-11-26 09:30:26.842506102 -0500
+CURRENT_SHA256: e6acb5c87347b8dd00282bae1fa9ce593442a2a830c4e71e5f3df1830c37feeb
+REPORT_SHA256: e6acb5c87347b8dd00282bae1fa9ce593442a2a830c4e71e5f3df1830c37feeb
+HASH_COMPARISON: MATCH
+
+--- References to suspicious filenames, paths, or candidates ---
+No matching references.
+
+--- Network, transfer, and upload-related source lines ---
+5:FORK="https://github.com/mikethi/linux-omamobile.git"
+6:UPSTREAM="https://github.com/derekross/linux-omamobile.git"
+64:git ls-remote --symref "$FORK" HEAD 2>&1 | tee "$OUT/fork-head.txt"
+68:git ls-remote --heads "$FORK" 2>&1 | tee "$OUT/fork-branches.txt"
+72:git ls-remote --symref "$UPSTREAM" HEAD 2>&1 | tee "$OUT/upstream-head.txt"
+76:git ls-remote --heads "$UPSTREAM" 2>&1 |
+82:API="https://api.github.com/repos/derekross/linux-omamobile/pulls?state=open&per_page=100"
+84:if command -v curl >/dev/null 2>&1; then
+85:    HTTP_CODE="$(curl -L -sS \
+90:        "$API" 2>"$OUT/curl-errors.txt" || true)"
+135:        echo "Could not retrieve PR list. See $OUT/curl-errors.txt"
+136:        cat "$OUT/curl-errors.txt" 2>/dev/null || true
+139:    echo "curl not installed; skipped GitHub PR API."
+
+--- File-reading and data-encoding source lines ---
+101:with open(source, encoding="utf-8") as f:
+110:with open(output, "w", encoding="utf-8") as out:
+132:print(open(output, encoding="utf-8").read())
+136:        cat "$OUT/curl-errors.txt" 2>/dev/null || true
+145:cat "$OUT/fork-head.txt"
+149:cat "$OUT/upstream-head.txt"
+
+============================================================
+FILE: /home/builder/audit-unhumans-commit-diff-v1.sh
+============================================================
+SIZE: 7300 bytes/home/builder/audit-unhumans-commit-diff-v1.shINODE: 33241/home/builder/audit-unhumans-commit-diff-v1.shOWNER: builder:builder/home/builder/audit-unhumans-commit-diff-v1.shMODE: 755/home/builder/audit-unhumans-commit-diff-v1.shBIRTH: 2026-09-19 13:30:11.938090789 -0400/home/builder/audit-unhumans-commit-diff-v1.shMTIME: 2026-09-19 13:30:12.134090790 -0400/home/builder/audit-unhumans-commit-diff-v1.shCTIME: 2026-09-19 13:30:12.182090790 -0400
+CURRENT_SHA256: 4fae22c5081bdb41146bdbb114cee6f7c19e0c0204736a87b885091e11c24230
+REPORT_SHA256: not available in extracted context
+
+--- References to suspicious filenames, paths, or candidates ---
+No matching references.
+
+--- Network, transfer, and upload-related source lines ---
+5:REPO='https://github.com/dh-orko/Help-me-get-rid-of-unhumans.git'
+30:    command -v curl || true
+32:    curl --version 2>&1 | head -n 1 || true
+38:    git clone --filter=blob:none --no-checkout "$REPO" "$WORK/repo" 2>&1 || true
+45:    git fetch --no-tags origin "$OLD" "$NEW" 2>&1 || true
+85:        'fetch[[:space:]]*\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|ajax|jsonp|cors|crossorigin|postMessage|MessageChannel|BroadcastChannel|navigator\.sendBeacon|http://|https://' \
+133:        'child_process|spawn[[:space:]]*\(|exec[[:space:]]*\(|execFile|fork[[:space:]]*\(|process\.|require[[:space:]]*\(|shell|powershell|cmd\.exe|/bin/sh|/bin/bash|wget|curl' \
+
+--- File-reading and data-encoding source lines ---
+64:    git diff --stat "$OLD" "$NEW" 2>&1 || true
+125:        'base64|atob|btoa|decodeURIComponent|encodeURIComponent|fromCharCode|charCodeAt|hex|unescape|escape|rot13|crypto|subtle|digest|encrypt|decrypt' \
+
+============================================================
+FILE: /home/builder/audit-unhumans-commit-diff-v2.sh
+============================================================
+SIZE: 11353 bytes/home/builder/audit-unhumans-commit-diff-v2.shINODE: 35334/home/builder/audit-unhumans-commit-diff-v2.shOWNER: builder:builder/home/builder/audit-unhumans-commit-diff-v2.shMODE: 755/home/builder/audit-unhumans-commit-diff-v2.shBIRTH: 2026-09-19 13:31:52.650090027 -0400/home/builder/audit-unhumans-commit-diff-v2.shMTIME: 2026-09-19 13:31:52.658090027 -0400/home/builder/audit-unhumans-commit-diff-v2.shCTIME: 2026-09-19 13:31:52.762090023 -0400
+CURRENT_SHA256: 765adfc11df8ecf1c8ac2a7c621a9d7988dc941473d63570df0ee515493a7b06
+REPORT_SHA256: not available in extracted context
+
+--- References to suspicious filenames, paths, or candidates ---
+No matching references.
+
+--- Network, transfer, and upload-related source lines ---
+9:COMPARE_URL="https://github.com/$REPO/compare/$OLD...$NEW"
+10:API_OLD="https://api.github.com/repos/$REPO/commits/$OLD"
+11:API_NEW="https://api.github.com/repos/$REPO/commits/$NEW"
+34:    command -v curl || true
+37:    curl --version 2>&1 | head -n 1 || true
+70:    curl -I --connect-timeout 10 --max-time 30 \
+72:        https://github.com/ 2>&1 || true
+79:    curl -L --connect-timeout 10 --max-time 45 \
+97:    curl -L --connect-timeout 10 --max-time 90 \
+119:    curl -L --connect-timeout 10 --max-time 45 \
+125:    curl -L --connect-timeout 10 --max-time 45 \
+165:            'fetch[[:space:]]*\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|ajax|jsonp|postMessage|MessageChannel|BroadcastChannel|crossorigin|CORS|polling|long.?poll|stream' \
+
+--- File-reading and data-encoding source lines ---
+73:    cat "$WORK/github-head.txt" 2>/dev/null || true
+87:    cat "$WORK/api-head.txt" 2>/dev/null || true
+105:    cat "$WORK/compare-head.txt" 2>/dev/null || true
+230:            'base64|atob|btoa|decodeURIComponent|encodeURIComponent|fromCharCode|charCodeAt|unescape|escape|crypto|subtle|digest|encrypt|decrypt' \
+250:with open(src, "r", encoding="utf-8", errors="replace") as f:
+259:with open(dst, "w", encoding="utf-8") as f:
+
+============================================================
+ORIGINAL SCANNER REPORT INTEGRITY
+============================================================
+SIZE: 99538987 bytes/home/builder/zuma-re/reports/filename-stream-consumer-20261204-072015.txtMTIME: 2026-12-04 07:26:24.029071881 -0500
+a0e201bc40f2354cc4dcddafd4e2e9607e15e0dd0c138c241667f8bcd5bf9813  /home/builder/zuma-re/reports/filename-stream-consumer-20261204-072015.txt
+
+END OF AUDIT

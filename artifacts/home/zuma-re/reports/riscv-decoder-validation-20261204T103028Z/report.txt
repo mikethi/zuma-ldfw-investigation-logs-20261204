@@ -1,0 +1,172 @@
+=== RISCV DECODER VALIDATION ===
+Mode: READ ONLY
+No toolchain integration or firmware modifications.
+Input: /home/builder/mikethi/linux-omamobile/ldfw.bin
+298d59475ead31078d4286ab3429c95ae6dc9de13b7bdc700b04aad6884b9a2e  /home/builder/mikethi/linux-omamobile/ldfw.bin
+
+=== CAPSTONE API / KNOWN-INSTRUCTION CONTROL ===
+Capstone: 5.0.7
+Architecture constant: 15
+CS_ARCH_RISCV = 15
+CS_MODE_RISCV32 = 1
+CS_MODE_RISCV64 = 2
+CS_MODE_RISCVC = 4
+
+CS_MODE_RISCV32=1
+rv32_addi => [('0x1000', 'addi', 'a0, a0, 1')]
+rv64_addi => [('0x1000', 'addi', 'a0, a0, 1')]
+compressed_nop => []
+
+CS_MODE_RISCV64=2
+rv32_addi => [('0x1000', 'addi', 'a0, a0, 1')]
+rv64_addi => [('0x1000', 'addi', 'a0, a0, 1')]
+compressed_nop => []
+
+RV64 + compressed mode:
+[('0x1000', 'c.nop', '')]
+[('0x1000', 'addi', 'a0, a0, 1')]
+
+=== GNU RISC-V CONTROL DISASSEMBLY ===
+
+/home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z/known-riscv.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000000000 <.data>:
+   0:	00150513          	addi	a0,a0,1
+   4:	0001                	c.addi	zero,0
+
+=== GNU LDFW SAMPLE ===
+
+/home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z/ldfw-sample.bin:     file format binary
+
+
+Disassembly of section .data:
+
+0000000000001000 <.data>:
+    1000:	1c0d998f          	.insn	4, 0x1c0d998f
+    1004:	49213463          	.insn	4, 0x49213463
+    1008:	c3b942f7          	.insn	4, 0xc3b942f7
+    100c:	fee8b84f          	.insn	4, 0xfee8b84f
+    1010:	a149                	c.j	0x1492
+    1012:	e64d                	c.bnez	a2,0x10bc
+    1014:	6ce2                	c.ldsp	s9,24(sp)
+    1016:	36d98be3          	beq	s3,a3,0x1b8c
+    101a:	6de0                	c.ld	s0,216(a1)
+    101c:	3fe37767          	.insn	4, 0x3fe37767
+    1020:	6516                	c.ldsp	a0,320(sp)
+    1022:	cbf8                	c.sw	a4,84(a5)
+    1024:	badd                	c.j	0xa1a
+    1026:	38ca3903          	ld	s2,908(s4)
+    102a:	ab2c9ccb          	fnmsub.d	fs9,fs9,fs2,fs5,rtz
+    102e:	0ade                	c.slli	s5,0x17
+    1030:	bd90                	c.fsd	fa2,56(a1)
+    1032:	9e3d                	c.addw	a2,a5
+    1034:	fff4                	c.sd	a3,248(a5)
+    1036:	897a                	c.mv	s2,t5
+    1038:	f63212cb          	.insn	4, 0xf63212cb
+    103c:	34b2                	c.fldsp	fs1,296(sp)
+    103e:	d908                	c.sw	a0,48(a0)
+    1040:	0eb0                	c.addi4spn	a2,sp,856
+    1042:	4431e837          	lui	a6,0x4431e
+    1046:	8eb938cb          	.insn	4, 0x8eb938cb
+    104a:	085e                	c.slli	a6,0x17
+    104c:	329f 4b9d 177f      	.insn	6, 0x177f4b9d329f
+    1052:	f77658af          	.insn	4, 0xf77658af
+    1056:	5dfa1917          	auipc	s2,0x5dfa1
+    105a:	da39                	c.beqz	a2,0xfb0
+    105c:	52b4                	c.lw	a3,96(a3)
+    105e:	5f655a87          	.insn	4, 0x5f655a87
+    1062:	15fa                	c.slli	a1,0x3e
+    1064:	c9ca53fb          	.insn	4, 0xc9ca53fb
+    1068:	e314                	c.sd	a3,0(a4)
+    106a:	50e2                	c.lwsp	ra,56(sp)
+    106c:	7996                	c.ldsp	s3,352(sp)
+    106e:	b9ad                	c.j	0xce8
+    1070:	151c                	c.addi4spn	a5,sp,672
+    1072:	6df8                	c.ld	a4,216(a1)
+    1074:	af71                	c.j	0x1810
+    1076:	145c73bb          	.insn	4, 0x145c73bb
+    107a:	1d20                	c.addi4spn	s0,sp,696
+    107c:	85ed                	c.srai	a1,0x1b
+    107e:	6b5a                	c.ldsp	s6,400(sp)
+    1080:	7d8a                	c.ldsp	s11,160(sp)
+    1082:	c4d82763          	.insn	4, 0xc4d82763
+    1086:	6546                	c.ldsp	a0,80(sp)
+    1088:	7309                	c.lui	t1,0xfffe2
+    108a:	1efd                	c.addi	t4,-1
+    108c:	2b9f ab45 e302      	.insn	6, 0xe302ab452b9f
+    1092:	cb00                	c.sw	s0,16(a4)
+    1094:	28b2                	c.fldsp	fa7,264(sp)
+    1096:	09a5                	c.addi	s3,9
+    1098:	a2a5                	c.j	0x1200
+    109a:	46ee                	c.lwsp	a3,216(sp)
+    109c:	0106                	c.slli	sp,0x1
+    109e:	1394                	c.addi4spn	a3,sp,480
+    10a0:	ec0c                	c.sd	a1,24(s0)
+    10a2:	2d79                	c.addiw	s10,30
+    10a4:	71e0                	c.ld	s0,224(a1)
+    10a6:	3a19                	c.addiw	s4,-26
+    10a8:	ef6c                	c.sd	a1,216(a4)
+    10aa:	1c342c6b          	.insn	4, 0x1c342c6b
+    10ae:	d691                	c.beqz	a3,0xfba
+    10b0:	0bf7bac3          	fmadd.d	fs5,fa5,ft11,ft1,rup
+    10b4:	709a                	c.ldsp	ra,416(sp)
+    10b6:	b6066847          	.insn	4, 0xb6066847
+    10ba:	0319dfaf          	.insn	4, 0x0319dfaf
+    10be:	fbea9fb3          	.insn	4, 0xfbea9fb3
+    10c2:	0b39                	c.addi	s6,14
+    10c4:	b10fd7c3          	fmadd.s	fa5,ft11,fa6,fs6,unknown
+    10c8:	169e                	c.slli	a3,0x27
+    10ca:	0bc0                	c.addi4spn	s0,sp,468
+    10cc:	a34e                	c.fsdsp	fs3,384(sp)
+    10ce:	8c7e                	c.mv	s8,t6
+    10d0:	68778efb          	.insn	4, 0x68778efb
+    10d4:	00da                	c.slli	ra,0x16
+    10d6:	8e8c                	.insn	2, 0x8e8c
+    10d8:	9d49898b          	.insn	4, 0x9d49898b
+    10dc:	94c6                	c.add	s1,a7
+    10de:	9d30                	.insn	2, 0x9d30
+    10e0:	304d                	.insn	2, 0x304d
+    10e2:	d936af07          	flw	ft10,-621(a3)
+    10e6:	a831                	c.j	0x1102
+    10e8:	9a68de83          	lhu	t4,-1626(a7)
+    10ec:	441a                	c.lwsp	s0,132(sp)
+    10ee:	e8e8                	c.sd	a0,208(s1)
+    10f0:	ce6cca4b          	.insn	4, 0xce6cca4b
+    10f4:	a684                	c.fsd	fs1,8(a3)
+    10f6:	a0e2                	c.fsdsp	fs8,64(sp)
+    10f8:	99a0                	.insn	2, 0x99a0
+
+=== LLVM TARGET SUPPORT ===
+Ubuntu LLVM version 21.1.8
+  Optimized build.
+
+
+  Registered Targets:
+    aarch64     - AArch64 (little endian)
+    aarch64_32  - AArch64 (little endian ILP32)
+    aarch64_be  - AArch64 (big endian)
+  Registered Targets:
+    riscv32     - 32-bit RISC-V
+    riscv64     - 64-bit RISC-V
+
+=== PAYLOAD BLOCK COMPARISON ===
+Payload length: 2387968
+SHA256: 0642b4240e05640e43e84833f661dfeee68b6daa2d8fc23e21c8406c965eb5ef
+block=   16 bytes first32 mean=3.94141 min=3.75000 max=4.00000
+block=   32 bytes first32 mean=4.86814 min=4.68750 max=5.00000
+block=   64 bytes first32 mean=5.76192 min=5.57016 max=5.93750
+block=  256 bytes first32 mean=7.17230 min=7.04116 max=7.24969
+block=  512 bytes first32 mean=7.58325 min=7.47725 max=7.65313
+block= 1024 bytes first32 mean=7.80655 min=7.76418 max=7.83710
+block= 4096 bytes first32 mean=7.95494 min=7.94467 max=7.96074
+block=16384 bytes first32 mean=7.98869 min=7.98738 max=7.99020
+Distinct bytes: 256
+First 32 bytes: 8f 99 0d 1c 63 34 21 49 f7 42 b9 c3 4f b8 e8 fe 49 a1 4d e6 e2 6c e3 8b d9 36 e0 6d 67 77 e3 3f
+
+=== COMPLETE ===
+Report directory: /home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z
+GNU control: /home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z/known-riscv-gnu.txt
+GNU sample:  /home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z/ldfw-gnu-disassembly.txt

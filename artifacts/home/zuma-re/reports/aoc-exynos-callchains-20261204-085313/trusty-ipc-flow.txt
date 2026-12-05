@@ -1,0 +1,703 @@
+=== trusty-ipc-flow ===
+Pattern: trusty_ipc|send_msg|recv_msg|send.*message|recv.*message|shm|shared.memory|dma|smc|notify|connect|accept|port|handle
+
+14-    12	#define pr_fmt(fmt) "aoc: " fmt
+15-    13	
+16-    14	#include "aoc.h"
+17-    15	
+18-    16	#include <linux/atomic.h>
+19:    17	#include <linux/dma-map-ops.h>
+20-    18	#include <linux/firmware.h>
+21-    19	#include <linux/fs.h>
+22-    20	#include <linux/glob.h>
+23-    21	#include <linux/init.h>
+24-    22	#include <linux/io.h>
+--
+188-   186	static void aoc_watchdog(struct work_struct *work);
+189-   187	
+190-   188	/*
+191-   189	 * The AoC SRAM (BLK_AOC) is not mapped on gs201 here: its registers abort
+192-   190	 * while the A32 is held in reset, and only the restart and unsigned-image
+193:   191	 * paths, both unused, need it. Callers handle NULL.
+194-   192	 */
+195-   193	void *aoc_sram_translate(u32 offset)
+196-   194	{
+197-   195		if (!aoc_sram_virt_mapping)
+198-   196			return NULL;
+--
+499-   497	}
+500-   498	
+501-   499	static int aoc_fw_authenticate(struct aoc_prvdata *prvdata,
+502-   500				       const struct firmware *fw)
+503-   501	{
+504:   502		dma_addr_t header_dma_addr;
+505-   503		void *header_vaddr;
+506-   504		int rc;
+507-   505	
+508-   506		if (prvdata->soc->firmware_managed_mmu && prvdata->firmware_submitted)
+509-   507			return -EALREADY;
+510-   508	
+511-   509		/* The managed path keeps DMA storage alive even after a timeout. */
+512-   510		if (prvdata->soc->firmware_managed_mmu) {
+513-   511			header_vaddr = prvdata->auth_header_virt;
+514-   512			if (!header_vaddr) {
+515:   513				header_vaddr = dmam_alloc_coherent(prvdata->gsa_dev,
+516-   514								   AOC_AUTH_HEADER_SIZE,
+517:   515								   &prvdata->auth_header_dma,
+518-   516								   GFP_KERNEL);
+519-   517				prvdata->auth_header_virt = header_vaddr;
+520-   518			}
+521:   519			header_dma_addr = prvdata->auth_header_dma;
+522-   520		} else {
+523:   521			header_vaddr = dma_alloc_coherent(prvdata->gsa_dev,
+524-   522							  AOC_AUTH_HEADER_SIZE,
+525:   523							  &header_dma_addr, GFP_KERNEL);
+526-   524		}
+527-   525		if (!header_vaddr)
+528-   526			return -ENOMEM;
+529-   527	
+530-   528		memcpy(header_vaddr, fw->data, AOC_AUTH_HEADER_SIZE);
+531-   529		/* Publish the coherent authentication header before the mailbox request. */
+532:   530		dma_wmb();
+533-   531		prvdata->firmware_submitted = true;
+534:   532		rc = gsa_load_aoc_fw_image(prvdata->gsa_dev, header_dma_addr,
+535-   533					   prvdata->dram_resource.start + AOC_BINARY_DRAM_OFFSET);
+536-   534		if (rc)
+537-   535			dev_err(prvdata->dev, "GSA authentication failed: %d\n", rc);
+538-   536	
+539-   537		if (!prvdata->soc->firmware_managed_mmu)
+540:   538			dma_free_coherent(prvdata->gsa_dev, AOC_AUTH_HEADER_SIZE,
+541:   539					  header_vaddr, header_dma_addr);
+542-   540		return rc;
+543-   541	}
+544-   542	
+545-   543	/*
+546-   544	 * Ask ACPM for the current rate of each DVFS domain in "clocks" (ACPM
+--
+693-   691			goto free_fw;
+694-   692		}
+695-   693	
+696-   694		fw_signed = _aoc_fw_is_signed(fw);
+697-   695		if (!fw_signed) {
+698:   696			dev_err(dev, "Loading unsigned aoc image is unsupported\n");
+699-   697			goto free_fw;
+700-   698		}
+701-   699	
+702-   700		dev_info(dev, "Loading signed aoc image\n");
+703-   701	
+--
+1098-  1096			return -EINVAL;
+1099-  1097		}
+1100-  1098	
+1101-  1099		/*
+1102-  1100		 * The GSA loads and authenticates the AoC image only while the AoC is
+1103:  1101		 * stopped, and this port cannot reset the AoC (no ACPM AoC reset), so a
+1104-  1102		 * second load would only take the running AoC down. Refuse it.
+1105-  1103		 */
+1106-  1104		if (aoc_state != AOC_STATE_OFFLINE) {
+1107-  1105			dev_err(dev, "AoC already started (state %d); reboot to load firmware again\n",
+1108-  1106				aoc_state);
+--
+1202-  1200		return count;
+1203-  1201	}
+1204-  1202	
+1205-  1203	static DEVICE_ATTR_WO(sensor_power_enable);
+1206-  1204	
+1207:  1205	static ssize_t notify_timeout_aoc_status_show(struct device *dev, struct device_attribute *attr,
+1208-  1206				     char *buf)
+1209-  1207	{
+1210-  1208		return 0;
+1211-  1209	}
+1212-  1210	
+1213:  1211	static DEVICE_ATTR_RO(notify_timeout_aoc_status);
+1214-  1212	
+1215-  1213	static struct attribute *aoc_attrs[] = {
+1216-  1214		&dev_attr_firmware.attr,
+1217-  1215		&dev_attr_revision.attr,
+1218-  1216		&dev_attr_services.attr,
+--
+1223-  1221		&dev_attr_aoc_clock_and_kernel_boottime.attr,
+1224-  1222		&dev_attr_reset.attr,
+1225-  1223		&dev_attr_sensor_power_enable.attr,
+1226-  1224		&dev_attr_force_reload.attr,
+1227-  1225		&dev_attr_dmic_power_enable.attr,
+1228:  1226		&dev_attr_notify_timeout_aoc_status.attr,
+1229-  1227		NULL
+1230-  1228	};
+1231-  1229	
+1232-  1230	ATTRIBUTE_GROUPS(aoc);
+1233-  1231	
+--
+1506-  1504		pr_notice("firmware version %s did become online with %d services\n",
+1507-  1505			  prvdata->firmware_version ? prvdata->firmware_version : "0",
+1508-  1506			  aoc_num_services());
+1509-  1507	
+1510-  1508		if (s > AOC_MAX_ENDPOINTS) {
+1511:  1509			dev_err(dev, "Firmware supports too many (%d) services\n", s);
+1512-  1510			goto err;
+1513-  1511		}
+1514-  1512	
+1515-  1513		if (!service_names_are_valid(prvdata)) {
+1516-  1514			pr_err("invalid service names found.  Ignoring\n");
+--
+1561-  1559				dev_err(dev, "failed to register service device %s err=%d\n",
+1562-  1560					dev_name(&prvdata->services[i]->dev), ret);
+1563-  1561		}
+1564-  1562	
+1565-  1563		if (!of_property_read_bool(prvdata->dev->of_node, "skip-mmap-offload"))
+1566:  1564			if ((!prvdata->audio_offload_heap_base) && (!aoc_set_dma_buf_as_ring(prvdata)))
+1567:  1565				dev_err(dev, "failed to set the dma-buf heap as ring buffer\n");
+1568-  1566	
+1569-  1567	err:
+1570-  1568		mutex_unlock(&aoc_service_lock);
+1571-  1569	}
+1572-  1570	
+--
+1653-  1651		if (prvdata->dmic_power_count > MAX_DMIC_POWER_NUM) {
+1654-  1652			pr_warn("dmic power count %i is larger than available number.",
+1655-  1653				prvdata->dmic_power_count);
+1656-  1654			prvdata->dmic_power_count = MAX_DMIC_POWER_NUM;
+1657-  1655		} else if (prvdata->dmic_power_count < 0) {
+1658:  1656			pr_err("unsupported dmic power list, err = %i.", prvdata->dmic_power_count);
+1659-  1657			prvdata->dmic_power_count = 0;
+1660-  1658			return;
+1661-  1659		}
+1662-  1660	
+1663-  1661		of_property_read_string_array(node, "dmic_power_list",
+--
+1764-  1762			rc = wait_for_aoc_status(prvdata, true);
+1765-  1763			if (rc) {
+1766-  1764				dev_err(prvdata->dev, "timed out waiting for aoc_ack\n");
+1767-  1765				if (prvdata->protected_by_gsa)
+1768-  1766					dev_err(prvdata->dev, "skipping GSA commands");
+1769:  1767				notify_timeout_aoc_status();
+1770-  1768				return;
+1771-  1769			}
+1772-  1770		}
+1773-  1771	
+1774-  1772		if(prvdata->protected_by_gsa) {
+--
+1815-  1813	
+1816-  1814			service = service_dev->service;
+1817-  1815			if (service_dev->mbox_index != offset)
+1818-  1816				continue;
+1819-  1817	
+1820:  1818			if (service_dev->handler) {
+1821:  1819				service_dev->handler(service_dev);
+1822-  1820			} else {
+1823-  1821				if (test_bit(i, prvdata->read_blocked_mask) &&
+1824-  1822				    aoc_service_can_read_message(service, AOC_UP))
+1825-  1823					wake_up(&service_dev->read_queue);
+1826-  1824	
+--
+1831-  1829		}
+1832-  1830	exit:
+1833-  1831		atomic_dec(&prvdata->aoc_process_active);
+1834-  1832	}
+1835-  1833	
+1836:  1834	void notify_timeout_aoc_status(void)
+1837-  1835	{
+1838-  1836		if (aoc_platform_device == NULL) {
+1839:  1837			pr_err("AOC platform device is undefined, can't notify aocd\n");
+1840-  1838			return;
+1841-  1839		}
+1842:  1840		sysfs_notify(&aoc_platform_device->dev.kobj, NULL,
+1843:  1841			"notify_timeout_aoc_status");
+1844-  1842	}
+1845-  1843	
+1846:  1844	void aoc_set_map_handler(struct aoc_service_dev *dev, aoc_map_handler handler,
+1847-  1845				 void *ctx)
+1848-  1846	{
+1849-  1847		struct device *parent = dev->dev.parent;
+1850-  1848		struct aoc_prvdata *prvdata = dev_get_drvdata(parent);
+1851-  1849	
+1852:  1850		prvdata->map_handler = handler;
+1853:  1851		prvdata->map_handler_ctx = ctx;
+1854-  1852	}
+1855:  1853	EXPORT_SYMBOL_GPL(aoc_set_map_handler);
+1856-  1854	
+1857:  1855	void aoc_remove_map_handler(struct aoc_service_dev *dev)
+1858-  1856	{
+1859-  1857		struct device *parent = dev->dev.parent;
+1860-  1858		struct aoc_prvdata *prvdata = dev_get_drvdata(parent);
+1861-  1859	
+1862:  1860		prvdata->map_handler = NULL;
+1863:  1861		prvdata->map_handler_ctx = NULL;
+1864-  1862	}
+1865:  1863	EXPORT_SYMBOL_GPL(aoc_remove_map_handler);
+1866-  1864	
+1867-  1865	void trigger_aoc_ssr(bool ap_triggered_reset, char *reset_reason) {
+1868-  1866		struct aoc_prvdata *prvdata = platform_get_drvdata(aoc_platform_device);
+1869-  1867		if (!mutex_trylock(&aoc_service_lock)) {
+1870-  1868			return;
+--
+1986-  1984	
+1987-  1985		dev_err(prvdata->dev, "aoc watchdog triggered, generating coredump\n");
+1988-  1986		dev_err(prvdata->dev, "holding %s wakelock for 10 sec\n", ws->name);
+1989-  1987		pm_wakeup_ws_event(ws, 10000, true);
+1990-  1988	
+1991:  1989		if (!sscd_pdata.sscd_report) {
+1992-  1990			dev_err(prvdata->dev, "aoc coredump failed: no sscd driver\n");
+1993-  1991			goto err_coredump;
+1994-  1992		}
+1995-  1993	
+1996-  1994		if (ap_triggered_reset) {
+--
+2094-  2092		sscd_info.segs[0].paddr = (void *)carveout_paddr_from_aoc;
+2095-  2093		sscd_info.segs[0].vaddr = (void *)carveout_vaddr_from_aoc;
+2096-  2094		sscd_info.seg_count = 1;
+2097-  2095	
+2098-  2096		/*
+2099:  2097		 * sscd_report() returns -EAGAIN if there are no readers to consume a
+2100:  2098		 * coredump. Retry sscd_report() with a sleep to handle the race condition
+2101-  2099		 * where AoC crashes before the userspace daemon starts running.
+2102-  2100		 */
+2103-  2101		for (i = 0; i <= sscd_retries; i++) {
+2104:  2102			sscd_rc = sscd_pdata.sscd_report(&sscd_dev, sscd_info.segs,
+2105-  2103							 sscd_info.seg_count,
+2106-  2104							 SSCD_FLAGS_ELFARM64HDR,
+2107-  2105							 crash_info);
+2108-  2106			if (sscd_rc != -EAGAIN)
+2109-  2107				break;
+--
+2473-  2471	exit:
+2474-  2472		atomic_dec(&prvdata->aoc_process_active);
+2475-  2473		return 0;
+2476-  2474	}
+2477-  2475	
+2478:  2476	#if 0 /* no physical dma-buf heaps on this kernel */
+2479:  2477	static void aoc_pheap_map(struct samsung_dma_buffer *buffer, void *ctx, bool should_map)
+2480-  2478	{
+2481-  2479		struct device *dev = ctx;
+2482-  2480		struct aoc_prvdata *prvdata = dev_get_drvdata(dev);
+2483-  2481		struct sg_table *sg = &buffer->sg_table;
+2484-  2482		phys_addr_t phys;
+--
+2493-  2491		phys = sg_phys(&sg->sgl[0]);
+2494-  2492		phys = aoc_dram_translate_to_aoc(prvdata, phys);
+2495-  2493		size = sg->sgl[0].length;
+2496-  2494	
+2497-  2495		mutex_lock(&aoc_service_lock);
+2498:  2496		if (prvdata->map_handler) {
+2499:  2497			prvdata->map_handler((u64)buffer->priv, phys, size, should_map,
+2500:  2498					     prvdata->map_handler_ctx);
+2501-  2499		}
+2502-  2500		mutex_unlock(&aoc_service_lock);
+2503-  2501	}
+2504-  2502	
+2505:  2503	static void aoc_pheap_alloc_cb(struct samsung_dma_buffer *buffer, void *ctx)
+2506-  2504	{
+2507-  2505		aoc_pheap_map(buffer, ctx, true);
+2508-  2506	}
+2509-  2507	
+2510:  2508	static void aoc_pheap_free_cb(struct samsung_dma_buffer *buffer, void *ctx)
+2511-  2509	{
+2512-  2510		aoc_pheap_map(buffer, ctx, false);
+2513-  2511	}
+2514-  2512	
+2515:  2513	static struct dma_heap *aoc_create_dma_buf_heap(struct aoc_prvdata *prvdata, const char *name,
+2516-  2514							phys_addr_t base, size_t size)
+2517-  2515	{
+2518-  2516		struct device *dev = prvdata->dev;
+2519-  2517		size_t align = SZ_16K;
+2520:  2518		struct dma_heap *heap;
+2521-  2519	
+2522-  2520		heap = ion_physical_heap_create(base, size, align, name, aoc_pheap_alloc_cb,
+2523-  2521						aoc_pheap_free_cb, dev);
+2524-  2522		if (IS_ERR(heap))
+2525-  2523			dev_err(dev, "heap \"%s\" creation failure: %ld\n", name, PTR_ERR(heap));
+--
+2531-  2529	
+2532-  2530	/*
+2533-  2531	 * The heaps (userspace allocators for Android's HALs) are not created; their
+2534-  2532	 * bases are still laid out and passed to the firmware.
+2535-  2533	 */
+2536:  2534	bool aoc_create_dma_buf_heaps(struct aoc_prvdata *prvdata)
+2537-  2535	{
+2538-  2536		phys_addr_t base = prvdata->dram_resource.start + resource_size(&prvdata->dram_resource);
+2539-  2537	
+2540-  2538		if (resource_size(&prvdata->dram_resource) < SENSOR_DIRECT_HEAP_SIZE +
+2541-  2539				PLAYBACK_HEAP_SIZE + CAPTURE_HEAP_SIZE)
+--
+2556-  2554			memset_io((void __iomem *)prvdata->dram_virt +
+2557-  2555				  (base - prvdata->dram_resource.start), 0,
+2558-  2556				  CAPTURE_HEAP_SIZE + PLAYBACK_HEAP_SIZE +
+2559-  2557				  SENSOR_DIRECT_HEAP_SIZE);
+2560-  2558			/* Before any later authentication and start */
+2561:  2559			dma_wmb();
+2562-  2560		}
+2563-  2561	
+2564-  2562		return true;
+2565-  2563	}
+2566-  2564	
+2567:  2565	bool aoc_set_dma_buf_as_ring(struct aoc_prvdata *prvdata)
+2568-  2566	{
+2569-  2567		struct aoc_service_dev *service_dev = NULL;
+2570-  2568		phys_addr_t phy_ring_base = 0;
+2571-  2569		size_t ring_size;
+2572-  2570	
+--
+2580-  2578		prvdata->audio_offload_heap_base = phy_ring_base;
+2581-  2579	
+2582-  2580		return true;
+2583-  2581	}
+2584-  2582	
+2585:  2583	#if 0 /* no physical dma-buf heaps on this kernel */
+2586-  2584	/* Returns true if `base` is located within the aoc dram carveout */
+2587:  2585	static bool is_aoc_dma_buf(struct aoc_prvdata *prvdata, phys_addr_t base) {
+2588-  2586		phys_addr_t dram_carveout_start;
+2589-  2587		phys_addr_t dram_carveout_end;
+2590-  2588	
+2591-  2589		dram_carveout_start = prvdata->dram_resource.start;
+2592-  2590		dram_carveout_end = dram_carveout_start + resource_size(&prvdata->dram_resource);
+2593-  2591		return (base <= dram_carveout_end && base >= dram_carveout_start);
+2594-  2592	}
+2595-  2593	
+2596:  2594	long aoc_unlocked_ioctl_handle_ion_fd(unsigned int cmd, unsigned long arg)
+2597-  2595	{
+2598:  2596		struct aoc_ion_handle handle;
+2599:  2597		struct dma_buf *dmabuf;
+2600:  2598		struct samsung_dma_buffer *dma_heap_buf;
+2601-  2599	
+2602-  2600		struct ion_physical_heap *phys_heap;
+2603-  2601		phys_addr_t base;
+2604-  2602		long ret = -EINVAL;
+2605-  2603		struct aoc_prvdata *prvdata = platform_get_drvdata(aoc_platform_device);
+2606-  2604	
+2607:  2605		BUILD_BUG_ON(sizeof(struct aoc_ion_handle) !=
+2608-  2606					_IOC_SIZE(AOC_IOCTL_ION_FD_TO_HANDLE));
+2609-  2607	
+2610:  2608		if (copy_from_user(&handle, (struct aoc_ion_handle *)arg, _IOC_SIZE(cmd)))
+2611-  2609			return ret;
+2612-  2610	
+2613:  2611		dmabuf = dma_buf_get(handle.fd);
+2614:  2612		if (IS_ERR(dmabuf))
+2615-  2613			 return -EINVAL;
+2616-  2614	
+2617:  2615		dma_heap_buf = dmabuf->priv;
+2618:  2616		handle.handle = (u64)dma_heap_buf->priv;
+2619-  2617	
+2620-  2618		/*
+2621:  2619		 * Ensure base is in aoc dram carveout. Ensures that the dmabuf
+2622-  2620		 * is created and maintained by AoC.
+2623-  2621		 */
+2624-  2622		base = 0;
+2625:  2623		if (dma_heap_buf->heap->priv) {
+2626:  2624			phys_heap = dma_heap_buf->heap->priv;
+2627-  2625			base = phys_heap->base;
+2628-  2626		}
+2629-  2627	
+2630:  2628		if (!(is_aoc_dma_buf(prvdata, base)))
+2631-  2629			return ret;
+2632-  2630	
+2633:  2631		dma_buf_put(dmabuf);
+2634-  2632	
+2635:  2633		if (!copy_to_user((struct aoc_ion_handle *)arg, &handle, _IOC_SIZE(cmd)))
+2636-  2634			ret = 0;
+2637-  2635	
+2638-  2636		return ret;
+2639-  2637	}
+2640-  2638	
+--
+2675-  2673		prvdata->aoc_pcu_db_clr_offset = prvdata->soc->pcu_db_clear;
+2676-  2674		prvdata->aoc_cp_aperture_start_offset = 0x7fdf80;
+2677-  2675		prvdata->aoc_cp_aperture_end_offset = 0x7fffff;
+2678-  2676		prvdata->aoc_clock_divider = 1;
+2679-  2677	
+2680:  2678		n = of_count_phandle_with_args(aoc_node, "mboxes", "#mbox-cells");
+2681-  2679		if (n <= 0) {
+2682-  2680			dev_err(dev, "no mboxes\n");
+2683-  2681			return -EINVAL;
+2684-  2682		}
+2685-  2683		prvdata->aoc_mbox_channels = n;
+--
+2725-  2723		rc = devm_clk_bulk_get_all(dev, &prvdata->dvfs_clks);
+2726-  2724		if (rc < 0)
+2727-  2725			return dev_err_probe(dev, rc, "failed to get the DVFS clocks\n");
+2728-  2726		prvdata->num_dvfs_clks = rc;
+2729-  2727		aoc_platform_device = pdev;
+2730:  2728		mem_node = of_parse_phandle(aoc_node, "memory-region", 0);
+2731-  2729		platform_set_drvdata(pdev, prvdata);
+2732-  2730	
+2733-  2731		if (platform_probe_parse_dt(dev, aoc_node) < 0) {
+2734-  2732			rc = -EINVAL;
+2735-  2733			goto err_invalid_dt;
+--
+2894-  2892	
+2895-  2893		pm_runtime_set_suspended(dev);
+2896-  2894	
+2897-  2895		aoc_configure_ssmt(pdev);
+2898-  2896	
+2899:  2897		if (!aoc_create_dma_buf_heaps(prvdata)) {
+2900:  2898			pr_err("Unable to create dma_buf heaps\n");
+2901-  2899			aoc_cleanup_resources(pdev);
+2902-  2900			return -ENOMEM;
+2903-  2901		}
+2904-  2902	
+2905-  2903		if (prvdata->soc->ordered_sensor_supplies) {
+--
+2914-  2912			if (prvdata->sensor_power_count > MAX_SENSOR_POWER_NUM) {
+2915-  2913				pr_warn("sensor power count %i is larger than available number.",
+2916-  2914					prvdata->sensor_power_count);
+2917-  2915				prvdata->sensor_power_count = MAX_SENSOR_POWER_NUM;
+2918-  2916			} else if (prvdata->sensor_power_count < 0) {
+2919:  2917				pr_err("unsupported sensor power list, err = %i.",
+2920-  2918				       prvdata->sensor_power_count);
+2921-  2919				prvdata->sensor_power_count = 0;
+2922-  2920			}
+2923-  2921	
+2924-  2922			ret = of_property_read_string_array(aoc_node, "sensor_power_list",
+--
+3210-   147		wc_mbox_set_interrupt_mask(base, mask);
+3211-   148	
+3212-   149		return 0;
+3213-   150	}
+3214-   151	
+3215:   152	static irqreturn_t wc_int_handler(int irq, void *dev)
+3216-   153	{
+3217-   154		struct wc_mbox_prvdata *prvdata = dev_get_drvdata(dev);
+3218-   155		struct mbox_controller *mbox = prvdata->mbox;
+3219-   156		struct mbox_chan *chans = mbox->chans;
+3220-   157		u32 data[8];
+--
+3423-   360		platform_set_drvdata(pdev, prvdata);
+3424-   361	
+3425-   362		/* Start with interrupts masked */
+3426-   363		wc_mbox_set_interrupt_mask(prvdata->base, 0xffff);
+3427-   364	
+3428:   365		ret = devm_request_irq(dev, interrupt, wc_int_handler,
+3429-   366				       IRQF_TRIGGER_HIGH, dev_name(dev), dev);
+3430-   367		if (ret != 0) {
+3431:   368			dev_err(dev, "failed to register interrupt handler: %d\n", ret);
+3432-   369			return -ENXIO;
+3433-   370		}
+3434-   371	
+3435-   372		ret = mbox_controller_register(mbox);
+3436-   373		if (ret != 0) {
+--
+3626-   140	
+3627-   141	/* Globals */
+3628-   142	/* TODO(b/141396548): Move these to drv_data. */
+3629-   143	static LIST_HEAD(s_open_files);
+3630-   144	
+3631:   145	/* Shared memory transport doorbell globals. */
+3632:   146	/* TODO (b/184637825): Use mailbox device for AoC shared memory transport. */
+3633-   147	static struct aoc_service_dev *sh_mem_doorbell_service_dev;
+3634-   148	static struct aocc_device_entry* sh_mem_doorbell_channel_device;
+3635-   149	
+3636-   150	/* Message related services */
+3637-   151	static int aocc_send_cmd_msg(aoc_service *service_id, enum aoc_cmd_code code,
+--
+3642-   156		ssize_t retval = 0;
+3643-   157		int rc = 0;
+3644-   158		struct aoc_service_dev *service = (struct aoc_service_dev *)data;
+3645-   159		struct chan_prvdata *service_prvdata = service->prvdata;
+3646-   160	
+3647:   161		dev_info(&(service->dev), "Demux handler started!");
+3648-   162	
+3649-   163		while (!kthread_should_stop()) {
+3650:   164			int handler_found = 0;
+3651-   165			int channel = 0;
+3652-   166			bool take_wake_lock = false;
+3653-   167			struct file_prvdata *entry;
+3654-   168			struct aoc_message_node *node =
+3655-   169				kmalloc(sizeof(struct aoc_message_node), GFP_KERNEL);
+--
+3693-   207	
+3694-   208			/* Find the open file with the correct matching ID. */
+3695-   209			mutex_lock(&s_open_files_lock);
+3696-   210			list_for_each_entry(entry, &s_open_files, open_files_list) {
+3697-   211				if (channel == entry->channel_index) {
+3698:   212					handler_found = 1;
+3699-   213					if (!node->msg.non_wake_up &&
+3700-   214					    (strcmp(dev_name(&service->dev),"com.google.usf") == 0 ||
+3701-   215					     strcmp(dev_name(&service->dev),"com.google.chre") == 0 ||
+3702-   216					     strcmp(dev_name(&service->dev),"com.google.bt") == 0)) {
+3703-   217						take_wake_lock = true;
+--
+3740-   254			 */
+3741-   255			if (take_wake_lock) {
+3742-   256				pm_wakeup_ws_event(service_prvdata->user_wakelock, 200, true);
+3743-   257			}
+3744-   258	
+3745:   259			if (!handler_found) {
+3746:   260				pr_warn_ratelimited("Could not find handler for channel %d",
+3747-   261						    channel);
+3748-   262				/* Notifies AOC the channel is closed. */
+3749-   263				aocc_send_cmd_msg(service, AOCC_CMD_CLOSE_CHANNEL, channel);
+3750-   264				kfree(node);
+3751-   265				continue;
+--
+3753-   267		}
+3754-   268	
+3755-   269		return 0;
+3756-   270	}
+3757-   271	
+3758:   272	static void sh_mem_doorbell_service_handler(struct aoc_service_dev *dev)
+3759-   273	{
+3760-   274		struct aocc_device_entry *aocc_device =
+3761-   275			(struct aocc_device_entry*) dev->prvdata;
+3762-   276		schedule_work(&(aocc_device->sh_mem_doorbell_work));
+3763-   277	}
+3764-   278	
+3765:   279	static void aocc_sh_mem_handle_doorbell(struct work_struct *work)
+3766-   280	{
+3767-   281		struct file_prvdata *entry;
+3768-   282		struct aocc_device_entry *aocc_device =
+3769-   283			container_of(work, struct aocc_device_entry, sh_mem_doorbell_work);
+3770-   284	
+3771-   285		/* One more doorbell. */
+3772-   286		aocc_device->sh_mem_doorbell_count++;
+3773-   287	
+3774-   288		/*
+3775:   289		 * Wake up all read queue waiters that have the shared memory transport
+3776-   290		 * doorbell enabled.
+3777-   291		 */
+3778-   292		mutex_lock(&s_open_files_lock);
+3779-   293		list_for_each_entry(entry, &s_open_files, open_files_list) {
+3780-   294			if (entry->sh_mem_doorbell_enabled) {
+--
+4173-   687		if (aocc_are_messages_pending(private)) {
+4174-   688			mask |= POLLIN | POLLRDNORM;
+4175-   689		}
+4176-   690	
+4177-   691		/*
+4178:   692		 * If the shared memory doorbell is enabled and the doorbell has been
+4179-   693		 * rung, indicate that data may be read.
+4180-   694		 */
+4181-   695		if (private->sh_mem_doorbell_enabled &&
+4182-   696		    (private->prev_sh_mem_doorbell_count != private->aocc_device_entry->sh_mem_doorbell_count)) {
+4183-   697			mask |= POLLIN | POLLRDNORM;
+--
+4216-   730		return rv;
+4217-   731	}
+4218-   732	
+4219-   733	static void aocc_sh_mem_doorbell_probe(struct aoc_service_dev *dev)
+4220-   734	{
+4221:   735		/* Get the shared memory doorbell service device. */
+4222-   736		if (strcmp(dev_name(&dev->dev), "usf_sh_mem_doorbell") == 0) {
+4223-   737			sh_mem_doorbell_service_dev = dev;
+4224-   738		}
+4225-   739	
+4226:   740		/* Use the first channel device with the shared memory doorbell. */
+4227-   741		sh_mem_doorbell_channel_device =
+4228-   742			list_entry(aocc_devices_list.next, struct aocc_device_entry, list);
+4229-   743	
+4230-   744		/*
+4231:   745		 * If both a shared memory doorbell service device and a channel device
+4232:   746		 * are available, initialize the shared memory doorbell.
+4233-   747		 */
+4234-   748		if ((sh_mem_doorbell_channel_device != NULL) &&
+4235-   749		    (sh_mem_doorbell_service_dev != NULL)) {
+4236:   750			/* Install the shared memory doorbell service handler. */
+4237:   751			sh_mem_doorbell_service_dev->handler =
+4238:   752				sh_mem_doorbell_service_handler;
+4239-   753			sh_mem_doorbell_service_dev->prvdata = sh_mem_doorbell_channel_device;
+4240-   754	
+4241:   755			/* Initialize the shared memory transport doorbell work task. */
+4242-   756			INIT_WORK(&(sh_mem_doorbell_channel_device->sh_mem_doorbell_work),
+4243:   757				  aocc_sh_mem_handle_doorbell);
+4244-   758	
+4245-   759			/*
+4246:   760			 * Initialize the shared memory doorbell count and mark the
+4247-   761			 * doorbell as available.
+4248-   762			 */
+4249-   763			sh_mem_doorbell_channel_device->sh_mem_doorbell_count = 0;
+4250-   764			sh_mem_doorbell_channel_device->sh_mem_doorbell_available = true;
+4251-   765		}
+--
+4287-   801	{
+4288-   802		struct aocc_device_entry *entry;
+4289-   803		struct aocc_device_entry *tmp;
+4290-   804		struct chan_prvdata *prvdata;
+4291-   805	
+4292:   806		/* Uninstall the shared memory doorbell service. */
+4293-   807		if (dev == sh_mem_doorbell_service_dev) {
+4294:   808			sh_mem_doorbell_service_dev->handler = NULL;
+4295-   809			sh_mem_doorbell_service_dev = NULL;
+4296-   810		} else {
+4297-   811			prvdata = dev->prvdata;
+4298-   812			kthread_stop(prvdata->demux_task);
+4299-   813			if (prvdata->user_wakelock) {
+--
+4306-   820		list_for_each_entry_safe(entry, tmp, &aocc_devices_list, list) {
+4307-   821			if (entry->aocc_device->parent == &dev->dev) {
+4308-   822				pr_debug("remove service with name %s\n",
+4309-   823					 dev_name(&dev->dev));
+4310-   824	
+4311:   825				/* Disable shared memory transport doorbell. */
+4312-   826				if (entry == sh_mem_doorbell_channel_device) {
+4313-   827					sh_mem_doorbell_channel_device = NULL;
+4314-   828				}
+4315-   829				entry->sh_mem_doorbell_available = false;
+4316-   830	
+--
+4351-   865		if (strcmp(dev_name(&service->dev), "com.google.usf") != 0)
+4352-   866			return 0;
+4353-   867	
+4354-   868		rc = aocc_send_cmd_msg(service, AOCC_CMD_SUSPEND_PREPARE, 0);
+4355-   869		if (rc < 0)
+4356:   870			dev_err(dev, "failed to send suspend message: %d\n", rc);
+4357-   871	
+4358-   872		return 0;
+4359-   873	}
+4360-   874	
+4361-   875	static void aocc_complete(struct device *dev)
+--
+4367-   881		if (strcmp(dev_name(&service->dev), "com.google.usf") != 0)
+4368-   882			return;
+4369-   883	
+4370-   884		rc = aocc_send_cmd_msg(service, AOCC_CMD_WAKEUP_COMPELTE, 0);
+4371-   885		if (rc < 0)
+4372:   886			dev_err(dev, "failed to send resume message: %d\n", rc);
+4373-   887	}
+4374-   888	
+4375-   889	static const struct dev_pm_ops aocc_pm_ops = {
+4376-   890		.prepare = aocc_prepare,
+4377-   891		.complete = aocc_complete,
+--
+4420-   934	MODULE_DESCRIPTION("Google AoC channelized service character devices");
+4421-   935	MODULE_LICENSE("GPL v2");
+4422-
+4423-===== drivers/soc/google/aoc/Makefile =====
+4424-     1	# SPDX-License-Identifier: GPL-2.0
+4425:     2	# Google's AoC core driver (google-modules/aoc, aoc_ipc), gs201 port
+4426-     3	ccflags-y += -I$(src)
+4427-     4	
+4428-     5	obj-$(CONFIG_GS201_AOC_MBOX)	+= mailbox-wc.o
+4429-     6	obj-$(CONFIG_GS201_AOC)		+= aoc_core.o
+4430-     7	aoc_core-y := aoc.o aoc_ipc_core.o aoc_firmware.o aoc_service_core.o aoc_v1.o \
+--
+4515-    69	
+4516-    70	config GS201_AOC
+4517-    71		tristate "gs201 AoC core (Google's driver)"
+4518-    72		depends on GOOGLE_GSA && GS201_AOC_SYSMMU && GS201_AOC_MBOX
+4519-    73		help
+4520:    74		  Google's AoC core driver, ported: loads and authenticates the AoC
+4521-    75		  firmware through the GSA, starts it, and exposes its services on the
+4522-    76		  AoC bus. Firmware loading is triggered from sysfs (firmware), not at
+4523:    77		  probe. Supports gs201 and zumapro (Tensor G4).
+4524-    78	
+4525-    79	config GS201_AOC_CHAR
+4526-    80		tristate "gs201 AoC service character devices"
+4527-    81		depends on GS201_AOC
+4528-    82		help
+--
+4533-    87	config GS201_AOC_ALSA
+4534-    88		tristate "gs201 AoC sound card (Google's driver)"
+4535-    89		depends on GS201_AOC && SND_SOC
+4536-    90		select SND_COMPRESS_OFFLOAD
+4537-    91		help
+4538:    92		  Google's AoC ALSA/ASoC driver, ported: the AoC's playback and
+4539-    93		  capture endpoints, its audio routing controls, and a sound card with
+4540-    94		  the speaker amplifiers on TDM 0. The card enforces the speaker
+4541-    95		  limits in device/cheetah/AUDIO-PLAN.md.
+4542-    96	
+4543-    97	source "drivers/soc/google/cpif/Kconfig"
+--
+4561-    11	#include <linux/string.h>
+4562-    12	#include <linux/fs.h>
+4563-    13	#include <linux/poll.h>
+4564-    14	#include <linux/idr.h>
+4565-    15	#include <linux/completion.h>
+4566:    16	#include <linux/dma-buf.h>

@@ -1,0 +1,3336 @@
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/aoc.bin
+------------------------------------------------------------
+7286-USF: Malformed USF message.
+7287:USF: Failed to create USF DMA manager instance.
+7288:USF: Failed to create USF DMA manager mutex with error %d.
+7289:USF: Failed to create a USF DMA server.
+7290:USF: Failed to create USF DMA buffer object.
+7291:USF: Failed to find DMA buffer with error %d.
+7292:USF: Failed to find USF DMA buffer with handle %llu.
+7293:USF: Invalid USF DMA write request message.
+7294:USF: USF DMA write request destination out of range.
+7295-USF: Failed to create USF event listener.
+--
+7531-USF: Cannot initialize a USF direct sample event channel from a USF request of type %d.
+7532:USF: Failed to create a USF server shared memory map.
+7533-USF: USF Direct Channel shmem map is null
+--
+7774-USF: Failed to create transmit message FIFO mutex with error %d.
+7775:USF: Failed to create a USF server shared memory map.
+7776:USF: Failed to create USF shared memory transport  manager instance.
+7777:USF: Failed to create USF shared memory transport manager mutex with error %d.
+7778:USF: Failed to create a USF shared memory transport manager server.
+7779:USF: Failed to find shared memory transport %p.
+7780:USF: Failed to find shared memory transport %p.
+7781-USF: Failed to create SPI controller list mutex with error %d.
+--
+7877-gti: Failed to register ap2aoc interrupt, error = %d.
+7878:gti: Skip sending response because tbn_ipc_link_ is nullptr
+7879-gti: Send TBN event response id: %u, op: %u
+--
+7881-gti: Receive unknown operation: %u
+7882:gti: Skip sending response because tbn_ipc_link_ is nullptr
+7883-gti: Send LPTW event to AP.
+7884-gti: Failed to find the TBN registry node. %d
+7885:gti: Failed to create the TBN ipc_link.
+7886:gti: Failed to connect the TBN ipc_link.
+7887-gti: Failed to create USF TBN event type.
+--
+8210-USF: Failed to allocate buffer for incoming message.
+8211:USF: IPC service returned %d.
+8212:USF: Failed to create IPC operation mutex with error %d.
+8213-USF: Could not find channel %s.
+--
+8220-USF: No channel name provided.
+8221:USF: Creating IpcLink for: %s, %s
+8222:USF: Could not create IpcLink.
+8223:USF: Not enough slots to add a new ipc_link.
+8224:USF: ipc_link: name=%s max_tx_pld=%lu max_rx_pld=%lu
+8225-USF: Error (%d) creating stat row for %s.
+--
+8230-USF: Failed to initialize the transport manager.
+8231:USF: Failed to create the ipc_link.
+8232:USF: Failed to connect the ipc_link.
+8233-USF: Deinitializing EFW USF PAL.
+--
+8254-USF: Received hangup for channel %u but it is not open.
+8255:USF: Unable to allocate IPC tx message from pool.
+8256:USF: Unable to allocate IPC tx message of size %zu.
+8257-USF: EFW environment not available.
+--
+8291-USF: Failed to map AOC handle (0x%x) to buffer address.
+8292:USF: Mapped shared memory buffer (%zuB) smaller than requested (%zuB)
+8293-USF: Invalid memory range, offset = %d, size = %zu.
+--
+9257-USF: MMC56X3X%d: Process sample event error (%d).
+9258:USF: MMC56X3X%d: DeferredMagConfig failed with error %d
+9259-USF: MMC56X3X%d: Failed to update charging current compensation factors.
+--
+23884-aJO&v
+23885:DMA/S
+23886-GvNq
+--
+37807-com.google.chre.non_wake_up
+37808:usf_sh_mem_doorbell
+37809-com.google.umfw_stat
+--
+42597-  Bad parameters
+42598:ipc_command_buffer_size_
+42599:ring_buffer_ipc_
+42600:i < ipc_notif_tot_
+42601-Filter
+--
+42604-  posted = %zu
+42605:doorbellCallbackList_
+42606-descr->inuse == false
+--
+42631-  Processed notifications = %zu
+42632:  dma = %p
+42633-InputUnbind
+42634:IpcStats
+42635-entry_tmp->id < ID_TOT
+--
+42640-Write
+42641:ipc_handle
+42642-shared_buffer
+42643:SpoolerOutputterIpc
+42644-  Disable %s:%s -> audio_tap%d [RAW]
+--
+42666-  Argument too long
+42667:  Shared memory base = %p
+42668-fsm.cc
+--
+42672-count
+42673:pipe_ipc.cc
+42674-entryTable_
+42675:  Doorbells = %d - First fake = %d -  Max clients = %d (%d used)
+42676-    %02zu: ptr: %p, bytes read: %u, read address: %u
+--
+42704-%s: cmd ID = 0x%04x:%04x doesn't exist
+42705:CmdOverIpc
+42706:  Shared memory size = %#zx
+42707-CONTROLLER
+--
+42733-help [-d | --detail] [<command_name>]
+42734:ipcs
+42735-list uarts
+--
+42745-  [%02u] : %s - %u, %d, %s, %s
+42746:ring_buffer_ipc_[i]
+42747-     builder : %s - RTOS: %s %s
+--
+42764-[BPM]  %-15s  TOT: %-11llu%-11llu%-11llu%-11llu
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/bcmdhd.cal_4398_b0
+------------------------------------------------------------
+362-mcs13poexp320=0x3F
+363:## ULOFDMA Board limit PPRs for 6G20 ##
+364-ruppr6g20bpsk=0x83FE
+--
+369-ruppr6g20qam1024=0x7B9AC
+370:## ULOFDMA Board limit PPRs for 6G40 ##
+371-ruppr6g40bpsk=0x2083FE
+--
+376-ruppr6g40qam1024=0x107B9AC
+377:## ULOFDMA Board limit PPRs for 6G80 ##
+378-ruppr6g80bpsk=0x102083FE
+--
+383-ruppr6g80qam1024=0x4907B9AC
+384:## ULOFDMA Board limit PPRs for 6G160 ##
+385-ruppr6g160bpsk=0x102083FE
+--
+471-slice/2/felossRx6ga1=0,0,0,0,0,0
+472:## ULOFDMA Board limit PPRs for 2G20 ##
+473-ruppr2g20bpsk=0x83FE
+--
+478-ruppr2g20qam1024=0x83DCD
+479:## ULOFDMA Board limit PPRs for 5G20 ##
+480-ruppr5g20bpsk=0x83FE
+--
+485-ruppr5g20qam1024=0x7B9AC
+486:## ULOFDMA Board limit PPRs for 5G40 ##
+487-ruppr5g40bpsk=0x2083FE
+--
+492-ruppr5g40qam1024=0x107B9AC
+493:## ULOFDMA Board limit PPRs for 5G80 ##
+494-ruppr5g80bpsk=0x102083FE
+--
+499-ruppr5g80qam1024=0x4907B9AC
+500:## ULOFDMA Board limit PPRs for 5G160 ##
+501-ruppr5g160bpsk=0x102083FE
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/bcmdhd.cal_4398_c0
+------------------------------------------------------------
+358-powoffs5g80mtna1=0,0,0,0,0
+359:## ULOFDMA Board limit PPRs for 2g20 ##
+360-ruppr2g20bpsk=0x00000000,0x00F7C000
+--
+365-ruppr2g20qam1024=0x000798A5,0x007DF000
+366:## ULOFDMA Board limit PPRs for 5g20 ##
+367-ruppr5g20bpsk=0x000087BD,0x00041000
+--
+373-ruppr5g20qam4096=0x0007BDEF,0x007D3000
+374:## ULOFDMA Board limit PPRs for 5g40 ##
+375-ruppr5g40bpsk=0x001EF45D,0x00082000
+--
+381-ruppr5g40qam4096=0x0147BDCF,0x003CC000
+382:## ULOFDMA Board limit PPRs for 5g80 ##
+383-ruppr5g80bpsk=0x07DEF45D,0x01082000
+--
+389-ruppr5g80qam4096=0x4CF7BDEF,0x1F30C000
+390:## ULOFDMA Board limit PPRs for 5g160 ##
+391-ruppr5g160bpsk=0x07C17442,0x00000002,0x00000000
+--
+397-ruppr5g160qam4096=0x6517BDEF,0x0000001F,0x00000000
+398:## ULOFDMA Board limit PPRs for 6g20 ##
+399-ruppr6g20bpsk=0x00021084,0x000C2000
+--
+405-ruppr6g20qam4096=0x0007B5CD,0x00591000
+406:## ULOFDMA Board limit PPRs for 6g40 ##
+407-ruppr6g40bpsk=0x00321084,0x000C3000
+--
+413-ruppr6g40qam4096=0x012735AC,0x00351000
+414:## ULOFDMA Board limit PPRs for 6g80 ##
+415-ruppr6g80bpsk=0x0C321084,0x020C2000
+--
+421-ruppr6g80qam4096=0x50D7B9CE,0x1F3D1000
+422:## ULOFDMA Board limit PPRs for 6g160 ##
+423-ruppr6g160bpsk=0x0C111084,0x03103003,0x00000003
+--
+429-ruppr6g160qam4096=0x38D7B5CD,0x1224901F,0x00000014
+430:## ULOFDMA Board limit PPRs for 6g320 ##
+431-ruppr6g320bpsk=0x5557BDEF,0x15555555,0x15555015
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/bcmdhd.cal_JP
+------------------------------------------------------------
+397-mcs13poexp6g=0xffffffff
+398:## ULOFDMA Board limit PPRs for 6G20 ##
+399-ruppr6g20bpsk=0x7df08421,0x240417df
+--
+405-ruppr6g20qam4096=0x7df7b9ef,0x2428a7df
+406:## ULOFDMA Board limit PPRs for 6G40 ##
+407-ruppr6g40bpsk=0x7c210842,0x241047df
+--
+413-ruppr6g40qam4096=0x7d27bdef,0x2438e7df
+414:## ULOFDMA Board limit PPRs for 6G80 ##
+415-ruppr6g80bpsk=0x10321084,0x0a2497df
+--
+421-ruppr6g80qam4096=0x4d17bdef,0x124917df
+422:## ULOFDMA Board limit PPRs for 6G160 ##
+423-ruppr6g160bpsk=0x10320c64,0x042407c5
+--
+525-slice/2/felossRx6ga1=0,0,0,0,0,0
+526:## ULOFDMA Board limit PPRs for 2G20 ##
+527-ruppr2g20bpsk=0x7df18c64,0x2a1877df		
+--
+533-ruppr2g20qam4096=0x7df7bdef,0x2a5d67df		
+534:## ULOFDMA Board limit PPRs for 5G20 ##
+535-ruppr5g20bpsk=0x7df00000,0x251457df
+--
+541-ruppr5g20qam4096=0x7df7b9ef,0x253ce7df
+542:## ULOFDMA Board limit PPRs for 5G40 ##
+543-ruppr5g40bpsk=0x7c421084,0x252087df
+--
+549-ruppr5g40qam4096=0x7d57bdef,0x254907df
+550:## ULOFDMA Board limit PPRs for 5G80 ##
+551-ruppr5g80bpsk=0x14310843,0x092497df
+--
+557-ruppr5g80qam4096=0x5117bdef,0x164927df
+558:## ULOFDMA Board limit PPRs for 5G160 ##
+559-ruppr5g160bpsk=0x1c739ce7,0x072c07c7
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/bcmdhd.cal_MMW
+------------------------------------------------------------
+397-mcs13poexp6g=0xffffffff
+398:## ULOFDMA Board limit PPRs for 6G20 ##
+399-ruppr6g20bpsk=0x7df08421,0x240417df
+--
+405-ruppr6g20qam4096=0x7df7b9ef,0x2428a7df
+406:## ULOFDMA Board limit PPRs for 6G40 ##
+407-ruppr6g40bpsk=0x7c210842,0x241047df
+--
+413-ruppr6g40qam4096=0x7d27bdef,0x2438e7df
+414:## ULOFDMA Board limit PPRs for 6G80 ##
+415-ruppr6g80bpsk=0x10321084,0x0a2497df
+--
+421-ruppr6g80qam4096=0x4d17bdef,0x124917df
+422:## ULOFDMA Board limit PPRs for 6G160 ##
+423-ruppr6g160bpsk=0x10320c64,0x042407c5
+--
+525-slice/2/felossRx6ga1=0,0,0,0,0,0
+526:## ULOFDMA Board limit PPRs for 2G20 ##
+527-ruppr2g20bpsk=0x7df18c64,0x2a1877df		
+--
+533-ruppr2g20qam4096=0x7df7bdef,0x2a5d67df		
+534:## ULOFDMA Board limit PPRs for 5G20 ##
+535-ruppr5g20bpsk=0x7df00000,0x251457df
+--
+541-ruppr5g20qam4096=0x7df7b9ef,0x253ce7df
+542:## ULOFDMA Board limit PPRs for 5G40 ##
+543-ruppr5g40bpsk=0x7c421084,0x252087df
+--
+549-ruppr5g40qam4096=0x7d57bdef,0x254907df
+550:## ULOFDMA Board limit PPRs for 5G80 ##
+551-ruppr5g80bpsk=0x14310843,0x092497df
+--
+557-ruppr5g80qam4096=0x5117bdef,0x164927df
+558:## ULOFDMA Board limit PPRs for 5G160 ##
+559-ruppr5g160bpsk=0x1c739ce7,0x072c07c7
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/bcmdhd.cal_NA
+------------------------------------------------------------
+397-mcs13poexp6g=0xffffffff
+398:## ULOFDMA Board limit PPRs for 6G20 ##
+399-ruppr6g20bpsk=0x7df08421,0x240417df
+--
+405-ruppr6g20qam4096=0x7df7b9ef,0x2428a7df
+406:## ULOFDMA Board limit PPRs for 6G40 ##
+407-ruppr6g40bpsk=0x7c210842,0x241047df
+--
+413-ruppr6g40qam4096=0x7d27bdef,0x2438e7df
+414:## ULOFDMA Board limit PPRs for 6G80 ##
+415-ruppr6g80bpsk=0x10321084,0x0a2497df
+--
+421-ruppr6g80qam4096=0x4d17bdef,0x124917df
+422:## ULOFDMA Board limit PPRs for 6G160 ##
+423-ruppr6g160bpsk=0x10320c64,0x042407c5
+--
+523-slice/2/felossRx6ga1=0,0,0,0,0,0
+524:## ULOFDMA Board limit PPRs for 2G20 ##
+525-ruppr2g20bpsk=0x7df18c64,0x2a1877df		
+--
+531-ruppr2g20qam4096=0x7df7bdef,0x2a5d67df		
+532:## ULOFDMA Board limit PPRs for 5G20 ##
+533-ruppr5g20bpsk=0x7df00000,0x251457df
+--
+539-ruppr5g20qam4096=0x7df7b9ef,0x253ce7df
+540:## ULOFDMA Board limit PPRs for 5G40 ##
+541-ruppr5g40bpsk=0x7c421084,0x252087df
+--
+547-ruppr5g40qam4096=0x7d57bdef,0x254907df
+548:## ULOFDMA Board limit PPRs for 5G80 ##
+549-ruppr5g80bpsk=0x14310843,0x092497df
+--
+555-ruppr5g80qam4096=0x5117bdef,0x164927df
+556:## ULOFDMA Board limit PPRs for 5G160 ##
+557-ruppr5g160bpsk=0x1c739ce7,0x072c07c7
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/bcmdhd.cal_ROW
+------------------------------------------------------------
+397-mcs13poexp6g=0xffffffff
+398:## ULOFDMA Board limit PPRs for 6G20 ##
+399-ruppr6g20bpsk=0x7df08421,0x240417df
+--
+405-ruppr6g20qam4096=0x7df7b9ef,0x2428a7df
+406:## ULOFDMA Board limit PPRs for 6G40 ##
+407-ruppr6g40bpsk=0x7c210842,0x241047df
+--
+413-ruppr6g40qam4096=0x7d27bdef,0x2438e7df
+414:## ULOFDMA Board limit PPRs for 6G80 ##
+415-ruppr6g80bpsk=0x10321084,0x0a2497df
+--
+421-ruppr6g80qam4096=0x4d17bdef,0x124917df
+422:## ULOFDMA Board limit PPRs for 6G160 ##
+423-ruppr6g160bpsk=0x10320c64,0x042407c5
+--
+525-slice/2/felossRx6ga1=0,0,0,0,0,0
+526:## ULOFDMA Board limit PPRs for 2G20 ##
+527-ruppr2g20bpsk=0x7df18c64,0x2a1877df		
+--
+533-ruppr2g20qam4096=0x7df7bdef,0x2a5d67df		
+534:## ULOFDMA Board limit PPRs for 5G20 ##
+535-ruppr5g20bpsk=0x7df00000,0x251457df
+--
+541-ruppr5g20qam4096=0x7df7b9ef,0x253ce7df
+542:## ULOFDMA Board limit PPRs for 5G40 ##
+543-ruppr5g40bpsk=0x7c421084,0x252087df
+--
+549-ruppr5g40qam4096=0x7d57bdef,0x254907df
+550:## ULOFDMA Board limit PPRs for 5G80 ##
+551-ruppr5g80bpsk=0x14310843,0x092497df
+--
+557-ruppr5g80qam4096=0x5117bdef,0x164927df
+558:## ULOFDMA Board limit PPRs for 5G160 ##
+559-ruppr5g160bpsk=0x1c739ce7,0x072c07c7
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/bcmdhd.cal_USI_G5SN_9950_V10
+------------------------------------------------------------
+345-mcs4096qam6gb6poext=0xAA
+346:## ULOFDMA Board limit PPRs for 6G20 ##
+347-ruppr6g20bpsk=0x83FE
+--
+352-ruppr6g20qam1024=0x7B9AC
+353:## ULOFDMA Board limit PPRs for 6G40 ##
+354-ruppr6g40bpsk=0x2083FE
+--
+359-ruppr6g40qam1024=0x107B9AC
+360:## ULOFDMA Board limit PPRs for 6G80 ##
+361-ruppr6g80bpsk=0x102083FE
+--
+366-ruppr6g80qam1024=0x4907B9AC
+367:## ULOFDMA Board limit PPRs for 6G160 ##
+368-ruppr6g160bpsk=0x102083FE
+--
+456-slice/2/felossRx6ga1=0,0,0,0,0,0
+457:## ULOFDMA Board limit PPRs for 2G20 ##
+458-ruppr2g20bpsk=0x83FE
+--
+463-ruppr2g20qam1024=0x83DCD
+464:## ULOFDMA Board limit PPRs for 5G20 ##
+465-ruppr5g20bpsk=0x83FE
+--
+470-ruppr5g20qam1024=0x7B9AC
+471:## ULOFDMA Board limit PPRs for 5G40 ##
+472-ruppr5g40bpsk=0x2083FE
+--
+477-ruppr5g40qam1024=0x107B9AC
+478:## ULOFDMA Board limit PPRs for 5G80 ##
+479-ruppr5g80bpsk=0x102083FE
+--
+484-ruppr5g80qam1024=0x4907B9AC
+485:## ULOFDMA Board limit PPRs for 5G160 ##
+486-ruppr5g160bpsk=0x102083FE
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/bcmdhd.cal_USI_G5SN_9951_V11
+------------------------------------------------------------
+356-mcs13poexp320=0x3F
+357:## ULOFDMA Board limit PPRs for 6G20 ##
+358-ruppr6g20bpsk=0x83FE
+--
+363-ruppr6g20qam1024=0x7B9AC
+364:## ULOFDMA Board limit PPRs for 6G40 ##
+365-ruppr6g40bpsk=0x2083FE
+--
+370-ruppr6g40qam1024=0x107B9AC
+371:## ULOFDMA Board limit PPRs for 6G80 ##
+372-ruppr6g80bpsk=0x102083FE
+--
+377-ruppr6g80qam1024=0x4907B9AC
+378:## ULOFDMA Board limit PPRs for 6G160 ##
+379-ruppr6g160bpsk=0x102083FE
+--
+467-slice/2/felossRx6ga1=0,0,0,0,0,0
+468:## ULOFDMA Board limit PPRs for 2G20 ##
+469-ruppr2g20bpsk=0x83FE
+--
+474-ruppr2g20qam1024=0x83DCD
+475:## ULOFDMA Board limit PPRs for 5G20 ##
+476-ruppr5g20bpsk=0x83FE
+--
+481-ruppr5g20qam1024=0x7B9AC
+482:## ULOFDMA Board limit PPRs for 5G40 ##
+483-ruppr5g40bpsk=0x2083FE
+--
+488-ruppr5g40qam1024=0x107B9AC
+489:## ULOFDMA Board limit PPRs for 5G80 ##
+490-ruppr5g80bpsk=0x102083FE
+--
+495-ruppr5g80qam1024=0x4907B9AC
+496:## ULOFDMA Board limit PPRs for 5G160 ##
+497-ruppr5g160bpsk=0x102083FE
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/bcmdhd.cal_USI_G5SN_9953_V13
+------------------------------------------------------------
+347-mcs4096qam6gb6poext=0xAA
+348:## ULOFDMA Board limit PPRs for 6G20 ##
+349-ruppr6g20bpsk=0x83FE
+--
+354-ruppr6g20qam1024=0x7B9AC
+355:## ULOFDMA Board limit PPRs for 6G40 ##
+356-ruppr6g40bpsk=0x2083FE
+--
+361-ruppr6g40qam1024=0x107B9AC
+362:## ULOFDMA Board limit PPRs for 6G80 ##
+363-ruppr6g80bpsk=0x102083FE
+--
+368-ruppr6g80qam1024=0x4907B9AC
+369:## ULOFDMA Board limit PPRs for 6G160 ##
+370-ruppr6g160bpsk=0x102083FE
+--
+460-slice/2/felossRx6ga1=0,0,0,0,0,0
+461:## ULOFDMA Board limit PPRs for 2G20 ##
+462-ruppr2g20bpsk=0x83FE
+--
+467-ruppr2g20qam1024=0x83DCD
+468:## ULOFDMA Board limit PPRs for 5G20 ##
+469-ruppr5g20bpsk=0x83FE
+--
+474-ruppr5g20qam1024=0x7B9AC
+475:## ULOFDMA Board limit PPRs for 5G40 ##
+476-ruppr5g40bpsk=0x2083FE
+--
+481-ruppr5g40qam1024=0x107B9AC
+482:## ULOFDMA Board limit PPRs for 5G80 ##
+483-ruppr5g80bpsk=0x102083FE
+--
+488-ruppr5g80qam1024=0x4907B9AC
+489:## ULOFDMA Board limit PPRs for 5G160 ##
+490-ruppr5g160bpsk=0x102083FE
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/bcmdhd.cal_USI_G5SN_9955_V15
+------------------------------------------------------------
+373-mcs4096qam6gb6po=0xFFFFFFFF
+374:## ULOFDMA Board limit PPRs for 6g20 ##
+375-ruppr6g20bpsk=0x10408421
+--
+380-ruppr6g20qam1024=0x1045ad6b
+381:# ULOFDMA Board limit PPRs for 6g40 ##
+382-ruppr6g40bpsk=0x10108421
+--
+387-ruppr6g40qam1024=0x10b5ad6b
+388:## ULOFDMA Board limit PPRs for 6g80 ##
+389-ruppr6g80bpsk=0x0c318c63
+--
+394-ruppr6g80qam1024=0x34d6b5ad
+395:## ULOFDMA Board limit PPRs for 6g160 ##
+396-ruppr6g160bpsk=0x1c739ce7
+--
+490-slice/2/felossRx6ga1=0,0,0,0,0,0
+491:## ULOFDMA Board limit PPRs for 2G20 ##
+492-ruppr2g20bpsk=0x20821084
+--
+497-ruppr2g20qam1024=0x0c6318c6
+498:## ULOFDMA Board limit PPRs for 5G20 ##
+499-ruppr5g20bpsk=0x10408421
+--
+504-ruppr5g20qam1024=0x1045ad6b
+505:## ULOFDMA Board limit PPRs for 5G40 ##
+506-ruppr5g40bpsk=0x10108421
+--
+511-ruppr5g40qam1024=0x10b5ad6b
+512:## ULOFDMA Board limit PPRs for 5G80 ##
+513-ruppr5g80bpsk=0x0c318c63
+--
+518-ruppr5g80qam1024=0x2cb5ad6b
+519:## ULOFDMA Board limit PPRs for 5G160 ##
+520-ruppr5g160bpsk=0x0c318c63
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/bcmdhd.cal_USI_G5SN_9957_V17
+------------------------------------------------------------
+397-mcs13poexp6g=0xffffffff
+398:## ULOFDMA Board limit PPRs for 6G20 ##
+399-ruppr6g20bpsk=0x7df08421,0x240417df
+--
+405-ruppr6g20qam4096=0x7df7b9ef,0x2428a7df
+406:## ULOFDMA Board limit PPRs for 6G40 ##
+407-ruppr6g40bpsk=0x7c210842,0x241047df
+--
+413-ruppr6g40qam4096=0x7d27bdef,0x2438e7df
+414:## ULOFDMA Board limit PPRs for 6G80 ##
+415-ruppr6g80bpsk=0x10321084,0x0a2497df
+--
+421-ruppr6g80qam4096=0x4d17bdef,0x124917df
+422:## ULOFDMA Board limit PPRs for 6G160 ##
+423-ruppr6g160bpsk=0x10320c64,0x042407c5
+--
+525-slice/2/felossRx6ga1=0,0,0,0,0,0
+526:## ULOFDMA Board limit PPRs for 2G20 ##
+527-ruppr2g20bpsk=0x7df18c64,0x2a1877df		
+--
+533-ruppr2g20qam4096=0x7df7bdef,0x2a5d67df		
+534:## ULOFDMA Board limit PPRs for 5G20 ##
+535-ruppr5g20bpsk=0x7df00000,0x251457df
+--
+541-ruppr5g20qam4096=0x7df7b9ef,0x253ce7df
+542:## ULOFDMA Board limit PPRs for 5G40 ##
+543-ruppr5g40bpsk=0x7c421084,0x252087df
+--
+549-ruppr5g40qam4096=0x7d57bdef,0x254907df
+550:## ULOFDMA Board limit PPRs for 5G80 ##
+551-ruppr5g80bpsk=0x14310843,0x092497df
+--
+557-ruppr5g80qam4096=0x5117bdef,0x164927df
+558:## ULOFDMA Board limit PPRs for 5G160 ##
+559-ruppr5g160bpsk=0x1c739ce7,0x072c07c7
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/carrierconfig/cfg.db
+------------------------------------------------------------
+2449-r312040%custer%%
+2450:q311920%CdmaNai%%
+2451-p311670%pinebelt%%%
+--
+2453-n311610%srtcomm%%
+2454:m310032%CdmaNai%%
+2455-l28020%%%%
+--
+3253-Spark"
+3254:Woosh Wireless - CDMA Network$
+3255:Teleom New Zealand CDMA Network'
+3256-Reserved for AMPS MIN based IMSI's
+--
+3280-gCamshin (Shinawatra) 
+3281:fS Telecom (CDMA) (reserved)
+3282-eSmart
+--
+3431-Spark"
+3432:Woosh Wireless - CDMA Network$
+3433:Teleom New Zealand CDMA Network'
+3434-Reserved for AMPS MIN based IMSI's
+--
+3458-gCamshin (Shinawatra) 
+3459:fS Telecom (CDMA) (reserved)
+3460-eSmart
+--
+3708-IAIS GSM
+3709:HCAT CDMA
+3710-GTogo Telecom
+--
+3937-SMT - San  Marino Telecom
+3938:Dtatel (SL) Ltd CDMA
+3939-Africell
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/carrierconfig/confseqs/745bd29be45667514b4000e9cdb70cdecad0f02c
+------------------------------------------------------------
+24-9WQcCk3RvKqsnyrQ/39/2n3qse0wJcGE2jTSW3iDVuycNsMm4hH2Z0kdkquM++v/
+25:eu6FSqdQgPCnXEqULl8FmTxSQeDNtGPPAUO6nIPcj2A781q0tHuu2guQOHXvgR1m
+26-0vdXcDazv/wor3ElhVsT/h5/WrQ8
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/cs40l26-calib.wmfw
+------------------------------------------------------------
+815-PM_STANDBY_SEQUENCE
+816:MAILBOX
+817:mailbox_XM_struct_t
+818-QUEUE_BASE
+819:MAILBOX_QUEUE_BASE
+820-	QUEUE_LEN
+821:MAILBOX_QUEUE_LEN
+822-QUEUE_WT
+823:MAILBOX_QUEUE_WT
+824-QUEUE_RD
+825:MAILBOX_QUEUE_RD
+826-STATUS
+827:MAILBOX_STATUS
+828-FW_RAM_EXT
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/cs40l26.wmfw
+------------------------------------------------------------
+800-PM_STANDBY_SEQUENCE
+801:MAILBOX
+802:mailbox_XM_struct_t
+803-QUEUE_BASE
+804:MAILBOX_QUEUE_BASE
+805-	QUEUE_LEN
+806:MAILBOX_QUEUE_LEN
+807-QUEUE_WT
+808:MAILBOX_QUEUE_WT
+809-QUEUE_RD
+810:MAILBOX_QUEUE_RD
+811-STATUS
+812:MAILBOX_STATUS
+813-FW_RAM_EXT
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/dauntless/d3m2.ec.bin
+------------------------------------------------------------
+2623-Keymaster HMAC Verification
+2624:KeymasterSharedMac
+2625-PSK control message!
+--
+5553-Keymaster HMAC Verification
+5554:KeymasterSharedMac
+5555-PSK control message!
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/dauntless/evt.ec.bin
+------------------------------------------------------------
+2623-Keymaster HMAC Verification
+2624:KeymasterSharedMac
+2625-PSK control message!
+--
+5554-Keymaster HMAC Verification
+5555:KeymasterSharedMac
+5556-PSK control message!
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/dauntless/proto11.ec.bin
+------------------------------------------------------------
+2577-Keymaster HMAC Verification
+2578:KeymasterSharedMac
+2579-PSK control message!
+--
+5513-Keymaster HMAC Verification
+5514:KeymasterSharedMac
+5515-PSK control message!
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/firmware.7z
+------------------------------------------------------------
+999-t.31`3
+1000:\ipC
+1001-zEWQg=
+--
+8276-ri 2
+8277:6admA
+8278-bQf.
+--
+24243-/jG+*
+24244:dMAR
+24245-j2SQ=
+--
+35143-B|t@q
+35144:&DMA
+35145-ZA_:J#R
+--
+59397-"M3YXr
+59398:J xIPC#<
+59399-kRf@:
+--
+77717-r_)w
+77718:@DMa
+77719-5hR)i
+--
+86585-&eGpO
+86586:bIPC
+86587-S$*FU
+--
+124471-?P[;
+124472:iPC.
+124473->KUdi
+--
+129509-J@99i
+129510:j)dmA
+129511-T^}N&
+--
+144783-KJgZ%H
+144784:=rdMA)
+144785-Y:~h
+--
+148210-B=$h
+148211:ipC/
+148212-ID2p
+--
+160141-H}ggM@
+160142:(Dma>G0
+160143-MoQ3
+--
+169607-<S~:
+169608:Dmay|j
+169609-=QMC
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/fw_bcmdhd.bin_4398_b0
+------------------------------------------------------------
+873-PCIEBUS_D2HTXCPL_ITEMCNT = %u PCIEBUS_MAXTXCPLQ = %u 
+874:Wrong tunables: maxpktfetch=%d x txpost_wi_size=%d > max_dma_len=%d
+875-SPLITRX_MODE: %d tcmsegsize %d d11rxoffset %d
+--
+888-D3-INFORM: d0 missed
+889:Forced TRAP via mailbox!
+890-pciedev_hostreq_db7_trap from dpc
+--
+897-ignore link down as in real_d3
+898:H2D DMA data transfer error !!!
+899-tx_status1:0x%x, rx_status1:0x%x
+900:D2H DMA data transfer error !!!
+901-=== Flow Stats ===
+--
+921-d0_in_perst %d  d0_miss_counter %d
+922:d3_info_start_time %d  d3_info_duration %d  h2d_doorbell_ignore %d
+923-missed_l0_count %d  fake_l0count %d  hostwake_assert_count %d
+--
+926-ignore_real_d3_cnt %d  wifi_down_cnt %d
+927:=== ipc data ===
+928-num_ctrlsubmit %d  num_rxsubmit %d  num_txsubmit %d
+929-num_ctrlcmplt %d  num_rxcmplt %d  num_txstatus %d
+930:num_dma_rwindices %d  ioctl_recursive_cnt %d
+931:=== m2m stats (ipc data) ===
+932-tot_h2d_m2m_cnt %d  tot_d2h_m2m_cnt %d
+--
+934-m2m_h2d_tx_submit_cnt %d  m2m_d2h_tx_status_cnt %d  m2m_h2d_rx_submit_cnt %d
+935:m2m_d2h_rx_cmpl_cnt %d  m2m_dmaidx_cnt %d  m2m_misc_cnt %d
+936-m2m_h2d_tx_submit_len %d  m2m_d2h_tx_status_len %d  m2m_h2d_rx_submit_len %d
+937:m2m_d2h_rx_cmpl_len %d  m2m_dmaidx_len %d  m2m_misc_len %d
+938-== other counters ==
+939:ctrl_resp_q_full %d  dma_desc_lack_cnt %d  lcl_buf_lack_cnt %d
+940:ring_space_lack_cnt %d  dma_problem_cnt %d  scheduled_empty %d
+941:d2h_dma_indices_cnt %d  p_assert_hostready_cnt %d  p_deassert_hostready_cnt %d
+942-drop_cnt_no_rxcplid %d  glom_timer_add_fail_cnt %d  txglom_timer_add_fail_cnt %d
+--
+981-tid=%d ifidx=%d MACADDR:%08x%04x 
+982:	no_dma_descriptor_cnt %d no_dma_buf_pool_cnt %d
+983-	no_ring_space_cnt %d no_buf_cnt %d no_lfrag_cnt %d
+--
+995-rxcpl_err_cnt %d  
+996:dma_err_cnt %d  
+997-pktfetch_cancel_cnt %d  
+--
+1084-wlc_dpc
+1085:pciedev_dpc_h2d_dma
+1086--pciedev_flowring_fetch_cb
+--
+1089----pciedev_process_app_tx_post
+1090:pciedev_dpc_d2h_dma
+1091-wl_send
+--
+1094---txq_process_alfrag
+1095:--tx_dma_alfrag
+1096--wlc_bmac_dotxstatus
+--
+1105-wlc_bmac_recv
+1106:-dma_getnextrxp_app
+1107--wlc_bmac_recv_msdu_process
+1108:-wlc_bmac_dma_rxfill
+1109:--dma_splitrxfill
+1110:---pciedev_fillup_rxdma
+1111--wlc_recvamsdu
+--
+1129-handle_dpc_for_timer
+1130:hnd_chipc_dpc
+1131-dpc_thread_func
+--
+1176-m_bt
+1177:s_chipcmn
+1178-s_pcie
+1179:m_chipcmn
+1180-m_pcie
+--
+1386-ctmode_config
+1387:dma_ring_info
+1388-PASS
+--
+9378-JF F
+9379:2DMa
+9380-*P2DC
+--
+23816-Fatal: exp_fetch_ptr %d, fetch_ptr %d
+23817:Fatal: consumed len is %d, dmalen %d
+23818:DMA done Invalid EDL msgtype
+23819:pciedev_tx_msgbuf: D2H%cm2m dma failed, rx descs avail = %d tx desc avail = %d
+23820:pciedev_tx_pyld_from_src_addr : dma_ptrbuf_txfast faliled
+23821:pciedev_tx_pyld_from_src_addr : dma_rxfast failed for data, descs avail %d
+23822:pciedev_tx_pyld_from_src_addr : dma_rxfastfailed for meta data, descs avail %d
+23823:pciedev_tx_pyld_from_src_addr: dma_rxfast failed for rxoffset, descs_avail %d
+23824:pciedev_tx_pyld: m2m dma failed, rx descs avail = %d tx desc avail = %d
+23825-D3 DropEvent. evnt cnt %d  type %d 
+--
+23879-NCI_PWR_ERROR_INT_STATUS 0x%x
+23880:%s: dma_m2m_submit: out of txds
+23881:%s: dma_m2m_submit: out of rxds
+23882-	clkpwrreq: %08X
+--
+23918-memcpy_s failed in edl
+23919:dma_txreset failed for d2h_di engine
+23920:dma_rxreset failed for d2h_di engine
+23921:dma_txreset failed for h2d_di engine
+23922:dma_rxreset failed for h2d_di engine
+23923:dma_rxreset failed for d2h_di engine
+23924:dma_rxreset failed for h2d_di engine
+23925:pciedev_tx_ioctl_pyld: m2m dma failed, rx descs avail = %d tx desc avail = %d
+23926-something is seriously wrong, ioctl ptr is %p
+--
+23928-PCIEDEV: Got more log buffersthan have space for..Trapping
+23929:bad d2h dma intstatus. 0x%04x
+23930:bad h2d dma intstatus: 0x%04x
+23931-Unexpected #PERST
+--
+29715-pdoffset2g%dmvalid=0x%x
+29716:pdoffset2g%dma%d=0x%x
+29717:pdoffset%dma%d=0x%x
+29718-measpower%d=0x%x
+--
+29931-r%dt
+29932:chipc%d
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/fw_bcmdhd.bin_4398_c0
+------------------------------------------------------------
+707-NRE_EV_NONE
+708:NRE_EV_IOVAR_RNG_REQ
+709:NRE_EV_IOVAR_RNG_RESP
+710:NRE_EV_IOVAR_RNG_CNCL
+711-NRE_EV_PEER_RNG_REQ
+--
+734-PCIEBUS_D2HTXCPL_ITEMCNT = %u PCIEBUS_MAXTXCPLQ = %u 
+735:Wrong tunables: maxpktfetch=%d x txpost_wi_size=%d > max_dma_len=%d
+736-SPLITRX_MODE: %d tcmsegsize %d d11rxoffset %d
+--
+756-ignore link down as in real_d3
+757:H2D DMA data transfer error !!!
+758-tx_status1:0x%x, rx_status1:0x%x
+759:D2H DMA data transfer error !!!
+760-ds_not_allowed %d  ds_not_allowed_ts %lld
+--
+919-wlc_dpc
+920:pciedev_dpc_h2d_dma
+921--pciedev_flowring_fetch_cb
+--
+924----pciedev_process_app_tx_post
+925:pciedev_dpc_d2h_dma
+926-wl_send
+--
+929---txq_process_alfrag
+930:--tx_dma_alfrag
+931--wlc_bmac_dotxstatus
+--
+940-wlc_bmac_recv
+941:-dma_getnextrxp_app
+942--wlc_bmac_recv_msdu_process
+943:-wlc_bmac_dma_rxfill
+944:--dma_splitrxfill
+945:---pciedev_fillup_rxdma
+946--wlc_recvamsdu
+--
+964-handle_dpc_for_timer
+965:hnd_chipc_dpc
+966-dpc_thread_func
+--
+1011-m_bt
+1012:s_chipcmn
+1013-s_pcie
+1014:m_chipcmn
+1015-m_pcie
+--
+1234-ctmode_config
+1235:dma_ring_info
+1236-PASS
+--
+7624-+P[h9+
+7625:2DMa
+7626-+P2DC
+--
+20128-Fatal: exp_fetch_ptr %d, fetch_ptr %d
+20129:Fatal: consumed len is %d, dmalen %d
+20130:DMA done Invalid EDL msgtype
+20131:pciedev_tx_msgbuf: D2H%cm2m dma failed, rx descs avail = %d tx desc avail = %d
+20132:pciedev_tx_pyld_from_src_addr : dma_ptrbuf_txfast faliled
+20133:pciedev_tx_pyld_from_src_addr : dma_rxfast failed for data, descs avail %d
+20134:pciedev_tx_pyld_from_src_addr : dma_rxfastfailed for meta data, descs avail %d
+20135:pciedev_tx_pyld_from_src_addr: dma_rxfast failed for rxoffset, descs_avail %d
+20136:pciedev_tx_pyld: m2m dma failed, rx descs avail = %d tx desc avail = %d
+20137-D3 DropEvent. evnt cnt %d  type %d 
+--
+20213-NCI_PWR_ERROR_INT_STATUS 0x%x
+20214:%s: dma_m2m_submit: out of txds
+20215:%s: dma_m2m_submit: out of rxds
+20216-Set Core Failed: coreid:%x, unit:%d, target_coreidx:%d
+--
+20242-memcpy_s failed in edl
+20243:dma_txreset failed for d2h_di engine
+20244:dma_rxreset failed for d2h_di engine
+20245:dma_txreset failed for h2d_di engine
+20246:dma_rxreset failed for h2d_di engine
+20247:dma_rxreset failed for d2h_di engine
+20248:dma_rxreset failed for h2d_di engine
+20249:pciedev_tx_ioctl_pyld: m2m dma failed, rx descs avail = %d tx desc avail = %d
+20250-something is seriously wrong, ioctl ptr is %p
+--
+20252-PCIEDEV: Got more log buffersthan have space for..Trapping
+20253:bad d2h dma intstatus. 0x%04x
+20254:bad h2d dma intstatus: 0x%04x
+20255-Unexpected #PERST
+--
+25459-pdoffset2g%dmvalid=0x%x
+25460:pdoffset2g%dma%d=0x%x
+25461:pdoffset%dma%d=0x%x
+25462-measpower%d=0x%x
+--
+25677-r%dt
+25678:chipc%d
+25679-reg%d
+--
+26548-chip=4398c0
+26549:deadman_to
+26550-perf_trace_sec
+--
+26576-chre
+26577:wl_pfn_iovars
+26578-wl%d: Broadcom BCM%s 802.11 Wireless Controller %s
+--
+26612-wl_phy_hc
+26613:wl_dma_rx_stall_check
+26614-rsdb_mode
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/fw_bcmdhd.bin_4398_d0
+------------------------------------------------------------
+656-NRE_EV_NONE
+657:NRE_EV_IOVAR_RNG_REQ
+658:NRE_EV_IOVAR_RNG_RESP
+659:NRE_EV_IOVAR_RNG_CNCL
+660-NRE_EV_PEER_RNG_REQ
+--
+678-PCIEBUS_D2HTXCPL_ITEMCNT = %u PCIEBUS_MAXTXCPLQ = %u 
+679:Wrong tunables: maxpktfetch=%d x txpost_wi_size=%d > max_dma_len=%d
+680-SPLITRX_MODE: %d tcmsegsize %d d11rxoffset %d
+--
+700-ignore link down as in real_d3
+701:H2D DMA data transfer error !!!
+702-tx_status1:0x%x, rx_status1:0x%x
+703:D2H DMA data transfer error !!!
+704-ds_not_allowed %d  ds_not_allowed_ts %lld
+--
+796-wlc_dpc
+797:pciedev_dpc_h2d_dma
+798--pciedev_flowring_fetch_cb
+--
+801----pciedev_process_app_tx_post
+802:pciedev_dpc_d2h_dma
+803-wl_send
+--
+806---txq_process_alfrag
+807:--tx_dma_alfrag
+808--wlc_bmac_dotxstatus
+--
+817-wlc_bmac_recv
+818:-dma_getnextrxp_app
+819--wlc_bmac_recv_msdu_process
+820:-wlc_bmac_dma_rxfill
+821:--dma_splitrxfill
+822:---pciedev_fillup_rxdma
+823--wlc_recvamsdu
+--
+841-handle_dpc_for_timer
+842:hnd_chipc_dpc
+843-dpc_thread_func
+--
+1014-ctmode_config
+1015:dma_ring_info
+1016-macunit = %d, ntxd_lfrag = %u, ntxd_trig_max = %u, ntxd_aqm_be = %u 
+--
+6096-+P[h9+
+6097:2DMa
+6098-+P2DC
+--
+18826-Fatal: exp_fetch_ptr %d, fetch_ptr %d
+18827:Fatal: consumed len is %d, dmalen %d
+18828:DMA done Invalid EDL msgtype
+18829:pciedev_tx_msgbuf: D2H%cm2m dma failed, rx descs avail = %d tx desc avail = %d
+18830:pciedev_tx_pyld_from_src_addr : dma_ptrbuf_txfast faliled
+18831:pciedev_tx_pyld_from_src_addr : dma_rxfast failed for data, descs avail %d
+18832:pciedev_tx_pyld_from_src_addr : dma_rxfastfailed for meta data, descs avail %d
+18833:pciedev_tx_pyld_from_src_addr: dma_rxfast failed for rxoffset, descs_avail %d
+18834:pciedev_tx_pyld: m2m dma failed, rx descs avail = %d tx desc avail = %d
+18835-D3 DropEvent. evnt cnt %d  type %d 
+--
+18900-NCI_PWR_ERROR_INT_STATUS 0x%x
+18901:%s: dma_m2m_submit: out of txds
+18902:%s: dma_m2m_submit: out of rxds
+18903-Restore Core Failed: coreid:%x, unit:%d, target_coreidx:%d current_coreidx %d
+--
+18930-memcpy_s failed in edl
+18931:dma_txreset failed for d2h_di engine
+18932:dma_rxreset failed for d2h_di engine
+18933:dma_txreset failed for h2d_di engine
+18934:dma_rxreset failed for h2d_di engine
+18935:dma_rxreset failed for d2h_di engine
+18936:dma_rxreset failed for h2d_di engine
+18937:pciedev_tx_ioctl_pyld: m2m dma failed, rx descs avail = %d tx desc avail = %d
+18938-something is seriously wrong, ioctl ptr is %p
+--
+18940-PCIEDEV: Got more log buffersthan have space for..Trapping
+18941:bad d2h dma intstatus. 0x%04x
+18942:bad h2d dma intstatus: 0x%04x
+18943-Unexpected #PERST
+--
+18948-Invalid DS event %d
+18949:FIQ trap due to deadman=%d bp_to=%d fiq_trap=%d
+18950-ignore fiq
+--
+24205-pdoffset2g%dmvalid=0x%x
+24206:pdoffset2g%dma%d=0x%x
+24207:pdoffset%dma%d=0x%x
+24208-measpower%d=0x%x
+--
+24424-r%dt
+24425:chipc%d
+24426-reg%d
+--
+25299-chip=4398d0
+25300:deadman_to
+25301-perf_trace_sec
+--
+25326-chre
+25327:wl_pfn_iovars
+25328-wl%d: Broadcom BCM%s 802.11 Wireless Controller %s
+--
+25362-wl_phy_hc
+25363:wl_dma_rx_stall_check
+25364-rsdb_mode
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/fw_bcmdhd.map_4398_b0
+------------------------------------------------------------
+620-0001a854 A is_wlc_event_frame__bcmromfn
+621:0001a91c A bcm_iov_doiovar
+622:0001a91c A bcm_iov_doiovar__bcmromfn
+623-0001aa84 A bcm_iov_get_cmd_ctx_info
+--
+668-0001b784 A bcmotp_iocv$bcmotp_iov_context_free__bcmromfn
+669:0001b7a8 A bcmotp_iocv$bcmotp_iov_doiovar
+670:0001b7a8 A bcmotp_iocv$bcmotp_iov_doiovar__bcmromfn
+671-0001b7b8 A bcmsrom$sprom_read_pci__bcmromfn
+--
+765-0001ca04 A bcm_inc_bytes__bcmromfn
+766:0001ca28 A bcm_iovar_lencheck
+767:0001ca28 A bcm_iovar_lencheck__bcmromfn
+768:0001ca70 A bcm_iovar_lookup
+769:0001ca70 A bcm_iovar_lookup__bcmromfn
+770-0001caac A bcm_ip_cksum__bcmromfn
+--
+963-0001ec90 A bcmwifi_monitor$wl_d11rx_to_rxsts__bcmromfn
+964:0001ee98 A bcmwifi_monitor$wlc_he_dl_ofdma_fill_rtap_data__bcmromfn
+965:0001f140 A bcmwifi_monitor$wlc_he_dl_ofdma_fill_rtap_flag__bcmromfn
+966-0001f210 A bcmwifi_monitor$wlc_he_su_fill_rtap_data__bcmromfn
+967:0001f518 A bcmwifi_monitor$wlc_he_ul_ofdma_fill_rtap_data__bcmromfn
+968-0001f59c A bcmwifi_monitor$wlc_ht_phy_get_rate__bcmromfn
+--
+1219-000221d0 A bcmxtlv$bcm_xtlv_put_int__bcmromfn
+1220:00022274 A coex_cpu$coex_cpu_doiovar__bcmromfn
+1221:0002227c A coex_cpu$coex_ipc_remap_to_local__bcmromfn
+1222-00022290 A coex_cpu$wl_coex_cpu_downcb__bcmromfn
+--
+1230-00022360 A coex_cpu_console_dump__bcmromfn
+1231:000223b8 A coex_cpu_debug$coex_ipc_remap_to_local__bcmromfn
+1232-000223cc A coex_cpu_debug$wl_coex_cpu_eventlog_msg_cb__bcmromfn
+--
+1234-000224dc A coex_cpu_debug$wl_coex_cpu_eventlog_start__bcmromfn
+1235:000224e4 A coex_cpu_fw$coex_ipc_remap_to_local__bcmromfn
+1236-000224f8 A coex_cpu_init$wl_coex_cpu_wlan_down_status_update__bcmromfn
+--
+1268-00022940 A coex_cpu_iov$wl_coex_cpu_iov_mpu_dump__bcmromfn
+1269:00022958 A coex_cpu_ipc$coex_cpu_ipc_cb_hello__bcmromfn
+1270:0002297c A coex_cpu_ipc$coex_cpu_ipc_recv_msg__bcmromfn
+1271:00022990 A coex_cpu_ipc_process_coex_ring__bcmromfn
+1272:00022a14 A coex_cpu_ipc_send_interrupt__bcmromfn
+1273:00022a20 A coex_cpu_ipc_send_msg__bcmromfn
+1274-00022a3c A coex_ring_alloc_ring_buf__bcmromfn
+--
+1279-00022b90 A coex_ring_send_ring_buf__bcmromfn
+1280:00022bb8 A coex_shared_ring$coex_ipc_remap_to_local__bcmromfn
+1281-00022bcc A rte_iov_proc
+--
+1447-0002517c A event_log_get_hc_rate__bcmromfn
+1448:00025188 A event_log_get_iovar_handler
+1449:00025188 A event_log_get_iovar_handler__bcmromfn
+1450-000251d4 A event_log_get_maxsets__bcmromfn
+--
+2593-00042fc0 A lb_adj_head__bcmromfn
+2594:00043048 A lb_alfrag_decr_mpdus_dmaed__bcmromfn
+2595:00043090 A lb_alfrag_is_partly_dmaed__bcmromfn
+2596-000430a8 A lb_alloc__bcmromfn
+--
+2675-000441ac A pktpool_get_last_err__bcmromfn
+2676:000441b8 A pktpool_invoke_dmarxfill
+2677:000441b8 A pktpool_invoke_dmarxfill__bcmromfn
+2678-000441f8 A pktpool_reclaim
+--
+2860-00046830 A hnd_arm_c0count_us__bcmromfn
+2861:0004683c A hnd_cpu_deadman_timer__bcmromfn
+2862-0004685c A hnd_cpu_gtimer_clock
+--
+2899-00046da4 A si_set_arm_clkfreq_low__bcmromfn
+2900:00046db8 A si_chipc_dump_binary
+2901:00046db8 A si_chipc_dump_binary__bcmromfn
+2902:00046e58 A si_chipc_dump_buf_size
+2903:00046e58 A si_chipc_dump_buf_size__bcmromfn
+2904-00046e64 A hndd11$hndd11_read_objmem16
+--
+2930-000472b4 A hnddap$hnd_dap_regdump_collect__bcmromfn
+2931:0004731c A dma_activerxbuf__bcmromfn
+2932:00047348 A dma_addrwidth
+2933:00047348 A dma_addrwidth__bcmromfn
+2934:00047394 A dma_aqm_di_link
+2935:00047394 A dma_aqm_di_link__bcmromfn
+2936:000473a0 A dma_attach
+2937:000473a0 A dma_attach__bcmromfn
+2938:000473e0 A dma_attach_ext__bcmromfn
+2939:0004766c A dma_avoidance_cnt
+2940:0004766c A dma_avoidance_cnt__bcmromfn
+2941:00047670 A dma_clearrxp__bcmromfn
+2942:00047700 A dma_cleartxp
+2943:00047700 A dma_cleartxp__bcmromfn
+2944:000477a8 A dma_common_attach__bcmromfn
+2945:000477d4 A dma_common_set_pool_access
+2946:000477d4 A dma_common_set_pool_access__bcmromfn
+2947:000477dc A dma_ctrlflags
+2948:000477dc A dma_ctrlflags__bcmromfn
+2949:00047840 A dma_dump_aqminfo
+2950:00047840 A dma_dump_aqminfo__bcmromfn
+2951:000478a8 A dma_dump_info__bcmromfn
+2952:00047938 A dma_dump_rxdmaregs__bcmromfn
+2953:00047968 A dma_dump_txdmaregs__bcmromfn
+2954:000479ac A dma_dumprx__bcmromfn
+2955:00047b14 A dma_dumptx
+2956:00047b14 A dma_dumptx__bcmromfn
+2957:00047c20 A dma_get_rxpost
+2958:00047c20 A dma_get_rxpost__bcmromfn
+2959:00047c28 A dma_getuint32var__bcmromfn
+2960:00047ca4 A dma_getuintvarptr
+2961:00047ca4 A dma_getuintvarptr__bcmromfn
+2962:00047cf0 A dma_is_indirect
+2963:00047cf0 A dma_is_indirect__bcmromfn
+2964:00047d0c A dma_is_rxfill_suspend
+2965:00047d0c A dma_is_rxfill_suspend__bcmromfn
+2966:00047d14 A dma_mps_rx_burstlen
+2967:00047d14 A dma_mps_rx_burstlen__bcmromfn
+2968:00047d6c A dma_mrrs_tx_burstlen
+2969:00047d6c A dma_mrrs_tx_burstlen__bcmromfn
+2970:00047dc4 A dma_param_set
+2971:00047dc4 A dma_param_set__bcmromfn
+2972:00047eb4 A dma_peeknexttxp
+2973:00047eb4 A dma_peeknexttxp__bcmromfn
+2974:00047f64 A dma_peekntxp__bcmromfn
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/fw_bcmdhd.map_4398_c0
+------------------------------------------------------------
+629-0001ac84 A is_wlc_event_frame__bcmromfn
+630:0001ad4c T __bcm_iov_doiovar__tcpatched_6
+631:0001ad4c A bcm_iov_doiovar__bcmromfn
+632-0001aeb4 A bcm_iov_get_cmd_ctx_info
+--
+677-0001bb90 A bcmotp_iocv$bcmotp_iov_context_free__bcmromfn
+678:0001bbb4 A bcmotp_iocv$bcmotp_iov_doiovar
+679:0001bbb4 A bcmotp_iocv$bcmotp_iov_doiovar__bcmromfn
+680-0001bbc4 A bcmsrom$sprom_read_pci
+--
+782-0001ce60 A bcm_inc_bytes__bcmromfn
+783:0001ce84 A bcm_iovar_lencheck
+784:0001ce84 A bcm_iovar_lencheck__bcmromfn
+785:0001cecc A bcm_iovar_lookup
+786:0001cecc A bcm_iovar_lookup__bcmromfn
+787-0001cf08 A bcm_ip_cksum__bcmromfn
+--
+1004-0001f214 A bcmwifi_monitor$wl_d11rx_to_rxsts__bcmromfn
+1005:0001f430 A bcmwifi_monitor$wlc_he_dl_ofdma_fill_rtap_data__bcmromfn
+1006:0001f6d8 A bcmwifi_monitor$wlc_he_dl_ofdma_fill_rtap_flag__bcmromfn
+1007-0001f7a8 A bcmwifi_monitor$wlc_he_su_fill_rtap_data__bcmromfn
+1008:0001fab0 A bcmwifi_monitor$wlc_he_ul_ofdma_fill_rtap_data__bcmromfn
+1009-0001fb34 A bcmwifi_monitor$wlc_ht_phy_get_rate__bcmromfn
+--
+1265-00022790 A bcmxtlv$bcm_xtlv_put_int__bcmromfn
+1266:00022834 A coex_cpu$coex_cpu_doiovar__bcmromfn
+1267:0002283c A coex_cpu$coex_ipc_remap_to_local__bcmromfn
+1268-00022850 A coex_cpu$wl_coex_cpu_downcb__bcmromfn
+--
+1278-000229d0 A coex_cpu_debug$coex_cpu_trap_dump__bcmromfn
+1279:00022a8c A coex_cpu_debug$coex_ipc_remap_to_local__bcmromfn
+1280-00022aa0 A coex_cpu_evntlog_post__bcmromfn
+1281-00022ab8 A coex_cpu_evntlog_reset__bcmromfn
+1282:00022bbc A coex_cpu_fw$coex_ipc_remap_to_local__bcmromfn
+1283-00022bd0 A coex_cpu_init$wl_coex_cpu_wlan_down_status_update__bcmromfn
+--
+1322-00023134 A wl_coex_cpu_btc_params_set__bcmromfn
+1323:00023140 A coex_cpu_ipc$coex_cpu_ipc_cb_hello__bcmromfn
+1324:00023164 A coex_cpu_ipc$coex_cpu_ipc_recv_msg__bcmromfn
+1325:00023178 A coex_cpu_ipc_process_coex_ring__bcmromfn
+1326:000231fc A coex_cpu_ipc_send_interrupt__bcmromfn
+1327:00023208 A coex_cpu_ipc_send_msg__bcmromfn
+1328-00023224 A coex_cpu_btc_params_get__bcmromfn
+--
+1335-000233d8 A coex_ring_send_ring_buf__bcmromfn
+1336:00023400 A coex_shared_ring$coex_ipc_remap_to_local__bcmromfn
+1337:00023414 A capext_iovar_handler
+1338:00023414 A capext_iovar_handler__bcmromfn
+1339-00023558 A dngl_capext$capext_get_partition_for_feature
+--
+1522-00025b54 A event_log_get_hc_rate__bcmromfn
+1523:00025b60 A event_log_get_iovar_handler
+1524:00025b60 A event_log_get_iovar_handler__bcmromfn
+1525-00025bac T __event_log_get_maxsets__tcpatched_38
+--
+2970-000463ec A lb_adj_head__bcmromfn
+2971:00046474 A lb_alfrag_decr_mpdus_dmaed__bcmromfn
+2972:000464bc A lb_alfrag_is_partly_dmaed__bcmromfn
+2973-000464d4 T __lb_alloc__tcpatched_136
+--
+3057-000475f0 A pktpool_get_last_err__bcmromfn
+3058:000475fc A pktpool_invoke_dmarxfill
+3059:000475fc A pktpool_invoke_dmarxfill__bcmromfn
+3060-0004763c A pktpool_reclaim
+--
+3249-0004a06c A hnd_arm_c0count_us__bcmromfn
+3250:0004a078 A hnd_cpu_deadman_timer
+3251:0004a078 A hnd_cpu_deadman_timer__bcmromfn
+3252-0004a0b4 A hnd_cpu_gtimer_clock
+--
+3257-0004a0d8 A hnd_cpuregs_dump__bcmromfn
+3258:0004a164 A hnd_disable_deadman_isr
+3259:0004a164 A hnd_disable_deadman_isr__bcmromfn
+3260:0004a178 A hnd_enable_deadman_isr
+3261:0004a178 A hnd_enable_deadman_isr__bcmromfn
+3262-0004a18c A hnd_hw_coherent_enable
+--
+3299-0004a678 A si_arm_clkfreq_mhz__bcmromfn
+3300:0004a684 A si_chipc_dump_binary
+3301:0004a684 A si_chipc_dump_binary__bcmromfn
+3302:0004a724 A si_chipc_dump_buf_size
+3303:0004a724 A si_chipc_dump_buf_size__bcmromfn
+3304-0004a730 A hndd11$hndd11_read_objmem16
+--
+3333-0004ad14 A hnddap$hnd_dap_get_regdump_buf_size__bcmromfn
+3334:0004ad18 A dma_activerxbuf
+3335:0004ad18 A dma_activerxbuf__bcmromfn
+3336:0004ad4c A dma_addrwidth
+3337:0004ad4c A dma_addrwidth__bcmromfn
+3338:0004ad98 A dma_aqm_di_link
+3339:0004ad98 A dma_aqm_di_link__bcmromfn
+3340:0004ada4 A dma_attach
+3341:0004ada4 A dma_attach__bcmromfn
+3342:0004ade4 T __dma_attach_ext__tcpatched_144
+3343:0004ade4 A dma_attach_ext__bcmromfn
+3344:0004b03c A dma_avoidance_cnt
+3345:0004b03c A dma_avoidance_cnt__bcmromfn
+3346:0004b040 A dma_clearrxp
+3347:0004b040 A dma_clearrxp__bcmromfn
+3348:0004b0dc A dma_cleartxp
+3349:0004b0dc A dma_cleartxp__bcmromfn
+3350:0004b184 A dma_common_attach__bcmromfn
+3351:0004b1b0 A dma_common_set_pool_access
+3352:0004b1b0 A dma_common_set_pool_access__bcmromfn
+3353:0004b1b8 A dma_ctrlflags
+3354:0004b1b8 A dma_ctrlflags__bcmromfn
+3355:0004b21c A dma_dump_aqminfo
+3356:0004b21c A dma_dump_aqminfo__bcmromfn
+3357:0004b284 A dma_dump_info
+3358:0004b284 A dma_dump_info__bcmromfn
+3359:0004b334 A dma_dump_rxdmaregs__bcmromfn
+3360:0004b364 A dma_dump_txdmaregs__bcmromfn
+3361:0004b3a8 A dma_dumprx
+3362:0004b3a8 A dma_dumprx__bcmromfn
+3363:0004b51c A dma_dumptx
+3364:0004b51c A dma_dumptx__bcmromfn
+3365:0004b628 A dma_get_ntxd
+3366:0004b628 A dma_get_ntxd__bcmromfn
+3367:0004b634 A dma_get_rxpost
+3368:0004b634 A dma_get_rxpost__bcmromfn
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/fw_bcmdhd.map_4398_d0
+------------------------------------------------------------
+638-0001ad90 A is_wlc_event_frame__bcmromfn
+639:0001ae58 T __bcm_iov_doiovar__tcpatched_6
+640:0001ae58 A bcm_iov_doiovar__bcmromfn
+641-0001afc0 A bcm_iov_get_cmd_ctx_info
+--
+685-0001bc9c A bcmotp_iocv$bcmotp_iov_context_free__bcmromfn
+686:0001bcc0 A bcmotp_iocv$bcmotp_iov_doiovar
+687:0001bcc0 A bcmotp_iocv$bcmotp_iov_doiovar__bcmromfn
+688-0001bcd0 A bcmsrom$sprom_read_pci
+--
+792-0001d058 A bcm_inc_bytes__bcmromfn
+793:0001d07c A bcm_iovar_lencheck
+794:0001d07c A bcm_iovar_lencheck__bcmromfn
+795:0001d0c4 A bcm_iovar_lookup
+796:0001d0c4 A bcm_iovar_lookup__bcmromfn
+797-0001d100 A bcm_ip_cksum__bcmromfn
+--
+1015-0001f458 A bcmwifi_monitor$wl_d11rx_to_rxsts__bcmromfn
+1016:0001f678 A bcmwifi_monitor$wlc_he_dl_ofdma_fill_rtap_data__bcmromfn
+1017:0001f6f4 A bcmwifi_monitor$wlc_he_dl_ofdma_fill_rtap_flag__bcmromfn
+1018:0001f7c4 A bcmwifi_monitor$wlc_he_dl_ofdma_fill_rtap_sts_data1__bcmromfn
+1019:0001f7dc A bcmwifi_monitor$wlc_he_dl_ofdma_fill_rtap_sts_data2__bcmromfn
+1020:0001f808 A bcmwifi_monitor$wlc_he_dl_ofdma_fill_rtap_sts_data3_data4__bcmromfn
+1021:0001f8bc A bcmwifi_monitor$wlc_he_dl_ofdma_fill_rtap_sts_data5_data6__bcmromfn
+1022:0001fa04 A bcmwifi_monitor$wlc_he_dl_ofdma_plcp_sanity__bcmromfn
+1023-0001fa48 A bcmwifi_monitor$wlc_he_su_fill_rtap_data__bcmromfn
+1024:0001fd50 A bcmwifi_monitor$wlc_he_ul_ofdma_fill_rtap_data__bcmromfn
+1025-0001fdd4 A bcmwifi_monitor$wlc_ht_phy_get_rate__bcmromfn
+--
+1276-00022a38 A bcmxtlv$bcm_xtlv_put_int__bcmromfn
+1277:00022adc A capext_iovar_handler
+1278:00022adc A capext_iovar_handler__bcmromfn
+1279-00022c20 A dngl_capext$capext_get_partition_for_feature
+--
+1464-0002523c A event_log_get_hc_rate__bcmromfn
+1465:00025248 A event_log_get_iovar_handler
+1466:00025248 A event_log_get_iovar_handler__bcmromfn
+1467-00025294 T __event_log_get_maxsets__tcpatched_48
+--
+3026-00044598 A lb_adj_head__bcmromfn
+3027:00044620 A lb_alfrag_decr_mpdus_dmaed__bcmromfn
+3028:00044668 A lb_alfrag_is_partly_dmaed__bcmromfn
+3029-00044680 T __lb_alloc__tcpatched_136
+--
+3115-000457e0 A pktpool_get_last_err__bcmromfn
+3116:000457ec A pktpool_invoke_dmarxfill
+3117:000457ec A pktpool_invoke_dmarxfill__bcmromfn
+3118-0004582c A pktpool_reclaim
+--
+3312-0004833c A hnd_arm_c0count_us__bcmromfn
+3313:00048348 A hnd_cpu_deadman_timer
+3314:00048348 A hnd_cpu_deadman_timer__bcmromfn
+3315-00048384 A hnd_cpu_gtimer_clock
+--
+3320-000483a8 A hnd_cpuregs_dump__bcmromfn
+3321:00048434 A hnd_disable_deadman_isr
+3322:00048434 A hnd_disable_deadman_isr__bcmromfn
+3323:00048448 A hnd_enable_deadman_isr
+3324:00048448 A hnd_enable_deadman_isr__bcmromfn
+3325-0004845c A hnd_hw_coherent_enable
+--
+3370-00048ad4 A si_chip_sel_gptimer__bcmromfn
+3371:00048b14 A si_chipc_dump_binary
+3372:00048b14 A si_chipc_dump_binary__bcmromfn
+3373:00048bb4 A si_chipc_dump_buf_size
+3374:00048bb4 A si_chipc_dump_buf_size__bcmromfn
+3375-00048bc0 A hndd11$hndd11_read_objmem16
+--
+3412-000491b0 A hnd_dap_set_sdtc_cc__bcmromfn
+3413:00049210 A dma_activerxbuf
+3414:00049210 A dma_activerxbuf__bcmromfn
+3415:00049244 A dma_addrwidth
+3416:00049244 A dma_addrwidth__bcmromfn
+3417:00049290 A dma_aqm_di_link
+3418:00049290 A dma_aqm_di_link__bcmromfn
+3419:0004929c A dma_attach
+3420:0004929c A dma_attach__bcmromfn
+3421:000492dc T __dma_attach_ext__tcpatched_143
+3422:000492dc A dma_attach_ext__bcmromfn
+3423:00049534 A dma_avoidance_cnt
+3424:00049534 A dma_avoidance_cnt__bcmromfn
+3425:00049538 A dma_clearrxp
+3426:00049538 A dma_clearrxp__bcmromfn
+3427:000495d4 A dma_cleartxp
+3428:000495d4 A dma_cleartxp__bcmromfn
+3429:0004967c A dma_common_attach__bcmromfn
+3430:000496a8 A dma_common_set_pool_access
+3431:000496a8 A dma_common_set_pool_access__bcmromfn
+3432:000496b0 A dma_ctrlflags
+3433:000496b0 A dma_ctrlflags__bcmromfn
+3434:00049714 A dma_dump_aqminfo
+3435:00049714 A dma_dump_aqminfo__bcmromfn
+3436:0004977c A dma_dump_info
+3437:0004977c A dma_dump_info__bcmromfn
+3438:0004982c A dma_dump_rxdmaregs
+3439:0004982c A dma_dump_rxdmaregs__bcmromfn
+3440:00049874 A dma_dump_txdmaregs
+3441:00049874 A dma_dump_txdmaregs__bcmromfn
+3442:000498d0 A dma_dumprx
+3443:000498d0 A dma_dumprx__bcmromfn
+3444:00049a44 A dma_dumptx
+3445:00049a44 A dma_dumptx__bcmromfn
+3446:00049b50 A dma_get_ntxd
+3447:00049b50 A dma_get_ntxd__bcmromfn
+3448:00049b5c A dma_get_rxpost
+3449:00049b5c A dma_get_rxpost__bcmromfn
+3450:00049b64 A dma_getuint32var
+3451:00049b64 A dma_getuint32var__bcmromfn
+3452:00049be0 A dma_getuintvarptr
+3453:00049be0 A dma_getuintvarptr__bcmromfn
+3454:00049c2c A dma_is_indirect
+3455:00049c2c A dma_is_indirect__bcmromfn
+3456:00049c48 A dma_is_rxfill_suspend
+3457:00049c48 A dma_is_rxfill_suspend__bcmromfn
+3458:00049c50 A dma_mps_rx_burstlen
+3459:00049c50 A dma_mps_rx_burstlen__bcmromfn
+3460:00049ca8 A dma_mrrs_tx_burstlen
+3461:00049ca8 A dma_mrrs_tx_burstlen__bcmromfn
+3462:00049d00 A dma_param_set
+3463:00049d00 A dma_param_set__bcmromfn
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/google/edgetpu-rio.fw
+------------------------------------------------------------
+7763-./third_party/darwinn/firmware/rio/context_manager.h
+7764:./third_party/darwinn/firmware/driver/dma/dma330_programs.h
+7765-./third_party/darwinn/firmware/datastruct/array.h
+--
+7775-./third_party/darwinn/firmware/common/statusor.h
+7776:Mailbox interrupt does not exist.
+7777-Unsupported atomic cluster ID: %d
+--
+7789-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::rio::GsocCmu]
+7790:constexpr auto platforms::darwinn::GetTypename() [with T = silicon::common::driver::mailbox::IrqBasedGsocSyncClientMailbox]
+7791-constexpr auto platforms::darwinn::GetTypename() [with T = silicon::common::power::ApmDriverImpl]
+--
+7795-./third_party/darwinn/firmware/datastruct/create_array.h
+7796:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::dma::Dma330::ChannelData]
+7797:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::dma::Dma330]
+7798-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::tpu::TileSram]
+--
+7826-Cannot do shutdown from follower core.
+7827:EnterPowerSaving with core_idle/dma_idle information should not be called.
+7828-Cannot change bus speed from follower core.
+--
+7834-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::tpu::DriverImpl*]
+7835:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::HardwareContextManager]
+7836-./third_party/darwinn/firmware/os/app_allocator.h
+--
+7849-Usage flush failure
+7850:Intercore response mailbox is full
+7851-GcbPeripheralsManagerThread: no action
+--
+7858-PriorityQueue has no available allocations for Enqueue()
+7859:Reverse control mailbox full.
+7860-Failed to enqueue item (status code %d).
+--
+7869-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::scheduler::ScSchedulerInterface*]
+7870:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::ClientMailboxManager]
+7871-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::scheduler::McScheduler]
+--
+7883-IsVirtualized() not implemented
+7884:./third_party/darwinn/firmware/driver/mailbox/generic_mailbox.h
+7885-GenerateInterrupt() not implemented
+--
+7889-ContextId() not implemented
+7890:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::IccMailbox<firmware::scheduler::ScWorkCommand, firmware::scheduler::ScWorkResponse>]
+7891:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::IccMailbox<firmware::scheduler::ScControlCommand, firmware::scheduler::ScControlResponse>]
+7892:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::IccMailbox<firmware::scheduler::ScReverseClientResetCommand, firmware::common::error::Code>]
+7893:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::IccMailbox<std::variant<firmware::common::multicore_cpu::command::Usage, firmware::common::multicore_cpu::command::Tracing>, std::variant<firmware::common::multicore_cpu::response::Usage, firmware::common::multicore_cpu::response::Tracing> >]
+7894-./third_party/darwinn/firmware/common/mobile/app_context_data.h
+--
+7902-./third_party/darwinn/firmware/stats/usage_tracker_impl.h
+7903:./third_party/darwinn/firmware/driver/mailbox/vii_handler_layer.h
+7904-./third_party/darwinn/firmware/os/pipeline.h
+--
+7975-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::common::mobile::MobilePipeline<16>]
+7976:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::dma::DmaManager]
+7977:constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::mailbox::ViiHandlerLayer<3>]
+7978-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::driver::tpu::PreallocatedScalarCoreContextData<2>]
+--
+7994-constexpr auto platforms::darwinn::GetTypename() [with T = firmware::common::PreAllocatedAllocator]
+7995:Invalid DMA ID (%d)
+7996:third_party/darwinn/firmware/driver/dma/dma_manager.cc
+7997:Attempt to allocate crypto DMA channel on non-crypto-enabled design.
+7998:Unable to allocate a channel for DMA.
+7999:Buffer [%s, %s] is not accessible for DMA.
+8000-Buffer [%s, %s] crosses a 32 bit boundary.
+--
+8004-Destination buffer [%s, %s] is invalid.
+8005:DMA channel %d is not valid or already in use.
+8006-Cryptographic Random Number Generation driver is not present
+8007-Multiple downstream graph layers are not supported by base ViiHandler.
+8008:third_party/darwinn/firmware/driver/mailbox/vii_handler_layer.cc
+8009-Core-sets are not supported by base ViiHandler.
+--
+8021-Cannot create a valid buffer with address %s and size %u
+8022:VII CopyData commands (DMA) are not supported on this platform
+8023-Graph memory cannot be reached by firmware.
+--
+8057-third_party/darwinn/firmware/os/layers/tpu_driver_layer.cc
+8058:Failed to clear shared memory.
+8059-Failing inference command ID %lu since TPU driver is halted.
+--
+8113-third_party/darwinn/firmware/common/mobile/tpu_kci_handler_thread.cc
+8114:Attempting to open NS mailbox with invalid VCID %d.
+8115:Attempting to open NS mailbox with TZ VCID
+8116-Received lower min frequency %lu than min available frequency %lu.
+--
+8123-Follower core failed to change tracing level
+8124:Invalid KCI DMA descriptor address.
+8125:Invalid KCI DMA descriptor size %lu.
+8126:DMA descriptor is invalid
+8127:DMA Buffer is not large enough to receive metrics
+8128-Leader Core could not process flush internal metrics
+--
+8136-Suspending TPU due to severe thermal throttling event.
+8137:Invalid KCI DMA descriptor address : %s
+8138:Invalid KCI DMA descriptor size : %lu
+8139-third_party/darwinn/firmware/common/multicore_cpu/intercore_controller.cc
+8140:Dropping response for mailbox index %u with sequence id %s.
+8141:third_party/darwinn/firmware/driver/mailbox/client_mailbox_manager.cc
+8142:Timed out on pushing response to mailbox %u. Dropping response with sequence id %s.
+8143-App context manager does not exist, unable to send workload timeout callback.
+8144-Client %lu is not open
+8145:Cannot register a mailbox with invalid id.
+8146:Cannot have two mailboxes with the same mailbox id %u.
+8147-Closing client %lu with %u outstanding commands.
+--
+8151-Client aborted notify callback not set.
+8152:Mailbox index %u out of expected range [0, %u).
+8153:Trying to open the already-open mailbox %u
+8154:Mailbox id %u not found.
+8155:Mailbox %lu / id %u is not open.
+8156:There are no clients attached to virtual mailbox %u.
+8157:Client %lu not found on shared mailbox %lu / id %u.
+8158:Mailbox %lu / id %u is already open as non-shared. Cannot open shared client %lu on it.
+8159:Trying to open the already-open mailbox %lu / id %u.
+8160-Trying to open the already-open client %lu.
+8161:Cannot close a client on a virtualized mailbox.
+8162-Trying to close client %lu not found.
+8163-Cannot activate Hardware Context while a Hardware Context is already active.
+8164:third_party/darwinn/firmware/driver/mailbox/hardware_context_manager.cc
+8165-Unexpected QoS Class %u during Activate.
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/google/gxp-callisto.fw
+------------------------------------------------------------
+1752-GetCoreCsrOffset not supported.
+1753:GetDoorbellCoreBaseAttributes not supported.
+1754-GetCoreStreamIdCsrOffsets not supported.
+1755-GetMbaHostCsrOffsets not supported.
+1756:GetMbaClientMailboxCsrOffsets not supported.
+1757-GetMbaHostMboxDataRegisterOffsets not supported.
+--
+1771-IsVirtualized() not implemented
+1772:./third_party/darwinn/firmware/driver/mailbox/generic_mailbox.h
+1773-GenerateInterrupt() not implemented
+--
+1797-TRCIDR13:      0x%08x
+1798:./third_party/silicon/aurora/control/driver/doorbell/doorbell.h
+1799-TCB is null
+--
+1801-MCU in abnormal state. Forced powering down.
+1802:Spurious MCU doorbell triggered
+1803-./third_party/silicon/aurora/control/driver/core/context_manager_impl.h
+--
+1862-./third_party/silicon/aurora/control/callisto/callisto_power_manager.h
+1863:EnterPowerSaving with core_idle/dma_idle information should not be called.
+1864-./third_party/silicon/aurora/control/driver/power/power_manager.h
+--
+1870-Invalid frequency for power state - %d
+1871:./third_party/silicon/common/drivers/mailbox/cpm_mailbox.h
+1872-third_party/silicon/aurora/control/driver/power/power_manager.cc
+1873:Cannot register more than 1 callback per mailbox.
+1874-CPM responds error to the command sent.
+--
+1878-Unsupported PF State: %u
+1879:Invalid max PF state received in response mailbox: %lu. No throttling in this case.
+1880-Status::OK is not a valid constructor argument to StatusOr<T>
+--
+1887-Failed (error code %x) to respond for invalid message
+1888:./third_party/silicon/aurora/control/driver/mailbox/tpu_mailbox.h
+1889-IsSecure() not implemented
+--
+1897-GenerateInterrupt is unimplemented
+1898:./third_party/silicon/aurora/control/callisto/mailbox/host_simplex_commander_mailbox.h
+1899-RegisterRspReceivedCb() not implemented.
+--
+1904-CmdFull() not implemented.
+1905:ExecuteSignalReceivedCb not required for Host mailbox.
+1906:./third_party/silicon/aurora/control/callisto/mailbox/host_duplex_mailbox.h
+1907-Exceeded %d ms timeout while checking host ready to communicate
+1908:Client ID 0x%08x is invalid for mailbox Id %lu
+1909:Client ID 0x%08x is already open for mailbox Id %lu
+1910-./third_party/darwinn/firmware/datastruct/hashtable.h
+1911:third_party/silicon/aurora/control/callisto/mailbox_bank.cc
+1912-Bad region number
+--
+1971-Security Realm invalid for client id 0x%08x
+1972:Client Id 0x%08x Invalid for mailbox %lu
+1973-Invalid core_id: %u
+1974-client_fatal_error_notification_queue_ is full, Fatal error notification of client 0x%08x is dropped
+1975:Invalid KCI DMA descriptor address : %s
+1976:Invalid KCI DMA descriptor size : %lu
+1977-Invalid slice index %lu for client 0x%08x
+--
+1982-Unsupported offload type %d received in link offload KCI
+1983:Link offload for Client Id = 0x%08x, Offload client Id = 0x%08x Invalid for mailbox %lu
+1984-Unsupported offload type %d received in unlink offload KCI
+--
+1994-./third_party/darwinn/firmware/datastruct/atomic_bitset.h
+1995:Malformed packet detected, mailbox %u may not be initialized.
+1996-./third_party/silicon/aurora/control/platform/iif_manager.h
+--
+2002-Error code : %lu from client %lu command_seq: %lx signal_fence_id: %lu 
+2003:Uci response mailbox id %u is full. Cannot send response command seq %lx.
+2004-Failed to insert client %lu into clients_pending_reset_
+2005-Invalid tracked command for command_id: %lu.
+2006:Skipping mailbox %u which has commands but no credits!
+2007-./third_party/silicon/common/litebuf/litebuf.h
+--
+2014-Invalid KCI Client ID
+2015:Command's mailbox_id %u is equal or larger than uci mailbox size.
+2016-active_clients_ is full.
+--
+2064-third_party/darwinn/firmware/power/power_administrator_impl.cc
+2065:DmaDescriptor flags is invalid. it must be 0 or 1, but it is %lu.
+2066-User max policy cannot be less than kActiveMinPower.
+--
+2112-third_party/silicon/aurora/control/driver/core/core_driver.cc
+2113:Core mailbox response queue is full. (core %u)
+2114-Core command credits exhausted. (core %u)
+--
+2116-Dropping DVFS request. (core %u)
+2117:Retried control mailbox command push, but timeout occured. (core %u)
+2118-command_run_duration_ms=%lu, per_command_timeout_ms_=%lu (core_id=%u, command_id=%u)
+--
+2136-boot_control: %lu, boot_status: %lu, reset_vector: 0x%lx
+2137:instruction_client_id: %lu, data_client_id: %lu, idma_client_id: %lu
+2138:[Control Mailbox] remaining Cmd: %lu, remaining Rsp: %lu
+2139:[Core Mailbox] remaining Cmd: %lu, remaining Rsp: %lu
+2140-[Runtime Debug Keys] pid: %lu, device_id: %lu, job_id= %lu
+--
+2218-Sequence number %s is already in the map.
+2219:TPU mailbox is full, this is a credit violation.
+2220-Client id = %lu has no TPU VMBox linked
+--
+2222-Client %lu has no tpu client id linked
+2223:TPU mailbox is full, Not pushing command until mailbox credits are freed
+2224-DSP core sent a interop request without any registered interop client. Command id = %lu, Client id = %lu
+--
+2240-third_party/silicon/common/crash_impl.cc
+2241:third_party/silicon/common/drivers/mailbox/gsoc_async_mailbox.cc
+2242-Invalid register index %u.
+2243:third_party/silicon/common/drivers/mailbox/gsoc_mailbox_base.cc
+2244:Invalid mailbox channel %lu.
+2245-Cannot register more than 1 channel callback.
+--
+2253-Cannot resolve PM QoS settings of an undefined memory power state.
+2254:third_party/darwinn/firmware/driver/mailbox/kci_handler_thread.cc
+2255-Unexpected RKCI response received with code:%d, seq:%s
+--
+2260-RKCI resp is not in the queue
+2261:Failed to close mailbox id: %d
+2262:third_party/darwinn/firmware/driver/mailbox/kci_handler.cc
+2263:Invalid KCI DMA descriptor address
+2264:Invalid KCI DMA descriptor size
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/gxp_callisto_fw_core0
+------------------------------------------------------------
+2445-A :"_
+2446:DMaU
+2447-Q$^Q
+--
+3523-N8hardware6gchips3gxp8firmware6system17EtmControllerImplE
+3524:N8hardware6gchips3gxp8firmware6system27MailboxMessageProcessorImplE
+3525-N8hardware6gchips3gxp8firmware6system13SemaphoreImplE
+--
+3568-Failed to initialize the system!
+3569:iDMA initialization failed
+3570-Failed to allocate GXP stack memory.
+--
+3586-Load lib argument type don't match.
+3587:%d blocks of shared memory leaks in library: %s
+3588-Error: Insufficient space for allocator header. Needed %u bytes, received %u bytes.
+--
+3601-Setting default stack parameter failed with error: %d
+3602:Could not create allocator for non-cacheable shared memory.
+3603:Could not create allocator for cacheable shared memory.
+3604-Failed to set cache attributes for session descriptor: %d
+--
+3606-Failed to set cache attributes for private memory: %d
+3607:Failed to set cache attributes for cacheable shared memory: %d
+3608-Private memory size is not sufficient to hold session descriptor.
+--
+3625-Global memory free failed with error: %d
+3626:Free is called more than malloc for shared memory.
+3627-Invalid address to free: %p
+--
+3704-N8hardware6gchips3gxp8firmware6system13EtmControllerE
+3705:mailbox_impl.cc
+3706:Failed to setup the core-to-core mailbox for FW %d
+3707-core_to_core_cmd_rx_thread
+--
+3710-Can't push to my own port
+3711:Could not find mailbox for FW %d
+3712:N8hardware6gchips3gxp8firmware6system23MailboxMessageProcessorE
+3713-semaphore_impl.cc
+--
+3733-Failed to start the telemetry tracker
+3734:Failed to initialize TPU Mailbox
+3735:control_mailbox_mcu_rx_thread
+3736-suspend_thread
+--
+3746-Was printf called from an IRQ context?
+3747:./third_party/darwinn/firmware/driver/mailbox/generic_mailbox.h
+3748-ContextId() not implemented
+--
+3753-N8hardware6gchips3gxp8firmware6system6SystemE
+3754:N8hardware6gchips3gxp8firmware14ControlMailboxIN7silicon6aurora7control6driver7mailbox14ControlCommandENS8_15ControlResponseEEE
+3755:N8hardware6gchips3gxp8firmware23ControlMailboxInterfaceIN7silicon6aurora7control6driver7mailbox14ControlCommandENS8_15ControlResponseEEE
+3756:N9platforms7darwinn8firmware6driver7mailbox14GenericMailboxIN7silicon6aurora7control6driver7mailbox14ControlCommandENS9_15ControlResponseEEE
+3757:N9platforms7darwinn8firmware6driver7mailbox8internal18GenericMailboxBaseIN7silicon6aurora7control6driver7mailbox14ControlCommandENSA_15ControlResponseEEE
+3758:N7silicon6common6driver7mailbox16MailboxInterfaceINS_6aurora7control6driver7mailbox14ControlCommandENS7_15ControlResponseEEE
+3759:N7silicon6aurora6common6driver7mailbox16ResponderMailboxINS0_7control6driver7mailbox14ControlCommandENS7_15ControlResponseEEE
+3760-telemetry_tracker.cc
+--
+3762-ERROR: notified of disabling telemetry tracker but the buffer info is not cleared out.
+3763:tpu_mailbox.cc
+3764:ERROR: TpuMailboxIrqHandler could not signal waiters.
+3765:ERROR: TpuMailbox::ReleaseMailbox: Sent %lu requests but received %lu responses.
+3766:ERROR: TpuMailbox::PushRequest called without creating a Dsp-Tpu connection.
+3767:ERROR: TpuMailbox::PushRequest setup TpuMailbox failed.
+3768:ERROR: TpuMailbox::PushRequest ran out of tracker entries. Request number: %llu
+3769:ERROR: TpuMailbox::PushRequest queue full.
+3770:ERROR: TpuMailbox::PopResponse: Invalid handle %llu.
+3771:ERROR: TpuMailbox::PopResponse: Handle mismatch. Expected %llu but received %llu.
+3772:ERROR: TpuMailbox::PopResponse: Failed waiting for response.
+3773:ERROR: TpuMailbox::UpdateResponseTracker: Invalid tracker index %d. Handle: %llu, resp: %d.
+3774:ERROR: TpuMailbox::UpdateResponseTracker: Expected handle %llu but received %llu at tracker index %d.
+3775:core_mailbox_manager.cc
+3776-Error : Semaphore creation failed with error: %d
+--
+3779-Semaphore wait failed with error %d for seq = 0x%08x
+3780:core_mailbox_mcu_rx_thread
+3781-WaitForCoreResponses failed: error %d
+--
+3786-Response sequence number 0x%08x has no notifier
+3787:N8hardware6gchips3gxp8firmware11CoreMailboxIN7silicon6aurora7control6driver7mailbox11CoreCommandENS8_12CoreResponseEEE
+3788:N8hardware6gchips3gxp8firmware20CoreMailboxInterfaceIN7silicon6aurora7control6driver7mailbox11CoreCommandENS8_12CoreResponseEEE
+3789:N9platforms7darwinn8firmware6driver7mailbox14GenericMailboxIN7silicon6aurora7control6driver7mailbox11CoreCommandENS9_12CoreResponseEEE
+3790:N9platforms7darwinn8firmware6driver7mailbox8internal18GenericMailboxBaseIN7silicon6aurora7control6driver7mailbox11CoreCommandENSA_12CoreResponseEEE
+3791:N7silicon6common6driver7mailbox16MailboxInterfaceINS_6aurora7control6driver7mailbox11CoreCommandENS7_12CoreResponseEEE
+3792:N7silicon6aurora6common6driver7mailbox16CommanderMailboxINS0_7control6driver7mailbox11CoreCommandENS7_12CoreResponseEEE
+3793-xtensa_mutex.cc
+--
+3803-ERROR: State restoration failed with code %d. Halting.
+3804:TCM save encountered DMA error: %x. Halting.
+3805-dsp_to_control_signal.cc
+--
+3841-N8hardware6gchips3gxp8firmware13HeapAllocatorE
+3842:N8hardware6gchips3gxp8firmware9ApMailboxE
+3843-Failed to get the worker ID for this FW
+--
+3889-N8hardware6gchips3gxp8firmware10GxptBufferE
+3890:idma_wrapper.cc
+3891:Failed to allocate %d DMA descriptors on TCM (size: %d bytes)
+3892:Dma initialization failed with error: %d
+3893:iDMA ERROR: 0x%x at desc:%p, src:0x%x, dst:0x%x.
+3894-debug_etm.cc
+--
+3938-bad_array_new_length
+3939:idma_chan_buf_set
+3940-idle
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/gxp_callisto_fw_core1
+------------------------------------------------------------
+2450-A :"_
+2451:DMaU
+2452-Q$^Q
+--
+3528-N8hardware6gchips3gxp8firmware6system17EtmControllerImplE
+3529:N8hardware6gchips3gxp8firmware6system27MailboxMessageProcessorImplE
+3530-N8hardware6gchips3gxp8firmware6system13SemaphoreImplE
+--
+3573-Failed to initialize the system!
+3574:iDMA initialization failed
+3575-Failed to allocate GXP stack memory.
+--
+3591-Load lib argument type don't match.
+3592:%d blocks of shared memory leaks in library: %s
+3593-Error: Insufficient space for allocator header. Needed %u bytes, received %u bytes.
+--
+3606-Setting default stack parameter failed with error: %d
+3607:Could not create allocator for non-cacheable shared memory.
+3608:Could not create allocator for cacheable shared memory.
+3609-Failed to set cache attributes for session descriptor: %d
+--
+3611-Failed to set cache attributes for private memory: %d
+3612:Failed to set cache attributes for cacheable shared memory: %d
+3613-Private memory size is not sufficient to hold session descriptor.
+--
+3630-Global memory free failed with error: %d
+3631:Free is called more than malloc for shared memory.
+3632-Invalid address to free: %p
+--
+3709-N8hardware6gchips3gxp8firmware6system13EtmControllerE
+3710:mailbox_impl.cc
+3711:Failed to setup the core-to-core mailbox for FW %d
+3712-core_to_core_cmd_rx_thread
+--
+3715-Can't push to my own port
+3716:Could not find mailbox for FW %d
+3717:N8hardware6gchips3gxp8firmware6system23MailboxMessageProcessorE
+3718-semaphore_impl.cc
+--
+3738-Failed to start the telemetry tracker
+3739:Failed to initialize TPU Mailbox
+3740:control_mailbox_mcu_rx_thread
+3741-suspend_thread
+--
+3751-Was printf called from an IRQ context?
+3752:./third_party/darwinn/firmware/driver/mailbox/generic_mailbox.h
+3753-ContextId() not implemented
+--
+3758-N8hardware6gchips3gxp8firmware6system6SystemE
+3759:N8hardware6gchips3gxp8firmware14ControlMailboxIN7silicon6aurora7control6driver7mailbox14ControlCommandENS8_15ControlResponseEEE
+3760:N8hardware6gchips3gxp8firmware23ControlMailboxInterfaceIN7silicon6aurora7control6driver7mailbox14ControlCommandENS8_15ControlResponseEEE
+3761:N9platforms7darwinn8firmware6driver7mailbox14GenericMailboxIN7silicon6aurora7control6driver7mailbox14ControlCommandENS9_15ControlResponseEEE
+3762:N9platforms7darwinn8firmware6driver7mailbox8internal18GenericMailboxBaseIN7silicon6aurora7control6driver7mailbox14ControlCommandENSA_15ControlResponseEEE
+3763:N7silicon6common6driver7mailbox16MailboxInterfaceINS_6aurora7control6driver7mailbox14ControlCommandENS7_15ControlResponseEEE
+3764:N7silicon6aurora6common6driver7mailbox16ResponderMailboxINS0_7control6driver7mailbox14ControlCommandENS7_15ControlResponseEEE
+3765-telemetry_tracker.cc
+--
+3767-ERROR: notified of disabling telemetry tracker but the buffer info is not cleared out.
+3768:tpu_mailbox.cc
+3769:ERROR: TpuMailboxIrqHandler could not signal waiters.
+3770:ERROR: TpuMailbox::ReleaseMailbox: Sent %lu requests but received %lu responses.
+3771:ERROR: TpuMailbox::PushRequest called without creating a Dsp-Tpu connection.
+3772:ERROR: TpuMailbox::PushRequest setup TpuMailbox failed.
+3773:ERROR: TpuMailbox::PushRequest ran out of tracker entries. Request number: %llu
+3774:ERROR: TpuMailbox::PushRequest queue full.
+3775:ERROR: TpuMailbox::PopResponse: Invalid handle %llu.
+3776:ERROR: TpuMailbox::PopResponse: Handle mismatch. Expected %llu but received %llu.
+3777:ERROR: TpuMailbox::PopResponse: Failed waiting for response.
+3778:ERROR: TpuMailbox::UpdateResponseTracker: Invalid tracker index %d. Handle: %llu, resp: %d.
+3779:ERROR: TpuMailbox::UpdateResponseTracker: Expected handle %llu but received %llu at tracker index %d.
+3780:core_mailbox_manager.cc
+3781-Error : Semaphore creation failed with error: %d
+--
+3784-Semaphore wait failed with error %d for seq = 0x%08x
+3785:core_mailbox_mcu_rx_thread
+3786-WaitForCoreResponses failed: error %d
+--
+3791-Response sequence number 0x%08x has no notifier
+3792:N8hardware6gchips3gxp8firmware11CoreMailboxIN7silicon6aurora7control6driver7mailbox11CoreCommandENS8_12CoreResponseEEE
+3793:N8hardware6gchips3gxp8firmware20CoreMailboxInterfaceIN7silicon6aurora7control6driver7mailbox11CoreCommandENS8_12CoreResponseEEE
+3794:N9platforms7darwinn8firmware6driver7mailbox14GenericMailboxIN7silicon6aurora7control6driver7mailbox11CoreCommandENS9_12CoreResponseEEE
+3795:N9platforms7darwinn8firmware6driver7mailbox8internal18GenericMailboxBaseIN7silicon6aurora7control6driver7mailbox11CoreCommandENSA_12CoreResponseEEE
+3796:N7silicon6common6driver7mailbox16MailboxInterfaceINS_6aurora7control6driver7mailbox11CoreCommandENS7_12CoreResponseEEE
+3797:N7silicon6aurora6common6driver7mailbox16CommanderMailboxINS0_7control6driver7mailbox11CoreCommandENS7_12CoreResponseEEE
+3798-xtensa_mutex.cc
+--
+3808-ERROR: State restoration failed with code %d. Halting.
+3809:TCM save encountered DMA error: %x. Halting.
+3810-dsp_to_control_signal.cc
+--
+3846-N8hardware6gchips3gxp8firmware13HeapAllocatorE
+3847:N8hardware6gchips3gxp8firmware9ApMailboxE
+3848-Failed to get the worker ID for this FW
+--
+3894-N8hardware6gchips3gxp8firmware10GxptBufferE
+3895:idma_wrapper.cc
+3896:Failed to allocate %d DMA descriptors on TCM (size: %d bytes)
+3897:Dma initialization failed with error: %d
+3898:iDMA ERROR: 0x%x at desc:%p, src:0x%x, dst:0x%x.
+3899-debug_etm.cc
+--
+3943-bad_array_new_length
+3944:idma_chan_buf_set
+3945-idle
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/gxp_callisto_fw_core2
+------------------------------------------------------------
+2494-A :"_
+2495:DMaU
+2496-Q$^Q
+--
+3586-N8hardware6gchips3gxp8firmware6system17EtmControllerImplE
+3587:N8hardware6gchips3gxp8firmware6system27MailboxMessageProcessorImplE
+3588-N8hardware6gchips3gxp8firmware6system13SemaphoreImplE
+--
+3631-Failed to initialize the system!
+3632:iDMA initialization failed
+3633-Failed to allocate GXP stack memory.
+--
+3649-Load lib argument type don't match.
+3650:%d blocks of shared memory leaks in library: %s
+3651-Error: Insufficient space for allocator header. Needed %u bytes, received %u bytes.
+--
+3664-Setting default stack parameter failed with error: %d
+3665:Could not create allocator for non-cacheable shared memory.
+3666:Could not create allocator for cacheable shared memory.
+3667-Failed to set cache attributes for session descriptor: %d
+--
+3669-Failed to set cache attributes for private memory: %d
+3670:Failed to set cache attributes for cacheable shared memory: %d
+3671-Private memory size is not sufficient to hold session descriptor.
+--
+3688-Global memory free failed with error: %d
+3689:Free is called more than malloc for shared memory.
+3690-Invalid address to free: %p
+--
+3767-N8hardware6gchips3gxp8firmware6system13EtmControllerE
+3768:mailbox_impl.cc
+3769:Failed to setup the core-to-core mailbox for FW %d
+3770-core_to_core_cmd_rx_thread
+--
+3773-Can't push to my own port
+3774:Could not find mailbox for FW %d
+3775:N8hardware6gchips3gxp8firmware6system23MailboxMessageProcessorE
+3776-semaphore_impl.cc
+--
+3796-Failed to start the telemetry tracker
+3797:Failed to initialize TPU Mailbox
+3798:control_mailbox_mcu_rx_thread
+3799-suspend_thread
+--
+3809-Was printf called from an IRQ context?
+3810:./third_party/darwinn/firmware/driver/mailbox/generic_mailbox.h
+3811-ContextId() not implemented
+--
+3816-N8hardware6gchips3gxp8firmware6system6SystemE
+3817:N8hardware6gchips3gxp8firmware14ControlMailboxIN7silicon6aurora7control6driver7mailbox14ControlCommandENS8_15ControlResponseEEE
+3818:N8hardware6gchips3gxp8firmware23ControlMailboxInterfaceIN7silicon6aurora7control6driver7mailbox14ControlCommandENS8_15ControlResponseEEE
+3819:N9platforms7darwinn8firmware6driver7mailbox14GenericMailboxIN7silicon6aurora7control6driver7mailbox14ControlCommandENS9_15ControlResponseEEE
+3820:N9platforms7darwinn8firmware6driver7mailbox8internal18GenericMailboxBaseIN7silicon6aurora7control6driver7mailbox14ControlCommandENSA_15ControlResponseEEE
+3821:N7silicon6common6driver7mailbox16MailboxInterfaceINS_6aurora7control6driver7mailbox14ControlCommandENS7_15ControlResponseEEE
+3822:N7silicon6aurora6common6driver7mailbox16ResponderMailboxINS0_7control6driver7mailbox14ControlCommandENS7_15ControlResponseEEE
+3823-telemetry_tracker.cc
+--
+3825-ERROR: notified of disabling telemetry tracker but the buffer info is not cleared out.
+3826:tpu_mailbox.cc
+3827:ERROR: TpuMailboxIrqHandler could not signal waiters.
+3828:ERROR: TpuMailbox::ReleaseMailbox: Sent %lu requests but received %lu responses.
+3829:ERROR: TpuMailbox::PushRequest called without creating a Dsp-Tpu connection.
+3830:ERROR: TpuMailbox::PushRequest setup TpuMailbox failed.
+3831:ERROR: TpuMailbox::PushRequest ran out of tracker entries. Request number: %llu
+3832:ERROR: TpuMailbox::PushRequest queue full.
+3833:ERROR: TpuMailbox::PopResponse: Invalid handle %llu.
+3834:ERROR: TpuMailbox::PopResponse: Handle mismatch. Expected %llu but received %llu.
+3835:ERROR: TpuMailbox::PopResponse: Failed waiting for response.
+3836:ERROR: TpuMailbox::UpdateResponseTracker: Invalid tracker index %d. Handle: %llu, resp: %d.
+3837:ERROR: TpuMailbox::UpdateResponseTracker: Expected handle %llu but received %llu at tracker index %d.
+3838:core_mailbox_manager.cc
+3839-Error : Semaphore creation failed with error: %d
+--
+3842-Semaphore wait failed with error %d for seq = 0x%08x
+3843:core_mailbox_mcu_rx_thread
+3844-WaitForCoreResponses failed: error %d
+--
+3849-Response sequence number 0x%08x has no notifier
+3850:N8hardware6gchips3gxp8firmware11CoreMailboxIN7silicon6aurora7control6driver7mailbox11CoreCommandENS8_12CoreResponseEEE
+3851:N8hardware6gchips3gxp8firmware20CoreMailboxInterfaceIN7silicon6aurora7control6driver7mailbox11CoreCommandENS8_12CoreResponseEEE
+3852:N9platforms7darwinn8firmware6driver7mailbox14GenericMailboxIN7silicon6aurora7control6driver7mailbox11CoreCommandENS9_12CoreResponseEEE
+3853:N9platforms7darwinn8firmware6driver7mailbox8internal18GenericMailboxBaseIN7silicon6aurora7control6driver7mailbox11CoreCommandENSA_12CoreResponseEEE
+3854:N7silicon6common6driver7mailbox16MailboxInterfaceINS_6aurora7control6driver7mailbox11CoreCommandENS7_12CoreResponseEEE
+3855:N7silicon6aurora6common6driver7mailbox16CommanderMailboxINS0_7control6driver7mailbox11CoreCommandENS7_12CoreResponseEEE
+3856-xtensa_mutex.cc
+--
+3866-ERROR: State restoration failed with code %d. Halting.
+3867:TCM save encountered DMA error: %x. Halting.
+3868-dsp_to_control_signal.cc
+--
+3904-N8hardware6gchips3gxp8firmware13HeapAllocatorE
+3905:N8hardware6gchips3gxp8firmware9ApMailboxE
+3906-Failed to get the worker ID for this FW
+--
+3952-N8hardware6gchips3gxp8firmware10GxptBufferE
+3953:idma_wrapper.cc
+3954:Failed to allocate %d DMA descriptors on TCM (size: %d bytes)
+3955:Dma initialization failed with error: %d
+3956:iDMA ERROR: 0x%x at desc:%p, src:0x%x, dst:0x%x.
+3957-debug_etm.cc
+--
+4001-bad_array_new_length
+4002:idma_chan_buf_set
+4003-idle
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/mali_csffw-r52p0.bin
+------------------------------------------------------------
+26-CSFFW_TL_EVENT_CS_USER_DB
+27:A CSI has received a user doorbell
+28-@LII
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/mali_csffw-r53p0.bin
+------------------------------------------------------------
+26-CSFFW_TL_EVENT_CS_USER_DB
+27:A CSI has received a user doorbell
+28-@LII
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/mali_csffw-r54p0.bin
+------------------------------------------------------------
+23-CSFFW_TL_EVENT_CS_USER_DB
+24:A CSI has received a user doorbell
+25-@LII
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/mali_csffw-r54p1.bin
+------------------------------------------------------------
+23-CSFFW_TL_EVENT_CS_USER_DB
+24:A CSI has received a user doorbell
+25-@LII
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/mali_csffw-r54p2.bin
+------------------------------------------------------------
+23-CSFFW_TL_EVENT_CS_USER_DB
+24:A CSI has received a user doorbell
+25-@LII
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/qm35_fw_pkg.bin
+------------------------------------------------------------
+409-_sbrk
+410:((instance) == DMAC) | ((instance) == DMAC1)
+411:/home/neil/projects/zephyr-manifest/zephyrproject/qm357xx-fw-updater/drivers/peg_dmac_driver/dmac_driver.c
+412:dmac_config_chnl
+413:dmac_init
+414:dmac_reset
+415-bZb$
+--
+4716-TIMER_0
+4717:DMA_PL230_0
+4718:dma_pl230
+4719-GPIO_1
+--
+4731-spi_dw
+4732:Cannot get the PL230 dma device
+4733-Master mode is not supported
+
+------------------------------------------------------------
+ROOT: OTHER FIRMWARES
+FILE: /mnt/c/husky_native_runtime/husky_native_runtime/firmware/qm35_fw_pkg_prod.bin
+------------------------------------------------------------
+408-_sbrk
+409:((instance) == DMAC) | ((instance) == DMAC1)
+410:/home/neil/projects/zephyr-manifest/zephyrproject/qm357xx-fw-updater/drivers/peg_dmac_driver/dmac_driver.c
+411:dmac_config_chnl
+412:dmac_init
+413:dmac_reset
+414-bZb$
+--
+4711-TIMER_0
+4712:DMA_PL230_0
+4713:dma_pl230
+4714-GPIO_1
+--
+4726-spi_dw
+4727:Cannot get the PL230 dma device
+4728-Master mode is not supported
+
+------------------------------------------------------------
+ROOT: LDFW SECURE CAMERA XREF
+FILE: /home/builder/ldfw-secure-camera-xref/win32t-glue-audit-20261204T095040Z.txt
+------------------------------------------------------------
+1:WIN32T / RISC-V GLUE AUDIT
+2-UTC: 20261204T095040Z
+--
+4-=== INPUTS ===
+5:Disassembly: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+6:ELF:         /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+7:d213c5f85af257a6b7dbc3ff292158c1ac5b402581de96f5f3904090b5d2d124  /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+8:cf20b553d4386c6878a46f12709ebcb97342e7603ad9fc3036283ae69f6843b0  /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+9-=== ELF SECTION LAYOUT ===
+--
+640-========================================================================================
+641:SMC-IPC EXCHANGE HELPER: 0x5F0C
+642-0x6120
+--
+1736-=== INITIALIZED .data BYTES ===
+1737:/home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf:     file format elf64-little
+1738-Contents of section .data:
+--
+1804-    6af %s: %d: failed (%d) to handle event on channel %d
+1805:    730 com.android.trusty.secure_camera
+1806-    751 %s: %d: failed (%d) to connect to SMC service
+--
+1808-    7ce ev->handle == chan->handle
+1809:    81d smc-ipc
+1810:    85e %s: %d: fail to get response from LDFW(%d)
+1811:    8f2 secure_camera
+1812-    9b0 port->handle == ev->handle
+--
+1817-    b57 %s: %d: bad request message size (%d)
+1818:    c10 %s: %d: secure camera going down: (%d)
+1819-    c38 %s: %d: request too short (%d)
+1820-    c58 smc_read_response
+1821:    cac %s: %d: fail to send request to LDFW(%d)
+1822:    cea trusty/user/whitechapel/tz/app/secure_camera/plat/zuma/plat.c
+1823-    d2f port_event_handler_proc
+--
+1839-4. Do the five resource setup calls pass different sizes, flags, IDs, or addresses?
+1840:5. Does the 1024-byte workspace get passed to the SMC-IPC path, copied locally,
+1841-   or used only for camera processing?
+--
+1843-   or an actual data-transfer length?
+1844:7. Is there evidence of a common WIN32T descriptor or transport abstraction?
+1845-8. Is there evidence that resources can be reassigned between camera, biometric,
+
+------------------------------------------------------------
+ROOT: LDFW SECURE CAMERA XREF
+FILE: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+------------------------------------------------------------
+1:/home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf:     file format elf64-littleaarch64
+2-Disassembly of section .text:
+
+------------------------------------------------------------
+ROOT: LDFW SECURE CAMERA XREF
+FILE: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/deep-dive.txt
+------------------------------------------------------------
+1:SECURE CAMERA CALLEE / DATA-FLOW INVESTIGATION
+2:Disassembly: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+3-===== TARGET 0x221c: CALLERS =====
+
+------------------------------------------------------------
+ROOT: LDFW SECURE CAMERA XREF
+FILE: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+------------------------------------------------------------
+8-%s: %d: failed (%d) to create port
+9:com.android.trusty.secure_camera
+10-%s: %d: failed (%d) to connect to SMC service
+--
+16-UBSan violation
+17:smc-ipc
+18-%s: %d: %s: smc call failed (%d).
+19-!IS_ERR(hset) && hset
+20:%s: %d: fail to get response from LDFW(%d)
+21-%s: %d: error event (0x%x) for port (%d)
+22-%s: %d: on_message callback is mandatory and cannot be NULL
+23:secure_camera
+24-<value with unknown type>
+25-seq_id < 12
+26:%s: %d: tipc_recv1 failed (%d)
+27:tipc_add_service
+28-~int%zu_t->int64_t:truncated 
+--
+34-%s: %d: ACL is required to create port
+35:tipc-srv
+36-%s: %d: Required service specific operations is NULL
+--
+47-%s: %d: access denied on port %s
+48:%s: %d: tipc_send1 failed (%d)
+49-%s: %d: fail to %s protection %x
+50:%s: %d: secure camera going down: (%d)
+51-%s: %d: request too short (%d)
+--
+55-rc == 0
+56:%s: %d: fail to send request to LDFW(%d)
+57:tipc_hset_mod_entry
+58:trusty/user/whitechapel/tz/app/secure_camera/plat/zuma/plat.c
+59:tipc.c
+60-port_event_handler_proc
+--
+62-<floating point value>
+63:libtipc
+64-%s: %d: invalid handle set (%d)
+65:tipc_srv.c
+66-index %s out of bounds for %s
+67-%s: %d: ERROR: read back checking failed %x: %x vs %x
+68:tipc_hset_init
+69-%s: %d: failed (%d) to accept on port %s
+
+------------------------------------------------------------
+ROOT: LDFW SECURE CAMERA XREF
+FILE: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.reloc-disasm
+------------------------------------------------------------
+1:/home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf:     file format elf64-littleaarch64
+2-Disassembly of section .text:
+
+------------------------------------------------------------
+ROOT: LDFW SECURE CAMERA XREF
+FILE: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.disasm
+------------------------------------------------------------
+1:/home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf:     file format elf64-littleaarch64
+2-Disassembly of section .text:
+
+------------------------------------------------------------
+ROOT: LDFW SECURE CAMERA XREF
+FILE: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/target_addresses.txt
+------------------------------------------------------------
+1:0x81d smc-ipc
+2:0x866 fail to get response from LDFW
+3:0xcb4 fail to send request to LDFW
+4:0x946 tipc_add_service
+5:0x730 com.android.trusty.secure_camera
+
+------------------------------------------------------------
+ROOT: LDFW SECURE CAMERA XREF
+FILE: /home/builder/ldfw-secure-camera-xref/smc-ipc-dispatch-audit-20261204T095921Z.txt
+------------------------------------------------------------
+1:=== LDFW SMC-IPC / TRUSTY DISPATCH AUDIT ===
+2-Mode: READ ONLY
+3-UTC: 20261204T095921Z
+4:Disassembly: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+5:ELF: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+6-=== INPUT IDENTITIES ===
+7:d213c5f85af257a6b7dbc3ff292158c1ac5b402581de96f5f3904090b5d2d124  /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+8:cf20b553d4386c6878a46f12709ebcb97342e7603ad9fc3036283ae69f6843b0  /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+9-================================================================================
+10:1. SMC-IPC / LDFW STRING REFERENCES
+11-================================================================================
+--
+44-================================================================================
+45:2. SMC-IPC CALLER AND EXCHANGE HELPERS
+46-================================================================================
+--
+369-================================================================================
+370:3. OTHER SMC-IPC / RESPONSE / SEND CALLS
+371-================================================================================
+--
+1024-================================================================================
+1025:6. TIPC EVENT / CONNECTION CODE (KEPT SEPARATE)
+1026-================================================================================
+--
+1468-Confirmed from the disassembly:
+1469:- The Secure Camera wrapper stubs issue Trusty application SVC calls.
+1470-- Wrappers 0x22BC, 0x22DC, 0x22FC, 0x2304 and 0x2324 select syscall
+1471-  numbers 24, 32, 33, 34 and 35 respectively.
+1472:- The SMC-IPC/LDFW error strings are distinct from TIPC service/event strings.
+1473-- The five-entry table at 0xA330 is separately accessed through its own
+1474:  indexed helper and must not be conflated with the TIPC linked-list nodes.
+1475-Not established merely by this audit:
+--
+1480-  device-verification resources.
+1481:- That the table's pointers are WIN32T window addresses.
+1482-Next decisive evidence:
+1483-- Trusty-side syscall dispatcher or matching kernel implementation.
+1484:- The implementation/callers of smc_read_response and the LDFW send/receive path.
+1485-- Initialization and pointer provenance for the 0xA330 records.
+--
+1488-================================================================================
+1489:Report: /home/builder/ldfw-secure-camera-xref/smc-ipc-dispatch-audit-20261204T095921Z.txt
+1490-Read-only; no firmware or device operations performed.
+
+------------------------------------------------------------
+ROOT: LDFW SECURE CAMERA XREF
+FILE: /home/builder/ldfw-secure-camera-xref/zuma-husky-source-compare-20261204T100140Z.txt
+------------------------------------------------------------
+3-UTC: 20261204T100140Z
+4:Audit report: /home/builder/ldfw-secure-camera-xref/smc-ipc-dispatch-audit-20261204T095921Z.txt
+5-================================================================================
+--
+7-================================================================================
+8:c70535995a46d688379f5ef9d506be53761c28382ffc4230508694b8e0009c68  /home/builder/ldfw-secure-camera-xref/smc-ipc-dispatch-audit-20261204T095921Z.txt
+9---- report findings and search terms ---
+10:1:=== LDFW SMC-IPC / TRUSTY DISPATCH AUDIT ===
+11:4:Disassembly: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+12:5:ELF: /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+13:8:d213c5f85af257a6b7dbc3ff292158c1ac5b402581de96f5f3904090b5d2d124  /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis
+14:9:cf20b553d4386c6878a46f12709ebcb97342e7603ad9fc3036283ae69f6843b0  /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+15:13:1. SMC-IPC / LDFW STRING REFERENCES
+16:56:2. SMC-IPC CALLER AND EXCHANGE HELPERS
+17-226:--- syscall wrappers 0x21FC
+18-0x2458 ---
+19:381:3. OTHER SMC-IPC / RESPONSE / SEND CALLS
+20-1394: a1f0 4d435343 00000000 00000000 00000000  MCSC............
+--
+29-1477:Search terms: syscall dispatch, SVC handling, syscall numbers 24/32/33/34/35
+30:1488:- The Secure Camera wrapper stubs issue Trusty application SVC calls.
+31-1489:- Wrappers 0x22BC, 0x22DC, 0x22FC, 0x2304 and 0x2324 select syscall
+32:1491:- The SMC-IPC/LDFW error strings are distinct from TIPC service/event strings.
+33-1496:- The semantic names or argument contracts of Trusty syscalls 24, 32, 33, 34, 35.
+34:1501:- That the table's pointers are WIN32T window addresses.
+35-1504:- Trusty-side syscall dispatcher or matching kernel implementation.
+36:1505:- The implementation/callers of smc_read_response and the LDFW send/receive path.
+37:1511:Report: /home/builder/ldfw-secure-camera-xref/smc-ipc-dispatch-audit-20261204T095921Z.txt
+38-================================================================================
+--
+109-ALGORITHM.txt:56:
+110:   ldfw          
+111- Late-dispatch firmware                                     
+112:arch/arm64/boot/dts/allwinner/sun55i-a527-cubie-a5e.dts:327:			/* RISC-V management core supply */
+113:arch/arm64/boot/dts/allwinner/sun55i-t527-avaota-a1.dts:384:			/* Some RISC-V management core related voltage */
+114:arch/arm64/boot/dts/allwinner/sun55i-t527-orangepi-4a.dts:375:			/* Some RISC-V management core related voltage */
+115:arch/arm64/boot/dts/amd/elba-flash-parts.dtsi:48:			label = "goldfw";
+116:arch/arm64/boot/dts/aspeed/aspeed-g7-a35.dtsi:118:			compatible = "riscv,cpu-intc";
+117-arch/arm64/boot/dts/exynos/exynos850.dtsi:362:				 <&cmu_top CLK_DOUT_MFCMSCL_MCSC>,
+--
+121-arch/arm64/boot/dts/exynos/google/gs101.dtsi:1984:				label = "mcsc";
+122:arch/arm64/boot/dts/sophgo/sg2000.dtsi:6:#include <riscv/sophgo/cv180x.dtsi>
+123:arch/arm64/boot/dts/sophgo/sg2000.dtsi:7:#include <riscv/sophgo/cv181x.dtsi>
+124:drivers/char/hw_random/exynos-trng.c:178:		dev_info(trng->dev, "Make sure LDFW is loaded by your BL\n");
+125-drivers/soc/google/aoc/alsa/aoc_alsa.h:3: * Google Whitechapel AoC ALSA Driver
+--
+128-drivers/soc/google/aoc/alsa/aoc_alsa_ctl.c:3: * Google Whitechapel AoC ALSA Driver - Mixer controls
+129:drivers/soc/google/aoc/alsa/aoc_alsa_dp.c:3: * Google Whitechapel AoC ALSA Driver on PCM for dp_dma
+130-drivers/soc/google/aoc/alsa/aoc_alsa_drv.c:3: * Google Whitechapel AoC ALSA Driver
+--
+148-drivers/soc/google/aoc/aoc_v1.c:3: * Google Whitechapel AoC v1 library
+149:drivers/soc/google/aoc/mailbox-wc.c:3: * Google Whitechapel Mailbox Driver
+150:drivers/soc/google/aoc/mailbox-wc.c:419:MODULE_DESCRIPTION("Whitechapel Mailbox Driver");
+151-drivers/soc/google/aoc/uapi/aoc.h:3: * Google Whitechapel AoC Core Driver
+--
+203-Documentation/devicetree/bindings/firmware/fsl,scu.yaml
+204:Documentation/devicetree/bindings/firmware/google,gs101-acpm-ipc.yaml
+205-Documentation/devicetree/bindings/firmware/intel,ixp4xx-network-processing-engine.yaml
+--
+215-Documentation/devicetree/bindings/gpio/apple,smc-gpio.yaml
+216:Documentation/devicetree/bindings/hwmon/amphenol,chipcap2.yaml
+217-Documentation/devicetree/bindings/hwmon/apple,smc-hwmon.yaml
+218:Documentation/devicetree/bindings/mailbox/microchip,sbi-ipc.yaml
+219:Documentation/devicetree/bindings/mailbox/qcom-ipcc.yaml
+220:Documentation/devicetree/bindings/mailbox/st,stm32-ipcc.yaml
+221-Documentation/devicetree/bindings/media/pxa-camera.txt
+--
+234-Documentation/devicetree/bindings/soc/google/google,gs201-camera-power-test.yaml
+235:Documentation/devicetree/bindings/soc/ti/wkup-m3-ipc.yaml
+236-Documentation/devicetree/bindings/sound/microchip,sama7g5-i2smcc.yaml
+--
+282-Documentation/gpu/xe/xe_firmware.rst
+283:Documentation/hwmon/chipcap2.rst
+284-Documentation/hwmon/macsmc-hwmon.rst
+285-Documentation/networking/smc-sysctl.rst
+286:Documentation/networking/tipc.rst
+287:Documentation/sound/cards/cmipci.rst
+288-Documentation/userspace-api/media/drivers/camera-sensor.rst
+--
+309-arch/arm64/boot/dts/qcom/apq8016-sbc-d3-camera-mezzanine.dtso
+310:arch/arm64/boot/dts/qcom/glymur-ipcc.h
+311:arch/arm64/boot/dts/qcom/kaanapali-ipcc.h
+312-arch/arm64/boot/dts/qcom/lemans-evk-camera-csi1-imx577.dtso
+--
+314-arch/arm64/boot/dts/qcom/monaco-evk-camera-imx577.dtso
+315:arch/arm64/boot/dts/qcom/qcs6490-thundercomm-minipc-g1iot.dts
+316-arch/arm64/boot/dts/qcom/sc7180-firmware-tfa.dtsi
+--
+323-arch/arm64/boot/dts/renesas/r8a779g3-sparrow-hawk-camera-j2-imx462.dtso
+324:arch/arm64/boot/dts/ti/k3-am62-ti-ipc-firmware.dtsi
+325:arch/arm64/boot/dts/ti/k3-am62a-ti-ipc-firmware.dtsi
+326:arch/arm64/boot/dts/ti/k3-am62p-ti-ipc-firmware.dtsi
+327:arch/arm64/boot/dts/ti/k3-am64-ti-ipc-firmware.dtsi
+328:arch/arm64/boot/dts/ti/k3-am65-ti-ipc-firmware.dtsi
+329:arch/arm64/boot/dts/ti/k3-j7200-ti-ipc-firmware.dtsi
+330:arch/arm64/boot/dts/ti/k3-j721e-ti-ipc-firmware.dtsi
+331:arch/arm64/boot/dts/ti/k3-j721s2-ti-ipc-firmware.dtsi
+332:arch/arm64/boot/dts/ti/k3-j722s-ti-ipc-firmware.dtsi
+333:arch/arm64/boot/dts/ti/k3-j784s4-j742s2-ti-ipc-firmware-common.dtsi
+334:arch/arm64/boot/dts/ti/k3-j784s4-ti-ipc-firmware.dtsi
+335-arch/arm64/include/asm/rsi_smc.h
+--
+337-arch/arm64/kvm/hyp/include/nvhe/arm-smccc.h
+338:arch/m68k/include/asm/amipcmcia.h
+339-arch/parisc/boot/compressed/firmware.c
+340:arch/parisc/include/uapi/asm/ipcbuf.h
+341-arch/parisc/kernel/firmware.c
+342-arch/powerpc/include/asm/firmware.h
+343:arch/powerpc/include/uapi/asm/ipcbuf.h
+344-arch/powerpc/kernel/firmware.c
+345-arch/powerpc/platforms/pseries/firmware.c
+346:arch/s390/include/uapi/asm/ipcbuf.h
+347-arch/sh/include/asm/smc37c93x.h
+348:arch/sparc/include/uapi/asm/ipcbuf.h
+349:arch/sparc/lib/ipcsum.S
+350:arch/x86/include/asm/intel_punit_ipc.h
+351:arch/xtensa/include/uapi/asm/ipcbuf.h
+352:bootloader-husky-ripcurrent-16.4-14540574.img
+353-drivers/accel/habanalabs/common/firmware_if.c
+354:drivers/accel/ivpu/ivpu_ipc.c
+
+------------------------------------------------------------
+ROOT: ZUMA INVESTIGATION REPORTS
+FILE: /home/builder/zuma-re/reports/ldfw-payload-inspection-20261204T102509Z.txt
+------------------------------------------------------------
+1:=== LDFW RAW PAYLOAD INSPECTION ===
+2-Mode: READ ONLY
+--
+9-############################################################
+10:FILE: /home/builder/mikethi/linux-omamobile/ldfw.bin
+11-############################################################
+12-Size: 2392064 bytes | Mode: 600 | Owner: builder:builder
+13:298d59475ead31078d4286ab3429c95ae6dc9de13b7bdc700b04aad6884b9a2e  /home/builder/mikethi/linux-omamobile/ldfw.bin
+14-Read bytes: 2392064
+15-SHA256: 298d59475ead31078d4286ab3429c95ae6dc9de13b7bdc700b04aad6884b9a2e
+16:=== LDFW PREFIX / HEADER ===
+17-Offset 0x0..0x40 (64 bytes)
+--
+24-000003f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+25:00000400: 4c 44 46 57 02 00 00 00 03 00 00 00 00 70 24 00  LDFW.........p$.
+26-00000410: 12 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+--
+52-=== KNOWN MAGIC SIGNATURES ===
+53:b'LDFW': 0x400
+54-=== EMBEDDED ELF HEADER CANDIDATES ===
+--
+60-=== EXECUTABLE-LIKE SIGNATURES IN FIRST 0x1000 ===
+61:0x400: b'LDFW'
+62-############################################################
+63:FILE: /home/builder/zuma_emulation_project/zuma-husky-homebootloader/ldfw.bin
+64-############################################################
+65-Size: 2392064 bytes | Mode: 644 | Owner: builder:builder
+66:298d59475ead31078d4286ab3429c95ae6dc9de13b7bdc700b04aad6884b9a2e  /home/builder/zuma_emulation_project/zuma-husky-homebootloader/ldfw.bin
+67-Read bytes: 2392064
+68-SHA256: 298d59475ead31078d4286ab3429c95ae6dc9de13b7bdc700b04aad6884b9a2e
+69:=== LDFW PREFIX / HEADER ===
+70-Offset 0x0..0x40 (64 bytes)
+--
+77-000003f0: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+78:00000400: 4c 44 46 57 02 00 00 00 03 00 00 00 00 70 24 00  LDFW.........p$.
+79-00000410: 12 02 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+--
+105-=== KNOWN MAGIC SIGNATURES ===
+106:b'LDFW': 0x400
+107-=== EMBEDDED ELF HEADER CANDIDATES ===
+--
+113-=== EXECUTABLE-LIKE SIGNATURES IN FIRST 0x1000 ===
+114:0x400: b'LDFW'
+115-=== COMPLETE ===
+116:Report: /home/builder/zuma-re/reports/ldfw-payload-inspection-20261204T102509Z.txt
+
+------------------------------------------------------------
+ROOT: ZUMA INVESTIGATION REPORTS
+FILE: /home/builder/zuma-re/reports/riscv-targeted-20261204T102346Z.txt
+------------------------------------------------------------
+1:=== TARGETED RISCV ELF DISCOVERY ===
+2-Mode: READ ONLY
+3-No source changes, firmware changes, builds, commits, or device operations.
+4:Report: /home/builder/zuma-re/reports/riscv-targeted-20261204T102346Z.txt
+5-readelf                      /usr/bin/readelf
+--
+7-llvm-objdump                 /usr/bin/llvm-objdump
+8:riscv64-linux-gnu-objdump    /usr/bin/riscv64-linux-gnu-objdump
+9-timeout                      /usr/bin/timeout
+--
+16-ELF-like files examined: 1
+17:RISC-V ELF files identified: 0
+18:No standalone RISC-V ELF was identified in the bounded search.
+19:This does not mean the firmware contains no RISC-V code.
+20-Raw firmware containers and embedded ELF payloads need separate inspection.
+21:Report saved: /home/builder/zuma-re/reports/riscv-targeted-20261204T102346Z.txt
+
+------------------------------------------------------------
+ROOT: ZUMA INVESTIGATION REPORTS
+FILE: /home/builder/zuma-re/reports/disassembler-validation-20261204T101935Z.txt
+------------------------------------------------------------
+5-GNU objdump (GNU Binutils for Ubuntu) 2.46
+6:=== AARCH64 SECURE CAMERA ELF ===
+7:cf20b553d4386c6878a46f12709ebcb97342e7603ad9fc3036283ae69f6843b0  /home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf
+8-ELF Header:
+--
+28-LLVM disassembly: 0x5fb0..0x60a0
+29:/home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf:	file format elf64-littleaarch64
+30-Disassembly of section .text:
+--
+92-GNU AArch64 disassembly: 0x5fb0..0x60a0
+93:/home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf:     file format elf64-littleaarch64
+94-Disassembly of section .text:
+--
+219-000000000000609c: bl         #0x22fc
+220:=== RISCV ELF DISCOVERY ===
+
+------------------------------------------------------------
+ROOT: ZUMA INVESTIGATION REPORTS
+FILE: /home/builder/zuma-re/reports/dec1-toolchain-context-20261204-074815.txt
+------------------------------------------------------------
+15-CTIME=2026-12-04 07:47:33.605066858 -0500
+16:PATH=/home/builder/ldfw-secure-camera-deep-dive.sh
+17-TYPE=regular file
+--
+24-CTIME=2026-12-04 04:33:48.317066578 -0500
+25:PATH=/home/builder/ldfw-secure-camera-xref
+26-TYPE=directory
+--
+33-CTIME=2026-12-04 05:01:40.557067141 -0500
+34:PATH=/home/builder/ldfw-fetch-complete-set.sh
+35-TYPE=regular file
+--
+60-CTIME=2026-12-04 04:01:36.549063689 -0500
+61:PATH=/home/builder/ldfw-secure-camera-xref/20261204T090756Z
+62-TYPE=directory
+--
+87-aarch64-linux-gnu-objdump        /usr/bin/aarch64-linux-gnu-objdump
+88:riscv64-linux-gnu-objdump        /usr/bin/riscv64-linux-gnu-objdump
+89-capstone                         unavailable
+--
+95-  SHA256=f67d60319890cf789610086b6827022e897c5476b8c1622eccbea0e4af47efbe
+96:file	/home/builder/zuma-re/analyze-ldfw-raw-payload.sh	inode=5864073	size=5302	mode=0o755	birth=unavailable	mtime=2026-12-04T05:26:32.101067-05:00
+97-  SHA256=a3d6d8cfff6ed13bb96b5e285fbf22edd30090393c36f29715226422b22aa78d
+--
+141-  SHA256=40d04a459e3b1c03f1f8bddcf81f18f0fe3b2bdb566ecfdfcdf306ef907a3b3f
+142:file	/home/builder/zuma-re/analyze-ldfw-with-toolchain.sh	inode=5864075	size=3484	mode=0o755	birth=unavailable	mtime=2026-12-04T05:28:13.665067-05:00
+143-  SHA256=25b2a914171abb00ec7ca17e87506e810247225912132638c94ce6f12d6868ce
+--
+149-  SHA256=3b9f7f9e52d29b28893feb0fe31004e565c97f482c357c369f6d7f08818ecb5d
+150:file	/home/builder/zuma-re/inspect-ldfw-payload.sh	inode=5864071	size=4978	mode=0o755	birth=unavailable	mtime=2026-12-04T05:25:08.845067-05:00
+151-  SHA256=124c74e68cd5628845f11e4e6bf2efe474ee3c0ba6e8b8eed4fcc382437c084e
+--
+163-  SHA256=8dcb27bc8a45a76dfe952e56de96e8fd9085fed4a49ba544a200a52b301ad0d7
+164:file	/home/builder/zuma-re/validate-riscv-decoder.sh	inode=5864077	size=3961	mode=0o755	birth=unavailable	mtime=2026-12-04T05:30:26.873068-05:00
+165-  SHA256=3fd85a64f1c6fad8407e1522da4a01d0c79a133e4da9631fa6e53367ebe74edb
+--
+167-  SHA256=0a290e484053a4891d4906857c20eeb2fb55fd2380730bf5deb2c025b5a0603f
+168:file	/home/builder/zuma-re/validate-riscv-targeted.sh	inode=5864069	size=2468	mode=0o755	birth=unavailable	mtime=2026-12-04T05:23:45.093068-05:00
+169-  SHA256=695f2205e2ebed819daf94f38fa87ae29567c367ee19848b6668d20e523f17f9
+--
+181-  SHA256=137173971bce6e28b5a9af20bdd190fb0895f408ddbb5823cbdc2a8b062cdd21
+182:--- ROOT /home/builder/ldfw-secure-camera-deep-dive.sh ---
+183:file	/home/builder/ldfw-secure-camera-deep-dive.sh	inode=5861873	size=3633	mode=0o755	birth=unavailable	mtime=2026-12-04T04:33:48.297067-05:00
+184-  SHA256=a30f76c8d92eb1585396e67f20c0cec3524333f8d9dc1136c48025f64b2f14f9
+185:--- ROOT /home/builder/ldfw-secure-camera-xref ---
+186:file	/home/builder/ldfw-secure-camera-xref/win32t-glue-audit-20261204T095040Z.txt	inode=5861876	size=59231	mode=0o600	birth=unavailable	mtime=2026-12-04T04:50:40.653069-05:00
+187-  SHA256=5d1c727c7fed45fe5c6e01b5151c2befef0a2b344dace45ef96918125c1983cb
+188:file	/home/builder/ldfw-secure-camera-xref/smc-ipc-dispatch-audit-20261204T095921Z.txt	inode=5861878	size=48105	mode=0o600	birth=unavailable	mtime=2026-12-04T04:59:23.725069-05:00
+189-  SHA256=c70535995a46d688379f5ef9d506be53761c28382ffc4230508694b8e0009c68
+190:file	/home/builder/ldfw-secure-camera-xref/zuma-husky-source-compare-20261204T100140Z.txt	inode=5861880	size=206748	mode=0o600	birth=unavailable	mtime=2026-12-04T05:09:45.689070-05:00
+191-  SHA256=f8d3563c1568a324e9e49db9e6a64793820b15dd7c888e112db6ff70b07a3614
+192:file	/home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.dis	inode=5861871	size=196993	mode=0o600	birth=unavailable	mtime=2026-12-04T04:14:56.849070-05:00
+193-  SHA256=d213c5f85af257a6b7dbc3ff292158c1ac5b402581de96f5f3904090b5d2d124
+194:file	/home/builder/ldfw-secure-camera-xref/20261204T090756Z/deep-dive.txt	inode=5861874	size=35907	mode=0o600	birth=unavailable	mtime=2026-12-04T04:33:50.264195-05:00
+195-  SHA256=e934eaa9e2ee63d640a47f14f38e6ec5f1a897ef4af45541b7944074d5589133
+196:file	/home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.elf	inode=5861860	size=43208	mode=0o600	birth=unavailable	mtime=2026-12-04T04:07:56.760362-05:00
+197-  SHA256=cf20b553d4386c6878a46f12709ebcb97342e7603ad9fc3036283ae69f6843b0
+198:file	/home/builder/ldfw-secure-camera-xref/20261204T090756Z/address-instructions.txt	inode=5861869	size=46069	mode=0o644	birth=unavailable	mtime=2026-12-04T04:08:56.962605-05:00
+199-  SHA256=798d7ed53e477be0c3fa9f2350daa1269557ac47b978eccb2a23b09fbff89a18
+200:file	/home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.reloc-disasm	inode=5861868	size=266673	mode=0o600	birth=unavailable	mtime=2026-12-04T04:07:56.949069-05:00
+201-  SHA256=7cc8c6b9ef13ab48f6d745357df50be5809ce2c7ec52a24b670ec4f5ae7570ef
+202:file	/home/builder/ldfw-secure-camera-xref/20261204T090756Z/objdump.stderr	inode=5861872	size=0	mode=0o600	birth=unavailable	mtime=2026-12-04T04:14:56.801070-05:00
+203-  SHA256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+204:file	/home/builder/ldfw-secure-camera-xref/20261204T090756Z/secure_camera.disasm	inode=5861867	size=266673	mode=0o600	birth=unavailable	mtime=2026-12-04T04:07:56.925069-05:00
+205-  SHA256=7cc8c6b9ef13ab48f6d745357df50be5809ce2c7ec52a24b670ec4f5ae7570ef
+206:file	/home/builder/ldfw-secure-camera-xref/20261204T090756Z/target_addresses.txt	inode=5861866	size=148	mode=0o600	birth=unavailable	mtime=2026-12-04T04:07:56.762495-05:00
+207-  SHA256=51ebe21e498e4079781db67aa6ab93e0aab4df071def42ea8508d5924abd7b61
+208:--- ROOT /home/builder/ldfw-fetch-complete-set.sh ---
+209:file	/home/builder/ldfw-fetch-complete-set.sh	inode=30399	size=4355	mode=0o755	birth=unavailable	mtime=2026-12-04T04:01:21.069064-05:00
+210-  SHA256=43b878b7b0272556a8bc278bebf705f6cdcd1cf568d20929fd3df1efd764275a
+--
+221-  SHA256=e987ad4fc610a8a0227ae450c002a4a67deb72cc6d04940f93e611c7c41be980
+222:file	/home/builder/mikethi/linux-omamobile/ldfw.bin	inode=30853	size=2392064	mode=0o600	birth=unavailable	mtime=2026-12-04T03:57:52.221066-05:00
+223-  SHA256=298d59475ead31078d4286ab3429c95ae6dc9de13b7bdc700b04aad6884b9a2e
+--
+229-  SHA256=a2172365657aab05a8eb19690f87cd579ab4b2ed6c855e1c2c7fd06a29361a36
+230:file	/home/builder/mikethi/linux-omamobile/bootloader-husky-ripcurrent-16.4-14540574.img	inode=5861865	size=19203704	mode=0o600	birth=unavailable	mtime=2026-12-04T04:04:07.585070-05:00
+231-file	/home/builder/mikethi/linux-omamobile/pbl.bin	inode=30854	size=49152	mode=0o600	birth=unavailable	mtime=2026-12-04T03:57:52.221066-05:00
+--
+248-  SHA256=0ff94c86850cd79d06042535937c56cc125ac77052168ff70823d3480fda54ee
+249:file	/home/builder/mikethi/linux-omamobile/drivers/soc/google/aoc/aoc_ipc_core.c	inode=5861769	size=18488	mode=0o600	birth=unavailable	mtime=2026-12-04T04:01:31.825064-05:00
+250-  SHA256=ecbee924b91ba8197905a9f0f89611653aa4593fa4421836c99f8e3b80d0c5d7
+--
+262-  SHA256=397b89876f80a084a831e2fadb5255e21170a869d017286d04b0bbd3145b3151
+263:file	/home/builder/mikethi/linux-omamobile/drivers/soc/google/aoc/aoc_ipc_core.h	inode=5861770	size=6231	mode=0o600	birth=unavailable	mtime=2026-12-04T04:01:31.825064-05:00
+264-  SHA256=23bb9f2f9bcc641fab0826574a416c8c50c325939081bb4a25e5b4b10529296c
+--
+268-  SHA256=cbb03b02e316b34dfae5a655f4a9c320343884ac379c8e9a939a5376a11d7321
+269:file	/home/builder/mikethi/linux-omamobile/drivers/soc/google/aoc/aoc_ipc_core_internal.h	inode=5861771	size=4005	mode=0o600	birth=unavailable	mtime=2026-12-04T04:01:31.825064-05:00
+270-  SHA256=1b90a4e9482f1fb9ea7a43b447fc4f3ac6584709d450e20e77c974f74e77f58e
+--
+274-  SHA256=a279bb1561746144587e54ae0eaf8df620704d7c7f9b588c2b5e24a81cfc1119
+275:file	/home/builder/mikethi/linux-omamobile/drivers/soc/google/aoc/mailbox-wc.c	inode=5861777	size=9896	mode=0o600	birth=unavailable	mtime=2026-12-04T04:01:31.825064-05:00
+276-  SHA256=a3af4ab495a924a103307545fad8a6b89406031dc4b46a9c3f349cce345f3e0c
+--
+816-  SHA256=4c5e396bd5194cdd04167138ef40c3a28ed3916923992fd60c904f8f04b352b0
+817:file	/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/kaanapali-ipcc.h	inode=5860170	size=1526	mode=0o600	birth=unavailable	mtime=2026-12-04T04:01:31.605064-05:00
+818-  SHA256=55af15ab911a6273382b07007b345d954442aecfca326448206be73319d1456e
+--
+1246-  SHA256=c2165c345be0b6d6389d1fabf277dc17614f9e861a58d0cc5eed6e245838904c
+1247:file	/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/qcs6490-thundercomm-minipc-g1iot.dts	inode=5860412	size=22638	mode=0o600	birth=unavailable	mtime=2026-12-04T04:01:31.633064-05:00
+1248-  SHA256=66d25a4e3c06190e863fe6497e950c5cb5622951c7ef6e8e392f3ff7cbf74a6f
+--
+1274-  SHA256=526ecd0453b86a0e0fbc2557cb290b68e9120bfd998844f7f74770d4279c6049
+1275:file	/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/glymur-ipcc.h	inode=5860130	size=1849	mode=0o600	birth=unavailable	mtime=2026-12-04T04:01:31.597225-05:00
+1276-  SHA256=21435ae5af5e5d5d791a943d5eeca83fb52edcdb91f27d7dc24bc0ee9cd87b47
+--
+1454-  SHA256=8e74dbd30a4dcdd2dc1d59df27edd9c19eda99ceea6ae3e1076e82697cffa153
+1455:file	/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/qcom/msm8916-samsung-grandmax.dts	inode=5860224	size=2127	mode=0o600	birth=unavailable	mtime=2026-12-04T04:01:31.613064-05:00
+1456-  SHA256=38cdab3f21f525c2de89166f4392d0357b1c47a306c488da885d67985de9e655
+--
+2570-  SHA256=b2033622e20ed61bc5f0fb1a1b3f3d03d428d68476cfe38fddcc27f963ee511c
+2571:file	/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/freescale/imx8qm-ss-dma.dtsi	inode=5859517	size=6693	mode=0o600	birth=unavailable	mtime=2026-12-04T04:01:31.505064-05:00
+2572-  SHA256=a4b7234de3a509962466c2b21359be5c5a2c3cb6f6aebc8666f7188f7c05e731
+--
+2600-  SHA256=bbb3fd7907d4e8ab798ce60f421bc490ff9923ae4dba5c81a346bb03cace8ebc
+2601:file	/home/builder/mikethi/linux-omamobile/arch/arm64/boot/dts/freescale/imx8qxp-ss-adma.dtsi	inode=5859542	size=586	mode=0o600	birth=unavailable	mtime=2026-12-04T04:01:31.509064-05:00
+2602-  SHA256=45e9d67c7d78cfdb195354d2c44071370e911a2353f81fbc123f354744ec930a
+--
+3374-  SHA256=7b71de83642489b4c6459923152cad7f22081c2fc50e92b92b09699c3dd58593
+
+------------------------------------------------------------
+ROOT: ZUMA INVESTIGATION REPORTS
+FILE: /home/builder/zuma-re/reports/dec1-lwiz-script-inspection-20261204-070554.txt
+------------------------------------------------------------
+281-    66	        "thermal": ["thermal", "cooling", "trip-point", "throttle"],
+282:    67	        "Trusty": ["trusty", "trusty-ipc"],
+283:    68	        "TIPC": ["tipc", "trusty-ipc"],
+284-    69	        "Keymaster": ["keymaster", "km4"],
+--
+299-    84	        "reserved_memory": ["reserved-memory", "memory-region", "no-map"],
+300:    85	        "DMA": ["dma", "dma-ranges", "dma-coherent", "iommus"],
+301-    86	        "IOMMU": ["iommu", "iommus", "iommu-map", "iommu-group"]
+--
+307-    92	    "thermal": ["thermal", "cooling", "trip-point"],
+308:    93	    "Trusty": ["trusty", "trusty-ipc"],
+309:    94	    "TIPC": ["tipc"],
+310-    95	    "Keymaster": ["keymaster"],
+--
+320-   105	    "reserved_memory": ["reserved-memory", "memory-region"],
+321:   106	    "DMA": ["dma", "dmaengine"],
+322-   107	    "IOMMU": ["iommu", "io-pgtable"]
+--
+408-   193	    "iommus", "memory-region", "mboxes", "interrupt-parent",
+409:   194	    "phys", "dmas", "pwms", "gpio", "gpios"
+410-   195	}
+--
+466-   251	        "power-domains": ["control.DVFS"],
+467:   252	        "iommus": ["resource.IOMMU", "resource.DMA"],
+468-   253	        "memory-region": ["resource.reserved_memory"],
+469:   254	        "dmas": ["resource.DMA"],
+470-   255	        "mboxes": ["state.GSA_GSC", "state.Trusty"],
+--
+841-    47	- `clocks`, `resets`
+842:    48	- `power-domains`, `iommus`, `dmas`
+843-    49	- `memory-region`, `mboxes`
+--
+849-    55	
+850:    56	Resolve provider/consumer relationships for IRQ controllers, clocks, resets, regulators, power domains, GPIO, pinctrl, DMA, IOMMU, reserved memory, CMA, mailboxes, and remote processors.
+851-    57	
+
+------------------------------------------------------------
+ROOT: ZUMA INVESTIGATION REPORTS
+FILE: /home/builder/zuma-re/reports/cross-firmware-window-dma-20261204-082445/report.txt
+------------------------------------------------------------
+1:CROSS-FIRMWARE WINDOW / DMA IMPLEMENTATION AUDIT
+2-Date: 2026-12-04T08:24:45-05:00
+--
+5-Firmware root: /mnt/c/husky_native_runtime/husky_native_runtime/firmware
+6:LDFW reference: /home/builder/ldfw-secure-camera-xref
+7-Zuma investigation: /home/builder/zuma-re
+--
+9-Firmware files inventoried: 1607
+10:Inventory: /home/builder/zuma-re/reports/cross-firmware-window-dma-20261204-082445/firmware-inventory.tsv
+11-=== Filename-level candidate discovery ===
+--
+34-qm35_fw_pkg_prod.bin
+35:Filename hits: /home/builder/zuma-re/reports/cross-firmware-window-dma-20261204-082445/filename-hits.txt
+36-=== Scanning OTHER FIRMWARES ===
+--
+39-Files with keyword matches: 38
+40:=== Scanning LDFW SECURE CAMERA XREF ===
+41:Path: /home/builder/ldfw-secure-camera-xref
+42-Files scanned: 11
+
+------------------------------------------------------------
+ROOT: ZUMA INVESTIGATION REPORTS
+FILE: /home/builder/zuma-re/reports/cross-firmware-window-dma-20261204-082445/matches.txt
+------------------------------------------------------------
+5-7286-USF: Malformed USF message.
+6:7287:USF: Failed to create USF DMA manager instance.
+7:7288:USF: Failed to create USF DMA manager mutex with error %d.
+8:7289:USF: Failed to create a USF DMA server.
+9:7290:USF: Failed to create USF DMA buffer object.
+10:7291:USF: Failed to find DMA buffer with error %d.
+11:7292:USF: Failed to find USF DMA buffer with handle %llu.
+12:7293:USF: Invalid USF DMA write request message.
+13:7294:USF: USF DMA write request destination out of range.
+14-7295-USF: Failed to create USF event listener.
+15-7531-USF: Cannot initialize a USF direct sample event channel from a USF request of type %d.
+16:7532:USF: Failed to create a USF server shared memory map.
+17-7533-USF: USF Direct Channel shmem map is null
+18-7774-USF: Failed to create transmit message FIFO mutex with error %d.
+19:7775:USF: Failed to create a USF server shared memory map.
+20:7776:USF: Failed to create USF shared memory transport  manager instance.
+21:7777:USF: Failed to create USF shared memory transport manager mutex with error %d.
+22:7778:USF: Failed to create a USF shared memory transport manager server.
+23:7779:USF: Failed to find shared memory transport %p.
+24:7780:USF: Failed to find shared memory transport %p.
+25-7781-USF: Failed to create SPI controller list mutex with error %d.
+26-7877-gti: Failed to register ap2aoc interrupt, error = %d.
+27:7878:gti: Skip sending response because tbn_ipc_link_ is nullptr
+28-7879-gti: Send TBN event response id: %u, op: %u
+29-7881-gti: Receive unknown operation: %u
+30:7882:gti: Skip sending response because tbn_ipc_link_ is nullptr
+31-7883-gti: Send LPTW event to AP.
+32-7884-gti: Failed to find the TBN registry node. %d
+33:7885:gti: Failed to create the TBN ipc_link.
+34:7886:gti: Failed to connect the TBN ipc_link.
+35-7887-gti: Failed to create USF TBN event type.
+36-8210-USF: Failed to allocate buffer for incoming message.
+37:8211:USF: IPC service returned %d.
+38:8212:USF: Failed to create IPC operation mutex with error %d.
+39-8213-USF: Could not find channel %s.
+40-8220-USF: No channel name provided.
+41:8221:USF: Creating IpcLink for: %s, %s
+42:8222:USF: Could not create IpcLink.
+43:8223:USF: Not enough slots to add a new ipc_link.
+44:8224:USF: ipc_link: name=%s max_tx_pld=%lu max_rx_pld=%lu
+45-8225-USF: Error (%d) creating stat row for %s.
+46-8230-USF: Failed to initialize the transport manager.
+47:8231:USF: Failed to create the ipc_link.
+48:8232:USF: Failed to connect the ipc_link.
+49-8233-USF: Deinitializing EFW USF PAL.
+50-8254-USF: Received hangup for channel %u but it is not open.
+51:8255:USF: Unable to allocate IPC tx message from pool.
+52:8256:USF: Unable to allocate IPC tx message of size %zu.
+53-8257-USF: EFW environment not available.
+54-8291-USF: Failed to map AOC handle (0x%x) to buffer address.
+55:8292:USF: Mapped shared memory buffer (%zuB) smaller than requested (%zuB)
+56-8293-USF: Invalid memory range, offset = %d, size = %zu.
+57-9257-USF: MMC56X3X%d: Process sample event error (%d).
+58:9258:USF: MMC56X3X%d: DeferredMagConfig failed with error %d
+59-9259-USF: MMC56X3X%d: Failed to update charging current compensation factors.
+60-23884-aJO&v
+61:23885:DMA/S
+62-23886-GvNq
+63-37807-com.google.chre.non_wake_up
+64:37808:usf_sh_mem_doorbell
+65-37809-com.google.umfw_stat
+66-42597-  Bad parameters
+67:42598:ipc_command_buffer_size_
+68:42599:ring_buffer_ipc_
+69:42600:i < ipc_notif_tot_
+70-42601-Filter
+71-42604-  posted = %zu
+72:42605:doorbellCallbackList_
+73-42606-descr->inuse == false
+74-42631-  Processed notifications = %zu
+75:42632:  dma = %p
+76-42633-InputUnbind
+77:42634:IpcStats
+78-42635-entry_tmp->id < ID_TOT
+79-42640-Write
+80:42641:ipc_handle
+81-42642-shared_buffer
+82:42643:SpoolerOutputterIpc
+83-42644-  Disable %s:%s -> audio_tap%d [RAW]
+84-42666-  Argument too long
+85:42667:  Shared memory base = %p
+86-42668-fsm.cc
+87-42672-count
+88:42673:pipe_ipc.cc
+89-42674-entryTable_
+90:42675:  Doorbells = %d - First fake = %d -  Max clients = %d (%d used)
+91-42676-    %02zu: ptr: %p, bytes read: %u, read address: %u
+92-42704-%s: cmd ID = 0x%04x:%04x doesn't exist
+93:42705:CmdOverIpc
+94:42706:  Shared memory size = %#zx
+95-42707-CONTROLLER
+96-42733-help [-d | --detail] [<command_name>]
+97:42734:ipcs
+98-42735-list uarts
+99-42745-  [%02u] : %s - %u, %d, %s, %s
+100:42746:ring_buffer_ipc_[i]
+101-42747-     builder : %s - RTOS: %s %s
+--
+107-362-mcs13poexp320=0x3F
+108:363:## ULOFDMA Board limit PPRs for 6G20 ##
+109-364-ruppr6g20bpsk=0x83FE
+110-369-ruppr6g20qam1024=0x7B9AC
+111:370:## ULOFDMA Board limit PPRs for 6G40 ##
+112-371-ruppr6g40bpsk=0x2083FE
+113-376-ruppr6g40qam1024=0x107B9AC
+114:377:## ULOFDMA Board limit PPRs for 6G80 ##
+115-378-ruppr6g80bpsk=0x102083FE
+116-383-ruppr6g80qam1024=0x4907B9AC
+117:384:## ULOFDMA Board limit PPRs for 6G160 ##
+118-385-ruppr6g160bpsk=0x102083FE
+119-471-slice/2/felossRx6ga1=0,0,0,0,0,0
+120:472:## ULOFDMA Board limit PPRs for 2G20 ##
+121-473-ruppr2g20bpsk=0x83FE
+122-478-ruppr2g20qam1024=0x83DCD
+123:479:## ULOFDMA Board limit PPRs for 5G20 ##
+124-480-ruppr5g20bpsk=0x83FE
+125-485-ruppr5g20qam1024=0x7B9AC
+126:486:## ULOFDMA Board limit PPRs for 5G40 ##
+127-487-ruppr5g40bpsk=0x2083FE
+128-492-ruppr5g40qam1024=0x107B9AC
+
+------------------------------------------------------------
+ROOT: ZUMA INVESTIGATION REPORTS
+FILE: /home/builder/zuma-re/reports/lwiz-pipeline-history-audit-20261204-064438.txt
+------------------------------------------------------------
+97-?? audit-android14-aoc-acpm-runtime-metadata.sh
+98:?? audit-android14-mailbox-aoc-modules.sh
+99-?? audit-derekross-omamobile-husky-prs.sh
+--
+138-?? audit-husky-device-tree-bootstrap-v1.sh
+139:?? audit-husky-ipc-kernel-trace.sh
+140-?? audit-husky-kernel-generator-v1-latest.txt
+--
+189-?? audit-pixel8pro-v4-avb-descriptor-flow.sh
+190:?? audit-sultan-aoc-mailbox-acpm-suspend.sh
+191-?? audit-sultan-husky-transports.sh
+--
+199-?? audit-v7-physical-evidence-catalog.sh
+200:?? audit-zuma-acpm-mailbox-trace.sh
+201-?? audit-zuma-bazel-integration-points.sh
+--
+540-?? else:
+541:?? extract-android14-mailbox-aoc-symbol-evidence.sh
+542-?? extract-earlgrey-edn-protocol.sh
+--
+651-?? husky-integration-audit-20261106-094327/
+652:?? husky-ipc-kernel-trace-20261201-131909.log
+653-?? husky-kernel-audit-20261107-235737.txt
+--
+669-?? husky-lab-dtbo-plan-pre-ff-20261201-083746.patch
+670:?? husky-local-mailbox-trace-20261201-135928/
+671-?? husky-locate-kernel-source-20261108-020735.log
+672-?? husky-locate-kernel-source.sh
+673:?? husky-mailbox-path-details-20261201-131741.log
+674-?? husky-missing-source-recovery-20261109-031632/
+--
+747-?? husky-transport-source-trace-20261201-135620/
+748:?? husky-trusty-mailbox-review-20261201-135039/
+749-?? husky-u3-binfmt-test/
+--
+804-?? inspect-husky-kernel-plan-evidence.sh
+805:?? inspect-husky-mailbox-paths.sh
+806-?? inspect-husky-pr1107-audit-report.sh
+--
+851-?? latest-shrinker-upstream-patches.path
+852:?? ldfw-fetch-complete-set.sh
+853:?? ldfw-fetch-sources.sh
+854:?? ldfw-finalize-source-set.sh
+855:?? ldfw-format-trace-20261201-151648/
+856:?? ldfw-secure-camera-deep-dive.sh
+857:?? ldfw-secure-camera-disassemble.sh
+858:?? ldfw-secure-camera-xref.sh
+859:?? ldfw-secure-camera-xref/
+860:?? ldfw-smc-ipc-dispatch-audit.sh
+861:?? ldfw-win32t-glue-audit.sh
+862:?? ldfw-zuma-husky-source-compare.sh
+863-?? linux-google-husky-6.1.0-r0.apk
+--
+866-?? linux-google-husky-6.19.0_git20261015-r0.apk
+867:?? live-dump-mailbox-search-20261201-131626.log
+868-?? local-weaver-gsc-search-20261201-161648/
+--
+1089-?? resolve-husky-pr298-conflict.sh
+1090:?? resolve-sultan-aoc-mailbox-channels.sh
+1091-?? resume-earlgrey-capability-inventory.sh
+--
+1117-?? show-omamobile-search-priority-review.sh
+1118:?? show-sultan-aoc-mailbox-chain.sh
+1119-?? show-v7-content-diffs.sh
+--
+1151-?? sultan-aoc-logical-map-20261201-142131/
+1152:?? sultan-aoc-mailbox-acpm-suspend-20261201-143323/
+1153:?? sultan-aoc-mailbox-chain-20261201-141731/
+1154-?? sultan-aoc-service-irq-routing-20261201-142237/
+--
+1190-?? trace-gsc-nos.sh
+1191:?? trace-husky-local-mailbox-sources.sh
+1192-?? trace-husky-secure-world-strings.sh
+1193-?? trace-husky-transport-implementations.sh
+1194:?? trace-husky-trusty-mailbox-evidence.sh
+1195:?? trace-ldfw-container-format.sh
+1196-?? trace-sultan-aoc-logical-channel-map.sh
+1197:?? trace-sultan-aoc-mailbox-chain.sh
+1198-?? trace-sultan-aoc-service-irq-routing.sh
+--
+1219-?? update-titan-repo-docs.sh
+1220:?? update-zuma-husky-readme-roadmap.sh
+1221-?? validate-husky-ufs-sleep-dtb.sh
+--
+1236-?? zuma-acpm-aoc-gsa-20261201-132529.log
+1237:?? zuma-acpm-mailbox-trace-20261201-132415.log
+1238-?? zuma-bringup-readiness.sh
+--
+1430-    66	        "thermal": ["thermal", "cooling", "trip-point", "throttle"],
+1431:    67	        "Trusty": ["trusty", "trusty-ipc"],
+1432:    68	        "TIPC": ["tipc", "trusty-ipc"],
+1433-    69	        "Keymaster": ["keymaster", "km4"],
+--
+1448-    84	        "reserved_memory": ["reserved-memory", "memory-region", "no-map"],
+1449:    85	        "DMA": ["dma", "dma-ranges", "dma-coherent", "iommus"],
+1450-    86	        "IOMMU": ["iommu", "iommus", "iommu-map", "iommu-group"]
+--
+1456-    92	    "thermal": ["thermal", "cooling", "trip-point"],
+1457:    93	    "Trusty": ["trusty", "trusty-ipc"],
+1458:    94	    "TIPC": ["tipc"],
+1459-    95	    "Keymaster": ["keymaster"],
+--
+1469-   105	    "reserved_memory": ["reserved-memory", "memory-region"],
+1470:   106	    "DMA": ["dma", "dmaengine"],
+1471-   107	    "IOMMU": ["iommu", "io-pgtable"]
+--
+1557-   193	    "iommus", "memory-region", "mboxes", "interrupt-parent",
+1558:   194	    "phys", "dmas", "pwms", "gpio", "gpios"
+1559-   195	}
+--
+1615-   251	        "power-domains": ["control.DVFS"],
+1616:   252	        "iommus": ["resource.IOMMU", "resource.DMA"],
+1617-   253	        "memory-region": ["resource.reserved_memory"],
+1618:   254	        "dmas": ["resource.DMA"],
+1619-   255	        "mboxes": ["state.GSA_GSC", "state.Trusty"],
+
+------------------------------------------------------------
+ROOT: ZUMA INVESTIGATION REPORTS
+FILE: /home/builder/zuma-re/reports/ldfw-toolchain-analysis-20261204T102815Z.txt
+------------------------------------------------------------
+1:=== LDFW TOOLCHAIN ANALYSIS ===
+2-Mode: READ ONLY
+3:Input: /home/builder/mikethi/linux-omamobile/ldfw.bin
+4-No source/firmware modifications, builds, commits, flashes, or device operations.
+5:298d59475ead31078d4286ab3429c95ae6dc9de13b7bdc700b04aad6884b9a2e  /home/builder/mikethi/linux-omamobile/ldfw.bin
+6-Size: 2392064 bytes
+--
+9-llvm-readelf                     /usr/bin/llvm-readelf
+10:riscv64-linux-gnu-objdump        /usr/bin/riscv64-linux-gnu-objdump
+11-aarch64-linux-gnu-objdump        /usr/bin/aarch64-linux-gnu-objdump
+--
+18-lz4: AVAILABLE 4.4.5
+19:=== GNU RISC-V RAW-BINARY DISASSEMBLY ===
+20-Attempting RV64 disassembly from payload offset 0x1000.
+21:/home/builder/mikethi/linux-omamobile/ldfw.bin:     file format binary
+22-Disassembly of section .data:
+--
+117-GNU objdump returned a non-zero status or unsupported target syntax.
+118:=== CAPSTONE RISC-V RAW-BINARY DISASSEMBLY ===
+119-Capstone version: 5.0.7
+120:Architecture: RISC-V 64-bit
+121-Payload file offset: 0x1000
+--
+129-=== COMPLETE ===
+130:Report: /home/builder/zuma-re/reports/ldfw-toolchain-analysis-20261204T102815Z.txt
+
+------------------------------------------------------------
+ROOT: ZUMA INVESTIGATION REPORTS
+FILE: /home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z/report.txt
+------------------------------------------------------------
+1:=== RISCV DECODER VALIDATION ===
+2-Mode: READ ONLY
+3-No toolchain integration or firmware modifications.
+4:Input: /home/builder/mikethi/linux-omamobile/ldfw.bin
+5:298d59475ead31078d4286ab3429c95ae6dc9de13b7bdc700b04aad6884b9a2e  /home/builder/mikethi/linux-omamobile/ldfw.bin
+6-=== CAPSTONE API / KNOWN-INSTRUCTION CONTROL ===
+--
+8-Architecture constant: 15
+9:CS_ARCH_RISCV = 15
+10:CS_MODE_RISCV32 = 1
+11:CS_MODE_RISCV64 = 2
+12:CS_MODE_RISCVC = 4
+13:CS_MODE_RISCV32=1
+14-rv32_addi => [('0x1000', 'addi', 'a0, a0, 1')]
+--
+16-compressed_nop => []
+17:CS_MODE_RISCV64=2
+18-rv32_addi => [('0x1000', 'addi', 'a0, a0, 1')]
+--
+23-[('0x1000', 'addi', 'a0, a0, 1')]
+24:=== GNU RISC-V CONTROL DISASSEMBLY ===
+25:/home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z/known-riscv.bin:     file format binary
+26-Disassembly of section .data:
+--
+29-   4:	0001                	c.addi	zero,0
+30:=== GNU LDFW SAMPLE ===
+31:/home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z/ldfw-sample.bin:     file format binary
+32-Disassembly of section .data:
+--
+62-    1052:	f77658af          	.insn	4, 0xf77658af
+63:    1056:	5dfa1917          	auipc	s2,0x5dfa1
+64-    105a:	da39                	c.beqz	a2,0xfb0
+--
+134-  Registered Targets:
+135:    riscv32     - 32-bit RISC-V
+136:    riscv64     - 64-bit RISC-V
+137-=== PAYLOAD BLOCK COMPARISON ===
+--
+150-=== COMPLETE ===
+151:Report directory: /home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z
+152:GNU control: /home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z/known-riscv-gnu.txt
+153:GNU sample:  /home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z/ldfw-gnu-disassembly.txt
+
+------------------------------------------------------------
+ROOT: ZUMA INVESTIGATION REPORTS
+FILE: /home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z/known-riscv-gnu.txt
+------------------------------------------------------------
+1:/home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z/known-riscv.bin:     file format binary
+2-Disassembly of section .data:
+
+------------------------------------------------------------
+ROOT: ZUMA INVESTIGATION REPORTS
+FILE: /home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z/ldfw-gnu-disassembly.txt
+------------------------------------------------------------
+1:/home/builder/zuma-re/reports/riscv-decoder-validation-20261204T103028Z/ldfw-sample.bin:     file format binary
+2-Disassembly of section .data:
+--
+32-    1052:	f77658af          	.insn	4, 0xf77658af
+33:    1056:	5dfa1917          	auipc	s2,0x5dfa1
+34-    105a:	da39                	c.beqz	a2,0xfb0
+--
+340-    1378:	604d                	c.lui	zero,0x13
+341:    137a:	89844d97          	auipc	s11,0x89844
+342-    137e:	85eacdd7          	.insn	4, 0x85eacdd7
+--
+381-    13e4:	e4a5                	c.bnez	s1,0x144c
+382:    13e6:	9270a217          	auipc	tp,0x9270a
+383-    13ea:	34bbaf9b          	.insn	4, 0x34bbaf9b
+--
+448-    149a:	b119                	c.j	0x10a0
+449:    149c:	52754897          	auipc	a7,0x52754
+450-    14a0:	c5be                	c.swsp	a5,200(sp)
+--
+584-    15f0:	0cf2                	c.slli	s9,0x1c
+585:    15f2:	56585b17          	auipc	s6,0x56585
+586-    15f6:	dc1d                	c.beqz	s0,0x1534
+--
+945-    1980:	3ee9                	c.addiw	t4,-6
+946:    1982:	82e32e17          	auipc	t3,0x82e32
+947-    1986:	5fd399bf 40b14c5a 	.insn	8, 0x40b14c5a5fd399bf
+--
+1074-    1ae8:	c83d                	c.beqz	s0,0x1b5e
+1075:    1aea:	b0902997          	auipc	s3,0xb0902
+1076-    1aee:	1f99                	c.addi	t6,-26
+--
+1217-    1c6a:	63f8                	c.ld	a4,192(a5)
+1218:    1c6c:	4b1fee17          	auipc	t3,0x4b1fe
+1219-    1c70:	dbaf1133          	.insn	4, 0xdbaf1133
+--
+1310-    1d64:	c21f 8e34 c740      	.insn	6, 0xc7408e34c21f
+1311:    1d6a:	36ee4b97          	auipc	s7,0x36ee4
+1312-    1d6e:	9c80                	.insn	2, 0x9c80
+--
+1316-    1d78:	e026                	c.sdsp	s1,0(sp)
+1317:    1d7a:	5d3e0a17          	auipc	s4,0x5d3e0
+1318:    1d7e:	1727f117          	auipc	sp,0x1727f
+1319-    1d82:	c7a81a6f          	jal	s4,0xfffffffffff831fc
+--
+1548-    1fc0:	70fc                	c.ld	a5,224(s1)
+1549:    1fc2:	b2060597          	auipc	a1,0xb2060
+1550-    1fc6:	fd81                	c.bnez	a1,0x1ede
+--
+1563-    1fe4:	d226                	c.swsp	s1,36(sp)
+1564:    1fe6:	85544497          	auipc	s1,0x85544
+1565-    1fea:	47d91eb7          	lui	t4,0x47d91
+
+------------------------------------------------------------
+ROOT: ZUMA INVESTIGATION REPORTS
+FILE: /home/builder/zuma-re/reports/dec1-filename-creation-context-20261204-074553.txt
+------------------------------------------------------------
+293-    66	        "thermal": ["thermal", "cooling", "trip-point", "throttle"],
+294:    67	        "Trusty": ["trusty", "trusty-ipc"],
+295:    68	        "TIPC": ["tipc", "trusty-ipc"],
+296-    69	        "Keymaster": ["keymaster", "km4"],
+--
+311-    84	        "reserved_memory": ["reserved-memory", "memory-region", "no-map"],
+312:    85	        "DMA": ["dma", "dma-ranges", "dma-coherent", "iommus"],
+313-    86	        "IOMMU": ["iommu", "iommus", "iommu-map", "iommu-group"]
+--
+319-    92	    "thermal": ["thermal", "cooling", "trip-point"],
+320:    93	    "Trusty": ["trusty", "trusty-ipc"],
+321:    94	    "TIPC": ["tipc"],
+322-    95	    "Keymaster": ["keymaster"],
+--
+332-   105	    "reserved_memory": ["reserved-memory", "memory-region"],
+333:   106	    "DMA": ["dma", "dmaengine"],
+334-   107	    "IOMMU": ["iommu", "io-pgtable"]
+--
+420-   193	    "iommus", "memory-region", "mboxes", "interrupt-parent",
+421:   194	    "phys", "dmas", "pwms", "gpio", "gpios"
+422-   195	}
+--
+478-   251	        "power-domains": ["control.DVFS"],
+479:   252	        "iommus": ["resource.IOMMU", "resource.DMA"],
+480-   253	        "memory-region": ["resource.reserved_memory"],
+481:   254	        "dmas": ["resource.DMA"],
+482-   255	        "mboxes": ["state.GSA_GSC", "state.Trusty"],
+--
+711-  LINE 23: b'    raise SystemExit("Could not find original disassembly command block")'
+712:  LINE 54: b'if [[ ! -s "$DIS" ]]; then     echo "Disassembly file not found: $DIS";     echo "Locate it with: find \\"$OUT\\" -maxdepth 2 -type f"; else     echo "=== LDFW ERROR-STRING REFERENCES ===";     grep -nEi \'0x866|0x0*866|0xcb4|0x0*cb4\' "$DIS" || true;      echo;     echo "=== CONTEXT AROUND MATCHES ===";     while IFS=: read -r line rest; do         [[ "$line" =~ ^[0-9]+$ ]] || continue;         start=$((line > 35 ? line - 35 : 1));         end=$((line + 35));         sed -n "${start},${end}p" "$DIS";         echo "-----";     done < <(grep -nEi \'0x866|0x0*866|0xcb4|0x0*cb4\' "$DIS" || true); fi'
+713:  LINE 323: b'DIS="$(find "$ROOT" -type f -name secure_camera.dis -printf \'%T@ %p\\n\' \\'
+714:  LINE 325: b'ELF="$(find "$ROOT" -type f -name secure_camera.elf -printf \'%T@ %p\\n\' \\'
+715-  LINE 858: b'        find "$NATIVE_FW" -type f \\'
+716:  LINE 859: b"            \\( -iname '*tzsw*' -o -iname '*ldfw*' -o -iname '*camera*' \\"
+717-  LINE 860: b"               -o -iname '*trusty*' -o -iname '*gsa*' -o -iname '*zuma*' \\"
+
+------------------------------------------------------------
+ROOT: ZUMA INVESTIGATION REPORTS
+FILE: /home/builder/zuma-re/reports/repair-backup-20261204T101537Z/cli.py
+------------------------------------------------------------
+51-        print("Type:   FBPK firmware container")
+52:    elif b"LDFW" in head:
+53:        print("Type:   Contains LDFW marker in first 4096 bytes")
+54-    elif head.startswith(b"\x28\xb5\x2f\xfd"):
+--
+63-        f.seek(0x400)
+64:        if f.read(4) == b"LDFW":
+65:            print("LDFW:   Magic at absolute offset 0x400")
+66-def strings_cmd(args):
+--
+159-        return capstone.CS_ARCH_ARM64, capstone.CS_MODE_LITTLE_ENDIAN, "AArch64"
+160:    if machine == "EM_RISCV":
+161-        bits = elf.elfclass
+162:        mode = capstone.CS_MODE_RISCV64 if bits == 64 else capstone.CS_MODE_RISCV32
+163:        return capstone.CS_ARCH_RISCV, mode, f"RISC-V {bits}"
+164-    raise SystemExit(f"Unsupported ELF machine for Capstone: {machine}")
+--
+338-                 "llvm-objcopy", "aarch64-linux-gnu-objdump",
+339:                 "riscv64-linux-gnu-objdump", "readelf", "objdump",
+340-                 "zstd", "lz4", "git"):
+
+------------------------------------------------------------
+ROOT: ZUMA INVESTIGATION REPORTS
+FILE: /home/builder/zuma-re/reports/native-toolchain-20261204T101708Z.txt
+------------------------------------------------------------
+42-Copyright (C) 2026 Free Software Foundation, Inc.
+43:[riscv64-linux-gnu-objdump]
+44:Path: /usr/bin/riscv64-linux-gnu-objdump
+45-GNU objdump (GNU Binutils for Ubuntu) 2.46
+46-Copyright (C) 2026 Free Software Foundation, Inc.
+47:[riscv64-linux-gnu-readelf]
+48:Path: /usr/bin/riscv64-linux-gnu-readelf
+49-GNU readelf (GNU Binutils for Ubuntu) 2.46
+
+------------------------------------------------------------
+ROOT: ZUMA INVESTIGATION REPORTS
+FILE: /home/builder/zuma-re/reports/existing-report-triage-20261204-072758.txt
+------------------------------------------------------------
+112-6892:  git ls-remote --symref "$UPSTREAM" HEAD 2>&1 | tee "$OUT/upstream-head.txt"
+113:7866:  '(^|/)(drivers|arch|include|firmware|meta-husky|upstream)/.*(trusty|tee|tipc|smc|ffa|mailbox|mbox|acpm|aoc|gsa|secure|lwis)' \
+114-8395:FILE: /home/builder/update-husky-kernel-upstream.sh
+--
+134-39705:  LINE 223 [stream marker]
+135:39706:  Do not infer an interconnect connection merely because two devices appear in the same device tree. Preserve initiator, bridge, target, address window, IRQ, DMA/IOMMU stream, clock/reset/power dependency and firmware endpoint.
+136-39708:  LINE 309 [stream marker]
+137:39709:  Record the full initiator-to-target path, address window, IRQ, DMA/IOMMU stream, clock/reset/power dependencies, firmware endpoint and evidence scope. Do not infer connectivity from device-tree co-presence."
+138-40551:FILE: /home/builder/omamobile-initramfs-mtime-check/20261128-071312/mtime-streaming.py
+
+------------------------------------------------------------
+ROOT: ZUMA INVESTIGATION REPORTS
+FILE: /home/builder/zuma-re/reports/network-hit-context-20261204-072844.txt
+------------------------------------------------------------
+28-    2168    LINE 312 [network or transfer operations]
+29:    2169            '(^|[[:space:]])(build|make|mka|ninja|soong|lunch|brunch)|docker|podman|repo sync|git clone|curl|wget' \
+30-    2170  
+
+------------------------------------------------------------
+ROOT: ZUMA INVESTIGATION REPORTS
+FILE: /home/builder/zuma-re/reports/filename-stream-consumer-20261204-072015.txt
+------------------------------------------------------------
+600-  LINE 71 [shell expansion]
+601:         -o -iname '*mailbox*' -o -iname '*trusty*' \
+602-  LINE 72 [shell expansion]
+603:         -o -iname '*tipc*' -o -iname '*zuma*.dts' \
+604-  LINE 73 [shell expansion]
+--
+613-  LINE 29 [find and grep]
+614:  grep -nE 'qemu-system-riscv32|qemu_opentitan|sim_qemu_sival' \
+615-  LINE 44 [directory listing]
+--
+691-  COMMITTED_FILES="$(git diff-tree --no-commit-id --name-only -r HEAD | sort)"
+692:FILE: /home/builder/ldfw-finalize-source-set.sh
+693-SIZE: 2155 bytes
+--
+1379-  LINE 265 [find and grep]
+1380:      grep -nE 'build|make|mka|ninja|soong|lunch|brunch|repo sync|docker|podman' build.sh 2>/dev/null | tee -a "$REPORT" || true
+1381-  LINE 302 [find and grep]
+--
+1464-  LINE 312 [network or transfer operations]
+1465:          '(^|[[:space:]])(build|make|mka|ninja|soong|lunch|brunch)|docker|podman|repo sync|git clone|curl|wget' \
+1466-  LINE 364 [find and grep]
+--
+1697-  LINE 155 [shell expansion]
+1698:          -o -iname '*hardware*plan*' -o -iname '*roadmap*' \) \
+1699-  LINE 156 [sorting or ordering]
+--
+1734-  git -C "$WT" diff --cached --stat
+1735:FILE: /home/builder/ldfw-smc-ipc-dispatch-audit.sh
+1736-SIZE: 5810 bytes
+--
+1754-  LINE 111 [find and grep]
+1755:          grep -i -E 'smc|ipc|ldfw|camera|tipc|mmap|mem|handle|response|request' || true
+1756-  LINE 122 [shell expansion]
+--
+1977-  LINE 61 [find and grep]
+1978:  grep -E '^(CONFIG_(ARM64|MODULES|MODULE_SIG|MODULE_SIG_FORCE|MODULE_SIG_ALL|MODVERSIONS|GKI|OF|OF_OVERLAY|PINCTRL|REGULATOR|COMMON_CLK|CLK|IOMMU|ARM_SMMU|DMA_CMA|INTERCONNECT|THERMAL|CPU_FREQ|PM|PM_GENERIC_DOMAINS|POWER_SUPPLY|USB|USB_DWC3|TYPEC|DRM|DRM_PANEL|DRM_MIPI_DSI|MALI|GPU|WLAN|CFG80211|MAC80211|BT|BT_HCIUART|SND|SOUND|VIDEO|MEDIA|IIO|INPUT|TOUCHSCREEN|FINGERPRINT|NFC|MMC|BLK_DEV_NVME|SCSI_UFSHCD))' \
+1979-  LINE 71 [binary or encoding operations]
+--
+2101-  BOOTLOADER=$(fastboot getvar version-bootloader 2>&1 | grep -oP "version-bootloader:\s*\K.*" || true)
+2102:FILE: /home/builder/update-zuma-husky-readme-roadmap.sh
+2103-SIZE: 32501 bytes
+--
+2109-  LINE 24 [directory listing]
+2110:  printf '%s\n' '=== ZUMA-HUSKY README ROADMAP UPDATE ==='
+2111-  LINE 25 [directory listing]
+--
+2154-  LINE 85 [find and grep]
+2155:                  grep -Ei 'mailbox|mbox|acpm|scmi|smc|smccc|trusty|tee|titan|secure|firmware|aoc|gxp|lwis|iommu|dma|shared|ipc|doorbell|watchdog|rollback|pinctrl|uart' |
+2156-  LINE 93 [find and grep]
+2157:                  grep -Ei 'mailbox|mbox|acpm|scmi|smc|smccc|trusty|tee|titan|secure|firmware|aoc|gxp|lwis|iommu|dma|shared|ipc|doorbell|watchdog|rollback|pinctrl|uart' |
+2158-  LINE 101 [find and grep]
+2159:                  grep -Ei 'compatible|mailbox|mbox|acpm|scmi|smc|smccc|trusty|tee|titan|secure|firmware|aoc|gxp|lwis|iommu|dma|shared.?memory|ipc|doorbell|watchdog|rollback|pinctrl|uart|probe|channel|shmem|reserved-memory' |
+2160-  LINE 102 [sorting or ordering]
+--
+2164-  LINE 120 [find and grep]
+2165:                      grep -Ei 'mailbox|mbox|acpm|scmi|smc|smccc|trusty|tee|titan|secure|firmware|aoc|gxp|lwis|ipc|doorbell|watchdog|rollback' |
+2166-  LINE 121 [sorting or ordering]
+--
+3057-  LINE 47 [shell expansion]
+3058:          '^(CONFIG_(ARM64|ARCH_|SOC_|MACH_|CPU_|LOCALVERSION|DEFAULT_HOSTNAME|OF|COMMON_CLK|ANDROID|GOOGLE|GKI|MODULES|KERNEL_GZIP|KERNEL_LZ4|BUILD_ARM64_DT_OVERLAY|PINCTRL|INTERCONNECT|MAILBOX|RESET_CONTROLLER|WATCHDOG).*=|# CONFIG_(ARCH_|SOC_|GOOGLE|ANDROID|GKI|MODULES).* is not set)' \
+3059-  LINE 51 [find and grep]
+--
+3236-  LINE 168 [shell expansion]
+3237:      'qm35|qorvo|uwb.*(reset|irq|gpio)|reset.*uwb|uwb.*(i2c|spi|pcie|mailbox|aoc)'
+3238-  LINE 180 [find and grep]
+--
+3339-  LINE 53 [find and grep]
+3340:      if grep -qiE 'acpm|aoc|trusty|ap2apm|apm_sram|mailbox-whitechapel|mboxes|memory-region' "$f"; then
+3341-  LINE 56 [find and grep]
+--
+3347-  LINE 77 [shell expansion]
+3348:   'google,zuma-acpm-ipc|acpm_ipc|ap2apm_mailbox|apm_sram|acpm.*mbox|mbox.*acpm' \
+3349-  LINE 89 [find and grep]
+--
+3363-  LINE 126 [find and grep]
+3364:      if grep -qiE 'acpm|aoc|trusty|mailbox-wc|mailbox_wc' "$f"; then
+3365-  LINE 129 [find and grep]
+3366:          grep -nEi -C 3 'acpm|aoc|trusty|mailbox-wc|mailbox_wc' "$f" || true
+3367-  LINE 134 [find and grep, directory listing, sorting or ordering]
+--
+3667-  LINE 114 [find and grep]
+3668:        grep -iE 'aoc|acpm|mailbox|gs_acpm|aoc_core' |
+3669-FILE: /home/builder/trace-android14-aoc-module-init.sh
+--
+3680-  LINE 56 [find and grep]
+3681:  grep -Ein 'aoc|acpm|mailbox|mbox|whitechapel|gs_acpm' \
+3682-  LINE 63 [find and grep]
+3683:  grep -Ein 'aoc|acpm|mailbox|mbox|whitechapel|gs_acpm' \
+3684-  LINE 69 [find and grep]
+3685:      grep -Ein 'aoc|acpm|mailbox|mbox|whitechapel|gs_acpm' || true
+3686-  LINE 74 [find and grep]
+--
+3726-  git show --stat --oneline --summary HEAD
+3727:FILE: /home/builder/audit-android14-mailbox-aoc-modules.sh
+3728-SIZE: 7170 bytes
+--
+3748-  LINE 91 [shell expansion]
+3749:          *mailbox*|*aoc*|*acpm*|*gsa*|*trusty*)
+3750-  LINE 108 [shell expansion]
+--
+3752-  LINE 154 [find and grep]
+3753:                  grep -iE 'mailbox|mbox|aoc|acpm|gsa|trusty|irq|channel|service|ipc|firmware|probe|remove|suspend|resume|of_xlate' ||
+3754-  LINE 164 [find and grep]
+3755:                  grep -iE 'mailbox|mbox|aoc|acpm|gsa|trusty|irq|channel|service|ipc|firmware|dma|of_' ||
+3756-  LINE 172 [find and grep]
+3757:                  grep -iE 'mailbox|mbox|aoc|acpm|gsa|trusty|irq|channel|service|ipc|firmware|dma|of_' ||
+3758-  LINE 180 [find and grep]
+3759:                  grep -iE 'mailbox|mbox|aoc|acpm|gsa|trusty|channel|service|non.wake|wake|interrupt|shared|firmware|reset|online|offline|ipc|whitechapel|google' |
+3760-  LINE 181 [sorting or ordering]
+--
+3762-  LINE 200 [find and grep]
+3763:      grep -iE 'mailbox-wc|acpm_mbox_test|aoc_channel_dev|aoc_char_dev|aoc_control_dev|aoc_alsa_dev|aoc_unit_test_dev|aoc_uwb|gsa|trusty' \
+3764-  LINE 210 [find and grep]
+3765:      grep -iE 'mailbox|aoc|acpm|gsa|trusty|google' \
+3766-  LINE 223 [shell expansion]
+--
+3855-      --grep='physical evidence\|evidence catalog\|DTBO\|Husky' \
+3856:FILE: /home/builder/ldfw-zuma-husky-source-compare.sh
+3857-SIZE: 12116 bytes
+--
+
+------------------------------------------------------------
+ROOT: ZUMA INVESTIGATION REPORTS
+FILE: /home/builder/zuma-re/reports/ldfw-raw-analysis-20261204T102633Z.txt
+------------------------------------------------------------
+1:=== LDFW RAW PAYLOAD / ARCHITECTURE ANALYSIS ===
+2-Mode: READ ONLY
+3:Input: /home/builder/mikethi/linux-omamobile/ldfw.bin
+4:298d59475ead31078d4286ab3429c95ae6dc9de13b7bdc700b04aad6884b9a2e  /home/builder/mikethi/linux-omamobile/ldfw.bin
+5-Size: 2392064 bytes
+--
+618-  0x2D: 9472 (0.397%)
+619:=== CAPSTONE RISCV DECODING ===
+620:Capstone RISC-V unavailable: No module named 'capstone'
+621-=== COMPLETE ===
+622:Report: /home/builder/zuma-re/reports/ldfw-raw-analysis-20261204T102633Z.txt

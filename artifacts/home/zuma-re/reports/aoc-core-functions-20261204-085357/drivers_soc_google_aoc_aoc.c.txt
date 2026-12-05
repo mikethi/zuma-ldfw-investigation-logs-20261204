@@ -1,0 +1,255 @@
+===== drivers/soc/google/aoc/aoc.c =====
+FUNCTIONS / REGISTRATION / TRANSPORT / PM SYMBOLS
+79:static void sscd_release(struct device *dev);
+152:static int aoc_core_suspend(struct device *dev);
+153:static int aoc_core_resume(struct device *dev);
+160:static int aoc_bus_match(struct device *dev, const struct device_driver *drv);
+161:static int aoc_bus_probe(struct device *dev);
+162:static void aoc_bus_remove(struct device *dev);
+164:static int aoc_configure_iommu(struct aoc_prvdata *p, const struct firmware *fw);
+178:static bool write_reset_trampoline(const struct firmware *fw);
+179:static bool configure_dmic_regulator(struct aoc_prvdata *prvdata, bool enable);
+180:static bool configure_sensor_regulator(struct aoc_prvdata *prvdata, bool enable);
+182:static void aoc_take_offline(struct aoc_prvdata *prvdata);
+184:static void aoc_process_services(struct aoc_prvdata *prvdata, int offset);
+186:static void aoc_watchdog(struct work_struct *work);
+212:bool aoc_is_valid_dram_address(struct aoc_prvdata *prv, void *addr)
+237:bool aoc_fw_ready(void)
+242:static int driver_matches_service_by_name(struct device_driver *drv, void *name)
+258:static bool has_name_matching_driver(const char *service_name)
+300:static bool service_names_are_valid(struct aoc_prvdata *prv)
+368:static void free_mailbox_channels(struct aoc_prvdata *prv);
+370:static int allocate_mailbox_channels(struct aoc_prvdata *prv)
+396:static void free_mailbox_channels(struct aoc_prvdata *prv)
+410:static void aoc_mbox_rx_callback(struct mbox_client *cl, void *mssg)
+430:static void aoc_mbox_tx_prepare(struct mbox_client *cl, void *mssg)
+434:static void aoc_mbox_tx_done(struct mbox_client *cl, void *mssg, int r)
+461:static void aoc_pass_fw_information(void *base, const struct aoc_fw_data *fwd,
+499:static int aoc_fw_authenticate(struct aoc_prvdata *prvdata,
+548:static void aoc_read_dvfs_rates(struct aoc_prvdata *prvdata)
+559:static void aoc_fw_callback(const struct firmware *fw, void *ctx)
+863:static bool write_reset_trampoline(const struct firmware *fw)
+882:static ssize_t coredump_count_show(struct device *dev, struct device_attribute *attr, char *buf)
+891:static ssize_t restart_count_show(struct device *dev, struct device_attribute *attr, char *buf)
+900:static ssize_t revision_show(struct device *dev, struct device_attribute *attr,
+937:static ssize_t aoc_clock_show(struct device *dev, struct device_attribute *attr,
+953:static ssize_t aoc_clock_and_kernel_boottime_show(struct device *dev,
+972:static ssize_t clock_offset_show(struct device *dev,
+983:static ssize_t services_show(struct device *dev, struct device_attribute *attr,
+1031:static int aoc_services_dbg_show(struct seq_file *m, void *unused)
+1065:int start_firmware_load(struct device *dev)
+1076:static ssize_t firmware_show(struct device *dev, struct device_attribute *attr,
+1084:static ssize_t firmware_store(struct device *dev, struct device_attribute *attr,
+1122:static ssize_t reset_store(struct device *dev, struct device_attribute *attr,
+1146:static ssize_t force_reload_store(struct device *dev, struct device_attribute *attr,
+1162:static ssize_t dmic_power_enable_store(struct device *dev,
+1177:static ssize_t sensor_power_enable_store(struct device *dev,
+1205:static ssize_t notify_timeout_aoc_status_show(struct device *dev, struct device_attribute *attr,
+1232:static int aoc_platform_probe(struct platform_device *dev);
+1233:static void aoc_platform_remove(struct platform_device *dev);
+1234:static void aoc_platform_shutdown(struct platform_device *dev);
+1281:static int aoc_bus_match(struct device *dev, const struct device_driver *drv)
+1312:static int aoc_bus_probe(struct device *dev)
+1324:static void aoc_bus_remove(struct device *dev)
+1335:int aoc_driver_register(struct aoc_driver *driver)
+1342:void aoc_driver_unregister(struct aoc_driver *driver)
+1348:static int aoc_wakeup_queues(struct device *dev, void *ctx)
+1365:static int aoc_remove_device(struct device *dev, void *ctx)
+1372:static void aoc_device_release(struct device *dev)
+1429:static int aoc_configure_iommu(struct aoc_prvdata *p, const struct firmware *fw)
+1464:static void aoc_clear_iommu(struct aoc_prvdata *p)
+1472:static void aoc_monitor_online(struct work_struct *work)
+1489:static void aoc_did_become_online(struct work_struct *work)
+1571:static bool configure_sensor_regulator(struct aoc_prvdata *prvdata, bool enable)
+1609:static bool configure_dmic_regulator(struct aoc_prvdata *prvdata, bool enable)
+1647:static void aoc_parse_dmic_power(struct aoc_prvdata *prvdata, struct device_node *node)
+1675:void reset_sensor_power(struct aoc_prvdata *prvdata, bool is_init)
+1735:static void aoc_take_offline(struct aoc_prvdata *prvdata)
+1796:static void aoc_process_services(struct aoc_prvdata *prvdata, int offset)
+1834:void notify_timeout_aoc_status(void)
+1844:void aoc_set_map_handler(struct aoc_service_dev *dev, aoc_map_handler handler,
+1855:void aoc_remove_map_handler(struct aoc_service_dev *dev)
+1865:void trigger_aoc_ssr(bool ap_triggered_reset, char *reset_reason) {
+1886:static void prepend_fw_builder_to_crash_string(struct aoc_prvdata *prvdata, char *crash_info,
+1907:static void aoc_watchdog(struct work_struct *work)
+2143:void aoc_trigger_watchdog(const char *reason)
+2161:static int aoc_open(struct inode *inode, struct file *file)
+2170:static long aoc_unlocked_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+2305:static int aoc_release(struct inode *inode, struct file *file)
+2329:static int init_chardev(struct aoc_prvdata *prvdata)
+2379:static void deinit_chardev(struct aoc_prvdata *prvdata)
+2391:static void aoc_cleanup_resources(struct platform_device *pdev)
+2406:static void release_gsa_device(void *prv)
+2411:static int find_gsa_device(struct aoc_prvdata *prvdata)
+2421:static void release_sysmmu(void *mmu)
+2426:static int aoc_core_suspend(struct device *dev)
+2449:static int aoc_core_resume(struct device *dev)
+2477:static void aoc_pheap_map(struct samsung_dma_buffer *buffer, void *ctx, bool should_map)
+2503:static void aoc_pheap_alloc_cb(struct samsung_dma_buffer *buffer, void *ctx)
+2508:static void aoc_pheap_free_cb(struct samsung_dma_buffer *buffer, void *ctx)
+2534:bool aoc_create_dma_buf_heaps(struct aoc_prvdata *prvdata)
+2565:bool aoc_set_dma_buf_as_ring(struct aoc_prvdata *prvdata)
+2585:static bool is_aoc_dma_buf(struct aoc_prvdata *prvdata, phys_addr_t base) {
+2594:long aoc_unlocked_ioctl_handle_ion_fd(unsigned int cmd, unsigned long arg)
+2646:static int aoc_read_firmware_name(struct aoc_prvdata *p,
+2665:static int platform_probe_parse_dt(struct device *dev, struct device_node *aoc_node)
+2689:static int aoc_platform_probe(struct platform_device *pdev)
+2986:static void aoc_platform_remove(struct platform_device *pdev)
+3009:static void sscd_release(struct device *dev)
+3013:static void aoc_platform_shutdown(struct platform_device *pdev)
+
+HIGH-SIGNAL REFERENCES
+137:/* Restart needs the ACPM reset-completion channel, not available yet */
+152:static int aoc_core_suspend(struct device *dev);
+153:static int aoc_core_resume(struct device *dev);
+155:const static struct dev_pm_ops aoc_core_pm_ops = {
+156:	.suspend = aoc_core_suspend,
+157:	.resume = aoc_core_resume,
+161:static int aoc_bus_probe(struct device *dev);
+162:static void aoc_bus_remove(struct device *dev);
+169:	.probe = aoc_bus_probe,
+170:	.remove = aoc_bus_remove,
+368:static void free_mailbox_channels(struct aoc_prvdata *prv);
+370:static int allocate_mailbox_channels(struct aoc_prvdata *prv)
+373:	struct mbox_slot *slot;
+376:	for (i = 0; i < prv->aoc_mbox_channels; i++) {
+377:		slot = &prv->mbox_channels[i];
+378:		/* a freed channel drops its queue without tx_done */
+379:		atomic_set(&slot->doorbells, 0);
+380:		slot->channel = mbox_request_channel(&slot->client, i);
+381:		if (IS_ERR(slot->channel)) {
+382:			rc = PTR_ERR(slot->channel);
+383:			dev_err(dev, "failed to find mailbox interface %d : %d\n", i, rc);
+384:			slot->channel = NULL;
+385:			goto err_mbox_req;
+389:err_mbox_req:
+391:		free_mailbox_channels(prv);
+396:static void free_mailbox_channels(struct aoc_prvdata *prv)
+398:	struct mbox_slot *slot;
+401:	for (i = 0; i < prv->aoc_mbox_channels; i++) {
+402:		slot = &prv->mbox_channels[i];
+403:		if (slot->channel) {
+404:			mbox_free_channel(slot->channel);
+405:			slot->channel = NULL;
+410:static void aoc_mbox_rx_callback(struct mbox_client *cl, void *mssg)
+412:	struct mbox_slot *slot = container_of(cl, struct mbox_slot, client);
+430:static void aoc_mbox_tx_prepare(struct mbox_client *cl, void *mssg)
+434:static void aoc_mbox_tx_done(struct mbox_client *cl, void *mssg, int r)
+436:	struct mbox_slot *slot = container_of(cl, struct mbox_slot, client);
+439:		atomic_dec_if_positive(&slot->doorbells);
+502:	dma_addr_t header_dma_addr;
+519:		header_dma_addr = prvdata->auth_header_dma;
+521:		header_vaddr = dma_alloc_coherent(prvdata->gsa_dev,
+523:						  &header_dma_addr, GFP_KERNEL);
+529:	/* Publish the coherent authentication header before the mailbox request. */
+530:	dma_wmb();
+532:	rc = gsa_load_aoc_fw_image(prvdata->gsa_dev, header_dma_addr,
+538:		dma_free_coherent(prvdata->gsa_dev, AOC_AUTH_HEADER_SIZE,
+539:				  header_vaddr, header_dma_addr);
+769:	/* AOC needs DRAM while booting, so prevent AP from sleep. */
+770:	dev_info(dev, "preventing AP from sleep for 2 sec for aoc boot\n");
+792:	msleep(2000);
+1232:static int aoc_platform_probe(struct platform_device *dev);
+1233:static void aoc_platform_remove(struct platform_device *dev);
+1270:static struct platform_driver aoc_driver = {
+1271:	.probe = aoc_platform_probe,
+1272:	.remove = aoc_platform_remove,
+1276:			.pm = &aoc_core_pm_ops,
+1277:			.of_match_table = of_match_ptr(aoc_match),
+1291:	 * If the driver matches by name, only call probe if the name matches.
+1312:static int aoc_bus_probe(struct device *dev)
+1317:	pr_debug("bus probe dev:%s\n", dev_name(dev));
+1318:	if (!driver->probe)
+1321:	return driver->probe(the_dev);
+1324:static void aoc_bus_remove(struct device *dev)
+1329:	pr_notice("bus remove %s\n", dev_name(dev));
+1331:	if (drv->remove)
+1332:		drv->remove(aoc_dev);
+1348:static int aoc_wakeup_queues(struct device *dev, void *ctx)
+1359:	wake_up(&the_dev->read_queue);
+1360:	wake_up(&the_dev->write_queue);
+1365:static int aoc_remove_device(struct device *dev, void *ctx)
+1410:	dev->mbox_index = aoc_service_irq_index(s);
+1416:		dev->wake_capable = true;
+1564:		if ((!prvdata->audio_offload_heap_base) && (!aoc_set_dma_buf_as_ring(prvdata)))
+1694:			msleep(150);
+1719:		msleep(150);
+1746:			bus_for_each_dev(&aoc_bus_type, NULL, NULL, aoc_wakeup_queues);
+1749:		bus_for_each_dev(&aoc_bus_type, NULL, NULL, aoc_remove_device);
+1760:		/* wakeup AOC before calling GSA */
+1815:		if (service_dev->mbox_index != offset)
+1823:				wake_up(&service_dev->read_queue);
+1827:				wake_up(&service_dev->write_queue);
+1855:void aoc_remove_map_handler(struct aoc_service_dev *dev)
+1863:EXPORT_SYMBOL_GPL(aoc_remove_map_handler);
+1915:	struct wakeup_source *ws;
+1942:	ws = wakeup_source_register(prvdata->dev, dev_name(prvdata->dev));
+1971:			msleep(RESET_WAIT_TIME_MS +
+1986:	dev_err(prvdata->dev, "holding %s wakelock for 10 sec\n", ws->name);
+1987:	pm_wakeup_ws_event(ws, 10000, true);
+2005:		msleep(100);
+2098:	 * coredump. Retry sscd_report() with a sleep to handle the race condition
+2109:		msleep(sscd_retry_ms);
+2399:		free_mailbox_channels(prvdata);
+2426:static int aoc_core_suspend(struct device *dev)
+2439:		if (s && s->wake_capable)
+2440:			s->suspend_rx_count = aoc_service_slots_available_to_read(s->service,
+2449:static int aoc_core_resume(struct device *dev)
+2462:		if (s && s->wake_capable) {
+2465:			if (available != s->suspend_rx_count)
+2466:				dev_notice(dev, "Service \"%s\" has %zu messages to read on wake\n",
+2477:static void aoc_pheap_map(struct samsung_dma_buffer *buffer, void *ctx, bool should_map)
+2503:static void aoc_pheap_alloc_cb(struct samsung_dma_buffer *buffer, void *ctx)
+2508:static void aoc_pheap_free_cb(struct samsung_dma_buffer *buffer, void *ctx)
+2513:static struct dma_heap *aoc_create_dma_buf_heap(struct aoc_prvdata *prvdata, const char *name,
+2518:	struct dma_heap *heap;
+2534:bool aoc_create_dma_buf_heaps(struct aoc_prvdata *prvdata)
+2550:	 * Android's heap constructors clear the three heaps at probe; on
+2559:		dma_wmb();
+2565:bool aoc_set_dma_buf_as_ring(struct aoc_prvdata *prvdata)
+2585:static bool is_aoc_dma_buf(struct aoc_prvdata *prvdata, phys_addr_t base) {
+2597:	struct dma_buf *dmabuf;
+2598:	struct samsung_dma_buffer *dma_heap_buf;
+2611:	dmabuf = dma_buf_get(handle.fd);
+2615:	dma_heap_buf = dmabuf->priv;
+2616:	handle.handle = (u64)dma_heap_buf->priv;
+2623:	if (dma_heap_buf->heap->priv) {
+2624:		phys_heap = dma_heap_buf->heap->priv;
+2628:	if (!(is_aoc_dma_buf(prvdata, base)))
+2631:	dma_buf_put(dmabuf);
+2644: * the mailbox channel count is that of the mboxes property.
+2665:static int platform_probe_parse_dt(struct device *dev, struct device_node *aoc_node)
+2683:	prvdata->aoc_mbox_channels = n;
+2689:static int aoc_platform_probe(struct platform_device *pdev)
+2725:		return dev_err_probe(dev, rc, "failed to get the DVFS clocks\n");
+2731:	if (platform_probe_parse_dt(dev, aoc_node) < 0) {
+2736:	prvdata->mbox_channels = devm_kzalloc(dev,
+2737:		sizeof(struct mbox_slot) * prvdata->aoc_mbox_channels, GFP_KERNEL);
+2738:	if (!prvdata->mbox_channels) {
+2787:	for (i = 0; i < prvdata->aoc_mbox_channels; i++) {
+2788:		prvdata->mbox_channels[i].client.dev = dev;
+2789:		prvdata->mbox_channels[i].client.tx_block = false;
+2790:		prvdata->mbox_channels[i].client.tx_tout = 100; /* 100ms timeout for tx */
+2791:		prvdata->mbox_channels[i].client.knows_txdone = false;
+2792:		prvdata->mbox_channels[i].client.rx_callback = aoc_mbox_rx_callback;
+2793:		prvdata->mbox_channels[i].client.tx_done = aoc_mbox_tx_done;
+2794:		prvdata->mbox_channels[i].client.tx_prepare = aoc_mbox_tx_prepare;
+2796:		prvdata->mbox_channels[i].prvdata = prvdata;
+2797:		prvdata->mbox_channels[i].index = i;
+2805:	rc = allocate_mailbox_channels(prvdata);
+2807:		dev_err(dev, "failed to allocate mailbox channels %d\n", rc);
+2888:	pm_runtime_set_active(dev);
+2889:	/* Leave AoC in suspended state. Otherwise, AoC IOMMU is set to active which results in the
+2890:	 * IOMMU driver trying to access IOMMU SFRs during device suspend/resume operations. The
+2893:	pm_runtime_set_suspended(dev);
+2897:	if (!aoc_create_dma_buf_heaps(prvdata)) {
+2898:		pr_err("Unable to create dma_buf heaps\n");
+2951:	rc = platform_specific_probe(pdev, prvdata);
+2965:	pr_debug("platform_probe matched\n");
+2986:static void aoc_platform_remove(struct platform_device *pdev)
+2991:	pr_debug("platform_remove\n");
+2994:	acpm_ipc_release_channel(pdev->dev.of_node, prvdata->acpm_async_id);
+3000:	sysfs_remove_groups(&pdev->dev.kobj, aoc_groups);
+3001:	debugfs_remove_recursive(prvdata->debugfs);
+3031:	if (platform_driver_register(&aoc_driver) != 0) {
+3049:	platform_driver_unregister(&aoc_driver);

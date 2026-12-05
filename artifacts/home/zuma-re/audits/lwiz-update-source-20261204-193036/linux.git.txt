@@ -1,0 +1,44 @@
+derekross	https://github.com/derekross/linux-omamobile.git (fetch)
+derekross	https://github.com/derekross/linux-omamobile.git (push)
+mikethi	https://github.com/mikethi/linux-omamobile.git (fetch)
+mikethi	https://github.com/mikethi/linux-omamobile.git (push)
+origin	https://github.com/greenbrettmichael/linux-omarchy-mobile.git (fetch)
+origin	https://github.com/greenbrettmichael/linux-omarchy-mobile.git (push)
+  backup/pr316-before-ai-attribution                    bbbd14c29 arm64: dts: exynos: google: zuma: Add a sleep pin state to the UFS node
++ local/husky-pr-integration-20261126-095108            54bdc298b (/home/builder/omamobile-husky-pr-integration-20261126-095108) Merge commit 'refs/omamobile-pr-review/261' into local/husky-pr-integration-20261126-095108
++ local/husky-pr-refresh-20261127-052911                314e64930 (/home/builder/omamobile-husky-pr-refresh-20261127-052911) Merge commit 'refs/omamobile-pr-refresh/261' into local/husky-pr-refresh-20261127-052911
+* omamobile                                             9450a2f14 [mikethi/omamobile: ahead 1, behind 1] arm64: dts: exynos: google: zuma: Add a sleep pin state to the UFS node
+  remotes/derekross/omamobile                           9f13dedda arm64: dts: exynos: google: zumapro-tegu: Add the eUSB2 repeater
+  remotes/mikethi/omamobile                             d51b3a869 arm64: dts: exynos: google: zuma: Add a sleep pin state to the UFS node
+  remotes/origin/HEAD                                   -> origin/omamobile
+  remotes/origin/omamobile                              2a7b29c24 arm64: dts: exynos: google: gs201-felix: enable the GPU
+  remotes/origin/omamobile-int                          1cb4bd36f Omarchy Mobile integration snapshot: the battery reads Charging while it charges
+  remotes/origin/omamobile-usbdrd-exynos2200-link-reset 10a49efe3 phy: exynos5-usbdrd: release the Exynos 2200 link reset at exit
+  remotes/origin/omamobile-zuma-husky-cpufreq           6abc13cef arm64: dts: exynos: google: zuma: Add CPU DVFS and thermal zones
+  remotes/origin/omamobile-zuma-husky-display           d5c35c5fa arm64: dts: exynos: google: zuma-husky: put the HK3 on DSIM0
+  remotes/origin/omamobile-zuma-husky-dt2               d3b12840b arm64: dts: exynos: google: zuma: add UFS
+  remotes/origin/omamobile-zuma-husky-dts               e8fcd82f5 arm64: dts: exynos: google: zuma-husky: panic on lockups
+  remotes/origin/omamobile-zuma-husky-gpu               f4efe6b59 arm64: dts: exynos: google: zuma-husky: Add the GPU's levels to 890 MHz
+  remotes/origin/omamobile-zuma-husky-keys              e30780bc2 arm64: dts: exynos: google: zuma-husky: add the buttons
+  remotes/origin/omamobile-zuma-husky-touch             10c6a39cf arm64: dts: exynos: google: zuma-husky: add the touchscreen
+  remotes/origin/omamobile-zuma-husky-wifi              717fba4f3 arm64: dts: exynos: google: zuma-husky: enable the BCM4398 Wi-Fi
+  remotes/origin/omamobile-zuma-pinctrl                 0a0119c1e pinctrl: samsung: Add Tensor G3 pin banks
+  remotes/origin/omamobile-zuma-pmu                     f8e1ab094 soc: samsung: exynos-pmu: add zuma
+  remotes/origin/omamobile-zuma-pmu-tables              b94241acd soc: samsung: exynos-pmu: zuma: limit the regmap to the registers in use
+  remotes/origin/omamobile-zuma-ufs                     79a5b8ccd dt-bindings: soc: samsung: exynos-sysreg: add zuma UFS sysreg
+  remotes/origin/omamobile-zuma-usb-phy                 2473574cf phy: exynos5-usbdrd: add zuma
+  remotes/origin/omamobile-zuma-watchdog                7cfa9a704 watchdog: s3c2410_wdt: add zuma
+  remotes/origin/omandroid                              056bfe463 arm64: dts: exynos: google: gs201-cheetah: add the battery and its gauge model
+  remotes/origin/omandroid-int                          041902dad Omandroid integration snapshot: what the phone runs
+d51b3a869 arm64: dts: exynos: google: zuma: Add a sleep pin state to the UFS node
+9450a2f14 arm64: dts: exynos: google: zuma: Add a sleep pin state to the UFS node
+bbbd14c29 arm64: dts: exynos: google: zuma: Add a sleep pin state to the UFS node
+314e64930 Merge commit 'refs/omamobile-pr-refresh/261' into local/husky-pr-refresh-20261127-052911
+90520af1b Merge commit 'refs/omamobile-pr-refresh/298' into local/husky-pr-refresh-20261127-052911
+4ccabe22a Merge commit 'refs/omamobile-pr-refresh/290' into local/husky-pr-refresh-20261127-052911
+b919ee094 Merge commit 'refs/omamobile-pr-refresh/267' into local/husky-pr-refresh-20261127-052911
+7f91b2b1a Merge commit 'refs/omamobile-pr-refresh/314' into local/husky-pr-refresh-20261127-052911
+98ed87e9d Merge commit 'refs/omamobile-pr-refresh/297' into local/husky-pr-refresh-20261127-052911
+92c908487 Merge commit 'refs/omamobile-pr-refresh/301' into local/husky-pr-refresh-20261127-052911
+6cf18841d power: supply: max77759: debounce CHGIN only on husky
+db659a020 power: supply: max77759: report CHGIN at most once a second

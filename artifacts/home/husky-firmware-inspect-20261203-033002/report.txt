@@ -1,0 +1,1490 @@
+HUSKY NATIVE FIRMWARE INSPECTION
+2026-12-03T03:30:02-05:00
+ROOT=/mnt/c/Users/Person/Downloads/husky_native_runtime
+
+========== 1. RELEVANT FILES AND DIRECTORIES ==========
+/mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/aoc.bin | 29076032 bytes
+/mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/google/gxp-callisto.fw | 308416 bytes
+/mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/gxp_callisto_fw_core0 | 296448 bytes
+/mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/gxp_callisto_fw_core1 | 296448 bytes
+/mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/gxp_callisto_fw_core2 | 296448 bytes
+/mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/qm35_fw_pkg.bin | 462916 bytes
+/mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/qm35_fw_pkg_prod.bin | 462980 bytes
+/mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/st54l_conf.bin | 2142 bytes
+/mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/st54l_fw.bin | 261825 bytes
+/mnt/c/Users/Person/Downloads/husky_native_runtime/init/init.aoc.rc | 39 bytes
+/mnt/c/Users/Person/Downloads/husky_native_runtime/init/init_dauntless.rc | 1013 bytes
+/mnt/c/Users/Person/Downloads/husky_native_runtime/lib/modules/6.1-husky/aoc_alsa_dev.ko | 78264 bytes
+/mnt/c/Users/Person/Downloads/husky_native_runtime/lib/modules/6.1-husky/aoc_channel_dev.ko | 45040 bytes
+/mnt/c/Users/Person/Downloads/husky_native_runtime/lib/modules/6.1-husky/aoc_char_dev.ko | 24040 bytes
+/mnt/c/Users/Person/Downloads/husky_native_runtime/lib/modules/6.1-husky/aoc_control_dev.ko | 46248 bytes
+/mnt/c/Users/Person/Downloads/husky_native_runtime/lib/modules/6.1-husky/aoc_unit_test_dev.ko | 14240 bytes
+/mnt/c/Users/Person/Downloads/husky_native_runtime/lib/modules/6.1-husky/aoc_uwb_platform_drv.ko | 15312 bytes
+/mnt/c/Users/Person/Downloads/husky_native_runtime/lib/modules/6.1-husky/aoc_uwb_service_dev.ko | 13536 bytes
+/mnt/c/Users/Person/Downloads/husky_native_runtime/lib/modules/6.1-husky/gxp.ko | 902264 bytes
+/mnt/c/Users/Person/Downloads/husky_native_runtime/lib/modules/6.1-husky/qm35.ko | 198048 bytes
+
+========== DIRECTORY: /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/dauntless ==========
+d 4096 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/dauntless
+f 1048576 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/dauntless/d3m2.ec.bin
+f 1048576 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/dauntless/evt.ec.bin
+f 1048576 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/dauntless/proto11.ec.bin
+
+========== DIRECTORY: /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/google ==========
+d 4096 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/google
+f 1135488 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/google/edgetpu-rio.fw
+f 308416 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/google/gxp-callisto.fw
+
+========== 2. TARGET FIRMWARE HASHES ==========
+
+--- /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/aoc.bin ---
+size=29076032 mode=777 modified=2008-12-31 20:00:00.000000000 -0500
+1d2ea12539f05c8b74faa8a06e1ecb67d5989167acbf3384a0746203458a4571  /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/aoc.bin
+
+--- /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/qm35_fw_pkg.bin ---
+size=462916 mode=777 modified=2008-12-31 20:00:00.000000000 -0500
+9a49d0213fc65ec61598461efba3fe87d9cf7e0df17f4379f57b6912189372db  /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/qm35_fw_pkg.bin
+
+--- /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/qm35_fw_pkg_prod.bin ---
+size=462980 mode=777 modified=2008-12-31 20:00:00.000000000 -0500
+dedc2f30d6872a5d7e449e01981b2578ec9b8f2fabc6f95d3d1760b303e798ff  /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/qm35_fw_pkg_prod.bin
+
+--- /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/st54l_fw.bin ---
+size=261825 mode=777 modified=2008-12-31 20:00:00.000000000 -0500
+0259224bafe5f1d35fb09b5211257c4c2fd574854339f2331559b44846572ddf  /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/st54l_fw.bin
+
+--- /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/st54l_conf.bin ---
+size=2142 mode=777 modified=2008-12-31 20:00:00.000000000 -0500
+181f8c938b8a6c1538065f0870f6eae83edbc67135b4bd34aa64e7bf9a6bc12b  /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/st54l_conf.bin
+
+--- /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/gxp_callisto_fw_core0 ---
+size=296448 mode=777 modified=2008-12-31 20:00:00.000000000 -0500
+7ab5edad0c0ad9c1c34a340d0023f07ff9188c42f15d4b85c8f11b3dc66cd324  /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/gxp_callisto_fw_core0
+
+--- /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/gxp_callisto_fw_core1 ---
+size=296448 mode=777 modified=2008-12-31 20:00:00.000000000 -0500
+2b5af09fbc1ed59251c4ac5d1b287bbd359a8377232d845e25f33aefca2a2d4a  /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/gxp_callisto_fw_core1
+
+--- /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/gxp_callisto_fw_core2 ---
+size=296448 mode=777 modified=2008-12-31 20:00:00.000000000 -0500
+4f1003c3f38d3f800d6f51ae577f6418057b1bf9ae743bca06d19222c75cc559  /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/gxp_callisto_fw_core2
+
+========== 3. SECURITY / IPC STRING SCAN ==========
+
+--- STRINGS: /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/aoc.bin ---
+USF: Failed to create USF GPIO manager instance.
+USF: Failed to find GPIO "%s".
+USF: Failed to create I2C controller list mutex with error %d.
+USF: Failed to create a USF I2C server.
+USF: Failed to create I2C bus list mutex with error %d.
+USF: No USF I2C transfer bus name.
+USF: Invalid USF I2C bus name.
+USF: Failed to allocate receive data buffer.
+USF: Failed to initialize I2C handle mutex. (%d)
+USF: Failed to get I2C bus name. (%d)
+USF: Failed to get I2C bus address. (%d)
+USF: Failed to get bus frequency. (%d)
+USF: Failed to get I3C address. (%d)
+--
+USF: Failed to find shared memory transport %p.
+USF: Failed to find shared memory transport %p.
+USF: Failed to create SPI controller list mutex with error %d.
+USF: Failed to create a USF SPI server.
+USF: Invalid SPI bus mode %d.
+USF: Invalid SPI bus frequency %d.
+USF: Invalid SPI bus word size %d.
+USF: Could not find SPI bus %s.
+USF: Failed to get SPI bus mode.
+USF: Invalid SPI mode: %d.
+USF: Failed to get SPI bus frequency.
+USF: Failed to get SPI bus word size.
+USF: Use auto CS mode.
+USF: Failed to get SPI CS gpio.
+USF: Use manual CS mode.
+USF: Failed to get SPI CS-clock delay.
+USF: SPI CS-clock delay is %d us.
+USF: Failed to create SPI bus list mutex with error %d.
+USF: No USF SPI transfer bus name.
+USF: Invalid USF SPI bus name.
+USF: Invalid USF SPI transmit data buffer.
+USF: Failed to allocate receive data buffer.
+USF: Initializing buses.
+--
+USF: Failed to create a USF suez server.
+gti: Change bus owner to AP.
+gti: Change bus owner to AOC.
+gti: Failed to allocate a USF TBN event.
+gti: Fail to read AP2AOC pin level, err = %d.
+gti: Failed to find the TBN registry node. %d
+gti: Failed to get ap2aoc_intr_id with error %d!
+gti: Failed to get ap2aoc_gpio_id with error %d!
+gti: Failed to get aoc2ap_gpio_id with error %d!
+gti: Failed to get ap2aoc_intr_type with error %d!
+gti: Failed to open AP2AOC GPIO with error %d!
+gti: Failed to open AOC2AP GPIO with error %d!
+gti: RegisterInterrupt ap2aoc_intr_id_ = %u.
+gti: Failed to register ap2aoc interrupt, error = %d.
+gti: Skip sending response because tbn_ipc_link_ is nullptr
+gti: Send TBN event response id: %u, op: %u
+gti: Receive TBN event id: %u, op: %u
+gti: Receive unknown operation: %u
+gti: Skip sending response because tbn_ipc_link_ is nullptr
+gti: Send LPTW event to AP.
+gti: Failed to find the TBN registry node. %d
+gti: Failed to create the TBN ipc_link.
+gti: Failed to connect the TBN ipc_link.
+gti: Failed to create USF TBN event type.
+gti: Failed to find the TBN registry node. %d
+--
+gti: Failed to create a USF TBN server.
+gti: Ack request for AP requests bus
+gti: Fail to set AOC2AP pin to Low.
+gti: Ack request for AP releases bus
+gti: Fail to set AOC2AP pin to High.
+gti: Notify the touch driver has been reset
+gti: Cannot send the LPTW event to AP with GPIO TBN mode.
+--
+USF: Zero interval time sync ignored
+USF: Failed to create a new_time_sync_info.
+gtd: Failed to open SPI bus with error %d.
+gtd: Failed to update state for host, err = %d
+gtd: SPI bus is force released due to timeout.
+gtd: Host enables sensor, type: %hhu.
+gtd: Host disables sensor, type: %hhu.
+--
+gtd: Dumped state, used %zu/%zu bytes.
+gtd: Initializing device.
+gtd: Failed to initialize SPI bus from registry, err = %d.
+gtd: Failed to get %s, err: %d
+gtd: Failed to get %s, err: %d
+--
+gtd: Failed to register debug callback, error = %d.
+gtd: Deinitializing device.
+gtd: Failed to obtain SPI bus name, err = %d.
+gtd: Failed to obtain SPI bus config, err = %d.
+gtd: Lptw fake event timer expired Bus: %d, Host: %d, Enabled: %d
+gtd: Init: %s.
+--
+USF: Failed to create USF EFW GPIO manager instance.
+USF: Failed to create USF EFW GPIO object.
+USF: Failed to allocate storage of size %zu for EFW AoC GPIO object.
+USF: Failed to create USF EFW vsync GPIO object.
+USF: Failed to create GPIO controller.
+USF: Failed to create GPIO controller.
+USF: Initializing USF EFW I2C controller services.
+USF: Failed to create a USF EFW I2C controller object.
+USF: Failed to create a USF EFW I3C controller object.
+USF: Deinitializing USF EFW I2C controller services.
+USF: Failed to add controller to config list, err = %d.
+USF: Failed to get controller config from node: %s
+USF: Failed to get EFW I2C bus object with index %d.
+USF: Failed to add controller to config list, err = %d.
+USF: Failed to get controller config from node: %s
+--
+USF: Failed to issue DRAM on vote of %d.
+USF: Failed to create USF EFW power manager instance.
+USF: Initializing USF EFW SPI controller services.
+USF: Failed to create a USF EFW SPI controller object.
+USF: Deinitializing USF EFW SPI controller services.
+USF: Failed to create a SPI bus object.
+USF: Failed to create a USF EFW SPI client.
+USF: Fail to active the SPI bus: %d.
+USF: Failed to open CS pin with error %d!
+USF: Failed to add controller to config list, err = %d.
+USF: Failed to get controller config from node: %s
+USF: Failed to get EFW SPI bus object with index %d.
+USF: Fail to deactive the SPI bus: %d.
+USF: SPI active bus count > 0: %d.
+USF: Invalid SPI mode %d.
+USF: Failed to configure SPI bus with error %d.
+USF: Requested SPI transfer of %zu bytes, but only %d transferred.
+USF: Initialize U/S Prox receiver.
+USF: Failed to init U/S Prox mutex with error %d.
+--
+USF: Channel has not been configured.
+USF: Failed to allocate buffer for incoming message.
+USF: IPC service returned %d.
+USF: Failed to create IPC operation mutex with error %d.
+USF: Could not find channel %s.
+USF: Error initializing %s
+--
+USF: Error adding stats table.
+USF: No channel name provided.
+USF: Creating IpcLink for: %s, %s
+USF: Could not create IpcLink.
+USF: Not enough slots to add a new ipc_link.
+USF: ipc_link: name=%s max_tx_pld=%lu max_rx_pld=%lu
+USF: Error (%d) creating stat row for %s.
+USF: EFW environment not available.
+--
+USF: Initializing EFW USF PAL.
+USF: Failed to initialize the transport manager.
+USF: Failed to create the ipc_link.
+USF: Failed to connect the ipc_link.
+USF: Deinitializing EFW USF PAL.
+USF: Failed to allocate a USF EFW timer object.
+--
+USF: UsfMuxedTransportServer init failed.
+USF: Received hangup for channel %u but it is not open.
+USF: Unable to allocate IPC tx message from pool.
+USF: Unable to allocate IPC tx message of size %zu.
+USF: EFW environment not available.
+USF: Could not init cli input.
+--
+USF: Failed to create semaphore buffer.
+USF: Failed to create semaphore.
+USF: Failed to map AOC handle (0x%x) to buffer address.
+USF: Mapped shared memory buffer (%zuB) smaller than requested (%zuB)
+USF: Invalid memory range, offset = %d, size = %zu.
+--
+USF: FTM5: Failed to allocate device from LowPower heap.
+USF: FTM5: Priority: %d, Bus:%d, Host:%d; Enabled:%d
+USF: FTM5: Failed to open the SPI connection.
+USF: FTM5: Failed to probe controller, error = %d.
+USF: FTM5: Failed to register interrupt, error = %d.
+--
+USF: FTM5: Device is enabled.
+USF: FTM5: Device is disabled.
+USF: FTM5: Failed to initialize SPI bus from registry, err = %d.
+USF: FTM5: Failed to get worker for device tasks, err = %d
+USF: FTM5: Failed to register TBN event listener, err = %d
+--
+USF: FTM5: failed to obtain the device registry node path, err = %d
+USF: FTM5: Failed to register registry event listener, err = %d
+USF: FTM5: SPI ERROR, err = %d
+USF: FTM5: Invalid chip ID
+USF: FTM5: Failed to read event, rc = %d
+--
+USF: FTM5: Failed to set the LPTW extended parameters 1, err = %d.
+USF: FTM5: Failed to set the LPTW extended parameters 2, err = %d.
+USF: FTM5: Failed to obtain SPI bus name, err = %d.
+USF: FTM5: Failed to obtain SPI bus config, err = %d.
+USF: FTM5: Failed to open SPI bus with error %d.
+USF: FTM5: Failed to handle registry event, err = %d
+USF: FTM5: Starting lptw fake event timer: %dms
+--
+USF: %s: Update sensor configuration
+USF: %s: type: %d, p/l: %llu ns/ %llu ns, O/WM/I: %d/%d/%d
+USF: %s: ConfigSampling error: %d
+USF: %s: Failed to update the shadow register values.
+USF: %s: Failed to configure the SPI slew rate, err : %d.
+USF: %s: Failed to configure the I3C slew rate, err : %d.
+USF: %s: Failed to config accel and gyro AA and LP filters, err: %d.
+--
+USF: %s: Failed to write Reset command to ICM456XY.
+USF: %s: Re-initialization of the bus handle failed.
+USF: %s: Connection not active. Skip updating SPI slew rate.
+USF: %s: Failed to read from DRIVE_CONFIG0 register, err: %d.
+USF: %s: Failed to write SPI SLEW rate change, err: %d.
+USF: %s: Connection not active. Skip updating I3C slew rate.
+USF: %s: Failed to read from DRIVE_CONFIG1 register, err: %d.
+--
+USF: %s: WHO_AM_I = %02x.
+USF: %s: Failed to open I3C connection in %d tries.
+USF: %s: Failed to allocate UsfI2cUtilConnection.
+USF: %s: Attempt to disable uninitialized bus handle.
+USF: %s::%s
+--
+USF: ICP20100: Failed to allocate bus handle.
+USF: ICP20100: Failed to initialize bus parameters from registry.
+USF: ICP20100: Failed to allocate UsfI2cUtilConnection.
+USF: ICP20100: Attempt to disable uninitialized bus handle.
+USF: ICP20100: Cannot find '%s' under '%s/%s'
+--
+USF: %s::%s: Sensor %d period %llu ms, latency %llu ms.
+USF: %s: Sensor %d enabled: %d period %lld, desired %lld
+USF: %s: ConfigSampling Error: %d
+USF: %s::%s
+USF: %s: Failed to initialize parameters from registry.
+--
+USF: %s: ConfigureInterrupts failed with error %d
+USF: %s: Fifo was disabled for %lluns.
+USF: %s: Failed to allocate UsfI2cUtilConnection.
+USF: %s: Attempt to disable uninitialized bus handle.
+USF: %s: Sensor %d: Enabled %d, odr_index %d, period_ns %llu.
+--
+USF: %s::%s: Sensor %d, err = %d
+USF: %s: Read %zu samples, err = %d.
+USF: %s: AVG_NOST = [ %f, %f, %f ].
+USF: %s: AVG_ST   = [ %f, %f, %f ].
+USF: %s: diff %f for index %zu outside of range[%f, %f]
+--
+USF: %s: Invalid frame [%llu .. %llu].
+USF: %s: Empty frame.
+USF: %s: %llu: nanoseconds_per_tick_: %f offset: %lld.
+USF: %s: ODR: XL/G/T/TS: %u/%u/%u/%u WM: %u Intr: %u.
+USF: %s: XL:%d->%d /G:%d->%d /P:%d->%d | Pending XL: %d G:%d P:%d
+--
+USF: MMC56X3X%d: REG_ST_Z_VAL = 0x%02x
+USF: MMC56X3X%d: REG_WHOAMI = 0x%02x
+USF: MMC56X3X%d: Failed to allocate UsfI2cUtilConnection.
+USF: MMC56X3X%d: Failed to add a listener for lid state event.
+USF: MMC56X3X%d: Failed to add a listener for charging state event.
+--
+USF: TMD3719: Failed to start Watchdog timer. (%d)
+
+--- STRINGS: /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/gxp_callisto_fw_core0 ---
+  t p
+4L35#
+N8hardware6gchips3gxp8firmware14GxpOffloadImplE
+NSt3__110__function6__funcIZN8hardware6gchips3gxp8firmware14GxpOffloadImpl14InitializeCoreEvEUlRNS4_6common13ExceptionInfoEE0_NS_9allocatorISA_EEFvS9_EEE
+ZN8hardware6gchips3gxp8firmware14GxpOffloadImpl14InitializeCoreEvEUlRNS1_6common13ExceptionInfoEE0_
+N8hardware6gchips3gxp8firmware9GxpBufferE
+N8hardware6gchips3gxp8firmware17LibraryLoaderImplE
+N8hardware6gchips3gxp8firmware6system15ApplicationImplE
+N8hardware6gchips3gxp8firmware6system17EtmControllerImplE
+N8hardware6gchips3gxp8firmware6system27MailboxMessageProcessorImplE
+N8hardware6gchips3gxp8firmware6system13SemaphoreImplE
+N8hardware6gchips3gxp8firmware6system15SyncBarrierImplE
+N8hardware6gchips3gxp8firmware6system10SystemImplE
+N8hardware6gchips3gxp8firmware25DspToControlSignalHandlerE
+N8hardware6gchips3gxp8firmware17XmemHeapAllocatorE
+N8hardware6gchips3gxp8firmware8GxptImplE
+N8hardware6gchips3gxp8firmware14GxptBufferImplE
+N10__cxxabiv116__shim_type_infoE
+N10__cxxabiv117__class_type_infoE
+--
+zum_dsp_20251124.0.0
+836291931
+build-secure-info:source-uri at snapshot -1
+Nov 24 2025 19:43:11
+2d3a08cc-5f57-43da-88ca-c8c7a51c0171
+--
+Unimplemented
+Command not found
+Mismatch between GXP Runtime and Firmware
+Invalid arguments count
+Invalid arguments type
+--
+%d bytes of memory leak in function: %s, allocator: %s
+MemoryTracker: [func: %s][allocator: %s] Max used memory: %d, max blocks allocated: %d
+N8hardware6gchips3gxp8firmware10GxpOffloadE
+NSt3__110__function6__baseIFvRN8hardware6gchips3gxp6common13ExceptionInfoEEEE
+N8hardware6gchips3gxp3api6device9GxpBufferE
+--
+Incompatible versions found:
+ Library API version: %d.%d
+ Firmware API version: %d.%d for library: %s
+For library: %s, combined function's name size (%s%s) exceeds the max limit of %d. Either shorten the function's name or split into another library.
+In library: %s, function name[%s] exceeds the max limit of %d.
+Library: %s does not export any function.
+N8hardware6gchips3gxp8firmware13LibraryLoaderE
+gxp_exit.cc
+User library invoked abort()
+--
+application_impl.cc
+ERROR: failed to lock protection barrier %u
+N8hardware6gchips3gxp8firmware6system11ApplicationE
+unidirectional_queue.h
+Tail is beyond the end of the storage.. max %d, current %d
+--
+debug_etm_impl.cc
+ERR: ETM is null
+N8hardware6gchips3gxp8firmware6system13EtmControllerE
+mailbox_impl.cc
+Failed to setup the core-to-core mailbox for FW %d
+core_to_core_cmd_rx_thread
+Port %d is not a valid cross FW port.
+No FW associated with worker %d
+Can't push to my own port
+Could not find mailbox for FW %d
+N8hardware6gchips3gxp8firmware6system23MailboxMessageProcessorE
+semaphore_impl.cc
+ERROR: Failed to create local waiters mutex: err: %d
+--
+ERROR: somehow count is not zero but there are %d waiters!
+ERROR: somehow FW ID %d is to be woken, but it's outside the available FWs range!
+N8hardware6gchips3gxp8firmware6system9SemaphoreE
+sync_barrier_impl.cc
+ERROR: Couldn't acquire protection barrier while destroying sync barrier with ID: %d
+N8hardware6gchips3gxp8firmware6system11SyncBarrierE
+system_impl.cc
+Failed to start the telemetry tracker
+Failed to initialize TPU Mailbox
+control_mailbox_mcu_rx_thread
+suspend_thread
+Exexcuting ILL instruction in interrupt context
+--
+FATAL! code: %d, msg: %s
+Was printf called from an IRQ context?
+./third_party/darwinn/firmware/driver/mailbox/generic_mailbox.h
+ContextId() not implemented
+OnOpen() not implemented
+IsSecure() not Implementation
+GenerateInterrupt() not implemented
+IsVirtualized() not implemented
+N8hardware6gchips3gxp8firmware6system6SystemE
+N8hardware6gchips3gxp8firmware14ControlMailboxIN7silicon6aurora7control6driver7mailbox14ControlCommandENS8_15ControlResponseEEE
+N8hardware6gchips3gxp8firmware23ControlMailboxInterfaceIN7silicon6aurora7control6driver7mailbox14ControlCommandENS8_15ControlResponseEEE
+N9platforms7darwinn8firmware6driver7mailbox14GenericMailboxIN7silicon6aurora7control6driver7mailbox14ControlCommandENS9_15ControlResponseEEE
+N9platforms7darwinn8firmware6driver7mailbox8internal18GenericMailboxBaseIN7silicon6aurora7control6driver7mailbox14ControlCommandENSA_15ControlResponseEEE
+N7silicon6common6driver7mailbox16MailboxInterfaceINS_6aurora7control6driver7mailbox14ControlCommandENS7_15ControlResponseEEE
+N7silicon6aurora6common6driver7mailbox16ResponderMailboxINS0_7control6driver7mailbox14ControlCommandENS7_15ControlResponseEEE
+telemetry_tracker.cc
+ERROR: notified of enabling telemetry tracker but the buffer info is invalid
+ERROR: notified of disabling telemetry tracker but the buffer info is not cleared out.
+tpu_mailbox.cc
+ERROR: TpuMailboxIrqHandler could not signal waiters.
+ERROR: TpuMailbox::ReleaseMailbox: Sent %lu requests but received %lu responses.
+ERROR: TpuMailbox::PushRequest called without creating a Dsp-Tpu connection.
+ERROR: TpuMailbox::PushRequest setup TpuMailbox failed.
+ERROR: TpuMailbox::PushRequest ran out of tracker entries. Request number: %llu
+ERROR: TpuMailbox::PushRequest queue full.
+ERROR: TpuMailbox::PopResponse: Invalid handle %llu.
+ERROR: TpuMailbox::PopResponse: Handle mismatch. Expected %llu but received %llu.
+ERROR: TpuMailbox::PopResponse: Failed waiting for response.
+ERROR: TpuMailbox::UpdateResponseTracker: Invalid tracker index %d. Handle: %llu, resp: %d.
+ERROR: TpuMailbox::UpdateResponseTracker: Expected handle %llu but received %llu at tracker index %d.
+core_mailbox_manager.cc
+Error : Semaphore creation failed with error: %d
+Error : Semaphore put failed with error: %d
+Semaphore tryget failed with error %d for seq = 0x%08x
+Semaphore wait failed with error %d for seq = 0x%08x
+core_mailbox_mcu_rx_thread
+WaitForCoreResponses failed: error %d
+Handling response failed for seq = 0x%08x with error %d
+--
+Request 0x%08x was not sent.
+Response sequence number 0x%08x has no notifier
+N8hardware6gchips3gxp8firmware11CoreMailboxIN7silicon6aurora7control6driver7mailbox11CoreCommandENS8_12CoreResponseEEE
+N8hardware6gchips3gxp8firmware20CoreMailboxInterfaceIN7silicon6aurora7control6driver7mailbox11CoreCommandENS8_12CoreResponseEEE
+N9platforms7darwinn8firmware6driver7mailbox14GenericMailboxIN7silicon6aurora7control6driver7mailbox11CoreCommandENS9_12CoreResponseEEE
+N9platforms7darwinn8firmware6driver7mailbox8internal18GenericMailboxBaseIN7silicon6aurora7control6driver7mailbox11CoreCommandENSA_12CoreResponseEEE
+N7silicon6common6driver7mailbox16MailboxInterfaceINS_6aurora7control6driver7mailbox11CoreCommandENS7_12CoreResponseEEE
+N7silicon6aurora6common6driver7mailbox16CommanderMailboxINS0_7control6driver7mailbox11CoreCommandENS7_12CoreResponseEEE
+xtensa_mutex.cc
+ERROR: Failed to create xos mutex, err: %d
+--
+%s task was active during the core crash.
+[Lib Details] code_base: 0x%8x, data0_base: 0x%8x, data1_base: 0x%8x
+Failed to get firmware-initiated debug dump
+Current library: %s
+abort() is called; halting
+--
+Active dynamic loaded library info is not available.
+Debug dump has not been initialized.
+Debug dump will not be generated as boot mode is currently %x
+Unable to generate another core dump as host is still processing the existing core dump.
+Completed debug dump procedure.
+--
+Initiating a forced crash 
+Dumping the first %u bytes of the current_command struct.
+N8hardware6gchips3gxp8firmware13HeapAllocatorE
+N8hardware6gchips3gxp8firmware9ApMailboxE
+Failed to get the worker ID for this FW
+Cancelled
+--
+Already exists
+Permission denied
+Unauthenticated
+Resource exhausted
+Failed precondition
+--
+response_thread
+Failed to receive a command
+GXP Version mismatch: Runtime %d:%d, Firmware %d:%d
+Port APM and TPU not yet implemented.
+Command received from unknown port.
+--
+Compute thread error. Sequence_id :%u, exit code  : %d
+Unhandled exception encountered (can be Coprocessor/Window overflow and underflow/Alloca/Level 1 interrupts) 
+N8hardware6gchips3gxp8firmware4GxptE
+N8hardware6gchips3gxp8firmware10GxptBufferE
+idma_wrapper.cc
+Failed to allocate %d DMA descriptors on TCM (size: %d bytes)
+--
+Trace was active while trax_get_trace() was called.
+size_in_bytes < kGxpTraceHeaderSize in trax_get_trace().
+stack_diagnostics.cc
+Run #%u might have overflowed stack, requested stack size: %d bytes, used stack size: %d bytes
+Run #%u over threshold size (80%). requested stack size: %d bytes, used stack size: %d bytes
+Run #%u used %d bytes of stack memory (user requested: %d)
+[gxp_firmware::0] 
+[%s:%s:%d] 
+hjltzL
+
+--- STRINGS: /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/gxp_callisto_fw_core1 ---
+  t p
+4L35#
+N8hardware6gchips3gxp8firmware14GxpOffloadImplE
+NSt3__110__function6__funcIZN8hardware6gchips3gxp8firmware14GxpOffloadImpl14InitializeCoreEvEUlRNS4_6common13ExceptionInfoEE0_NS_9allocatorISA_EEFvS9_EEE
+ZN8hardware6gchips3gxp8firmware14GxpOffloadImpl14InitializeCoreEvEUlRNS1_6common13ExceptionInfoEE0_
+N8hardware6gchips3gxp8firmware9GxpBufferE
+N8hardware6gchips3gxp8firmware17LibraryLoaderImplE
+N8hardware6gchips3gxp8firmware6system15ApplicationImplE
+N8hardware6gchips3gxp8firmware6system17EtmControllerImplE
+N8hardware6gchips3gxp8firmware6system27MailboxMessageProcessorImplE
+N8hardware6gchips3gxp8firmware6system13SemaphoreImplE
+N8hardware6gchips3gxp8firmware6system15SyncBarrierImplE
+N8hardware6gchips3gxp8firmware6system10SystemImplE
+N8hardware6gchips3gxp8firmware25DspToControlSignalHandlerE
+N8hardware6gchips3gxp8firmware17XmemHeapAllocatorE
+N8hardware6gchips3gxp8firmware8GxptImplE
+N8hardware6gchips3gxp8firmware14GxptBufferImplE
+N10__cxxabiv116__shim_type_infoE
+N10__cxxabiv117__class_type_infoE
+--
+zum_dsp_20251124.0.0
+836291931
+build-secure-info:source-uri at snapshot -1
+Nov 24 2025 19:43:11
+2d3a08cc-5f57-43da-88ca-c8c7a51c0171
+--
+Unimplemented
+Command not found
+Mismatch between GXP Runtime and Firmware
+Invalid arguments count
+Invalid arguments type
+--
+%d bytes of memory leak in function: %s, allocator: %s
+MemoryTracker: [func: %s][allocator: %s] Max used memory: %d, max blocks allocated: %d
+N8hardware6gchips3gxp8firmware10GxpOffloadE
+NSt3__110__function6__baseIFvRN8hardware6gchips3gxp6common13ExceptionInfoEEEE
+N8hardware6gchips3gxp3api6device9GxpBufferE
+--
+Incompatible versions found:
+ Library API version: %d.%d
+ Firmware API version: %d.%d for library: %s
+For library: %s, combined function's name size (%s%s) exceeds the max limit of %d. Either shorten the function's name or split into another library.
+In library: %s, function name[%s] exceeds the max limit of %d.
+Library: %s does not export any function.
+N8hardware6gchips3gxp8firmware13LibraryLoaderE
+gxp_exit.cc
+User library invoked abort()
+--
+application_impl.cc
+ERROR: failed to lock protection barrier %u
+N8hardware6gchips3gxp8firmware6system11ApplicationE
+unidirectional_queue.h
+Tail is beyond the end of the storage.. max %d, current %d
+--
+debug_etm_impl.cc
+ERR: ETM is null
+N8hardware6gchips3gxp8firmware6system13EtmControllerE
+mailbox_impl.cc
+Failed to setup the core-to-core mailbox for FW %d
+core_to_core_cmd_rx_thread
+Port %d is not a valid cross FW port.
+No FW associated with worker %d
+Can't push to my own port
+Could not find mailbox for FW %d
+N8hardware6gchips3gxp8firmware6system23MailboxMessageProcessorE
+semaphore_impl.cc
+ERROR: Failed to create local waiters mutex: err: %d
+--
+ERROR: somehow count is not zero but there are %d waiters!
+ERROR: somehow FW ID %d is to be woken, but it's outside the available FWs range!
+N8hardware6gchips3gxp8firmware6system9SemaphoreE
+sync_barrier_impl.cc
+ERROR: Couldn't acquire protection barrier while destroying sync barrier with ID: %d
+N8hardware6gchips3gxp8firmware6system11SyncBarrierE
+system_impl.cc
+Failed to start the telemetry tracker
+Failed to initialize TPU Mailbox
+control_mailbox_mcu_rx_thread
+suspend_thread
+Exexcuting ILL instruction in interrupt context
+--
+FATAL! code: %d, msg: %s
+Was printf called from an IRQ context?
+./third_party/darwinn/firmware/driver/mailbox/generic_mailbox.h
+ContextId() not implemented
+OnOpen() not implemented
+IsSecure() not Implementation
+GenerateInterrupt() not implemented
+IsVirtualized() not implemented
+N8hardware6gchips3gxp8firmware6system6SystemE
+N8hardware6gchips3gxp8firmware14ControlMailboxIN7silicon6aurora7control6driver7mailbox14ControlCommandENS8_15ControlResponseEEE
+N8hardware6gchips3gxp8firmware23ControlMailboxInterfaceIN7silicon6aurora7control6driver7mailbox14ControlCommandENS8_15ControlResponseEEE
+N9platforms7darwinn8firmware6driver7mailbox14GenericMailboxIN7silicon6aurora7control6driver7mailbox14ControlCommandENS9_15ControlResponseEEE
+N9platforms7darwinn8firmware6driver7mailbox8internal18GenericMailboxBaseIN7silicon6aurora7control6driver7mailbox14ControlCommandENSA_15ControlResponseEEE
+N7silicon6common6driver7mailbox16MailboxInterfaceINS_6aurora7control6driver7mailbox14ControlCommandENS7_15ControlResponseEEE
+N7silicon6aurora6common6driver7mailbox16ResponderMailboxINS0_7control6driver7mailbox14ControlCommandENS7_15ControlResponseEEE
+telemetry_tracker.cc
+ERROR: notified of enabling telemetry tracker but the buffer info is invalid
+ERROR: notified of disabling telemetry tracker but the buffer info is not cleared out.
+tpu_mailbox.cc
+ERROR: TpuMailboxIrqHandler could not signal waiters.
+ERROR: TpuMailbox::ReleaseMailbox: Sent %lu requests but received %lu responses.
+ERROR: TpuMailbox::PushRequest called without creating a Dsp-Tpu connection.
+ERROR: TpuMailbox::PushRequest setup TpuMailbox failed.
+ERROR: TpuMailbox::PushRequest ran out of tracker entries. Request number: %llu
+ERROR: TpuMailbox::PushRequest queue full.
+ERROR: TpuMailbox::PopResponse: Invalid handle %llu.
+ERROR: TpuMailbox::PopResponse: Handle mismatch. Expected %llu but received %llu.
+ERROR: TpuMailbox::PopResponse: Failed waiting for response.
+ERROR: TpuMailbox::UpdateResponseTracker: Invalid tracker index %d. Handle: %llu, resp: %d.
+ERROR: TpuMailbox::UpdateResponseTracker: Expected handle %llu but received %llu at tracker index %d.
+core_mailbox_manager.cc
+Error : Semaphore creation failed with error: %d
+Error : Semaphore put failed with error: %d
+Semaphore tryget failed with error %d for seq = 0x%08x
+Semaphore wait failed with error %d for seq = 0x%08x
+core_mailbox_mcu_rx_thread
+WaitForCoreResponses failed: error %d
+Handling response failed for seq = 0x%08x with error %d
+--
+Request 0x%08x was not sent.
+Response sequence number 0x%08x has no notifier
+N8hardware6gchips3gxp8firmware11CoreMailboxIN7silicon6aurora7control6driver7mailbox11CoreCommandENS8_12CoreResponseEEE
+N8hardware6gchips3gxp8firmware20CoreMailboxInterfaceIN7silicon6aurora7control6driver7mailbox11CoreCommandENS8_12CoreResponseEEE
+N9platforms7darwinn8firmware6driver7mailbox14GenericMailboxIN7silicon6aurora7control6driver7mailbox11CoreCommandENS9_12CoreResponseEEE
+N9platforms7darwinn8firmware6driver7mailbox8internal18GenericMailboxBaseIN7silicon6aurora7control6driver7mailbox11CoreCommandENSA_12CoreResponseEEE
+N7silicon6common6driver7mailbox16MailboxInterfaceINS_6aurora7control6driver7mailbox11CoreCommandENS7_12CoreResponseEEE
+N7silicon6aurora6common6driver7mailbox16CommanderMailboxINS0_7control6driver7mailbox11CoreCommandENS7_12CoreResponseEEE
+xtensa_mutex.cc
+ERROR: Failed to create xos mutex, err: %d
+--
+%s task was active during the core crash.
+[Lib Details] code_base: 0x%8x, data0_base: 0x%8x, data1_base: 0x%8x
+Failed to get firmware-initiated debug dump
+Current library: %s
+abort() is called; halting
+--
+Active dynamic loaded library info is not available.
+Debug dump has not been initialized.
+Debug dump will not be generated as boot mode is currently %x
+Unable to generate another core dump as host is still processing the existing core dump.
+Completed debug dump procedure.
+--
+Initiating a forced crash 
+Dumping the first %u bytes of the current_command struct.
+N8hardware6gchips3gxp8firmware13HeapAllocatorE
+N8hardware6gchips3gxp8firmware9ApMailboxE
+Failed to get the worker ID for this FW
+Cancelled
+--
+Already exists
+Permission denied
+Unauthenticated
+Resource exhausted
+Failed precondition
+--
+response_thread
+Failed to receive a command
+GXP Version mismatch: Runtime %d:%d, Firmware %d:%d
+Port APM and TPU not yet implemented.
+Command received from unknown port.
+--
+Compute thread error. Sequence_id :%u, exit code  : %d
+Unhandled exception encountered (can be Coprocessor/Window overflow and underflow/Alloca/Level 1 interrupts) 
+N8hardware6gchips3gxp8firmware4GxptE
+N8hardware6gchips3gxp8firmware10GxptBufferE
+idma_wrapper.cc
+Failed to allocate %d DMA descriptors on TCM (size: %d bytes)
+--
+Trace was active while trax_get_trace() was called.
+size_in_bytes < kGxpTraceHeaderSize in trax_get_trace().
+stack_diagnostics.cc
+Run #%u might have overflowed stack, requested stack size: %d bytes, used stack size: %d bytes
+Run #%u over threshold size (80%). requested stack size: %d bytes, used stack size: %d bytes
+Run #%u used %d bytes of stack memory (user requested: %d)
+[gxp_firmware::0] 
+[%s:%s:%d] 
+hjltzL
+
+--- STRINGS: /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/gxp_callisto_fw_core2 ---
+  t p
+4L35#
+N8hardware6gchips3gxp8firmware14GxpOffloadImplE
+NSt3__110__function6__funcIZN8hardware6gchips3gxp8firmware14GxpOffloadImpl14InitializeCoreEvEUlRNS4_6common13ExceptionInfoEE0_NS_9allocatorISA_EEFvS9_EEE
+ZN8hardware6gchips3gxp8firmware14GxpOffloadImpl14InitializeCoreEvEUlRNS1_6common13ExceptionInfoEE0_
+N8hardware6gchips3gxp8firmware9GxpBufferE
+N8hardware6gchips3gxp8firmware17LibraryLoaderImplE
+N8hardware6gchips3gxp8firmware6system15ApplicationImplE
+N8hardware6gchips3gxp8firmware6system17EtmControllerImplE
+N8hardware6gchips3gxp8firmware6system27MailboxMessageProcessorImplE
+N8hardware6gchips3gxp8firmware6system13SemaphoreImplE
+N8hardware6gchips3gxp8firmware6system15SyncBarrierImplE
+N8hardware6gchips3gxp8firmware6system10SystemImplE
+N8hardware6gchips3gxp8firmware25DspToControlSignalHandlerE
+N8hardware6gchips3gxp8firmware17XmemHeapAllocatorE
+N8hardware6gchips3gxp8firmware8GxptImplE
+N8hardware6gchips3gxp8firmware14GxptBufferImplE
+N10__cxxabiv116__shim_type_infoE
+N10__cxxabiv117__class_type_infoE
+--
+zum_dsp_20251124.0.0
+836291931
+build-secure-info:source-uri at snapshot -1
+Nov 24 2025 19:43:11
+2d3a08cc-5f57-43da-88ca-c8c7a51c0171
+--
+Unimplemented
+Command not found
+Mismatch between GXP Runtime and Firmware
+Invalid arguments count
+Invalid arguments type
+--
+%d bytes of memory leak in function: %s, allocator: %s
+MemoryTracker: [func: %s][allocator: %s] Max used memory: %d, max blocks allocated: %d
+N8hardware6gchips3gxp8firmware10GxpOffloadE
+NSt3__110__function6__baseIFvRN8hardware6gchips3gxp6common13ExceptionInfoEEEE
+N8hardware6gchips3gxp3api6device9GxpBufferE
+--
+Incompatible versions found:
+ Library API version: %d.%d
+ Firmware API version: %d.%d for library: %s
+For library: %s, combined function's name size (%s%s) exceeds the max limit of %d. Either shorten the function's name or split into another library.
+In library: %s, function name[%s] exceeds the max limit of %d.
+Library: %s does not export any function.
+N8hardware6gchips3gxp8firmware13LibraryLoaderE
+gxp_exit.cc
+User library invoked abort()
+--
+application_impl.cc
+ERROR: failed to lock protection barrier %u
+N8hardware6gchips3gxp8firmware6system11ApplicationE
+unidirectional_queue.h
+Tail is beyond the end of the storage.. max %d, current %d
+--
+debug_etm_impl.cc
+ERR: ETM is null
+N8hardware6gchips3gxp8firmware6system13EtmControllerE
+mailbox_impl.cc
+Failed to setup the core-to-core mailbox for FW %d
+core_to_core_cmd_rx_thread
+Port %d is not a valid cross FW port.
+No FW associated with worker %d
+Can't push to my own port
+Could not find mailbox for FW %d
+N8hardware6gchips3gxp8firmware6system23MailboxMessageProcessorE
+semaphore_impl.cc
+ERROR: Failed to create local waiters mutex: err: %d
+--
+ERROR: somehow count is not zero but there are %d waiters!
+ERROR: somehow FW ID %d is to be woken, but it's outside the available FWs range!
+N8hardware6gchips3gxp8firmware6system9SemaphoreE
+sync_barrier_impl.cc
+ERROR: Couldn't acquire protection barrier while destroying sync barrier with ID: %d
+N8hardware6gchips3gxp8firmware6system11SyncBarrierE
+system_impl.cc
+Failed to start the telemetry tracker
+Failed to initialize TPU Mailbox
+control_mailbox_mcu_rx_thread
+suspend_thread
+Exexcuting ILL instruction in interrupt context
+--
+FATAL! code: %d, msg: %s
+Was printf called from an IRQ context?
+./third_party/darwinn/firmware/driver/mailbox/generic_mailbox.h
+ContextId() not implemented
+OnOpen() not implemented
+IsSecure() not Implementation
+GenerateInterrupt() not implemented
+IsVirtualized() not implemented
+N8hardware6gchips3gxp8firmware6system6SystemE
+N8hardware6gchips3gxp8firmware14ControlMailboxIN7silicon6aurora7control6driver7mailbox14ControlCommandENS8_15ControlResponseEEE
+N8hardware6gchips3gxp8firmware23ControlMailboxInterfaceIN7silicon6aurora7control6driver7mailbox14ControlCommandENS8_15ControlResponseEEE
+N9platforms7darwinn8firmware6driver7mailbox14GenericMailboxIN7silicon6aurora7control6driver7mailbox14ControlCommandENS9_15ControlResponseEEE
+N9platforms7darwinn8firmware6driver7mailbox8internal18GenericMailboxBaseIN7silicon6aurora7control6driver7mailbox14ControlCommandENSA_15ControlResponseEEE
+N7silicon6common6driver7mailbox16MailboxInterfaceINS_6aurora7control6driver7mailbox14ControlCommandENS7_15ControlResponseEEE
+N7silicon6aurora6common6driver7mailbox16ResponderMailboxINS0_7control6driver7mailbox14ControlCommandENS7_15ControlResponseEEE
+telemetry_tracker.cc
+ERROR: notified of enabling telemetry tracker but the buffer info is invalid
+ERROR: notified of disabling telemetry tracker but the buffer info is not cleared out.
+tpu_mailbox.cc
+ERROR: TpuMailboxIrqHandler could not signal waiters.
+ERROR: TpuMailbox::ReleaseMailbox: Sent %lu requests but received %lu responses.
+ERROR: TpuMailbox::PushRequest called without creating a Dsp-Tpu connection.
+ERROR: TpuMailbox::PushRequest setup TpuMailbox failed.
+ERROR: TpuMailbox::PushRequest ran out of tracker entries. Request number: %llu
+ERROR: TpuMailbox::PushRequest queue full.
+ERROR: TpuMailbox::PopResponse: Invalid handle %llu.
+ERROR: TpuMailbox::PopResponse: Handle mismatch. Expected %llu but received %llu.
+ERROR: TpuMailbox::PopResponse: Failed waiting for response.
+ERROR: TpuMailbox::UpdateResponseTracker: Invalid tracker index %d. Handle: %llu, resp: %d.
+ERROR: TpuMailbox::UpdateResponseTracker: Expected handle %llu but received %llu at tracker index %d.
+core_mailbox_manager.cc
+Error : Semaphore creation failed with error: %d
+Error : Semaphore put failed with error: %d
+Semaphore tryget failed with error %d for seq = 0x%08x
+Semaphore wait failed with error %d for seq = 0x%08x
+core_mailbox_mcu_rx_thread
+WaitForCoreResponses failed: error %d
+Handling response failed for seq = 0x%08x with error %d
+--
+Request 0x%08x was not sent.
+Response sequence number 0x%08x has no notifier
+N8hardware6gchips3gxp8firmware11CoreMailboxIN7silicon6aurora7control6driver7mailbox11CoreCommandENS8_12CoreResponseEEE
+N8hardware6gchips3gxp8firmware20CoreMailboxInterfaceIN7silicon6aurora7control6driver7mailbox11CoreCommandENS8_12CoreResponseEEE
+N9platforms7darwinn8firmware6driver7mailbox14GenericMailboxIN7silicon6aurora7control6driver7mailbox11CoreCommandENS9_12CoreResponseEEE
+N9platforms7darwinn8firmware6driver7mailbox8internal18GenericMailboxBaseIN7silicon6aurora7control6driver7mailbox11CoreCommandENSA_12CoreResponseEEE
+N7silicon6common6driver7mailbox16MailboxInterfaceINS_6aurora7control6driver7mailbox11CoreCommandENS7_12CoreResponseEEE
+N7silicon6aurora6common6driver7mailbox16CommanderMailboxINS0_7control6driver7mailbox11CoreCommandENS7_12CoreResponseEEE
+xtensa_mutex.cc
+ERROR: Failed to create xos mutex, err: %d
+--
+%s task was active during the core crash.
+[Lib Details] code_base: 0x%8x, data0_base: 0x%8x, data1_base: 0x%8x
+Failed to get firmware-initiated debug dump
+Current library: %s
+abort() is called; halting
+--
+Active dynamic loaded library info is not available.
+Debug dump has not been initialized.
+Debug dump will not be generated as boot mode is currently %x
+Unable to generate another core dump as host is still processing the existing core dump.
+Completed debug dump procedure.
+--
+Initiating a forced crash 
+Dumping the first %u bytes of the current_command struct.
+N8hardware6gchips3gxp8firmware13HeapAllocatorE
+N8hardware6gchips3gxp8firmware9ApMailboxE
+Failed to get the worker ID for this FW
+Cancelled
+--
+Already exists
+Permission denied
+Unauthenticated
+Resource exhausted
+Failed precondition
+--
+response_thread
+Failed to receive a command
+GXP Version mismatch: Runtime %d:%d, Firmware %d:%d
+Port APM and TPU not yet implemented.
+Command received from unknown port.
+--
+Compute thread error. Sequence_id :%u, exit code  : %d
+Unhandled exception encountered (can be Coprocessor/Window overflow and underflow/Alloca/Level 1 interrupts) 
+N8hardware6gchips3gxp8firmware4GxptE
+N8hardware6gchips3gxp8firmware10GxptBufferE
+idma_wrapper.cc
+Failed to allocate %d DMA descriptors on TCM (size: %d bytes)
+--
+Trace was active while trax_get_trace() was called.
+size_in_bytes < kGxpTraceHeaderSize in trax_get_trace().
+stack_diagnostics.cc
+Run #%u might have overflowed stack, requested stack size: %d bytes, used stack size: %d bytes
+Run #%u over threshold size (80%). requested stack size: %d bytes, used stack size: %d bytes
+Run #%u used %d bytes of stack memory (user requested: %d)
+[gxp_firmware::0] 
+[%s:%s:%d] 
+hjltzL
+
+--- STRINGS: /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/qm35_fw_pkg.bin ---
+DEBUG: Getting package header...
+ERROR: Could not verify the package header
+ERROR: Firmware package payload size %u > RRAM total size
+Cipher
+ERROR: %s sbcrypto_deriv_kceicv returned %#x
+--
+ERROR: 
+FATAL: 
+0!(clock_force & ~(SYS_CLOCK_FORCE_MAINCLK | SYS_CLOCK_FORCE_SYSCLK | SYS_CLOCK_FORCE_FCLK | SYS_CLOCK_FORCE_SRAMSYSCLK | SYS_CLOCK_FORCE_SRAMFCLK | SYS_CLOCK_FORCE_CPUSYSCLK | SYS_CLOCK_FORCE_CPUFCLK | SYS_CLOCK_FORCE_CRYPTOSYSCLK | SYS_CLOCK_FORCE_CPUDEBUGPIK | SYS_CLOCK_FORCE_BCRYPTOSPIKCLK))
+/home/neil/projects/zephyr-manifest/zephyrproject/qm357xx-fw-updater/drivers/peg_system/Device/Src/qm35xxx_system.c
+sys_keep_awake
+--
+status_cb_err_fn
+comms_read
+hsspi->initialized
+/home/neil/projects/zephyr-manifest/zephyrproject/qm357xx-fw-updater/drivers/peg_spi_driver/HSSPI.c
+hsspi_ready_to_receive
+hsspi_ready_to_send
+hsspi_register_callback
+ERROR: CC_BsvInit failed with %u
+ERROR: Invalid LCS state %u
+--
+Failed to initialize CCC backend
+%s persistent config: magic %#x, s4_min_activity_ms %u, reset_reason %#x, low_power_activated %u
+--Firmware info section--
+QMV=7.9.0rc2_12213184681    
+Board: %s
+--
+Got an rx error
+(nil)
+Failed to reboot: spinning endlessly...
+Halting system
+Reset reason not saved correctly in rram
+--
+EXC_RETURN: 0x%0x
+Faulting instruction address (r15/pc): 0x%08x
+NMI received! Rebooting...
+***** USAGE FAULT *****
+  Division by zero
+--
+Timeout waiting for transfer complete
+CS GPIO port %s pin %d is not ready
+SPI_3
+spi_dw
+Cannot get the PL230 dma device
+Master mode is not supported
+--
+%s rx config failed with %d
+%s rx start failed with %d
+SPI_0
+spi_qorvo_hsspi
+llhw_query_gpio_timestamp
+llhw_get_pwr_stats
+--
+Failed to unregister uci transport upper layer
+Discard UCI packet of len: %hu
+uci_transport_hsspi
+Erasing certificates done
+Erasing certificates not allowed
+--
+qorvo.uwb.uci_backend_fira:	%s: failed to compute measurement sequence for session %u, error: %d
+qorvo.uwb.uci_backend_fira:	%s: failed to set measurement sequence message for session %u, error: %d
+qorvo.uwb.uci_backend_fira:	%s: Unexpected number of reports in diagnostic
+current
+qorvo.uwb.uci_backend_fira:	%s: Unexpected number of RX segment metrics in diagnostic
+qorvo.uwb.uci_backend_fira:	%s: Unexpected number of AOAs in diagnostic
+qorvo.uwb.uci_backend_fira:	%s: Unexpected number of CIRs in diagnostic
+qorvo.uwb.uci_backend_fira:	%s: Unable to get session info
+qorvo.uwb.uci_backend_fira:	%s: Memory allocation failed
+--
+(mode == PPU_PWR_MODE_OFF) || (mode == PPU_PWR_MODE_ON)
+WEST_TOPDIR/zephyrproject/modules/hal/qorvo/qsoc_drv/drivers/system/Device/Src/ppu_driver.c
+!(clock_force & ~(SYS_CLOCK_FORCE_MAINCLK | SYS_CLOCK_FORCE_SYSCLK | SYS_CLOCK_FORCE_FCLK | SYS_CLOCK_FORCE_SRAMSYSCLK | SYS_CLOCK_FORCE_SRAMFCLK | SYS_CLOCK_FORCE_CPUSYSCLK | SYS_CLOCK_FORCE_CPUFCLK | SYS_CLOCK_FORCE_CRYPTOSYSCLK | SYS_CLOCK_FORCE_CPUDEBUGPIK | SYS_CLOCK_FORCE_BCRYPTOSPIKCLK))
+WEST_TOPDIR/zephyrproject/modules/hal/qorvo/qsoc_drv/drivers/system/Device/Src/qm35xxx_system.c
+WEST_TOPDIR/zephyrproject/modules/hal/qorvo/qsoc_drv/drivers/uwb/uwb_device.c
+--
+%s, SCP11a context not available!
+%s: mbedtls_ecp_point_write_binary failed with %d
+%s: se_send_mutual_auth_cmd failed with %d
+%s: mbedtls_ecp_point_read_binary failed with %d
+kcse generation failed !
+--
+CP2_LSB
+flash_qm357xx_cfg
+SPI bus %s is not ready (init %d, init_res %d)
+se_spi
+%s: test started!
+%s: fail to open secure channel, test %d: %d
+%s: test %d finished!
+Error %d: failed to configure %s pin %d
+--
+%s: get_susa_version failed with %d
+%s: scp11a_send_pso_cmd failed with %d
+%s: scp11a_mutual_authenticate failed with %d
+%s: get_susa_version secure failed with %d
+%s: SUS-A Applet Version mismatch!
+%s Cannot write the section_pk_sd_ecka (%u bytes at 0x%x), error: %d
+%s: mutual_authenticate failed with %d
+%s: Communication with SE fails: %d
+%s: se_try_to_open_secure_channel failed. Start the autorebind.
+%s: se_do_bind failed
+%s: se_open_secure_channel fails: %d
+%s: Cannot erase the scp keys section (%u bytes at 0x%x), error: %d
+%s: section_pk_sd_ecka write = 0x%x--0x%x, wrote 0x%x--0x%x
+HSSPI not ready
+upper layer ID %d is not supported
+upper layer ID %d is already registered
+Unsupported layer ID %d
+Upper layer id %d is not registered
+No more SPI_BUF
+No available input buffer for hsspi transfer
+Incomplete RX STC header: %d
+Incomplete RX: %d/%hd
+Incomplete TX STC header: %d
+Bad STC flags: 0x%hhx
+hsspi_tp
+log_backend_hsspi
+Malloc failed. No space for %s
+buf_out
+Received source_id is greater than total modules number
+Command %d not defined!
+log_backend_hsspi_ctrl
+%s: GPIO device is not ready
+%s: Failed to configure GPIO device
+--
+qorvo.uwb.fira_helper:	%s: Error (%d) reading ranging notification
+qorvo.uwb.fira_helper:	%s: failed to alloc ranging_results
+qorvo.uwb.fira_helper:	%s: Error (%d) reading ranging diagnostic
+qorvo.uwb.fira_helper:	%s: Received measurement with missing fields, flag as an error
+qorvo.uwb.fira_helper:	%s: failed to alloc meas
+qorvo.uwb.fira_helper:	%s: Unsupported measurement type: %x
+qorvo.uwb.fira_helper:	%s: fail to alloc diagnostic
+qorvo.uwb.fira_helper:	%s: Error (%d) reading diagnostics
+qorvo.uwb.fira_helper:	%s: failed to alloc data_data_credit_ntf_content
+qorvo.uwb.fira_helper:	%s: failed to alloc data_transfer_status_ntf_content
+--
+r == (0)
+WEST_TOPDIR/zephyrproject/modules/lib/uwb-stack/llhw/core/src/llhw_diag.c
+llhw_diag:	dwt_readdiagnostics_acc failed acc_idx %d
+llhw_gpio:	Failed to reactivate GPIO_TIMESTAMP IRQ
+llhw_gpio:	Failed to deactivate GPIO_TIMESTAMP IRQ
+--
+llhw_gpio:	Failed to configure GPIO_TIMESTAMP IRQ callback
+llhw_gpio:	Failed to configure interrupt on GPIO_TIMESTAMP pin, flags %d
+uwb_driver_api:	%s: failed to read diagnostics (segment %x)
+uwb_driver_api:	%s: could not read IP ts for seg 0x%x - err %d status 0x%x
+uwb_driver_api:	%s: inconsistent timestamp IP & STS - IP %llu STS0 %llu delta %lld
+--
+WEST_TOPDIR/zephyrproject/modules/lib/uwb-stack/mac/src/fira/twr/cont_based/fira_twr_cont_based_access.c
+WEST_TOPDIR/zephyrproject/modules/lib/uwb-stack/mac/src/fira/fira_access.c
+DerAuthI
+DerAuthK
+DerPaylK
+StaticTSStaticTS
+--
+PrivacyK
+StsIndIn
+WEST_TOPDIR/zephyrproject/modules/lib/uwb-stack/mac/src/fira/fira_diagnostics.c
+WEST_TOPDIR/zephyrproject/modules/lib/uwb-stack/mac/src/fira/fira_frame.c
+WEST_TOPDIR/zephyrproject/modules/lib/uwb-stack/mac/src/fira/twr/fira_twr_frame.c
+--
+qm_pm_enter_sleep
+ messages dropped ---
+spi_qorvo_hsspi_prepare_for_transfer
+%s: hw%dtimestamp_us=%d, sequence_number=%d
+%s: hw%d pwr_stats=%p
+--
+mcps_crypto_aes_ecb_128_create
+mcps_crypto_aead_aes_ccm_star_128_create
+ !!"#$$%&'())*+,-./012456789;<=?uci_send_device_boot_notification
+uci_reset_device_state
+uci_set_device_state_notification
+--
+scp11a_api_wrap_command
+scp11a_decrypt_SK_OCE_ECKA
+scp11a_mutual_authenticate
+scp11a_crypto_ecdh_compute_shared
+scp11a_check_sd_cert_signature
+--
+uci_message_get_8bit
+se_select_cm
+se_send_mutual_auth_cmd
+se_send_pso_cmd
+se_manage_test_rds
+--
+se_get_binding_status
+clear_data_partition
+se_close_secure_channel
+se_open_secure_channel
+se_check_and_open_secure_channel
+se_try_to_open_secure_channel
+se_do_bind_scp11a
+qfree
+--
+qfree
+qmalloc_quota
+get_diagnostics
+get_ul_tdoa_measurements
+get_dl_tdoa_measurements
+--
+pctt_vendor_cmd_handle_loopback
+tx_cont_wave
+llhw_read_diagnostics
+llhw_get_segments_to_measure
+llhw_get_dual_rx_rsl
+--
+qcalloc_quota
+qfree
+%s: session_id=%u sequence_number=%u block_index=%u n_ranging_data=%d n_diagnostics=%d
+%s: session_id=%u block_start_valid=%s block_start_dtu=%#x diff_dtu=%d
+qfree
+--
+qfree
+qcalloc_quota
+fira_diagnostics_set_rx
+qfree
+qcalloc_quota
+
+--- STRINGS: /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/qm35_fw_pkg_prod.bin ---
+DEBUG: Getting package header...
+ERROR: Could not verify the package header
+ERROR: Firmware package payload size %u > RRAM total size
+Cipher
+ERROR: %s sbcrypto_deriv_kceicv returned %#x
+--
+ERROR: 
+FATAL: 
+0!(clock_force & ~(SYS_CLOCK_FORCE_MAINCLK | SYS_CLOCK_FORCE_SYSCLK | SYS_CLOCK_FORCE_FCLK | SYS_CLOCK_FORCE_SRAMSYSCLK | SYS_CLOCK_FORCE_SRAMFCLK | SYS_CLOCK_FORCE_CPUSYSCLK | SYS_CLOCK_FORCE_CPUFCLK | SYS_CLOCK_FORCE_CRYPTOSYSCLK | SYS_CLOCK_FORCE_CPUDEBUGPIK | SYS_CLOCK_FORCE_BCRYPTOSPIKCLK))
+/home/neil/projects/zephyr-manifest/zephyrproject/qm357xx-fw-updater/drivers/peg_system/Device/Src/qm35xxx_system.c
+sys_keep_awake
+--
+status_cb_err_fn
+comms_read
+hsspi->initialized
+/home/neil/projects/zephyr-manifest/zephyrproject/qm357xx-fw-updater/drivers/peg_spi_driver/HSSPI.c
+hsspi_ready_to_receive
+hsspi_ready_to_send
+hsspi_register_callback
+ERROR: CC_BsvInit failed with %u
+ERROR: Invalid LCS state %u
+--
+Failed to initialize CCC backend
+%s persistent config: magic %#x, s4_min_activity_ms %u, reset_reason %#x, low_power_activated %u
+--Firmware info section--
+QMV=7.9.0rc2_12213184681    
+Board: %s
+--
+Got an rx error
+(nil)
+Failed to reboot: spinning endlessly...
+Halting system
+Reset reason not saved correctly in rram
+--
+EXC_RETURN: 0x%0x
+Faulting instruction address (r15/pc): 0x%08x
+NMI received! Rebooting...
+***** USAGE FAULT *****
+  Division by zero
+--
+Timeout waiting for transfer complete
+CS GPIO port %s pin %d is not ready
+SPI_3
+spi_dw
+Cannot get the PL230 dma device
+Master mode is not supported
+--
+%s rx config failed with %d
+%s rx start failed with %d
+SPI_0
+spi_qorvo_hsspi
+llhw_query_gpio_timestamp
+llhw_get_pwr_stats
+--
+Failed to unregister uci transport upper layer
+Discard UCI packet of len: %hu
+uci_transport_hsspi
+Erasing certificates done
+Erasing certificates not allowed
+--
+qorvo.uwb.uci_backend_fira:	%s: failed to compute measurement sequence for session %u, error: %d
+qorvo.uwb.uci_backend_fira:	%s: failed to set measurement sequence message for session %u, error: %d
+qorvo.uwb.uci_backend_fira:	%s: Unexpected number of reports in diagnostic
+current
+qorvo.uwb.uci_backend_fira:	%s: Unexpected number of RX segment metrics in diagnostic
+qorvo.uwb.uci_backend_fira:	%s: Unexpected number of AOAs in diagnostic
+qorvo.uwb.uci_backend_fira:	%s: Unexpected number of CIRs in diagnostic
+qorvo.uwb.uci_backend_fira:	%s: Unable to get session info
+qorvo.uwb.uci_backend_fira:	%s: Memory allocation failed
+--
+(mode == PPU_PWR_MODE_OFF) || (mode == PPU_PWR_MODE_ON)
+WEST_TOPDIR/zephyrproject/modules/hal/qorvo/qsoc_drv/drivers/system/Device/Src/ppu_driver.c
+!(clock_force & ~(SYS_CLOCK_FORCE_MAINCLK | SYS_CLOCK_FORCE_SYSCLK | SYS_CLOCK_FORCE_FCLK | SYS_CLOCK_FORCE_SRAMSYSCLK | SYS_CLOCK_FORCE_SRAMFCLK | SYS_CLOCK_FORCE_CPUSYSCLK | SYS_CLOCK_FORCE_CPUFCLK | SYS_CLOCK_FORCE_CRYPTOSYSCLK | SYS_CLOCK_FORCE_CPUDEBUGPIK | SYS_CLOCK_FORCE_BCRYPTOSPIKCLK))
+WEST_TOPDIR/zephyrproject/modules/hal/qorvo/qsoc_drv/drivers/system/Device/Src/qm35xxx_system.c
+WEST_TOPDIR/zephyrproject/modules/hal/qorvo/qsoc_drv/drivers/uwb/uwb_device.c
+--
+%s, SCP11a context not available!
+%s: mbedtls_ecp_point_write_binary failed with %d
+%s: se_send_mutual_auth_cmd failed with %d
+%s: mbedtls_ecp_point_read_binary failed with %d
+kcse generation failed !
+--
+CP2_LSB
+flash_qm357xx_cfg
+SPI bus %s is not ready (init %d, init_res %d)
+se_spi
+%s: test started!
+%s: fail to open secure channel, test %d: %d
+%s: test %d finished!
+Error %d: failed to configure %s pin %d
+--
+%s: get_susa_version failed with %d
+%s: scp11a_send_pso_cmd failed with %d
+%s: scp11a_mutual_authenticate failed with %d
+%s: get_susa_version secure failed with %d
+%s: SUS-A Applet Version mismatch!
+%s Cannot write the section_pk_sd_ecka (%u bytes at 0x%x), error: %d
+%s: mutual_authenticate failed with %d
+%s: Communication with SE fails: %d
+%s: se_try_to_open_secure_channel failed. Start the autorebind.
+%s: se_do_bind failed
+%s: se_open_secure_channel fails: %d
+%s: Cannot erase the scp keys section (%u bytes at 0x%x), error: %d
+%s: section_pk_sd_ecka write = 0x%x--0x%x, wrote 0x%x--0x%x
+HSSPI not ready
+upper layer ID %d is not supported
+upper layer ID %d is already registered
+Unsupported layer ID %d
+Upper layer id %d is not registered
+No more SPI_BUF
+No available input buffer for hsspi transfer
+Incomplete RX STC header: %d
+Incomplete RX: %d/%hd
+Incomplete TX STC header: %d
+Bad STC flags: 0x%hhx
+hsspi_tp
+log_backend_hsspi
+Malloc failed. No space for %s
+buf_out
+Received source_id is greater than total modules number
+Command %d not defined!
+log_backend_hsspi_ctrl
+%s: GPIO device is not ready
+%s: Failed to configure GPIO device
+--
+qorvo.uwb.fira_helper:	%s: Error (%d) reading ranging notification
+qorvo.uwb.fira_helper:	%s: failed to alloc ranging_results
+qorvo.uwb.fira_helper:	%s: Error (%d) reading ranging diagnostic
+qorvo.uwb.fira_helper:	%s: Received measurement with missing fields, flag as an error
+qorvo.uwb.fira_helper:	%s: failed to alloc meas
+qorvo.uwb.fira_helper:	%s: Unsupported measurement type: %x
+qorvo.uwb.fira_helper:	%s: fail to alloc diagnostic
+qorvo.uwb.fira_helper:	%s: Error (%d) reading diagnostics
+qorvo.uwb.fira_helper:	%s: failed to alloc data_data_credit_ntf_content
+qorvo.uwb.fira_helper:	%s: failed to alloc data_transfer_status_ntf_content
+--
+r == (0)
+WEST_TOPDIR/zephyrproject/modules/lib/uwb-stack/llhw/core/src/llhw_diag.c
+llhw_diag:	dwt_readdiagnostics_acc failed acc_idx %d
+llhw_gpio:	Failed to reactivate GPIO_TIMESTAMP IRQ
+llhw_gpio:	Failed to deactivate GPIO_TIMESTAMP IRQ
+--
+llhw_gpio:	Failed to configure GPIO_TIMESTAMP IRQ callback
+llhw_gpio:	Failed to configure interrupt on GPIO_TIMESTAMP pin, flags %d
+uwb_driver_api:	%s: failed to read diagnostics (segment %x)
+uwb_driver_api:	%s: could not read IP ts for seg 0x%x - err %d status 0x%x
+uwb_driver_api:	%s: inconsistent timestamp IP & STS - IP %llu STS0 %llu delta %lld
+--
+WEST_TOPDIR/zephyrproject/modules/lib/uwb-stack/mac/src/fira/twr/cont_based/fira_twr_cont_based_access.c
+WEST_TOPDIR/zephyrproject/modules/lib/uwb-stack/mac/src/fira/fira_access.c
+DerAuthI
+DerAuthK
+DerPaylK
+StaticTSStaticTS
+--
+PrivacyK
+StsIndIn
+WEST_TOPDIR/zephyrproject/modules/lib/uwb-stack/mac/src/fira/fira_diagnostics.c
+WEST_TOPDIR/zephyrproject/modules/lib/uwb-stack/mac/src/fira/fira_frame.c
+WEST_TOPDIR/zephyrproject/modules/lib/uwb-stack/mac/src/fira/twr/fira_twr_frame.c
+--
+qm_pm_enter_sleep
+ messages dropped ---
+spi_qorvo_hsspi_prepare_for_transfer
+%s: hw%dtimestamp_us=%d, sequence_number=%d
+%s: hw%d pwr_stats=%p
+--
+mcps_crypto_aes_ecb_128_create
+mcps_crypto_aead_aes_ccm_star_128_create
+ !!"#$$%&'())*+,-./012456789;<=?uci_send_device_boot_notification
+uci_reset_device_state
+uci_set_device_state_notification
+--
+scp11a_api_wrap_command
+scp11a_decrypt_SK_OCE_ECKA
+scp11a_mutual_authenticate
+scp11a_crypto_ecdh_compute_shared
+scp11a_check_sd_cert_signature
+--
+uci_message_get_8bit
+se_select_cm
+se_send_mutual_auth_cmd
+se_send_pso_cmd
+se_manage_test_rds
+--
+se_get_binding_status
+clear_data_partition
+se_close_secure_channel
+se_open_secure_channel
+se_check_and_open_secure_channel
+se_try_to_open_secure_channel
+se_do_bind_scp11a
+qfree
+--
+qfree
+qmalloc_quota
+get_diagnostics
+get_ul_tdoa_measurements
+get_dl_tdoa_measurements
+--
+pctt_vendor_cmd_handle_loopback
+tx_cont_wave
+llhw_read_diagnostics
+llhw_get_segments_to_measure
+llhw_get_dual_rx_rsl
+--
+qcalloc_quota
+qfree
+%s: session_id=%u sequence_number=%u block_index=%u n_ranging_data=%d n_diagnostics=%d
+%s: session_id=%u block_start_valid=%s block_start_dtu=%#x diff_dtu=%d
+qfree
+--
+qfree
+qcalloc_quota
+fira_diagnostics_set_rx
+qfree
+qcalloc_quota
+
+--- STRINGS: /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/st54l_conf.bin ---
+
+--- STRINGS: /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/st54l_fw.bin ---
+
+========== 4. FULL FIRMWARE DIRECTORY SUMMARY ==========
+d 4096 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware
+d 4096 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/brcm
+d 4096 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/carrierconfig
+d 4096 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/carrierconfig/confseqs
+d 4096 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/carrierconfig/manifests
+d 4096 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/dauntless
+d 4096 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/google
+d 4096 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig
+f 100309 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/VF_DE.binarypb
+f 100889 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/VF_IE.binarypb
+f 102170 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/APAC_COMMON.binarypb
+f 1036476 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/MICRONMT128GBCAV2U310103.img
+f 1036476 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/MICRONMT128GBCAV2U310104.img
+f 104556 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/TELSTRA.binarypb
+f 104644 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/VF_ES.binarypb
+f 1048576 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/dauntless/d3m2.ec.bin
+f 1048576 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/dauntless/evt.ec.bin
+f 1048576 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/dauntless/proto11.ec.bin
+f 1048764 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/KIOXIATHGJFJT1E45BATPC0100.img
+f 1048764 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/KIOXIATHGJFJT2T85BAT0C0100.img
+f 10584 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/FREE_FR.binarypb
+f 106041 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/VF_IT.binarypb
+f 107284 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/ATT.binarypb
+f 109141 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/VZW.binarypb
+f 11351 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/STARHUB.binarypb
+f 1135488 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/google/edgetpu-rio.fw
+f 11386 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/M1.binarypb
+f 11618 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/SINGTEL.binarypb
+f 12293 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/3_IE.binarypb
+f 1255 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/T_STAR.binarypb
+f 1284 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/cs40l26-svc.bin
+f 129145 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/TMO_NL.binarypb
+f 13013 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/SASKTEL.binarypb
+f 1344 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/cs40l26.bin
+f 141823 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/ORANGE_BE.binarypb
+f 14428 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/carrierconfig/manifests_symbolic_link_mapping
+f 148209 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/FIRSTNET.binarypb
+f 14918 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/CA_COMMON.binarypb
+f 15434 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/TWM.binarypb
+f 1580 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/R-cs35l41-dsp1-spk-cali.bin
+f 1580 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/cs35l41-dsp1-spk-cali.bin
+f 166070 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/EU_COMMON1.binarypb
+f 168 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/cs40l26-dbc.bin
+f 168492 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/ftm5_fw.ftb
+f 173583 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/TELENOR_NO.binarypb
+f 17471 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/bcmdhd.cal_USI_G5SN_9950_V10
+f 17636 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/bcmdhd.cal_USI_G5SN_9951_V11
+f 17686 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/bcmdhd.cal_USI_G5SN_9953_V13
+f 17758 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/CHT.binarypb
+f 17786 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/bcmdhd.cal_4398_b0
+f 17822 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/ORANGE_ES.binarypb
+f 1854 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/RAKUTEN.binarypb
+f 18824 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/3_UK.binarypb
+f 19329 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/bcmdhd.cal_4398_c0
+f 198252 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/MOVISTAR_ES.binarypb
+f 19891 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/TEST_LAB.binarypb
+f 19954 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/bcmdhd.cal_USI_G5SN_9955_V15
+f 2083627 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/fw_bcmdhd.map_4398_b0
+f 209487 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/brcm/BCM_174.hcd
+f 209714 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/EU_COMMON.binarypb
+f 2114859 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/fw_bcmdhd.bin_4398_d0
+f 21401 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/DISH.binarypb
+f 214060 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/DT_PL.binarypb
+f 2142 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/st54l_conf.bin
+f 2148375 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/fw_bcmdhd.bin_4398_c0
+f 215662 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/DT_DE.binarypb
+f 220 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/cs40l26-dvl.bin
+f 2225796 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/fw_bcmdhd.map_4398_c0
+f 2253893 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/fw_bcmdhd.map_4398_d0
+f 22649 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/bcmdhd.cal_NA
+f 22701 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/bcmdhd.cal_JP
+f 22701 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/bcmdhd.cal_MMW
+f 22701 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/bcmdhd.cal_ROW
+f 22701 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/bcmdhd.cal_USI_G5SN_9957_V17
+f 2372543 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/fw_bcmdhd.bin_4398_b0
+f 24132 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/bcmdhd_clm.blob_4398_b0
+f 24156 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/bcmdhd_clm.blob_NA
+f 24216 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/bcmdhd_clm.blob_JP
+f 24216 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/bcmdhd_clm.blob_MMW
+f 24655 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/bcmdhd_clm.blob_4398_c0
+f 2486 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/bcmdhd_txcap.blob_4398_c0
+f 2486 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/bcmdhd_txcap.blob_4398_d0
+f 25536 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/bcmdhd_clm.blob_4398_d0
+f 25536 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/bcmdhd_clm.blob_ROW
+f 2612 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/R-cs35l41-dsp1-spk-diag.bin
+f 2612 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/cs35l41-dsp1-spk-diag.bin
+f 261825 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/st54l_fw.bin
+f 27112 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/VHA.binarypb
+f 27135 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/USC.binarypb
+f 29076032 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/aoc.bin
+f 294912 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/mali_csffw-r52p0.bin
+f 294912 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/mali_csffw-r53p0.bin
+f 294912 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/mali_csffw-r54p0.bin
+f 296448 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/gxp_callisto_fw_core0
+f 296448 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/gxp_callisto_fw_core1
+f 296448 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/gxp_callisto_fw_core2
+f 299008 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/mali_csffw-r54p1.bin
+f 299008 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/mali_csffw-r54p2.bin
+f 3067 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/CELLCOM.binarypb
+f 30832 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/TIM_IT.binarypb
+f 308416 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/google/gxp-callisto.fw
+f 309 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/carrierconfig/build.info
+f 31276 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/SBM.binarypb
+f 31976 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/cs35l41-dsp1-spk-diag.wmfw
+f 33 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/carrierconfig/release-label
+f 336212 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/SensorHub.patch
+f 34096 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/cs35l41-dsp1-spk-cali.wmfw
+f 34096 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/cs35l41-dsp1-spk-prot.wmfw
+f 34327 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/stm_fts_production_limits.csv
+f 347129 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/NA_COMMON.binarypb
+f 35788 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/KDDI.binarypb
+f 3612672 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/carrierconfig/cfg.db
+f 38018 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/FET.binarypb
+f 39551 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/DCM.binarypb
+f 39711 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/TELIA_NO.binarypb
+f 39775 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/TELUS.binarypb
+f 42634 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/SFR.binarypb
+f 4346 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/FREEDOM.binarypb
+f 44713 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/WINDTRE.binarypb
+f 4519 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/MX_COMMON.binarypb
+f 45575 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/TMO.binarypb
+f 462916 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/qm35_fw_pkg.bin
+f 462980 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/qm35_fw_pkg_prod.bin
+f 465124 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/TEST_FIELD_NA.binarypb
+f 479455 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/TEST_FIELD_ROW.binarypb
+f 496290 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/WILDCARD.binarypb
+f 49739 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/TELIA_SE.binarypb
+f 497834 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/brcm/BCM_181.hcd
+f 49818 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/KPN_NL.binarypb
+f 50604 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/cs40l26-calib.wmfw
+f 52 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/fast_switch1.txt
+f 52 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/fast_switch2.txt
+f 531328 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/brcm/BTFW_B.hcd
+f 535112 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/brcm/BCM.hcd
+f 5436 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/VIDEOTRON.binarypb
+f 54679 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/TELIA_DK.binarypb
+f 5612 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/cs35l41-dsp1-spk-prot.bin
+f 5664 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/R-cs35l41-dsp1-spk-prot.bin
+f 57 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/carrierconfig/cfg.sha2
+f 57075 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/BELL.binarypb
+f 57700 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/1_1_DE.binarypb
+f 58057 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/IN_GEN.binarypb
+f 58057 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/IN_GEN2.binarypb
+f 58315 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/O2_DE.binarypb
+f 59960 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/cs40l26.wmfw
+f 6 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/AIRTEL.binarypb
+f 6 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/DT_NL.binarypb
+f 6 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/EU_GENERIC_3CA.binarypb
+f 6 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/KPN.binarypb
+f 6 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/MY_COMMON.binarypb
+f 6 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/OTHERS.binarypb
+f 6 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/PTCRB_GCF.binarypb
+f 6 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/RJIO.binarypb
+f 6 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/SPRINT.binarypb
+f 6 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/TELENOR_DK.binarypb
+f 6 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/TELENOR_SE.binarypb
+f 6 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/TEST_FIELD.binarypb
+f 6 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/UNDEFINED.binarypb
+f 6 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/VF_CZ.binarypb
+f 6 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/VF_IN.binarypb
+f 6 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/VF_RO.binarypb
+f 6 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/VF_TR.binarypb
+f 6 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/VI_IN.binarypb
+f 6 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/VODA_IDEA.binarypb
+f 60 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/fast_switch3.txt
+f 60 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/fast_switch4.txt
+f 608 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/google_wifi_firmware_config_info.pb
+f 61771 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/BOUYGUES.binarypb
+f 62 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/filter_ie
+f 63777 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/ROGERS.binarypb
+f 65112 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/EE.binarypb
+f 65250 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/O2_UK.binarypb
+f 67148 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/carrierconfig/confseqs_symbolic_link_mapping
+f 69008 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/ORANGE_FR.binarypb
+f 71572 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/VF_NL.binarypb
+f 722056 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/mfc_fw.bin
+f 76196 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/CSPIRE.binarypb
+f 774332 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/SAMSUNGKLUDG4UHGC-B0E13103.img
+f 828 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/GOOGLE_COMCAST_.binarypb
+f 94052 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/VF_UK.binarypb
+f 95 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/sarconfig.info
+f 99126 /mnt/c/Users/Person/Downloads/husky_native_runtime/firmware/uecapconfig/OPTUS.binarypb

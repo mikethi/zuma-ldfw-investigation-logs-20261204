@@ -1,0 +1,1 @@
+22:drivers/soc/google/gsa.c:32: *   aoc_state_tz  GSA_AOC_GET_STATE through Trusty (CONFIG_GOOGLE_GSA_TRUSTY)
